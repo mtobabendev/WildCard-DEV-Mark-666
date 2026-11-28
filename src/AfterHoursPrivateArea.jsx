@@ -16,12 +16,19 @@ const PARTY = 'https://party.wildcarddev.com'
 const CREATORS = ['penny', 'kandy', 'ashley']
 
 const ASHLEY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Ashley')
+const PENNY_FRIEND_VIDEO = '/static/penny-wallpaper-teaser.mp4'
+const PENNY_CREATOR_FRIEND = {
+  name: 'Penny', initial: 'P', url: '/penny/after-hours', platform: 'WildCard DEV',
+  image: LABEL.penny.image,
+  videos: { cover: PENNY_FRIEND_VIDEO, avatar: PENNY_FRIEND_VIDEO, avatarOffset: 10 },
+}
 
 function CreatorFriends({ area, desktop = false }) {
-  return <section className={'penny-fans__friends' + (desktop && area === 'kandy' ? ' ah-desktop__friend-panel' : '')} aria-label="WildCard creator profiles">
+  return <section className={'penny-fans__friends' + (desktop ? ' ah-desktop__friend-panel' : '')} aria-label="WildCard creator profiles">
     <h2>FRIENDS <span>{CREATORS.length - 1}</span></h2>
     <div className="penny-fans__friend-list">
       {CREATORS.filter(id => id !== area).map(id => {
+        if (id === 'penny') return <PennyFriendCard key={id} friend={PENNY_CREATOR_FRIEND} />
         if (area === 'kandy' && id === 'ashley' && ASHLEY_CREATOR_FRIEND) {
           return <PennyFriendCard key={id} friend={{ ...ASHLEY_CREATOR_FRIEND, url: '/ashley/after-hours' }} />
         }
