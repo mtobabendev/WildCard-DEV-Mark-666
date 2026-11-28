@@ -16,6 +16,7 @@ const PARTY = 'https://party.wildcarddev.com'
 const CREATORS = ['penny', 'kandy', 'ashley']
 
 const ASHLEY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Ashley')
+const KANDY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Kandy')
 const PENNY_FRIEND_VIDEO = '/static/penny-wallpaper-teaser.mp4'
 const PENNY_CREATOR_FRIEND = {
   name: 'Penny', initial: 'P', url: '/penny/after-hours', platform: 'WildCard DEV',
@@ -29,6 +30,7 @@ function CreatorFriends({ area, desktop = false }) {
     <div className="penny-fans__friend-list">
       {CREATORS.filter(id => id !== area).map(id => {
         if (id === 'penny') return <PennyFriendCard key={id} friend={PENNY_CREATOR_FRIEND} />
+        if (id === 'kandy' && KANDY_CREATOR_FRIEND) return <PennyFriendCard key={id} friend={KANDY_CREATOR_FRIEND} />
         if (area === 'kandy' && id === 'ashley' && ASHLEY_CREATOR_FRIEND) {
           return <PennyFriendCard key={id} friend={{ ...ASHLEY_CREATOR_FRIEND, url: '/ashley/after-hours' }} />
         }
