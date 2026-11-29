@@ -1,3 +1,4 @@
+import { PENNY_CONTACT_HREF, pennyWebsiteMailto } from './components/penny-contact-email.js';
 import ownerBalanced from '../assets/WitchPennyAndKandy2-balanced.mp4';
 import ownerLightweight from '../assets/WitchPennyAndKandy2-lightweight.mp4';
 import ownerPoster from '../assets/WitchPennyAndKandy2-balanced.webp';
@@ -1531,12 +1532,12 @@ export default function App() {
               <p className="eyebrow">Penny // Direct</p>
               <div className="penny-contact-links">
                 <a
-                  href="mailto:penny@wildcarddev.com"
+                  href={PENNY_CONTACT_HREF}
                   onClick={(event) => {
                     if (shouldBypassContactAssist(event)) return;
                     event.preventDefault();
                     startContactAssist(
-                      'mailto:penny@wildcarddev.com',
+                      PENNY_CONTACT_HREF,
                       "I'll open a line to Penny.",
                       'penny-email',
                     );
@@ -1632,12 +1633,12 @@ export default function App() {
                   <p>Not sure which door to open? Penny will help you find the right person and the next step.</p>
                   <div className="contact-reception-actions">
                     <a
-                      href="mailto:penny@wildcarddev.com"
+                      href={PENNY_CONTACT_HREF}
                       onClick={(event) => {
                         if (shouldBypassContactAssist(event)) return;
                         event.preventDefault();
                         startContactAssist(
-                          'mailto:penny@wildcarddev.com',
+                          PENNY_CONTACT_HREF,
                           "I'll open a line to Penny.",
                           'penny-email',
                         );
@@ -1872,7 +1873,7 @@ export default function App() {
                 <span>Community and messaging</span>
                 <span className="penny-throne-link-arrow" aria-hidden="true">↗</span>
               </a>
-              <a className="penny-throne-link" href="mailto:penny@wildcarddev.com">
+              <a className="penny-throne-link" href={PENNY_CONTACT_HREF}>
                 <span className="penny-throne-link-symbol" aria-hidden="true">✉</span>
                 <strong>Contact Penny</strong>
                 <span>Get in touch directly</span>
@@ -2354,7 +2355,7 @@ export default function App() {
                   <small>Meet people, share messages, and join the party. Calls are not available yet.</small>
                   <span className="imp-workshop-link-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a href="mailto:penny@wildcarddev.com?subject=WildCard%20DEV%20Automation%20Inquiry">
+                <a href={pennyWebsiteMailto("WildCard DEV Automation Inquiry\r\n\r\nHi Penny,\r\n\r\n")}>
                   <span aria-hidden="true">✉</span>
                   <strong>Ask Penny</strong>
                   <small>Tell Penny what you wish could work better.</small>

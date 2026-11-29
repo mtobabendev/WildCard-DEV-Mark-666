@@ -1,3 +1,4 @@
+import { pennyWebsiteMailto } from './components/penny-contact-email.js';
 import { pennyPrivateMedia } from './components/privateMediaUrl.js';
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import { useEffect, useRef, useState } from 'react';
@@ -604,7 +605,7 @@ export default function PennyAfterHours() {
                 </div>
                 <div>
                   <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Email</dt>
-                  <dd style={{ margin: '.15rem 0 0' }}><a href="mailto:Penny@WildCardDEV.com?subject=Hello%20Penny&body=Hi%20Penny%2C%0A%0AI%20found%20you%20through%20Penny%20After%20Hours%20and%20wanted%20to%20get%20in%20touch.%0A%0A">Penny@WildCardDEV.com</a></dd>
+                  <dd style={{ margin: '.15rem 0 0' }}><a href={pennyWebsiteMailto("Hi Penny,\r\n\r\nI found you through Penny After Hours and wanted to get in touch.\r\n\r\n")}>Penny@WildCardDEV.com</a></dd>
                 </div>
                 <div>
                   <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Website</dt>

@@ -1,3 +1,4 @@
+import { websiteContactEmail } from './components/penny-contact-email.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './little-black-book.css';
 
@@ -1235,7 +1236,7 @@ export default function LittleBlackBook({ initiallyOpen = false }) {
                             {field === 'phone' && value ? (
                               <a className="lbb-contact-copy-link" href={'tel:' + value}>{value}</a>
                             ) : field === 'email' && value ? (
-                              <a className="lbb-contact-copy-link" href={'mailto:' + value}>{value}</a>
+                              <a className="lbb-contact-copy-link" href={websiteContactEmail(value)}>{value}</a>
                             ) : (
                               <strong>{value || '—'}</strong>
                             )}

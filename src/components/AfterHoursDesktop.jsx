@@ -1,3 +1,4 @@
+import { PENNY_CONTACT_HREF } from './penny-contact-email.js';
 import { pennyPrivateMedia } from './privateMediaUrl.js';
 import { useEffect, useRef, useState } from 'react'
 import { PANEL_IMAGES } from './PennyAfterHoursSpinner.jsx'
@@ -263,7 +264,7 @@ export default function AfterHoursDesktop() {
           onClick={() => setShowInfo(v => !v)}>{showInfo ? 'Less info ↑' : 'More info ↓'}</button>
         {showInfo && <div className="ah-desktop__more-info">
           <PennyAfterHoursMoreInfo />
-          <p>Contact: <a href="mailto:Penny@WildCardDEV.com">Penny@WildCardDEV.com</a></p>
+          <p>Contact: <a href={PENNY_CONTACT_HREF}>Penny@WildCardDEV.com</a></p>
           <p><a href="https://party.wildcarddev.com/" target="_blank" rel="noopener noreferrer">WildCard Party</a> · <a href="https://pennytv.wildcarddev.com/" target="_blank" rel="noopener noreferrer">PennyTV</a></p>
         </div>}
         <PennySocialPills />
@@ -350,7 +351,7 @@ export default function AfterHoursDesktop() {
       {tab === 'about' && <section className="ah-desktop__info-panel">
         <h2>About Penny</h2><p>A fictional AI persona, creative collaborator, and the host of WildCard DEV After Hours.</p>
         <ManagedProfileVideo data={managed} />
-        <a href="mailto:Penny@WildCardDEV.com">Contact Penny</a>
+        <a href={PENNY_CONTACT_HREF}>Contact Penny</a>
       </section>}
       {tab === 'saved' && !posts.length && !media.length && <p className="ah-desktop__empty">
         Nothing saved here yet. Use ☆ on a post or media tile to keep it in this browser.
