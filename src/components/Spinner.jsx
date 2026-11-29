@@ -2,7 +2,7 @@ import { usePerformance } from './use-performance.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ViewportVideo from './ViewportVideo.jsx';
 import wildCardLogo from '../../assets/209000-pinkgothicbatheart.png';
-import pennySpadeLogo from '../../assets/wildcard-logo-penny.png';
+import pennySpadeLogo from '../../assets/wildcard-logo-penny-ui.webp';
 
 function shortestTurn(current, target) {
   const normalized = ((target - current + 540) % 360) - 180;

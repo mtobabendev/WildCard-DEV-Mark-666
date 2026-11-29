@@ -94,7 +94,6 @@ export default function JennPanel({ videoActive, links }) {
                 src={TOON}
                 poster={TOON_POSTER}
                 loop
-                controls
                 respectReducedMotion
                 aria-label="A Jenn Original! AI animation created by Jenn"
               />

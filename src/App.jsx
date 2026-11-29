@@ -18,7 +18,7 @@ import DiceTray from './components/DiceTray.jsx';
 import VeilEffectsPlayground from './components/VeilEffectsPlayground.jsx';
 import mattAvatar from '../assets/matt-avatar-ui-v2.webp';
 import wildCardDevIcon from '../assets/wildcard-logo-main-ui.webp';
-import pennySpadeLogo from '../assets/wildcard-logo-penny.png';
+import pennySpadeLogo from '../assets/wildcard-logo-penny-ui.webp';
 import kandyKandleWebm from '../assets/KandyKandle.webm';
 import pennyKandyAvaVideo from '../assets/PennyKandyAva.webm';
 import pennyClubFinalVideo from '../assets/PennyClubFinal.webm';
@@ -865,7 +865,8 @@ function ContactPanels({
                     background: '#0b0715',
                   }}
                 >
-                  <ViewportVideo
+                  <ViewportVideo budgeted respectReducedMotion
+                    poster="/static/performance-v3/kandy-suno.webp"
                     src="/static/kandy-suno.webm"
                     active={open && pageVisible}
                     loop
@@ -1344,6 +1345,19 @@ export default function App() {
   const [navigation, setNavigation] = useState(readNavigationState);
   const { siteMode, activeIndex } = navigation;
   const isHome = siteMode === 'home';
+  // Freeze offscreen decorative orbits without changing their visible motion or drag controls.
+  useEffect(() => {
+    if (!window.IntersectionObserver) return undefined;
+    const spinners = [...document.querySelectorAll('.landing .mini-spinner')];
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+    }, { rootMargin: '80px' });
+    spinners.forEach(spinner => observer.observe(spinner));
+    return () => {
+      observer.disconnect();
+      spinners.forEach(spinner => spinner.classList.remove('is-offscreen'));
+    };
+  }, [isHome, activeIndex]);
   const [contactPanelClosed, setContactPanelClosed] = useState(false);
   const [gateOpen, setGateOpen] = useState(false);
   const [expandedGrimoireEntry, setExpandedGrimoireEntry] = useState(null);

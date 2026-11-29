@@ -11,6 +11,8 @@ import witchHalloweenIntro from '../../assets/WitchPennyIntroKandy.webm';
 import witchHalloweenReading from '../../assets/WitchPennyKandyTarotReading.webm';
 
 const variants = new Map([
+  ["/static/JennToon.webm", {softwareSrc:"/static/performance-v3/jenn-toon.webm"}],
+  ["/static/kandy-suno.webm", {softwareSrc:"/static/performance-v3/kandy-suno.webm", compatibilityPoster:"/static/performance-v3/kandy-suno.webp"}],
   [ownerPennyKandyVideo, {"softwareSrc":"/static/performance-v2/witchpennyandkandy2-silent.webm"}],
   [kandyKandleWebm, {"softwareSrc":"/static/performance-v2/kandykandle.webm"}],
   [pennyClubFinalVideo, {"lightweightSrc":"/static/performance-v2/pennyclubfinal.mp4","compatibilityPoster":"/static/performance-v2/pennyclubfinal.webp","softwareSrc":"/static/performance-v2/pennyclubfinal.webm"}],

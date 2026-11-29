@@ -9,6 +9,7 @@ import MessengerLauncher from './components/MessengerLauncher.jsx';
 import AfterHoursGate from './components/AfterHoursGate.jsx';
 import AskPenny from './components/AskPenny.jsx';
 import pennySaysHelloWebm from '../assets/PennyWildCardIntro-new-mobile-optimized.webm';
+import pennyMobileIntro from '../assets/PennyWildCardIntro-mobile-v3.webm';
 
 const performanceProfile = initializePerformance();
 
@@ -185,7 +186,10 @@ function SiteEntry() {
             }}
           >
             {!window.matchMedia('(prefers-reduced-motion: reduce)').matches && (
-              <source src={pennySaysHelloWebm} type="video/webm" />
+              <>
+                {window.matchMedia('(max-width: 600px)').matches && <source src={pennyMobileIntro} type="video/webm" />}
+                <source src={pennySaysHelloWebm} type="video/webm" />
+              </>
             )}
             </video>
             <button className="startup-skip" type="button" onClick={finishIntro}>Skip intro</button>

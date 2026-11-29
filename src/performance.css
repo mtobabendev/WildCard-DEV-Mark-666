@@ -57,3 +57,8 @@ html[data-performance="lightweight"] .spinner-deck { filter: none !important; }
 html[data-performance="lightweight"] .spinner-card-suit,
 html[data-performance="lightweight"] .spinner-card::after,
 html[data-performance="lightweight"] .mark3-carousel__center { animation: none !important; }
+
+/* Keep the interactive orbits, but don't animate them outside the viewport. */
+html:is([data-performance="balanced"],[data-performance="lightweight"]) .mini-spinner.is-offscreen:not(:focus-within):not(.is-dragging) .mini-spinner-track {
+  animation-play-state: paused !important;
+}
