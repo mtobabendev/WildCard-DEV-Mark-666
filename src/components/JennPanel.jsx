@@ -13,16 +13,28 @@ export default function JennPanel({ videoActive, links }) {
           border-color: var(--jenn-frame-orange);
           box-shadow: 0 0 14px rgba(255,121,0,.36);
         }
-        .identity-card--jenn > .jenn-awareness-ribbon {
+        .identity-card--jenn > .jenn-awareness-link {
           position: absolute;
-          top: .35rem;
-          right: .35rem;
+          top: 0;
+          right: 0;
+          width: 44px;
+          height: 44px;
+          display: grid;
+          place-items: center;
+          margin: 0;
+          opacity: .72;
+          z-index: 3;
+          border-radius: .4rem;
+        }
+        .jenn-awareness-link > svg {
+          display: block;
           width: 1.25rem;
           height: 1.5rem;
-          display: block;
-          opacity: .72;
           pointer-events: none;
-          z-index: 3;
+        }
+        .identity-card--jenn > .jenn-awareness-link:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: -3px;
         }
         .identity-card--jenn .jenn-video-shell,
         .identity-card--jenn .jenn-toon-frame {
@@ -86,12 +98,14 @@ export default function JennPanel({ videoActive, links }) {
           }
         }
       `}</style>
+      <a className="jenn-awareness-link" href="https://www.nationalmssociety.org/" target="_blank" rel="noopener noreferrer" aria-label="Multiple sclerosis resources — National MS Society">
       <svg className="jenn-awareness-ribbon" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
         <path d="M28 38 C13 1 86 1 72 38 L60 48 C71 16 29 16 40 48 Z" fill="#d65b0b" />
         <path d="M29 23 C15 41 31 59 43 74 L74 113 L88 96 L51 50 C39 36 33 28 36 16 Q31 18 29 23Z" fill="#ef710d" />
         <path d="M64 16 Q83 23 73 46 C65 64 42 90 27 113 L12 96 C30 73 48 53 59 37 Q70 23 64 16Z" fill="#ff891c" />
         <path d="M64 20 Q74 29 62 45 L20 99" stroke="#ffb15c" strokeWidth="1.5" fill="none" opacity=".6" />
       </svg>
+      </a>
       <div className="jenn-video-shell">
         {videoActive && (
           <ViewportVideo budgeted
