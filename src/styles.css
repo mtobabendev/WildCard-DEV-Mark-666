@@ -5827,3 +5827,43 @@ body {
   .directors-mini-panel .two-person-link-hub { width:1.5rem; height:1.5rem; }
   .directors-mini-panel .two-person-link-hub img { width:1.15rem; height:1.15rem; }
 }
+
+/* Quiet awareness links in Penny's upper-right corner. */
+.landing .card-stage--penny .concierge-pair .identity-card--penny {
+  padding-top: 2.85rem;
+}
+.identity-card--penny > .penny-awareness-symbols {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0;
+  opacity: .72;
+  z-index: 3;
+}
+.identity-card--penny .penny-awareness-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 1 44px;
+  min-width: 24px;
+  margin: 0;
+  border-radius: .4rem;
+  text-decoration: none;
+}
+.penny-awareness-link > svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.5rem;
+  pointer-events: none;
+}
+.identity-card--penny .penny-awareness-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+@media (max-width: 240px) {
+  .penny-awareness-link > svg { width: .85rem; height: 1.05rem; }
+}
