@@ -563,9 +563,9 @@ function releaseMiniSpinnerLink(event) {
   track?.style.removeProperty('transform');
 }
 
-function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram }) {
+function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram, memorial }) {
   return (
-    <div className={'identity-link-deck mini-spinner mini-spinner--two-person' + (facebook && stripagram ? ' mini-spinner--three-person' : '')} role="group"
+    <div className={'identity-link-deck mini-spinner mini-spinner--two-person' + (facebook && stripagram ? (memorial ? ' mini-spinner--four-person' : ' mini-spinner--three-person') : '')} role="group"
       aria-label={person + ' links'}
       onPointerDown={startMiniSpinnerDrag}
       onPointerMove={moveMiniSpinnerDrag}
@@ -587,6 +587,10 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
         {stripagram && <a className="identity-link-card ashley-link-card--stripagram" href={stripagram} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Stripagram'} title={person + ' on Stripagram'}>
           <span className="identity-link-card-icon" aria-hidden="true"><StripagramIcon /></span>
           <span className="identity-link-card-label">STRIPA</span>
+        </a>}
+        {memorial && <a className="identity-link-card ashley-link-card--memorial" href={memorial} target="_blank" rel="noopener noreferrer" aria-label="In Loving Memory — Remembering Ashley Stilwell" title="In Loving Memory — Remembering Ashley Stilwell">
+          <span className="identity-link-card-icon" aria-hidden="true">🕯️</span>
+          <span className="identity-link-card-label">IN LOVING MEMORY</span>
         </a>}
       </div>
       <div className="identity-link-hub two-person-link-hub" aria-hidden="true"><img src={wildCardDevIcon} alt="" /></div>
@@ -970,7 +974,7 @@ function ContactPanels({
             </div>
           </article>
         )}
-        <AshleyPanel active={open && pageVisible} links={<TwoLinkSpinner person="Ashley" facebook="https://www.facebook.com/profile.php?id=100083462238607" destination="/ashley/what-if" label="FANS" symbol="♠" stripagram="https://party.wildcarddev.com/stripagram/?profile=ashley" />} />
+        <AshleyPanel active={open && pageVisible} links={<TwoLinkSpinner person="Ashley" facebook="https://www.facebook.com/profile.php?id=100083462238607" destination="/ashley/what-if" label="FANS" symbol="♠" stripagram="https://party.wildcarddev.com/stripagram/?profile=ashley" memorial="https://oilcity.news/general/2023/02/13/obituary-ashley-stilwell/" />} />
       </div>
     </section>
   );

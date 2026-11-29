@@ -5756,6 +5756,20 @@ body {
   .mini-spinner--two-person.mini-spinner--three-person .mini-spinner-track > a:nth-child(3) { --mini-angle: 240deg; }
 }
 
+/* Ashley's memorial link completes her four-card orbit without changing other link trees. */
+.identity-card .mini-spinner--two-person.mini-spinner--four-person {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  width: min(100%,15rem);
+}
+.identity-card .ashley-link-card--memorial { color: #e8e3dc; border-color: rgba(220,220,230,.55); }
+.ashley-link-card--memorial .identity-link-card-label { white-space: normal; text-align: center; font-size: .5rem; line-height: 1.1; }
+@media (prefers-reduced-motion: no-preference) {
+  .identity-card .mini-spinner--two-person.mini-spinner--four-person { --mini-radius: 2.9rem; }
+  .mini-spinner--two-person.mini-spinner--four-person .mini-spinner-track > a:nth-child(2) { --mini-angle: 90deg; }
+  .mini-spinner--two-person.mini-spinner--four-person .mini-spinner-track > a:nth-child(3) { --mini-angle: 180deg; }
+  .mini-spinner--two-person.mini-spinner--four-person .mini-spinner-track > a:nth-child(4) { --mini-angle: 270deg; }
+}
+
 /* Compact directors' introductions, scoped to Penny's home card. */
 .identity-card--penny .directors-mini-panel {
   display: grid;
