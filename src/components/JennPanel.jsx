@@ -7,6 +7,16 @@ export default function JennPanel({ videoActive, links }) {
   return (
     <article className="identity-card identity-card--jenn" aria-labelledby="jenn-panel-title">
       <style>{`
+        article.identity-card.identity-card--jenn {
+          --jenn-frame-orange: #ff7900;
+          border-color: var(--jenn-frame-orange);
+          box-shadow: 0 0 14px rgba(255,121,0,.36);
+        }
+        .identity-card--jenn .jenn-video-shell,
+        .identity-card--jenn .jenn-toon-frame {
+          border-color: var(--jenn-frame-orange);
+          box-shadow: 0 0 10px rgba(255,121,0,.4);
+        }
         .identity-card--jenn .jenn-panel-copy {
           min-width: 0;
           display: grid;
@@ -31,7 +41,7 @@ export default function JennPanel({ videoActive, links }) {
           height: clamp(6.5rem, 18vh, 10rem);
           padding: 0;
           overflow: hidden;
-          border: 1px solid rgba(255,91,214,.55);
+          border: 1px solid var(--jenn-frame-orange);
           border-radius: .8rem;
           background: #0b0715;
           color: #fff;
