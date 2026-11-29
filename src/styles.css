@@ -5873,3 +5873,22 @@ body {
 @media (max-width: 240px) {
   .penny-awareness-link > svg { width: .85rem; height: 1.05rem; }
 }
+
+/* Fill the avatar column before extending Penny's panel vertically. */
+.identity-card--penny > .penny-video-static,
+.identity-card--penny > .penny-copy {
+  align-self: start;
+  grid-row: auto;
+}
+.identity-card--penny .penny-video-static > .penny-destination-pills {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.identity-card--penny .penny-video-static .penny-destination-pill {
+  grid-column: 1;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
