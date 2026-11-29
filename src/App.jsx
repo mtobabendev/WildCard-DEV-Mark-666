@@ -686,6 +686,14 @@ function ContactPanels({
             >
               THE POSSIBILITIES
             </a>
+
+            <a
+              className="owner-labs-pill"
+              href="https://party.wildcarddev.com/?app=afterhours-admin"
+              aria-label="Owner Gate — manage members and access"
+            >
+              ♠ OWNER GATE
+            </a>
           </div>
 
           <div
