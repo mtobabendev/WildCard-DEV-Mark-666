@@ -1,3 +1,4 @@
+import ViewportVideo from './components/ViewportVideo.jsx';
 import { useEffect, useState } from 'react';
 import ShowcaseOrbit from './components/ShowcaseOrbit.jsx';
 import CreatorDisplayOrbit from './components/CreatorDisplayOrbit.jsx';
@@ -96,7 +97,7 @@ export default function CreatorShowcase({ profileId }) {
       <section className="wc-showcase__hero">
         <p className="wc-showcase__eyebrow">{profileId === 'ashley' ? 'MEMORIAL' : 'WILDCARD DEV / CREATIVE PORTFOLIO'}</p>
         {profileId === 'kandy' ? (
-          <video className="wc-showcase__portrait" src="/static/KandyRealTarotHot.webm" controls playsInline preload="metadata" aria-label="Kandy tarot showcase" />
+          <ViewportVideo className="wc-showcase__portrait" src="/static/KandyRealTarotHot.webm" poster="/static/KandyTarotIntroPoster.webp" loop budgeted respectReducedMotion aria-label="Kandy tarot showcase" />
         ) : (
           <div className="wc-showcase__emblem" aria-hidden="true">{profile?.symbol || '♠'}</div>
         )}
