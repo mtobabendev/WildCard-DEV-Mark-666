@@ -2477,6 +2477,19 @@ export default function App() {
               </div>
 
             </div>
+            {!isWatch && (
+              <aside className="lucy-mini-panel" aria-label="Lucy, Athletic Director">
+                <ViewportVideo budgeted respectReducedMotion active={pennyVideoActive}
+                  src="/static/LucyAthleticDirector.webm"
+                  fallbackSrc="/static/LucyEnters.webm"
+                  poster="/static/LucyAthleticDirector.webp"
+                  loop aria-label="Lucy" />
+                <div className="lucy-mini-panel__label">
+                  <strong>Lucy</strong>
+                  <span>Athletic Director</span>
+                </div>
+              </aside>
+            )}
           </div>
         </article>
         <JennPanel videoActive={pennyVideoActive} links={<TwoLinkSpinner person="Jenn" facebook="https://www.facebook.com/jennifer.mcbride.946517" destination="/jenn/art" label="ART" symbol="✦" />} />
