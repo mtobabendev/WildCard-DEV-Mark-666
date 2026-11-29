@@ -2478,15 +2478,27 @@ export default function App() {
 
             </div>
             {!isWatch && (
-              <aside className="lucy-mini-panel" aria-label="Lucy, Athletic Director">
-                <ViewportVideo budgeted respectReducedMotion active={pennyVideoActive}
-                  src="/static/LucyAthleticDirector.webm"
-                  fallbackSrc="/static/LucyEnters.webm"
-                  poster="/static/LucyAthleticDirector.webp"
-                  loop aria-label="Lucy" />
-                <div className="lucy-mini-panel__label">
-                  <strong>Lucy</strong>
-                  <span>Athletic Director</span>
+              <aside className="directors-mini-panel" aria-label="WildCard DEV directors">
+                <div className="directors-mini-panel__person">
+                  <div className="directors-mini-panel__label">
+                    <strong>Lucy</strong>
+                    <span>Athletic Director</span>
+                  </div>
+                  <ViewportVideo budgeted respectReducedMotion active={pennyVideoActive}
+                    src="/static/LucyAthleticDirector.webm"
+                    fallbackSrc="/static/LucyEnters.webm"
+                    poster="/static/LucyAthleticDirector.webp"
+                    loop aria-label="Lucy" />
+                </div>
+                <div className="directors-mini-panel__person">
+                  <div className="directors-mini-panel__label">
+                    <strong>Erica</strong>
+                    <span>Director of IT</span>
+                  </div>
+                  <ViewportVideo budgeted respectReducedMotion active={pennyVideoActive}
+                    src="/static/EricaDirectorIT.webm"
+                    poster="/static/EricaDirectorIT.webp"
+                    loop aria-label="Erica" />
                 </div>
               </aside>
             )}
