@@ -9,6 +9,7 @@ import PerformanceControl from './components/PerformanceControl.jsx';
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import './styles.css';
+import { WILDCARD_DISCORD_INVITE, DISCORD_DOWNLOAD_URL } from './components/discord-community.js';
 import './penny-fan-link.css';
 import Spinner from './components/Spinner.jsx';
 import JennPanel from './components/JennPanel.jsx';
@@ -1818,9 +1819,11 @@ export default function App() {
           isHome ? (
           <div className="penny-bunker-feature">
             <p className="eyebrow">Penny // Discord</p>
-            <a href="/bunker">
-              ENTER THE DISCORD BUNKER →
+            <p>Come hang out with Penny and the WildCard DEV crew. Talk tech, gaming, AI, art, and whatever delightful madness we’re cooking up next.</p>
+            <a href={WILDCARD_DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
+              JOIN THE DISCORD BUNKER →
             </a>
+            <p>Free to join · New to Discord? <a href={DISCORD_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download Discord</a>.</p>
           </div>
           ) : (
           <div className="penny-throne">
@@ -1859,10 +1862,10 @@ export default function App() {
               </div>
             </article>
             <nav className="penny-throne-destinations" aria-label="Penny’s destinations">
-              <a className="penny-throne-link" href="/bunker">
+              <a className="penny-throne-link" href={WILDCARD_DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
                 <span className="penny-throne-link-symbol" aria-hidden="true">♠</span>
-                <strong>Discord Bunker</strong>
-                <span>The community doorway</span>
+                <strong>Join the Discord Bunker</strong>
+                <span>Meet Penny and the WildCard DEV crew</span>
                 <span className="penny-throne-link-arrow" aria-hidden="true">→</span>
               </a>
               <a className="penny-throne-link" href="https://pennysoffice.wildcarddev.com/" target="_blank" rel="noopener noreferrer">
@@ -2445,13 +2448,14 @@ export default function App() {
             </p>
 
             <div className="penny-destination-pills">
-              <button
+              <a
                 className="penny-destination-pill penny-destination-pill--office"
-                type="button"
-                onClick={() => setGateOpen(true)}
+                href={WILDCARD_DISCORD_INVITE}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                PENNY’S DISCORD
-              </button>
+                JOIN PENNY’S DISCORD
+              </a>
 
               <a
                 className="penny-destination-pill penny-destination-pill--garage"
