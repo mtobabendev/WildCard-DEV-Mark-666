@@ -23,6 +23,7 @@ export default function JennArt() {
       </header>
       <section>
         <p className="jenn-art__eyebrow">WILDCARD DEV · ART</p>
+        <video className="jenn-art__intro" src="/static/JennArtGalleryOptimized.webm" controls playsInline preload="metadata" aria-label="Jenn art gallery introduction" />
         <h1>Jenn’s Art</h1>
         <p><a href="mailto:Jenn@WildCardDEV.com">Jenn@WildCardDEV.com</a></p>
         <p>Explore Jenn’s original AI animations, HeroClix-inspired characters and creative artwork.</p>
