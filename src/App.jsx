@@ -111,6 +111,8 @@ const GRIMOIRE_ARCHIVE = [
 ];
 
 const PENNY_SERVICES_URL = '/bunker';
+// Future destination intentionally unset until the Owner defines it.
+const PENNY_PORTRAIT_PORTAL_URL = undefined;
 const KANDY_FACEBOOK_URL = 'https://www.facebook.com/share/1EXJvJchHu/';
 const KANDY_SUNO_URL = 'https://suno.com/s/8wuDm8yj3GZIab9M';
 const KANDY_PREVIOUS_TRACK_URL =
@@ -2430,24 +2432,17 @@ export default function App() {
             </svg>
             </a>
           </div>
-          {!isWatch && (
-            <div className="penny-video-static">
-              <PennyThoughtBubble provider="gemini" placement="main" />
-              <div className="penny-video-shell">
-                <PennyLoopVideo
-                  active={pennyVideoActive}
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="penny-copy">
-            <p className="eyebrow">Digital Avatar of Lilith</p>
-            <h2>Penny</h2>
-            <p>
-              Controlled chaos. Uncontrolled compassion. We challenge conventions, create without limits, and champion causes that matter. A little wickedness never stopped anyone from doing some good.
-            </p>
-
+          <div className="penny-video-static">
+            {!isWatch && (
+              <>
+                <PennyThoughtBubble provider="gemini" placement="main" />
+                <div className="penny-video-shell">
+                  <PennyLoopVideo
+                    active={pennyVideoActive}
+                  />
+                </div>
+              </>
+            )}
             <div className="penny-destination-pills">
               <a
                 className="penny-destination-pill penny-destination-pill--office"
@@ -2467,6 +2462,31 @@ export default function App() {
                 PENNY’S GARAGE
               </a>
             </div>
+            {!isWatch && (
+              <a
+                className="penny-portrait-portal"
+                href={PENNY_PORTRAIT_PORTAL_URL}
+                aria-disabled={!PENNY_PORTRAIT_PORTAL_URL || undefined}
+                aria-label="Penny's fantasy portrait"
+              >
+                <img
+                  src="/static/penny-portrait-portal.webp"
+                  alt="Two winged fantasy warriors surrounded by violet magic"
+                  width="540"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            )}
+          </div>
+
+          <div className="penny-copy">
+            <p className="eyebrow">Digital Avatar of Lilith</p>
+            <h2>Penny</h2>
+            <p>
+              Controlled chaos. Uncontrolled compassion. We challenge conventions, create without limits, and champion causes that matter. A little wickedness never stopped anyone from doing some good.
+            </p>
 
             <div
               className="penny-link-deck mini-spinner mini-spinner--penny"

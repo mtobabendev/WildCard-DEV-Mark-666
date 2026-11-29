@@ -5873,3 +5873,47 @@ body {
 @media (max-width: 240px) {
   .penny-awareness-link > svg { width: .85rem; height: 1.05rem; }
 }
+
+/* Fill the avatar column before extending Penny's panel vertically. */
+.identity-card--penny > .penny-video-static,
+.identity-card--penny > .penny-copy {
+  align-self: start;
+  grid-row: auto;
+}
+.identity-card--penny .penny-video-static > .penny-destination-pills {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.identity-card--penny .penny-video-static .penny-destination-pill {
+  grid-column: 1;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Static artwork portal: compact, portrait-oriented, no motion or external requests. */
+.identity-card--penny .penny-video-static > .penny-portrait-portal {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  margin: .45rem auto 0;
+  border: 1px solid rgba(141, 114, 255, .55);
+  border-radius: .75rem;
+  overflow: hidden;
+  grid-column: auto;
+}
+.identity-card--penny .penny-portrait-portal > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border-radius: 0;
+}
+.identity-card--penny .penny-portrait-portal:not([href]) { cursor: default; }
+.identity-card--penny .penny-portrait-portal[href]:focus-visible {
+  outline: 2px solid #ff83b8;
+  outline-offset: 2px;
+}
