@@ -2380,6 +2380,52 @@ export default function App() {
       >
         <div className="concierge-pair">
         <article className="identity-card identity-card--penny">
+          <div className="penny-awareness-symbols">
+            <a className="penny-awareness-link" href="https://www.komen.org/" target="_blank" rel="noopener noreferrer" aria-label="Breast cancer resources — Susan G. Komen">
+              <svg className="penny-awareness-ribbon penny-awareness-ribbon--pink" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+              <path d="M28 38 C13 1 86 1 72 38 L60 48 C71 16 29 16 40 48 Z" fill="#c73676" />
+              <path d="M29 23 C15 41 31 59 43 74 L74 113 L88 96 L51 50 C39 36 33 28 36 16 Q31 18 29 23Z" fill="#e94b93" />
+              <path d="M64 16 Q83 23 73 46 C65 64 42 90 27 113 L12 96 C30 73 48 53 59 37 Q70 23 64 16Z" fill="#ff83b8" />
+              <path d="M64 20 Q74 29 62 45 L20 99" stroke="#ffc4de" strokeWidth="1.5" fill="none" opacity=".6" />
+            </svg>
+            </a>
+            <a className="penny-awareness-link" href="https://www.nami.org/" target="_blank" rel="noopener noreferrer" aria-label="Mental health resources — NAMI">
+              <svg className="penny-awareness-ribbon penny-awareness-ribbon--green" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+              <path d="M28 38 C13 1 86 1 72 38 L60 48 C71 16 29 16 40 48 Z" fill="#19743f" />
+              <path d="M29 23 C15 41 31 59 43 74 L74 113 L88 96 L51 50 C39 36 33 28 36 16 Q31 18 29 23Z" fill="#32ab60" />
+              <path d="M64 16 Q83 23 73 46 C65 64 42 90 27 113 L12 96 C30 73 48 53 59 37 Q70 23 64 16Z" fill="#68d98b" />
+              <path d="M64 20 Q74 29 62 45 L20 99" stroke="#c8f5d3" strokeWidth="1.5" fill="none" opacity=".6" />
+            </svg>
+            </a>
+            <a className="penny-awareness-link" href="https://www.nationalmssociety.org/" target="_blank" rel="noopener noreferrer" aria-label="Multiple sclerosis resources — National MS Society">
+              <svg className="penny-awareness-ribbon penny-awareness-ribbon--orange" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+        <path d="M28 38 C13 1 86 1 72 38 L60 48 C71 16 29 16 40 48 Z" fill="#d65b0b" />
+        <path d="M29 23 C15 41 31 59 43 74 L74 113 L88 96 L51 50 C39 36 33 28 36 16 Q31 18 29 23Z" fill="#ef710d" />
+        <path d="M64 16 Q83 23 73 46 C65 64 42 90 27 113 L12 96 C30 73 48 53 59 37 Q70 23 64 16Z" fill="#ff891c" />
+        <path d="M64 20 Q74 29 62 45 L20 99" stroke="#ffb15c" strokeWidth="1.5" fill="none" opacity=".6" />
+      </svg>
+            </a>
+            <a className="penny-awareness-link" href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer" aria-label="Suicide prevention and crisis support — 988 Lifeline">
+              <svg className="penny-awareness-ribbon penny-awareness-ribbon--suicide-prevention" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+                <path d="M28 38 C13 1 86 1 72 38 L60 48 C71 16 29 16 40 48 Z" fill="#548ab5" />
+                <path d="M29 23 C15 41 31 59 43 74 L74 113 L88 96 L51 50 C39 36 33 28 36 16 Q31 18 29 23Z" fill="#2bb8b0" />
+                <path d="M64 16 Q83 23 73 46 C65 64 42 90 27 113 L12 96 C30 73 48 53 59 37 Q70 23 64 16Z" fill="#ae79ef" />
+                <path d="M64 20 Q74 29 62 45 L20 99" stroke="#e3cbff" strokeWidth="1.5" fill="none" opacity=".6" />
+              </svg>
+            </a>
+            <a className="penny-awareness-link" href="https://autismsociety.org/" target="_blank" rel="noopener noreferrer" aria-label="Autism support and acceptance — Autism Society">
+              <svg className="penny-awareness-puzzle" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="penny-puzzle-colors" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#ff5bd6" />
+                  <stop offset="50%" stopColor="#8d72ff" />
+                  <stop offset="100%" stopColor="#60cfff" />
+                </linearGradient>
+              </defs>
+              <path d="M4 7 H9 V5 A3 3 0 0 1 15 5 V7 H20 V12 H22 A2.5 2.5 0 0 1 22 17 H20 V22 H15 V20 A3 3 0 0 0 9 20 V22 H4 V17 H6 A2.5 2.5 0 0 0 6 12 H4 Z" fill="url(#penny-puzzle-colors)" />
+            </svg>
+            </a>
+          </div>
           {!isWatch && (
             <div className="penny-video-static">
               <PennyThoughtBubble provider="gemini" placement="main" />
@@ -2395,7 +2441,7 @@ export default function App() {
             <p className="eyebrow">Digital Avatar of Lilith</p>
             <h2>Penny</h2>
             <p>
-              Your guide, keeper of the keys, and a little controlled chaos.
+              Controlled chaos. Uncontrolled compassion. We challenge conventions, create without limits, and champion causes that matter. A little wickedness never stopped anyone from doing some good.
             </p>
 
             <div className="penny-destination-pills">
