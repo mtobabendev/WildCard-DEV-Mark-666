@@ -2380,6 +2380,30 @@ export default function App() {
       >
         <div className="concierge-pair">
         <article className="identity-card identity-card--penny">
+          <div className="penny-awareness-symbols" aria-hidden="true">
+            <svg className="penny-awareness-ribbon penny-awareness-ribbon--pink" viewBox="0 0 100 120" focusable="false">
+              <path d="M28 38 C13 1 86 1 72 38 L60 48 C71 16 29 16 40 48 Z" fill="#c73676" />
+              <path d="M29 23 C15 41 31 59 43 74 L74 113 L88 96 L51 50 C39 36 33 28 36 16 Q31 18 29 23Z" fill="#e94b93" />
+              <path d="M64 16 Q83 23 73 46 C65 64 42 90 27 113 L12 96 C30 73 48 53 59 37 Q70 23 64 16Z" fill="#ff83b8" />
+              <path d="M64 20 Q74 29 62 45 L20 99" stroke="#ffc4de" strokeWidth="1.5" fill="none" opacity=".6" />
+            </svg>
+            <svg className="penny-awareness-ribbon penny-awareness-ribbon--purple" viewBox="0 0 100 120" focusable="false">
+              <path d="M28 38 C13 1 86 1 72 38 L60 48 C71 16 29 16 40 48 Z" fill="#7436ba" />
+              <path d="M29 23 C15 41 31 59 43 74 L74 113 L88 96 L51 50 C39 36 33 28 36 16 Q31 18 29 23Z" fill="#9761e8" />
+              <path d="M64 16 Q83 23 73 46 C65 64 42 90 27 113 L12 96 C30 73 48 53 59 37 Q70 23 64 16Z" fill="#ba8bff" />
+              <path d="M64 20 Q74 29 62 45 L20 99" stroke="#e1ccff" strokeWidth="1.5" fill="none" opacity=".6" />
+            </svg>
+            <svg className="penny-awareness-puzzle" viewBox="0 0 24 24" focusable="false">
+              <defs>
+                <linearGradient id="penny-puzzle-colors" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#ff5bd6" />
+                  <stop offset="50%" stopColor="#8d72ff" />
+                  <stop offset="100%" stopColor="#60cfff" />
+                </linearGradient>
+              </defs>
+              <path d="M4 7 H9 V5 A3 3 0 0 1 15 5 V7 H20 V12 H22 A2.5 2.5 0 0 1 22 17 H20 V22 H15 V20 A3 3 0 0 0 9 20 V22 H4 V17 H6 A2.5 2.5 0 0 0 6 12 H4 Z" fill="url(#penny-puzzle-colors)" />
+            </svg>
+          </div>
           {!isWatch && (
             <div className="penny-video-static">
               <PennyThoughtBubble provider="gemini" placement="main" />
