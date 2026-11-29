@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './bunker.css';
+import { WILDCARD_DISCORD_INVITE, DISCORD_DOWNLOAD_URL } from './components/discord-community.js';
 import bunkerVideo from '../assets/LilithPortal-bunker-silent-optimized.webm';
 import bunkerFallback from '../assets/LilithPortal.webp';
 import pennySpadeLogo from '../assets/wildcard-logo-penny.png';
@@ -122,17 +123,21 @@ export default function Bunker() {
         </h1>
 
         <p>
-          The door is open. For now, you can find Matt on Discord. The Bunker’s own community and Penny bot are not open yet.
+          The door is open. Come hang out with Penny and the WildCard DEV crew. Talk tech, gaming, AI, art, and whatever delightful madness we’re cooking up next. Free to join.
         </p>
 
         <nav className="bunker-actions" aria-label="Bunker destinations">
           <a
             className="bunker-enter"
-            href="https://discord.com/users/1503417641086488708"
+            href={WILDCARD_DISCORD_INVITE}
             target="_blank"
             rel="noopener noreferrer"
           >
-            VISIT MATT ON DISCORD ↗
+            JOIN THE DISCORD BUNKER ↗
+          </a>
+
+          <a className="bunker-return" href={DISCORD_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
+            DOWNLOAD DISCORD ↗
           </a>
 
           <a className="bunker-return" href="/">
