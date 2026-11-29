@@ -2,6 +2,22 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/erica/after-hours/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/erica/after-hours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lucy/after-hours/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lucy/after-hours",
+      "destination": "/index.html"
+    },
+    {
       "source": "/ashley/after-hours/",
       "destination": "/index.html"
     },
@@ -246,6 +262,42 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/lucy/after-hours",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/lucy/after-hours/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/erica/after-hours",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/erica/after-hours/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
         }
       ]
     }

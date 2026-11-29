@@ -564,7 +564,7 @@ function releaseMiniSpinnerLink(event) {
 
 function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram }) {
   return (
-    <div className={'identity-link-deck mini-spinner mini-spinner--two-person' + (stripagram ? ' mini-spinner--three-person' : '')} role="group"
+    <div className={'identity-link-deck mini-spinner mini-spinner--two-person' + (facebook && stripagram ? ' mini-spinner--three-person' : '')} role="group"
       aria-label={person + ' links'}
       onPointerDown={startMiniSpinnerDrag}
       onPointerMove={moveMiniSpinnerDrag}
@@ -575,10 +575,10 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
       onFocusCapture={focusMiniSpinnerLink}
       onBlurCapture={releaseMiniSpinnerLink}>
       <div className="mini-spinner-track">
-        <a className="identity-link-card" href={facebook} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Facebook'}>
+        {facebook && <a className="identity-link-card" href={facebook} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Facebook'}>
           <span className="identity-link-card-icon"><FacebookIcon /></span>
           <span className="identity-link-card-label">FB</span>
-        </a>
+        </a>}
         <a className="identity-link-card" href={destination} aria-label={person + ' ' + label}>
           <span className="identity-link-card-icon" aria-hidden="true">{symbol}</span>
           <span className="identity-link-card-label">{label}</span>
@@ -2489,6 +2489,7 @@ export default function App() {
                     fallbackSrc="/static/LucyEnters.webm"
                     poster="/static/LucyAthleticDirector.webp"
                     loop aria-label="Lucy" />
+                  <TwoLinkSpinner person="Lucy" destination="/lucy/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=lucy" />
                 </div>
                 <div className="directors-mini-panel__person">
                   <div className="directors-mini-panel__label">
@@ -2499,6 +2500,7 @@ export default function App() {
                     src="/static/EricaDirectorIT.webm"
                     poster="/static/EricaDirectorIT.webp"
                     loop aria-label="Erica" />
+                  <TwoLinkSpinner person="Erica" destination="/erica/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=erica" />
                 </div>
               </aside>
             )}

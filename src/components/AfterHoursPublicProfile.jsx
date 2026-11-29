@@ -36,6 +36,19 @@ export const LABEL = {
       { name: 'Ashley Memorial', href: '/ashley/memorial' },
     ],
   },
+  lucy: {
+    name: 'Lucy', short: 'Lucy', headline: 'Athletic Director',
+    description: 'Meet Lucy, WildCard DEV’s Athletic Director. Explore her creative projects and member collections.',
+    image: '/static/LucyAthleticDirector.webp', video: '/static/LucyAthleticDirector.webm',
+    links: [{ name: 'Lucy Creative Showcase', href: '/lucy/showcase' }, { name: 'Stripagram', href: PARTY + '/stripagram/?profile=lucy' }],
+  },
+  erica: {
+    name: 'Erica', short: 'Erica', headline: 'Director of IT',
+    description: 'Meet Erica, WildCard DEV’s Director of IT. Explore her creative projects and member collections.',
+    image: '/static/EricaDirectorIT.webp', video: '/static/EricaDirectorIT.webm',
+    links: [{ name: 'Erica Creative Showcase', href: '/erica/showcase' }, { name: 'Stripagram', href: PARTY + '/stripagram/?profile=erica' }],
+  },
+
 }
 
 const PUBLIC_ROLEPLAY = '/static/penny-roleplay-tile.mp4'
@@ -69,7 +82,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
           respectReducedMotion loop
           width={736} height={400}
           aria-label="Penny After Hours public-safe wallpaper preview"
-        /> : <img src={profile.image} alt={profile.short + ' public profile artwork'} />}
+        /> : profile.video ? <ViewportVideo src={profile.video} poster={profile.image} respectReducedMotion loop aria-label={profile.short + ' public introduction'} /> : <img src={profile.image} alt={profile.short + ' public profile artwork'} />}
         <div className="afterhours-public__cover-overlay" aria-hidden="true">♠ WILDCARD DEV / AFTER HOURS</div>
       </section>
 

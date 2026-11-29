@@ -7,7 +7,7 @@ const FRAME_SRC = PARTY + '/afterhours-members.html?area=penny&embed=1'
 // The Party iframe is the only surface that requests and streams private media.
 // The parent receives only layout measurements, never sessions, account data, or media URLs.
 export default function PennyPrivateCollections({ view = 'galleries', area = 'penny' }) {
-  const selectedArea = ['penny', 'kandy', 'ashley'].includes(area) ? area : null
+  const selectedArea = ['penny', 'kandy', 'ashley', 'lucy', 'erica'].includes(area) ? area : null
   const name = selectedArea ? selectedArea[0].toUpperCase() + selectedArea.slice(1) : ''
   const frameSrc = selectedArea === 'penny' ? FRAME_SRC : PARTY + '/afterhours-members.html?area=' + encodeURIComponent(selectedArea) + '&embed=1'
   const frameRef = useRef(null)

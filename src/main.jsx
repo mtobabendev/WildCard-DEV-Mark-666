@@ -256,8 +256,8 @@ if (Object.hasOwn(showcaseRoutes, normalizedPath)) {
     .catch(() => {
       window.location.replace('/');
     });
-} else if (normalizedPath === '/kandy/after-hours' || normalizedPath === '/ashley/after-hours') {
-  const area = normalizedPath.startsWith('/kandy/') ? 'kandy' : 'ashley';
+} else if (['/kandy/after-hours', '/ashley/after-hours', '/lucy/after-hours', '/erica/after-hours'].includes(normalizedPath)) {
+  const area = normalizedPath.split('/')[1];
   import('./AfterHoursPrivateArea.jsx')
     .then(({ default: AfterHoursPrivateArea }) => {
       root.render(

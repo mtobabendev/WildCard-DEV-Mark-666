@@ -26,7 +26,7 @@ const PENNY_CREATOR_FRIEND = {
 
 function CreatorFriends({ area, desktop = false }) {
   return <section className={'penny-fans__friends' + (desktop ? ' ah-desktop__friend-panel' : '')} aria-label="WildCard creator profiles">
-    <h2>FRIENDS <span>{CREATORS.length - 1}</span></h2>
+    <h2>FRIENDS <span>{CREATORS.filter(id => id !== area).length}</span></h2>
     <div className="penny-fans__friend-list">
       {CREATORS.filter(id => id !== area).map(id => {
         if (id === 'penny') return <PennyFriendCard key={id} friend={PENNY_CREATOR_FRIEND} />
@@ -56,7 +56,8 @@ export default function AfterHoursPrivateArea({ area }) {
   const [avatarPaused,setAvatarPaused]=useState(false)
   const [query,setQuery]=useState('')
   const avatarAsset=managedAsset(managed,'avatarId')
-  const avatarAnimated=Boolean(avatarAsset?.type?.startsWith('video/'))
+  const avatarVideo=avatarAsset?.type?.startsWith('video/') ? avatarAsset.src : !avatarAsset ? profile?.video : null
+  const avatarAnimated=Boolean(avatarVideo)
   const [desktop, setDesktop] = useState(() => window.matchMedia('(min-width: 1100px)').matches)
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1100px)')
@@ -72,7 +73,7 @@ export default function AfterHoursPrivateArea({ area }) {
     const frame = window.requestAnimationFrame(() => document.getElementById('creator-member-tabs')?.scrollIntoView({ block: 'start' }))
     return () => window.cancelAnimationFrame(frame)
   }, [desktop])
-  if (!profile || !['kandy', 'ashley'].includes(area)) return null
+  if (!profile || !['kandy', 'ashley', 'lucy', 'erica'].includes(area)) return null
 
   const name = profile.short
   const spotlight=builtinCopy(managed,'spotlight',{title:'Meet '+name,copy:profile.description})
@@ -93,7 +94,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const avatar = <button type="button"
     className={desktop ? 'ah-desktop__avatar' + (expanded ? ' ah-desktop__avatar--expanded' : '') : 'penny-fans__avatar-slot'}
     onClick={() => setExpanded(value => !value)} aria-pressed={expanded} aria-label={expanded ? 'Reduce profile portrait' : 'Enlarge profile portrait'}>
-    {avatarAnimated ? <ViewportVideo className="penny-fans__avatar" src={avatarAsset.src} poster={profile.image} active={!avatarPaused} respectReducedMotion loop aria-hidden="true" /> : <img className="penny-fans__avatar" src={avatarAsset?.src||profile.image} alt={name + ' profile artwork'} onError={e=>{if(e.currentTarget.getAttribute('src')!==profile.image)e.currentTarget.src=profile.image}} />}
+    {avatarAnimated ? <ViewportVideo className="penny-fans__avatar" src={avatarVideo} poster={profile.image} active={!avatarPaused} respectReducedMotion loop aria-hidden="true" /> : <img className="penny-fans__avatar" src={avatarAsset?.src||profile.image} alt={name + ' profile artwork'} onError={e=>{if(e.currentTarget.getAttribute('src')!==profile.image)e.currentTarget.src=profile.image}} />}
   </button>
   const intro = <>
     <h1>{profile.name} <span>♠</span></h1>
@@ -144,6 +145,7 @@ export default function AfterHoursPrivateArea({ area }) {
       <p className="penny-fans__eyebrow">BEHIND THE VELVET CURTAIN</p>
       <h2>{name} ♠</h2>
       <ManagedProfileVideo data={managed} />
+      {profile.video && !managed.content.profileVideoId && <ViewportVideo src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} />}
       <p>{profile.description}</p>
       <nav className="creator-member__links">{profile.links.map(link=><a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
     </section> : <PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />}
@@ -159,7 +161,7 @@ export default function AfterHoursPrivateArea({ area }) {
     </aside>
     <main className="ah-desktop__center">
       <div className="ah-desktop__sticky"><a href="/creators" aria-label="Back to creators">←</a><div><strong>{name} ♠</strong><small>WildCard DEV · After Hours</small></div></div>
-      <section className="ah-desktop__cover"><ManagedCover data={managed} className="ah-desktop__cover-video"><img className="ah-desktop__cover-video" src={profile.image} alt={name + ' cover artwork'} /></ManagedCover></section>
+      <section className="ah-desktop__cover"><ManagedCover data={managed} className="ah-desktop__cover-video">{profile.video ? <ViewportVideo className="ah-desktop__cover-video" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="ah-desktop__cover-video" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover></section>
       {identity}{content}
       <footer className="ah-desktop__footer">♠ WildCard DEV · Member collections remain protected</footer>
     </main>
@@ -170,7 +172,7 @@ export default function AfterHoursPrivateArea({ area }) {
     <div className="penny-fans__wash" aria-hidden="true" />
     <header className="penny-fans__topbar"><a className="penny-fans__brand" href="/">♠ WildCard DEV</a><span className="penny-fans__edition">{name.toUpperCase()} / AFTER HOURS</span><a href="/creators">← Creators</a></header>
     <div className="penny-fans__shell">
-      <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image"><img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} /></ManagedCover><span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
+      <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image">{profile.video ? <ViewportVideo className="penny-fans__cover-image" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover><span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
       {identity}{content}
       <nav className="penny-fans__bottom-nav" aria-label="After Hours main navigation">
         <button type="button" aria-current={tab==='posts'?'page':undefined} onClick={()=>{choose('posts');window.scrollTo({top:0})}}><span aria-hidden="true">⌂</span><span>Home</span></button>

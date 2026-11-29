@@ -5798,3 +5798,18 @@ body {
 }
 .identity-card--penny .directors-mini-panel__label strong { font-size: .9rem; }
 .identity-card--penny .directors-mini-panel__label span { font-size: .65rem; color: #ffb5e8; }
+
+/* Independent compact director orbits, without changing Penny's or Jenn's orbit. */
+.identity-card--penny .directors-mini-panel .mini-spinner--two-person {
+  width: 100%; margin: .15rem auto 0;
+}
+.identity-card--penny .directors-mini-panel .identity-link-card { min-width:0; padding-inline:.12rem; }
+.identity-card--penny .directors-mini-panel .identity-link-card-label { font-size:.49rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .identity-card--penny .directors-mini-panel .mini-spinner--two-person {
+    --mini-radius: 1.15rem; --mini-card-width: 2.5rem;
+    height: 3.5rem; min-height:3.5rem;
+  }
+  .directors-mini-panel .two-person-link-hub { width:1.5rem; height:1.5rem; }
+  .directors-mini-panel .two-person-link-hub img { width:1.15rem; height:1.15rem; }
+}
