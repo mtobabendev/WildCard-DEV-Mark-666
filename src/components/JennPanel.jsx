@@ -109,7 +109,10 @@ export default function JennPanel({ videoActive, links }) {
       <div className="jenn-video-shell">
         {videoActive && (
           <ViewportVideo budgeted
-            src="/static/JennIntro.webm"
+            src="/static/5472-panel.mp4"
+            poster="/static/5472-panel.webp"
+            fallbackSrc="/static/5472-panel.webm"
+            respectReducedMotion
             loop
             aria-label="Jenn’s introduction"
           />
