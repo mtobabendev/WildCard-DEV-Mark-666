@@ -6,14 +6,27 @@ export const PANEL_IMAGES = [2, 1, 3, 4, 5, 6, 7, 8].map((imageNumber, index) =>
   src: `/static/${imageNumber}.jpg`,
 }));
 
+const KANDY_PANEL_IMAGES = [
+  "01_Beach_Daybed.webp",
+  "02_Poolside.webp",
+  "03_Beach_Cafe.webp",
+  "04_Sunset_Promenade.webp",
+  "05_Pink_Cabana.webp",
+  "06_Sunset_Tiki_Bar.webp",
+  "07_Pink_Poolside.webp",
+  "08_Classic_Tarot.webp"
+].map(name => '/static/kandy-orbit/' + name);
+
 export function resolveOrbitCards(data, area='penny') {
   const slots=data?.content?.orbitCards
   const media=Array.isArray(data?.media)?data.media:[]
   return PANEL_IMAGES.map((original,index)=>{
     const id=Array.isArray(slots)?slots[index]:null
-    if(id==null)return area==='penny'?original:{...original,src:'/static/orbit-card-placeholder.svg'}
+    const fallback=area==='penny'?original:{...original,src:area==='kandy'?KANDY_PANEL_IMAGES[index]:'/static/orbit-card-placeholder.svg'}
+    if(id==null)return fallback
     if(id==='blank')return {...original,src:'/static/orbit-card-placeholder.svg'}
     const item=media.find(m=>m.id===id&&m.type?.startsWith('image/'))
+    if(!item&&area==='kandy')return fallback
     return {...original,src:item?'https://party.wildcarddev.com/api/afterhours/media?id='+encodeURIComponent(item.id):'/static/orbit-card-placeholder.svg'}
   })
 }
