@@ -31,11 +31,15 @@ const formerlyPrivateFiles = [
 ]
 
 const restoredCartoons = ['PennySeatAtTheTable.webm']
-const privateFiles = formerlyPrivateFiles.filter(file => !publicFriendFiles.includes(file) && !restoredCartoons.includes(file))
+const restoredPortraits = Array.from({length:8},(_,i)=>(i+1)+'.jpg')
+const restoredClassicCards = formerlyPrivateFiles.filter(file=>file.startsWith('penny-classic-cards/'))
+const privateFiles = formerlyPrivateFiles.filter(file => !publicFriendFiles.includes(file) && !restoredCartoons.includes(file) && !restoredPortraits.includes(file) && !restoredClassicCards.includes(file))
 
 test('Owner-designated Friends assets and seat cartoon are public; remaining private assets stay absent', () => {
   assert.equal(formerlyPrivateFiles.length, 39)
-  assert.equal(privateFiles.length, 29)
+  assert.equal(privateFiles.length, 9)
+  for (const file of restoredClassicCards) assert.equal(existsSync(new URL(file, base)), true, file)
+  for (const file of restoredPortraits) assert.equal(existsSync(new URL(file, base)), true, file)
   for (const file of restoredCartoons) assert.equal(existsSync(new URL(file, base)), true, file)
   for (const file of publicFriendFiles) assert.equal(existsSync(new URL(file, base)), true, file)
   for (const file of privateFiles) {
@@ -66,6 +70,12 @@ test('private content and approved Friends loops use authenticated Party media w
       assert.equal(existsSync(new URL('friends/snow-bird-friend-loop.mp4', base)), false)
       assert.doesNotMatch(source, /\/static\/(?:friends\/)?snow-bird-friend-loop\.mp4/)
       for (const file of publicFriendFiles) assert.ok(source.includes('/static/' + file), file)
+    } else if (i === 3) {
+      assert.match(source, /src: `\/static\/\$\{imageNumber\}\.jpg`/)
+      assert.doesNotMatch(source, /pennyPrivateMedia/)
+    } else if (i === 4) {
+      assert.doesNotMatch(source, /pennyPrivateMedia/)
+      for(const file of restoredClassicCards) assert.ok(source.includes('/static/' + file),file)
     } else assert.match(source, /pennyPrivateMedia/)
   }
   for (const file of privateFiles) {
