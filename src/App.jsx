@@ -2469,13 +2469,13 @@ export default function App() {
                 aria-disabled={!PENNY_PORTRAIT_PORTAL_URL || undefined}
                 aria-label="Penny's fantasy portrait"
               >
-                <img
-                  src="/static/penny-portrait-portal.webp"
-                  alt="Two winged fantasy warriors surrounded by violet magic"
-                  width="540"
-                  height="720"
-                  loading="lazy"
-                  decoding="async"
+                <ViewportVideo budgeted budgetExempt respectReducedMotion
+                  active={pennyVideoActive}
+                  src="/static/5472-panel.mp4"
+                  poster="/static/5472-panel.webp"
+                  fallbackSrc="/static/5472-panel.webm"
+                  loop
+                  aria-label="Two winged fantasy warriors surrounded by violet magic"
                 />
               </a>
             )}

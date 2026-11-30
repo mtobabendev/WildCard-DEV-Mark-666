@@ -5893,7 +5893,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Static artwork portal: compact, portrait-oriented, no motion or external requests. */
+/* Artwork portal: compact, portrait-oriented, viewport-aware motion. */
 .identity-card--penny .penny-video-static > .penny-portrait-portal {
   display: block;
   width: 100%;
@@ -5904,7 +5904,7 @@ body {
   overflow: hidden;
   grid-column: auto;
 }
-.identity-card--penny .penny-portrait-portal > img {
+.identity-card--penny .penny-portrait-portal > video {
   display: block;
   width: 100%;
   height: auto;

@@ -20,7 +20,7 @@ test('Penny destination links sit immediately below her avatar, outside the watc
  assert.match(css, /\.identity-card--penny \.penny-video-static \.penny-destination-pill\s*\{[^}]*grid-column: 1;[^}]*min-height: 44px;/s);
 });
 
-test('Penny portrait is a lazy static card below the destination links, with no active destination', () => {
+test('Penny portrait is a viewport-aware looping video below the destination links, with no active destination', () => {
  const app = read('src/App.jsx'), css = read('src/styles.css');
  assert.match(app, /const PENNY_PORTRAIT_PORTAL_URL = undefined;/);
  const panel = app.slice(app.indexOf('<article className="identity-card identity-card--penny">'));
@@ -28,6 +28,6 @@ test('Penny portrait is a lazy static card below the destination links, with no 
  const card = panel.indexOf('className="penny-portrait-portal"');
  const copy = panel.indexOf('<div className="penny-copy">');
  assert.ok(pills > 0 && card > pills && copy > card);
- assert.match(panel.slice(card,copy), /href=\{PENNY_PORTRAIT_PORTAL_URL\}[\s\S]*?aria-disabled=\{!PENNY_PORTRAIT_PORTAL_URL \|\| undefined\}[\s\S]*?src="\/static\/penny-portrait-portal\.webp"[\s\S]*?loading="lazy"/);
- assert.match(css, /\.identity-card--penny \.penny-portrait-portal > img\s*\{[^}]*aspect-ratio: 3 \/ 4;[^}]*object-fit: contain;/s);
+ assert.match(panel.slice(card,copy), /href=\{PENNY_PORTRAIT_PORTAL_URL\}[\s\S]*?aria-disabled=\{!PENNY_PORTRAIT_PORTAL_URL \|\| undefined\}[\s\S]*?<ViewportVideo budgeted budgetExempt respectReducedMotion[\s\S]*?active=\{pennyVideoActive\}[\s\S]*?src="\/static\/5472-panel\.mp4"[\s\S]*?poster="\/static\/5472-panel\.webp"[\s\S]*?fallbackSrc="\/static\/5472-panel\.webm"[\s\S]*?\bloop\b/);
+ assert.match(css, /\.identity-card--penny \.penny-portrait-portal > video\s*\{[^}]*aspect-ratio: 3 \/ 4;[^}]*object-fit: contain;/s);
 });
