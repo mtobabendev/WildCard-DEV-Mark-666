@@ -19,7 +19,17 @@ test('spinner and matching tiles and viewer share the managed image array',()=>{
  const model=source.slice(source.indexOf('export const PANEL_IMAGES'),source.indexOf('export default function')).replaceAll('export ','')
  const {defaults,kandy,managed,blank}=runInNewContext(model+";({defaults:resolveOrbitCards(null),kandy:resolveOrbitCards(null,'kandy'),managed:resolveOrbitCards({content:{orbitCards:['custom']},media:[{id:'custom',type:'image/jpeg'}]}),blank:resolveOrbitCards({content:{orbitCards:['blank']}})})")
  assert.deepEqual(Array.from(defaults,p=>p.src),[2,1,3,4,5,6,7,8].map(n=>'/static/'+n+'.jpg'))
- assert.ok(kandy.every(p=>p.src==='/static/orbit-card-placeholder.svg'))
+ assert.deepEqual(Array.from(kandy,p=>p.src),["01_Beach_Daybed.webp","02_Poolside.webp","03_Beach_Cafe.webp","04_Sunset_Promenade.webp","05_Pink_Cabana.webp","06_Sunset_Tiki_Bar.webp","07_Pink_Poolside.webp","08_Classic_Tarot.webp"].map(n=>'/static/kandy-orbit/'+n))
+ for(const p of kandy){
+  const bytes=readFileSync(new URL('../public'+p.src,import.meta.url))
+  assert.equal(bytes.toString('ascii',0,4),'RIFF')
+  assert.equal(bytes.toString('ascii',8,12),'WEBP')
+ }
+ const resolve=runInNewContext(model+';resolveOrbitCards')
+ for(const area of ['ashley','lucy','erica']) assert.ok(resolve(null,area).every(p=>p.src==='/static/orbit-card-placeholder.svg'))
+ assert.equal(resolve({content:{orbitCards:['custom']},media:[{id:'custom',type:'image/webp'}]},'kandy')[0].src,'https://party.wildcarddev.com/api/afterhours/media?id=custom')
+ assert.equal(resolve({content:{orbitCards:['blank']}},'kandy')[0].src,'/static/orbit-card-placeholder.svg')
+ assert.equal(resolve({content:{orbitCards:['missing']}},'kandy')[0].src,kandy[0].src)
  assert.equal(managed[0].src,'https://party.wildcarddev.com/api/afterhours/media?id=custom')
  assert.equal(blank[0].src,'/static/orbit-card-placeholder.svg')
  const expected=['7d7b5f23f967a64423d93474f0761503d83803d6','a3ce02c408a4ee2037b96177770ee3a74f360c0d','9a1e42cf2f50655d214e3101928dc98ed19eadd4','26729d8807f780e3ab9d267a397dcb97436daafe','b40ea4e08f87ad7e88a921c07e175810138557c6','16e8e451d74bce1e1c33a03340b919e29e0fe2ad','dd3832b91a569c019060d7cc3e05f8540d8995cc','147564f44431cdbd1efa5faf5a40de6ec1cf1e03']
