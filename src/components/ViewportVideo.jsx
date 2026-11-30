@@ -9,7 +9,7 @@ const MAIN_H264 = 'video/mp4; codecs="avc1.4D401F"';
 // Decorative video only. Deliberate user-controlled playback remains independent.
 export default function ViewportVideo({
   src, compatibilitySrc, lightweightSrc, compatibilityPoster, fallbackSrc, active = true,
-  viewportRef, respectReducedMotion = false, budgeted = false, ...props
+  viewportRef, respectReducedMotion = false, budgeted = false, budgetExempt = false, ...props
 }) {
   const ref = useRef(null);
   const profile = usePerformance();
@@ -30,12 +30,12 @@ export default function ViewportVideo({
     const [source, ...fallbacks] = [...new Set(sources)];
     return bindViewportPlayback(video, source, {
       target: viewportRef?.current || video,
-      budget: budgeted && profile.releaseOffscreen ? decorativeVideoBudget : undefined,
+      budget: budgeted && !budgetExempt && profile.releaseOffscreen ? decorativeVideoBudget : undefined,
       motion: respectReducedMotion || (budgeted && profile.releaseOffscreen) ? window.matchMedia('(prefers-reduced-motion: reduce)') : undefined,
       releaseOffscreen: profile.releaseOffscreen,
       fallbackSrc: fallbacks,
     });
-  }, [active, src, compatibilitySrc, lightSource, softwareSrc, fallbackSrc, viewportRef, respectReducedMotion, budgeted, profile]);
+  }, [active, src, compatibilitySrc, lightSource, softwareSrc, fallbackSrc, viewportRef, respectReducedMotion, budgeted, budgetExempt, profile]);
 
   return <video {...props} poster={props.poster || (profile.releaseOffscreen ? poster : undefined)}
     ref={ref} muted playsInline preload="none" />;
