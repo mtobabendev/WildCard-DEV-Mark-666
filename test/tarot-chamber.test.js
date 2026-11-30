@@ -28,3 +28,16 @@ test('same component mounted for Kandy and both Penny layouts',()=>{
  for(const p of ['src/PennyAfterHours.jsx','src/components/AfterHoursDesktop.jsx'])assert.match(read(p),/<TarotChamber host="penny"/);
  assert.doesNotMatch(read('src/components/tarotEngine.js'),/\bfetch\s*\(|localStorage|XMLHttpRequest/);
 });
+
+test('Celtic Cross maps all ten cards to traditional positions and retains independent reveal buttons',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
+ assert.ok(jsx.includes('[0,1].map(renderCard)'));
+ assert.ok(jsx.includes('reading.slice(2).map((_,i)=>renderCard(i+2))'));
+ assert.ok(jsx.includes('data-position={index+1}'));
+ assert.ok(jsx.includes('onReveal={()=>reveal(i)}'));
+ assert.ok(jsx.includes('onClick={onReveal}'));
+ assert.ok(css.includes('grid-template-areas:". aim . outcome" "past center future hopes" "past center future environment" ". foundation . approach"'));
+ for(const [n,area] of [[3,'foundation'],[4,'past'],[5,'aim'],[6,'future'],[7,'approach'],[8,'environment'],[9,'hopes'],[10,'outcome']])assert.ok(css.includes('>[data-position="'+n+'"]{grid-area:'+area+'}'));
+ assert.ok(css.includes('[data-position="2"]>.wc-tarot__card{width:min(100%,max(44px,66%));rotate:90deg;z-index:1}'));
+});

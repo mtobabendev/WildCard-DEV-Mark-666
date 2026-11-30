@@ -4,7 +4,7 @@ import './TarotChamber.css';
 
 function CardFace({entry,index,revealed,onReveal}){
  const {card,position,reversed}=entry;
- return <div className="wc-tarot__slot">
+ return <div className="wc-tarot__slot" data-position={index+1}>
   <span className="wc-tarot__position">{index+1}. {position.label}</span>
   <button type="button" className={'wc-tarot__card'+(revealed?' is-revealed':'')} aria-label={revealed?card.name+', '+(reversed?'reversed':'upright'):'Reveal '+position.label+' card'} disabled={revealed} onClick={onReveal}>
    <span className="wc-tarot__frame" aria-hidden="true">
@@ -20,6 +20,7 @@ export default function TarotChamber({host='kandy'}){
  const reset=()=>{setReading([]);setRevealed([])};
  const deal=()=>{setReading(drawReading(spread,reversals));setRevealed([])};
  const reveal=i=>setRevealed(previous=>previous.includes(i)?previous:[...previous,i]);
+ const renderCard=i=><CardFace key={reading[i].card.id} entry={reading[i]} index={i} revealed={revealed.includes(i)} onReveal={()=>reveal(i)}/>;
  const spoken=reading.filter((_,i)=>revealed.includes(i)).map(x=>x.position.label+'. '+x.card.name+', '+(x.reversed?'reversed':'upright')+'. '+interpret(x)).join(' ') +(complete?' '+synthesize(reading):'');
  const canSpeak=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
  return <section className={'wc-tarot wc-tarot--'+host} id={host+'-tarot-chamber'} aria-label={name+"'s Tarot Chamber"}>
@@ -30,7 +31,7 @@ export default function TarotChamber({host='kandy'}){
    <label>Question or intention (optional)<textarea value={question} maxLength={300} onChange={e=>setQuestion(e.target.value)} placeholder="What would you like to reflect on?"/></label>
    <label className="wc-tarot__check"><input type="checkbox" checked={reversals} onChange={e=>{setReversals(e.target.checked);reset()}}/> Include reversed cards</label>
    <div className="wc-tarot__actions"><button type="button" className="wc-tarot__primary" onClick={deal}>{reading.length?'Shuffle and deal again':'Shuffle and deal'}</button>{reading.length>0&&<button type="button" onClick={()=>setRevealed(reading.map((_,i)=>i))} disabled={complete}>Reveal all</button>}</div>
-   {reading.length>0&&<><div className={'wc-tarot__cards wc-tarot__cards--'+spread}>{reading.map((entry,i)=><CardFace key={entry.card.id} entry={entry} index={i} revealed={revealed.includes(i)} onReveal={()=>reveal(i)}/>)}</div>
+   {reading.length>0&&<><div className={'wc-tarot__cards wc-tarot__cards--'+spread}>{spread==='cross'?<><div className="wc-tarot__cross-center">{[0,1].map(renderCard)}</div>{reading.slice(2).map((_,i)=>renderCard(i+2))}</>:reading.map((_,i)=>renderCard(i))}</div>
     <div className="wc-tarot__results" aria-live="polite">{reading.map((entry,i)=>revealed.includes(i)&&<article key={entry.card.id}><h3>{entry.position.label} · {entry.card.name}</h3><small>{entry.reversed?'Reversed':'Upright'}</small><p>{interpret(entry)}</p></article>)}
     {complete&&<article className="wc-tarot__summary"><h3>Threads through the reading</h3>{question.trim()&&<p>Your intention: {question.trim()}</p>}<p>{synthesize(reading)}</p></article>}</div>
     {canSpeak&&revealed.length>0&&<div className="wc-tarot__actions"><button type="button" onClick={()=>{window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(spoken))}}>Read aloud</button><button type="button" onClick={()=>window.speechSynthesis.cancel()}>Stop voice</button></div>}
