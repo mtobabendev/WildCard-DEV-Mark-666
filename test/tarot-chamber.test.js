@@ -39,7 +39,7 @@ test('Celtic Cross maps all ten cards to traditional positions and retains indep
  assert.ok(jsx.includes('onClick={onReveal}'));
  assert.ok(css.includes('grid-template-areas:". aim . outcome" "past center future hopes" "past center future environment" ". foundation . approach"'));
  for(const [n,area] of [[3,'foundation'],[4,'past'],[5,'aim'],[6,'future'],[7,'approach'],[8,'environment'],[9,'hopes'],[10,'outcome']])assert.ok(css.includes('>[data-position="'+n+'"]{grid-area:'+area+'}'));
- assert.ok(css.includes('[data-position="2"]>.wc-tarot__card{width:min(100%,max(44px,66%));rotate:90deg;z-index:1}'));
+ assert.ok(css.includes('[data-position="2"]>.wc-tarot__card{grid-row:4;width:min(100%,max(44px,66%));rotate:90deg;z-index:1}'));
 });
 
 test('only Penny displays her existing card back in the chamber introduction',()=>{
@@ -58,4 +58,12 @@ test('Penny alone receives muted inline looping video backs until reveal',()=>{
  assert.ok(jsx.includes('src="/static/penny-back.webm" poster="/static/penny-back.webp" autoPlay muted loop playsInline'));
  assert.ok(jsx.includes('animatedBack={penny}'));
  assert.ok(css.includes('pointer-events:none'));
+});
+
+test('Celtic Cross center cards occupy separate rows so the challenge never covers the current situation',()=>{
+ const css=readFileSync(new URL('../src/components/TarotChamber.css',import.meta.url),'utf8');
+ assert.ok(css.includes('grid-template-rows:auto auto auto auto;gap:5px;min-width:0;isolation:isolate'));
+ assert.ok(css.includes('.wc-tarot__cross-center .wc-tarot__card{grid-row:2;grid-column:1'));
+ assert.ok(css.includes('[data-position="2"]>.wc-tarot__position{grid-row:3;grid-column:1}'));
+ assert.ok(css.includes('[data-position="2"]>.wc-tarot__card{grid-row:4;'));
 });
