@@ -1,3 +1,4 @@
+import TarotChamber from './components/TarotChamber.jsx';
 import ViewportVideo from './components/ViewportVideo.jsx';
 import { useEffect, useState } from 'react';
 import ShowcaseOrbit from './components/ShowcaseOrbit.jsx';
@@ -29,9 +30,9 @@ const kandyTabs = [
 ];
 
 function KandyCreativeProfile() {
-  const [tab, setTab] = useState('music');
+  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get('tab') === 'tarot' ? 'tarot' : 'music');
   return (
-    <section className="kandy-creative" aria-label="Kandy fan profile">
+    <section id="kandy-creative" className="kandy-creative" aria-label="Kandy fan profile">
       <header className="kandy-creative__header">
         <span className="wc-showcase__eyebrow">WILDCARD DEV / CREATOR EDITION</span>
         <h2>Kandy's creative collection</h2>
@@ -63,7 +64,7 @@ function KandyCreativeProfile() {
         </>}
         {tab === 'tarot' && <>
           <h3>Tarot & inspiration</h3>
-          <div className="kandy-creative__empty"><span aria-hidden="true">✦</span><p>Follow the cards in the rotating gallery above.</p><a href="#kandy-exhibits">Explore exhibits ↑</a></div>
+          <TarotChamber host="kandy" />
         </>}
         {tab === 'about' && <>
           <h3>About Kandy</h3>
@@ -109,6 +110,7 @@ export default function CreatorShowcase({ profileId }) {
       {!directory && <div id={profileId === 'kandy' ? 'kandy-exhibits' : undefined}><CreatorDisplayOrbit name={profile.name} symbol={profile.symbol} items={profile.sections.map(([title, description]) => ({
         title, description, icon: profile.symbol,
         ...(profileId === 'kandy' && title === 'Music' ? { href: profile.links[0].href } : {}),
+        ...(profileId === 'kandy' && title === 'Tarot' ? { href: '/kandy/showcase?tab=tarot#kandy-creative' } : {}),
         ...(profileId === 'ashley' && title === 'Connections' ? { href: profile.links[0].href } : {}),
       }))} /></div>}
       {profileId === 'kandy' && <KandyCreativeProfile />}

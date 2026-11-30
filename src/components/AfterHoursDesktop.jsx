@@ -1,3 +1,4 @@
+import TarotChamber from './TarotChamber.jsx';
 import { PENNY_CONTACT_HREF } from './penny-contact-email.js';
 import { pennyPrivateMedia } from './privateMediaUrl.js';
 import { useEffect, useRef, useState } from 'react'
@@ -275,6 +276,7 @@ export default function AfterHoursDesktop() {
         <button type="button" onClick={() => chooseTab('posts')}>Explore free posts</button>
       </section>
       <PennyAfterHoursSpinner managed={managed} />
+         <TarotChamber host="penny" />
 
       <nav className="ah-desktop__tabs" aria-label="Content sections">
         <button type="button" aria-current={tab === 'posts' ? 'page' : undefined}

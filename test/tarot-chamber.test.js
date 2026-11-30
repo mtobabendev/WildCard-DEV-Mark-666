@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DECK,SPREADS,drawReading,shuffleDeck,interpret,synthesize} from '../src/components/tarotEngine.js';
+test('78 unique cards with full upright and reversed meanings',()=>{
+ assert.equal(DECK.length,78);assert.equal(new Set(DECK.map(c=>c.id)).size,78);
+ assert.equal(DECK.filter(c=>c.group==='Major Arcana').length,22);
+ for(const suit of ['Wands','Cups','Swords','Pentacles'])assert.equal(DECK.filter(c=>c.group===suit).length,14);
+ assert.ok(DECK.every(c=>c.upright&&c.reversed&&c.name&&c.glyph));
+});
+test('all spreads deal unique cards without mutating deck',()=>{
+ const before=DECK.map(c=>c.id);
+ for(const [id,count] of [['daily',1],['three',3],['relationship',3],['cross',10]]){
+  assert.equal(SPREADS[id].positions.length,count);
+  for(let i=0;i<20;i++){
+   const reading=drawReading(id);assert.equal(reading.length,count);assert.equal(new Set(reading.map(x=>x.card.id)).size,count);
+   assert.ok(reading.every(x=>interpret(x).includes(x.reversed?x.card.reversed:x.card.upright)));
+   assert.ok(synthesize(reading).includes('practical step'));
+  }
+  assert.ok(drawReading(id,false,()=>0).every(x=>!x.reversed));
+  assert.ok(drawReading(id,true,()=>0).every(x=>x.reversed));
+ }
+ assert.deepEqual(DECK.map(c=>c.id),before);assert.equal(shuffleDeck().length,78);assert.throws(()=>drawReading('bad'),RangeError);
+});
+test('same component mounted for Kandy and both Penny layouts',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ assert.match(read('src/CreatorShowcase.jsx'),/<TarotChamber host="kandy"/);
+ for(const p of ['src/PennyAfterHours.jsx','src/components/AfterHoursDesktop.jsx'])assert.match(read(p),/<TarotChamber host="penny"/);
+ assert.doesNotMatch(read('src/components/tarotEngine.js'),/\bfetch\s*\(|localStorage|XMLHttpRequest/);
+});

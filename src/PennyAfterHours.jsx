@@ -1,3 +1,4 @@
+import TarotChamber from './components/TarotChamber.jsx';
 import { pennyWebsiteMailto } from './components/penny-contact-email.js';
 import { pennyPrivateMedia } from './components/privateMediaUrl.js';
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
@@ -339,6 +340,7 @@ export default function PennyAfterHours() {
         </section>
 
         <PennyAfterHoursSpinner managed={managed} />
+         <TarotChamber host="penny" />
 
         <nav id="penny-after-sections" className="penny-fans__tabs" aria-label="Penny fan page sections">
           <button type="button" aria-current={tab === 'posts' ? 'page' : undefined} onClick={() => openTab('posts')}>Posts</button>
