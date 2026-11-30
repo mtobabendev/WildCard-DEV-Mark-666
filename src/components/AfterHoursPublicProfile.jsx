@@ -32,7 +32,7 @@ export const LABEL = {
     description: 'Visit Ashley’s Time Capsule and memorial collection. Her story remains an important part of WildCard DEV.',
     image: '/static/AshleyPenthouseMemory.webp',
     links: [
-      { name: 'Ashley Time Capsule', href: '/ashley/what-if' },
+      { name: 'Ashley’s Crazy Nights', href: '/ashley/what-if' },
       { name: 'Ashley Memorial', href: '/ashley/memorial' },
     ],
   },

@@ -66,7 +66,7 @@ export default function AshleyTimeCapsule() {
   const [message, setMessage] = useState('Turn all three dials to open the capsule.');
 
   useEffect(() => {
-    document.title = "Ashley's What If Time Capsule | WildCard DEV";
+    document.title = "Ashley's Crazy Nights | WildCard DEV";
   }, []);
 
   const changeDigit = (position, value) => {
@@ -94,7 +94,7 @@ export default function AshleyTimeCapsule() {
       {!unlocked ? (
         <section className="capsule-lock-panel" aria-labelledby="capsule-lock-title">
           <p className="capsule-kicker">A room beyond the moment</p>
-          <h1 id="capsule-lock-title">Ashley's “What If”</h1>
+          <h1 id="capsule-lock-title">Ashley's Crazy Nights</h1>
           <p className="capsule-lead">
             A time capsule for the memories, possibilities, and moments worth keeping.
           </p>
@@ -117,7 +117,7 @@ export default function AshleyTimeCapsule() {
       ) : (
         <section className="capsule-gallery" aria-labelledby="capsule-gallery-title">
           <p className="capsule-kicker">The door is open</p>
-          <h1 id="capsule-gallery-title">Ashley's “What If” Time Capsule</h1>
+          <h1 id="capsule-gallery-title">Ashley's Crazy Nights</h1>
           <p className="capsule-lead">
             A place to remember Ashley and leave room for all the stories still to be gathered.
           </p>

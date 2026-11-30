@@ -130,7 +130,7 @@ export default function AshleyPanel({ active, links }) {
         <a
           className="ashley-video-shell ashley-video-portal"
           href="/ashley/what-if"
-          aria-label="Open Ashley's What If Time Capsule. Combination required."
+          aria-label="Open Ashley's Crazy Nights. Combination required."
         >
           {active && (
             <ViewportVideo budgeted
@@ -142,7 +142,7 @@ export default function AshleyPanel({ active, links }) {
           )}
           <span className="ashley-video-portal-label" aria-hidden="true">
             <span className="ashley-video-lock">🔒</span>
-            WHAT IF?
+            CRAZY NIGHTS
           </span>
         </a>
       </div>
