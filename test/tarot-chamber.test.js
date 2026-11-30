@@ -50,3 +50,12 @@ test('only Penny displays her existing card back in the chamber introduction',()
  assert.ok(css.includes('.wc-tarot--penny .wc-tarot__intro-art{'));
  assert.equal(readFileSync(new URL('../public/static/penny-back.webp',import.meta.url)).toString('ascii',0,4),'RIFF');
 });
+
+test('Penny alone receives muted inline looping video backs until reveal',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
+ assert.ok(jsx.includes('!revealed&&animatedBack&&<video'));
+ assert.ok(jsx.includes('src="/static/penny-back.webm" poster="/static/penny-back.webp" autoPlay muted loop playsInline'));
+ assert.ok(jsx.includes('animatedBack={penny}'));
+ assert.ok(css.includes('pointer-events:none'));
+});
