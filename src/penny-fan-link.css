@@ -9,12 +9,14 @@
   color: #ffb4e4;
   transform: translateY(-.12rem);
 }
+.penny-link-card--x,
 .penny-link-card--party,
 .penny-link-card--fans,
 .penny-link-card--stripagram {
   position: relative;
   overflow: hidden;
 }
+.penny-link-card--x .penny-link-card-art,
 .penny-link-card--party .penny-link-card-art,
 .penny-link-card--fans .penny-link-card-art,
 .penny-link-card--stripagram .penny-link-card-art {
@@ -29,6 +31,7 @@
   object-fit: cover;
   image-rendering: pixelated;
 }
+.penny-link-card--x .penny-link-card-label,
 .penny-link-card--party .penny-link-card-label,
 .penny-link-card--fans .penny-link-card-label,
 .penny-link-card--stripagram .penny-link-card-label {

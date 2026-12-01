@@ -2525,12 +2525,10 @@ export default function App() {
                 rel="noreferrer"
                 aria-label="WildCard DEV on X"
               >
-                <span
-                  className="penny-link-card-icon"
-                  aria-hidden="true"
-                >
-                  <XIcon />
-                </span>
+                <picture className="penny-link-card-art" aria-hidden="true">
+                  <source media="(prefers-reduced-motion: reduce)" srcSet="/static/penny-x-arcade.png" />
+                  <img src="/static/penny-x-arcade.gif" alt="" width="128" height="128" />
+                </picture>
                 <span className="penny-link-card-label">
                   X
                 </span>
