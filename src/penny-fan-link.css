@@ -118,3 +118,13 @@
   overflow-wrap: anywhere;
   text-align: center;
 }
+
+@media (max-width: 360px) and (prefers-reduced-motion: reduce) {
+  .penny-link-card--stripagram .penny-link-card-label {
+    position: absolute;
+    inset: auto 1px 1px;
+    padding: 1px;
+    letter-spacing: 0;
+    font-size: .5rem;
+  }
+}
