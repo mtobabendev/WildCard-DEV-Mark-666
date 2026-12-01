@@ -174,6 +174,14 @@ export default function DiceTray({ compact = false, onRoll }) {
 
               <div className="dice-lab__tray" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
                 <div className="dice-lab__tray-glow" aria-hidden="true" />
+                <div className="dice-lab__pliskin dice-lab__tiefling" aria-hidden="true">
+                  {performance.name !== 'lightweight' && <ViewportVideo
+                    className="dice-lab__pliskin-video"
+                    src="/static/dice/PennyTieflingDice.mp4"
+                    poster="/static/dice/PennyTieflingDice.webp"
+                    active={!rolling} loop budgeted respectReducedMotion
+                  />}
+                </div>
                 <div className="dice-lab__pliskin" aria-hidden="true">
                   {performance.name !== 'lightweight' && <ViewportVideo
                     className="dice-lab__pliskin-video"

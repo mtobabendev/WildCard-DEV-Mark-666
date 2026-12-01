@@ -316,7 +316,7 @@
 
 /* Penny Pliskin: decorative shared tray backdrop; never intercept dice gestures. */
 .dice-lab__pliskin {
-  position: absolute; inset: 0 0 0 auto; width: min(58%, 360px);
+  position: absolute; inset: 0 0 0 auto; width: min(48%, 360px);
   overflow: hidden; pointer-events: none; z-index: 0;
   background: url('/static/dice/PennyPliskinDice.webp') center 22% / cover no-repeat;
 }
@@ -331,8 +331,15 @@
 }
 .dice-lab__dice { position: relative; z-index: 1; }
 .dice-lab__swipe-note { z-index: 2; }
-.dice-lab__panel--compact .dice-lab__pliskin { width: min(56%, 210px); }
+.dice-lab__panel--compact .dice-lab__pliskin { width: min(48%, 210px); }
 @media (max-width: 520px) {
-  .dice-lab__pliskin { width: 65%; }
-  .dice-lab__panel--compact .dice-lab__pliskin { width: 56%; }
+  .dice-lab__pliskin { width: 48%; }
+  .dice-lab__panel--compact .dice-lab__pliskin { width: 48%; }
 }
+
+/* Opposite flank: share the existing media layer and fade toward the dice. */
+.dice-lab__pliskin.dice-lab__tiefling {
+  inset: 0 auto 0 0;
+  background-image: url('/static/dice/PennyTieflingDice.webp');
+}
+.dice-lab__tiefling::after { transform: scaleX(-1); }
