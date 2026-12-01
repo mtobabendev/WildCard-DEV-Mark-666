@@ -57,7 +57,7 @@
     avatar.replaceChildren()
     if (document.hidden || motion.matches || button.getAttribute('aria-expanded') === 'true') { avatar.textContent = '♠'; return }
     const image = document.createElement('img')
-    image.src = HUB + '/static/Penny.gif'
+    image.src = HUB + '/static/Ask_Penny_16bit_Animated.gif'
     image.alt = ''
     image.decoding = 'async'
     image.referrerPolicy = 'no-referrer'

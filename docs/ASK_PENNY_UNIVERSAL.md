@@ -1,6 +1,6 @@
 # Universal Ask Penny (AP.1)
 
-Main app, Dice, fan and creator pages mount the same existing React concierge. All closed launchers show the original animated Pixel Penny GIF; opening the widget mounts the looping Nurse Penny WebM, with its static portrait fallback and shared media cleanup. The open launcher switches to a static spade, so no second animation runs. The same behavior applies to hosted chat and Party. The existing Time Capsule gate is unchanged, and private Penny Core remains separate.
+Main app, Dice, fan and creator pages mount the same existing React concierge. All closed launchers show the animated 16-bit Penny GIF; opening the widget mounts the looping Nurse Penny WebM, with its static portrait fallback and shared media cleanup. The open launcher switches to a static spade, so no second animation runs. The same behavior applies to hosted chat and Party. The existing Time Capsule gate is unchanged, and private Penny Core remains separate.
 
 External WildCard sites add this single script before closing body:
 ```html

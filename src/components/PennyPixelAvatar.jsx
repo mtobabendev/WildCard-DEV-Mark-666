@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import './PennyPixelAvatar.css'
 import { usePerformance } from './use-performance.js'
 
-const GIF = '/static/Penny.gif'
+const GIF = '/static/Ask_Penny_16bit_Animated.gif'
 
-// The original animated avatar is independent of the nurse video lifecycle.
+// The animated launcher avatar is independent of the nurse video lifecycle.
 export default function PennyPixelAvatar() {
   const profile = usePerformance()
   const [animate, setAnimate] = useState(() =>
@@ -24,6 +24,6 @@ export default function PennyPixelAvatar() {
     }
   }, [])
   return animate
-    ? <img className="penny-pixel-avatar" src={profile.name === 'lightweight' ? '/static/performance-v2/penny-pixel-still.webp' : GIF} alt="" decoding="async" aria-hidden="true" />
+    ? <img className="penny-pixel-avatar" src={profile.name === 'lightweight' ? '/static/performance-v2/ask-penny-16bit-still.webp' : GIF} alt="" decoding="async" aria-hidden="true" />
     : <span className="penny-pixel-avatar penny-pixel-avatar--still" aria-hidden="true">♠</span>
 }
