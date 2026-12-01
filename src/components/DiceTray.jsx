@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import './DiceTray.css';
 import PolyDie from './PolyDie.jsx';
+import ViewportVideo from './ViewportVideo.jsx';
+import { usePerformance } from './use-performance.js';
 
 const PATTERNS = {
   1: [4], 2: [0, 8], 3: [0, 4, 8],
@@ -86,6 +88,7 @@ function Die({ die, dieType, rolling, hasRolled }) {
 }
 
 export default function DiceTray({ compact = false, onRoll }) {
+  const performance = usePerformance();
   const [dice, setDice] = useState(() => initialDice(2));
   const [count, setCount] = useState(2);
   const [dieType, setDieType] = useState('d6');
@@ -171,6 +174,14 @@ export default function DiceTray({ compact = false, onRoll }) {
 
               <div className="dice-lab__tray" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
                 <div className="dice-lab__tray-glow" aria-hidden="true" />
+                <div className="dice-lab__pliskin" aria-hidden="true">
+                  {performance.name !== 'lightweight' && <ViewportVideo
+                    className="dice-lab__pliskin-video"
+                    src="/static/dice/PennyPliskinDice.mp4"
+                    poster="/static/dice/PennyPliskinDice.webp"
+                    active={!rolling} loop budgeted respectReducedMotion
+                  />}
+                </div>
                 <div className="dice-lab__dice" data-count={count}>
                   {dice.map(die => (
                     <Die key={dieType + '-' + die.id} die={die} dieType={dieType} rolling={rolling} hasRolled={last !== null} />

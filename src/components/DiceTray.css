@@ -313,3 +313,26 @@
   .dice-lab__frostfire-shell::before,
   .dice-lab__frostfire-shell::after { animation: none; }
 }
+
+/* Penny Pliskin: decorative shared tray backdrop; never intercept dice gestures. */
+.dice-lab__pliskin {
+  position: absolute; inset: 0 0 0 auto; width: min(58%, 360px);
+  overflow: hidden; pointer-events: none; z-index: 0;
+  background: url('/static/dice/PennyPliskinDice.webp') center 22% / cover no-repeat;
+}
+.dice-lab__pliskin-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 22%; pointer-events: none;
+}
+.dice-lab__pliskin::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #170e25 0%, #170e2555 28%, #170e2533 80%),
+    linear-gradient(0deg, #10091a77, transparent 40%);
+}
+.dice-lab__dice { position: relative; z-index: 1; }
+.dice-lab__swipe-note { z-index: 2; }
+.dice-lab__panel--compact .dice-lab__pliskin { width: min(56%, 210px); }
+@media (max-width: 520px) {
+  .dice-lab__pliskin { width: 65%; }
+  .dice-lab__panel--compact .dice-lab__pliskin { width: 56%; }
+}
