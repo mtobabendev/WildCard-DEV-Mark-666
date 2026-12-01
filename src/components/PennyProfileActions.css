@@ -48,6 +48,16 @@
 @media (min-width: 1100px) {
   .penny-profile-actions__sticky { top: 58px; left: max(0px, calc((100vw - 1380px) / 2)); }
 }
+/* Desktop uses the existing center-column sticky header, not a viewport overlay. */
+.ah-desktop__sticky > .penny-profile-actions__sticky {
+  position: static; margin-left: auto; flex: 0 0 auto;
+  min-height: 0; padding: 0; border: 0; box-shadow: none;
+  background: none; backdrop-filter: none;
+}
+.ah-desktop__sticky > .penny-profile-actions__sticky a,
+.ah-desktop__sticky > .penny-profile-actions__sticky button {
+  width: 38px; min-height: 38px;
+}
 @media (max-width: 420px) {
   .penny-profile-actions__sticky strong { max-width: 124px; }
   .penny-profile-actions__sticky > div { gap: 5px; }

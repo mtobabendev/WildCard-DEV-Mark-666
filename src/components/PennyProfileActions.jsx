@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import './PennyProfileActions.css'
 
 // Public profile is intentionally shareable; Party's private collections remain login-gated.
@@ -20,10 +21,12 @@ export default function PennyProfileActions({ area = 'penny', name = 'Penny' } =
   const shareUrl = area === 'penny' ? PENNY_SHARE_URL : 'https://www.wildcarddev.com/' + area + '/after-hours'
   const [saved, setSaved] = useState(() => storedSaves().includes(profileId))
   const [stuck, setStuck] = useState(false)
+  const [desktopHeader, setDesktopHeader] = useState(null)
   const [feedback, setFeedback] = useState('')
 
   useEffect(() => {
     const check = () => {
+      setDesktopHeader(document.querySelector('.ah-desktop__center > .ah-desktop__sticky'))
       const cover = document.querySelector('.penny-fans__cover, .ah-desktop__cover')
       setStuck(Boolean(cover && cover.getBoundingClientRect().bottom <= 66))
     }
@@ -95,12 +98,13 @@ export default function PennyProfileActions({ area = 'penny', name = 'Penny' } =
     </>
   }
 
+  const stickyActions = stuck && <nav className="penny-profile-actions__sticky" aria-label={name + ' sticky profile actions'}>
+    {!desktopHeader && <strong>♠ {name.toUpperCase()} AFTER HOURS</strong>}
+    <div role="group" aria-label="Donate, message, save or share">{buttons(true)}</div>
+  </nav>
   return <>
     <div className="penny-profile-actions" role="group" aria-label={name + ' profile actions'}>{buttons()}</div>
-    {stuck && <nav className="penny-profile-actions__sticky" aria-label={name + ' sticky profile actions'}>
-      <strong>♠ {name.toUpperCase()} AFTER HOURS</strong>
-      <div role="group" aria-label="Donate, message, save or share">{buttons(true)}</div>
-    </nav>}
+    {desktopHeader ? createPortal(stickyActions, desktopHeader) : stickyActions}
     {feedback && <p className="penny-profile-actions__feedback" role="status">{feedback}</p>}
   </>
 }
