@@ -5,7 +5,7 @@
   border: 1px solid #ff9de5; border-radius: 16px;
   background: #17081c; box-shadow: 0 0 18px #e94bb547; cursor: pointer;
 }
-.penny-kandy-reel__teaser img { display: block; width: 100%; height: auto; }
+.penny-kandy-reel__teaser video { display: block; width: 100%; height: auto; pointer-events: none; }
 .penny-kandy-reel__teaser:hover { border-color: #ffe0f3; box-shadow: 0 0 24px #f75cbb80; }
 .penny-kandy-reel__teaser:focus-visible,
 .penny-kandy-reel__dialog button:focus-visible { outline: 3px solid #ffd6f0; outline-offset: 3px; }
