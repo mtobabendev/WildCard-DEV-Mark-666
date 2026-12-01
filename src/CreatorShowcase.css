@@ -41,3 +41,9 @@ body:has(.wc-showcase) { overflow: auto; margin: 0; background: #0b0813; color: 
 .kandy-creative__empty p { max-width: 30rem; }
 .kandy-creative__links { display: flex; flex-wrap: wrap; gap: .7rem; }
 .kandy-creative__links a { padding: .45rem .8rem; border: 1px solid #c5a0ff55; border-radius: .5rem; }
+
+/* Kandy's lower Tarot invitation: existing deck media, full-card link. */
+.wc-showcase .wc-showcase__card--kandy-tarot { display: grid; grid-template-columns: minmax(0,1fr) clamp(64px,24%,124px); gap: clamp(8px,2vw,16px); align-items: center; }
+.wc-showcase__tarot-copy { min-width: 0; overflow-wrap: anywhere; }
+.wc-showcase__tarot-copy > span { color: var(--showcase-accent); font-size: 1.6rem; }
+.wc-showcase__tarot-back { display: block; width: 100%; height: auto; aspect-ratio: 7/10; object-fit: contain; border-radius: 8px; pointer-events: none; }

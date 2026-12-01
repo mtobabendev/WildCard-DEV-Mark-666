@@ -29,8 +29,7 @@ const kandyTabs = [
   ['music', 'Music'], ['art', 'Art'], ['tarot', 'Tarot'], ['about', 'About'],
 ];
 
-function KandyCreativeProfile() {
-  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get('tab') === 'tarot' ? 'tarot' : 'music');
+function KandyCreativeProfile({ tab, setTab }) {
   return (
     <section id="kandy-creative" className="kandy-creative" aria-label="Kandy fan profile">
       <header className="kandy-creative__header">
@@ -83,6 +82,7 @@ function KandyCreativeProfile() {
 
 const creators = ['kandy','lucy','erica'];
 export default function CreatorShowcase({ profileId }) {
+  const [kandyTab, setKandyTab] = useState(() => new URLSearchParams(window.location.search).get('tab') === 'tarot' ? 'tarot' : 'music');
   const profile = profiles[profileId];
   const directory = !profile;
   const title = directory ? 'Creator Showcases' : profile.name + ' | ' + (profileId === 'ashley' ? 'In loving memory' : 'Creative showcase');
@@ -113,11 +113,19 @@ export default function CreatorShowcase({ profileId }) {
         ...(profileId === 'kandy' && title === 'Tarot' ? { href: '/kandy/showcase?tab=tarot#kandy-creative' } : {}),
         ...(profileId === 'ashley' && title === 'Connections' ? { href: profile.links[0].href } : {}),
       }))} /></div>}
-      {profileId === 'kandy' && <KandyCreativeProfile />}
+      {profileId === 'kandy' && <KandyCreativeProfile tab={kandyTab} setTab={setKandyTab} />}
       <section className="wc-showcase__grid" aria-label={directory ? 'Creators' : 'Creative sections'}>
         {directory ? creators.map((id) => <a className="wc-showcase__card" key={id} href={'/'+id+'/showcase'}>
           <span style={{color:profiles[id].accent}}>{profiles[id].symbol}</span><h2>{profiles[id].name}</h2><p>{profiles[id].headline}</p><strong>Explore →</strong>
-        </a>) : profile.sections.map(([heading, copy]) => <article className="wc-showcase__card" key={heading}><span>{profile.symbol}</span><h2>{heading}</h2><p>{copy}</p>{profileId === 'kandy' && heading === 'Music' && <a href={profile.links[0].href}>Listen on Suno →</a>}{profileId === 'ashley' && heading === 'Connections' && <a href={profile.links[0].href}>Visit Facebook →</a>}</article>)}
+        </a>) : profile.sections.map(([heading, copy]) => profileId === 'kandy' && heading === 'Tarot' ? (
+          <a className="wc-showcase__card wc-showcase__card--kandy-tarot" key={heading}
+            href="/kandy/showcase?tab=tarot#kandy-creative" onClick={(event) => {
+              if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) setKandyTab('tarot');
+            }}>
+            <div className="wc-showcase__tarot-copy"><span aria-hidden="true">{profile.symbol}</span><h2>{heading}</h2><p>{copy}</p><strong>Enter the Tarot Chamber</strong></div>
+            <ViewportVideo className="wc-showcase__tarot-back" src="/static/Kandy_Tarot_Back_Loop.mp4" poster="/static/Kandy_Tarot_Back_Poster.webp" width={224} height={320} loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1} />
+          </a>
+        ) : <article className="wc-showcase__card" key={heading}><span>{profile.symbol}</span><h2>{heading}</h2><p>{copy}</p>{profileId === 'kandy' && heading === 'Music' && <a href={profile.links[0].href}>Listen on Suno →</a>}{profileId === 'ashley' && heading === 'Connections' && <a href={profile.links[0].href}>Visit Facebook →</a>}</article>)}
       </section>
       <footer className="wc-showcase__footer"><a href="/">Return to WildCard DEV</a><span>{profileId === 'ashley' ? 'A memorial space.' : 'Creative showcase · more projects to come.'}</span></footer>
       <AskPenny />
