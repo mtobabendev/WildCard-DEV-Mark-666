@@ -1,6 +1,8 @@
 import { websiteContactEmail } from './components/penny-contact-email.js';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import './little-black-book.css';
+
+const TarotChamber = lazy(() => import('./components/TarotChamber.jsx'));
 
 const DB_NAME = 'wildcarddev-little-black-book';
 const DB_VERSION = 1;
@@ -235,6 +237,11 @@ function computeCalculator(left, right, operator) {
 export default function LittleBlackBook({ initiallyOpen = false }) {
   const [isOpen, setIsOpen] = useState(initiallyOpen);
   const [activeTab, setActiveTab] = useState('today');
+
+  useEffect(() => {
+    if (!isOpen || activeTab !== 'tarot') return undefined;
+    return () => window.speechSynthesis?.cancel();
+  }, [isOpen, activeTab]);
   const [data, setData] = useState(defaultData);
   const [storageStatus, setStorageStatus] = useState('Loading device storage…');
   const [selectedDate, setSelectedDate] = useState(() => localDateKey(new Date()));
@@ -731,6 +738,7 @@ export default function LittleBlackBook({ initiallyOpen = false }) {
             ['bills', 'BILLS'],
             ['contacts', 'CONTACTS'],
             ['calculator', 'CALCULATOR'],
+            ['tarot', 'TAROT'],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -1291,6 +1299,19 @@ export default function LittleBlackBook({ initiallyOpen = false }) {
                 <button type="button" onClick={calculatorDecimal}>.</button>
               </div>
             </div>
+          </section>
+          <section
+            id="lbb-panel-tarot"
+            className="lbb-panel"
+            role="tabpanel"
+            aria-labelledby="lbb-tab-tarot"
+            hidden={activeTab !== 'tarot'}
+          >
+            {isOpen && activeTab === 'tarot' && (
+              <Suspense fallback={<p role="status">Opening Penny's Tarot Chamber...</p>}>
+                <TarotChamber host="penny" openRequest={1} budgetedBacks />
+              </Suspense>
+            )}
           </section>
         </div>
 

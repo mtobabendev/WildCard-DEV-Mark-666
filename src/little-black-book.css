@@ -194,7 +194,7 @@
 
 .lbb-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr) minmax(0, 1fr);
   border-bottom: 1px solid rgba(201, 210, 223, .12);
   background: rgba(5, 5, 13, .9);
 }
@@ -209,7 +209,7 @@
   color: var(--lbb-muted);
   font-size: .66rem;
   font-weight: 850;
-  letter-spacing: .08em;
+  letter-spacing: .025em;
   cursor: pointer;
 }
 
@@ -248,7 +248,7 @@
 .lbb-drawer input,
 .lbb-drawer select,
 .lbb-drawer textarea,
-.lbb-drawer button {
+.lbb-drawer button:not([role="tab"]) {
   font: inherit;
 }
 
@@ -1409,5 +1409,12 @@
 
   .lbb-contact-copy-row button {
     width: 100%;
+  }
+}
+
+/* Keep the separate challenge card inside the narrow watch column. */
+@media (max-width: 240px) {
+  .lbb-root .wc-tarot__cross-center [data-position="2"] > .wc-tarot__card {
+    rotate: none;
   }
 }
