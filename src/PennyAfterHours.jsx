@@ -106,8 +106,8 @@ const VIDEOS = [
 
 const BOTTOM_NAV = [
   { id: 'home', label: 'Home', path: 'M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z' },
-  { id: 'notifications', label: 'Alerts', path: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4' },
-  { id: 'explore', label: 'Explore', path: 'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20m4 6-2 6-6 2 2-6Z' },
+  { id: 'reading', label: 'Reading', path: 'M12 7C9 4 5 4 2 5v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2Zm0 0v14' },
+  { id: 'tarot', label: 'Tarot', path: 'M8 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17V5m10.5 2 1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5Z' },
   { id: 'messages', label: 'Messages', path: 'M4 3h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6h10m-10 4h7' },
   { id: 'profile', label: 'Profile', path: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a8 8 0 0 1 16 0v2Z' },
 ];
@@ -124,6 +124,7 @@ export default function PennyAfterHours() {
     return () => query.removeEventListener('change', update);
   }, []);
   const [bottomPage, setBottomPage] = useState(null);
+  const [tarotOpenRequest, setTarotOpenRequest] = useState(0);
   const bottomDialogRef = useRef(null);
   const [activeMedia, setActiveMedia] = useState(null);
   const [showClassicCards, setShowClassicCards] = useState(false);
@@ -161,6 +162,12 @@ export default function PennyAfterHours() {
   }, [bottomPage]);
 
   const selectBottomPage = (id) => {
+    if (id === 'tarot') {
+      setBottomPage(null);
+      setActiveMedia(null);
+      setTarotOpenRequest(previous => previous + 1);
+      return;
+    }
     if (id === 'home' || id === 'profile') {
       setBottomPage(null);
       openTab(id === 'home' ? 'posts' : 'about');
@@ -340,7 +347,7 @@ export default function PennyAfterHours() {
         </section>
 
         <PennyAfterHoursSpinner managed={managed} />
-         <TarotChamber host="penny" />
+         <TarotChamber host="penny" openRequest={tarotOpenRequest} />
 
         <nav id="penny-after-sections" className="penny-fans__tabs" aria-label="Penny fan page sections">
           <button type="button" aria-current={tab === 'posts' ? 'page' : undefined} onClick={() => openTab('posts')}>Posts</button>
@@ -660,10 +667,15 @@ export default function PennyAfterHours() {
           {bottomPage && (
             <div>
               <header>
-                <h2 id="penny-bottom-title">{BOTTOM_NAV.find((item) => item.id === bottomPage)?.label}</h2>
+                <h2 id="penny-bottom-title">Penny's Suggested Reading</h2>
                 <button type="button" onClick={() => setBottomPage(null)} aria-label="Close">×</button>
               </header>
-              <p>{bottomPage === 'notifications' ? 'No new whispers tonight. Come back and see what Penny has planned. ♠' : 'There is plenty to discover in Penny’s photos, videos, and favorite faces.'}</p>
+              <p>A little mystery, a little midnight reading. Free classics from Project Gutenberg.</p>
+              <ul className="penny-fans__reading-list">
+                <li><a href="https://www.gutenberg.org/ebooks/43548" target="_blank" rel="noopener noreferrer">The Illustrated Key to the Tarot</a><small>Arthur Edward Waite</small></li>
+                <li><a href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener noreferrer">Frankenstein</a><small>Mary Shelley</small></li>
+                <li><a href="https://www.gutenberg.org/ebooks/345" target="_blank" rel="noopener noreferrer">Dracula</a><small>Bram Stoker</small></li>
+              </ul>
               <button type="button" onClick={() => setBottomPage(null)}>Back</button>
             </div>
           )}

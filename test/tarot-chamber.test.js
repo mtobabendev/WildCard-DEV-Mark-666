@@ -67,3 +67,14 @@ test('Celtic Cross center cards occupy separate rows so the challenge never cove
  assert.ok(css.includes('[data-position="2"]>.wc-tarot__position{grid-row:3;grid-column:1}'));
  assert.ok(css.includes('[data-position="2"]>.wc-tarot__card{grid-row:4;'));
 });
+test('mobile navigation opens reading links and requests the existing tarot chamber',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const page=read('src/PennyAfterHours.jsx'), chamber=read('src/components/TarotChamber.jsx');
+ assert.ok(page.includes("id: 'reading', label: 'Reading'"));
+ assert.ok(page.includes("id: 'tarot', label: 'Tarot'"));
+ assert.ok(page.includes('className="penny-fans__reading-list"'));
+ assert.ok(page.includes('setTarotOpenRequest(previous => previous + 1)'));
+ assert.ok(page.includes('<TarotChamber host="penny" openRequest={tarotOpenRequest} />'));
+ assert.ok(chamber.includes('setOpen(true)'));
+ assert.ok(chamber.includes("scrollIntoView({block:'start',behavior:'auto'})"));
+});

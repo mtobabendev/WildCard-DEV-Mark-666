@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {drawReading,interpret,SPREADS,synthesize} from './tarotEngine.js';
 import './TarotChamber.css';
 
@@ -14,9 +14,17 @@ function CardFace({entry,index,revealed,onReveal,animatedBack=false}){
   </button>
  </div>
 }
-export default function TarotChamber({host='kandy'}){
+export default function TarotChamber({host='kandy',openRequest=0}){
  const penny=host==='penny',name=penny?'Penny':'Kandy';
  const [open,setOpen]=useState(false),[spread,setSpread]=useState('three'),[reversals,setReversals]=useState(true),[question,setQuestion]=useState(''),[reading,setReading]=useState([]),[revealed,setRevealed]=useState([]);
+ const chamberRef=useRef(null);
+ const lastOpenRequest=useRef(0);
+ useEffect(()=>{
+  if(!openRequest||lastOpenRequest.current===openRequest)return;
+  lastOpenRequest.current=openRequest;
+  setOpen(true);
+  chamberRef.current?.scrollIntoView({block:'start',behavior:'auto'});
+ },[openRequest]);
  const complete=reading.length>0&&revealed.length===reading.length;
  const reset=()=>{setReading([]);setRevealed([])};
  const deal=()=>{setReading(drawReading(spread,reversals));setRevealed([])};
@@ -24,7 +32,7 @@ export default function TarotChamber({host='kandy'}){
  const renderCard=i=><CardFace key={reading[i].card.id} entry={reading[i]} index={i} revealed={revealed.includes(i)} onReveal={()=>reveal(i)} animatedBack={penny}/>;
  const spoken=reading.filter((_,i)=>revealed.includes(i)).map(x=>x.position.label+'. '+x.card.name+', '+(x.reversed?'reversed':'upright')+'. '+interpret(x)).join(' ') +(complete?' '+synthesize(reading):'');
  const canSpeak=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
- return <section className={'wc-tarot wc-tarot--'+host} id={host+'-tarot-chamber'} aria-label={name+"'s Tarot Chamber"}>
+ return <section ref={chamberRef} className={'wc-tarot wc-tarot--'+host} id={host+'-tarot-chamber'} aria-label={name+"'s Tarot Chamber"}>
   <div className="wc-tarot__intro"><div className="wc-tarot__intro-copy">
   <header><span className="wc-tarot__eyebrow">{penny?'♠':'♦'} WILDCARD DEV / THE CARDS</span><h2>{name}'s Tarot Chamber</h2><p>{penny?'Behind the velvet curtain, the cards await.':'A little intuition, a little mystery, and a moment for yourself.'}</p></header>
   <button type="button" className="wc-tarot__primary" aria-expanded={open} onClick={()=>{setOpen(!open);if(open&&canSpeak)window.speechSynthesis.cancel()}}>{open?'Close tarot chamber':'Enter the tarot chamber ✦'}</button>

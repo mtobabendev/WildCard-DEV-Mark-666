@@ -719,6 +719,9 @@ body { margin: 0; background: #0a0614; }
   color: var(--pf-text);
   background: #1d102c;
 }
+.penny-fans__reading-list { display: grid; gap: .75rem; padding-left: 1.2rem; margin: 1rem 0; }
+.penny-fans__reading-list a { color: #ffb5e8; text-decoration: underline; overflow-wrap: anywhere; }
+.penny-fans__reading-list small { display: block; color: var(--pf-muted); margin-top: .2rem; }
 .penny-fans__bottom-dialog::backdrop { background: rgba(0,0,0,.8); }
 .penny-fans__bottom-dialog header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
 .penny-fans__bottom-dialog h2 { margin: 0; font-size: 1.2rem; }
