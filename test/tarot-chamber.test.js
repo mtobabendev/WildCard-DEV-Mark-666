@@ -85,3 +85,11 @@ test('suggested reading preserves the free classics and includes all eight Green
  for(const title of ['The 48 Laws of Power','The Art of Seduction','The 33 Strategies of War','The 50th Law','Mastery','The Laws of Human Nature','The Daily Laws','The Law of the Sublime'])assert.ok(collection.includes('>'+title+'</a>'));
  assert.equal((collection.match(/<li>/g)||[]).length,8);
 });
+test('Gray Man collection lists all novels in publication order and identifies the upcoming title',()=>{
+ const page=readFileSync(new URL('../src/PennyAfterHours.jsx',import.meta.url),'utf8');
+ const collection=page.split('The Gray Man Series (15 novels + upcoming)')[1].split('</details>')[0];
+ const titles=['The Gray Man','On Target','Ballistic','Dead Eye','Back Blast','Gunmetal Gray','Agent in Place','Mission Critical','One Minute Out','Relentless','Sierra Six','Burner','The Chaos Agent','Midnight Black','The Hard Line'];
+ assert.deepEqual([...collection.matchAll(/<li>([^<]+)<\/li>/g)].map(m=>m[1]),titles);
+ assert.ok(collection.includes('>Dark Union</a><small>Upcoming: February 16, 2027</small>'));
+ assert.ok(collection.includes('https://www.penguinrandomhouse.com/series/AYX/gray-man/'));
+});

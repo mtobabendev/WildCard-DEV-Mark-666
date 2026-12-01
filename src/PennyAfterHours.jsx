@@ -690,6 +690,29 @@ export default function PennyAfterHours() {
                   <li><a href="https://www.penguinrandomhouse.com/books/634294/the-law-of-the-sublime-by-robert-greene/" target="_blank" rel="noopener noreferrer">The Law of the Sublime</a></li>
                 </ul>
               </details>
+              <details className="penny-fans__reading-collection">
+                <summary>The Gray Man Series (15 novels + upcoming)</summary>
+                <p>Court Gentry thrillers by Mark Greaney, in publication order.</p>
+                <ol className="penny-fans__reading-list">
+                  <li>The Gray Man</li>
+                  <li>On Target</li>
+                  <li>Ballistic</li>
+                  <li>Dead Eye</li>
+                  <li>Back Blast</li>
+                  <li>Gunmetal Gray</li>
+                  <li>Agent in Place</li>
+                  <li>Mission Critical</li>
+                  <li>One Minute Out</li>
+                  <li>Relentless</li>
+                  <li>Sierra Six</li>
+                  <li>Burner</li>
+                  <li>The Chaos Agent</li>
+                  <li>Midnight Black</li>
+                  <li>The Hard Line</li>
+                  <li><a href="https://www.penguinrandomhouse.com/books/786220/dark-union-by-mark-greaney/" target="_blank" rel="noopener noreferrer">Dark Union</a><small>Upcoming: February 16, 2027</small></li>
+                </ol>
+                <p><a href="https://www.penguinrandomhouse.com/series/AYX/gray-man/" target="_blank" rel="noopener noreferrer">Explore the complete series at the publisher</a></p>
+              </details>
               <button type="button" onClick={() => setBottomPage(null)}>Back</button>
             </div>
           )}
