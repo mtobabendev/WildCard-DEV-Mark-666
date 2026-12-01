@@ -51,7 +51,7 @@ test('only Penny displays her existing card back in the chamber introduction',()
  assert.equal(readFileSync(new URL('../public/static/penny-back.webp',import.meta.url)).toString('ascii',0,4),'RIFF');
 });
 
-test('Penny alone receives muted inline looping video backs until reveal',()=>{
+test('Penny retains her muted inline looping video backs until reveal',()=>{
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
  assert.ok(jsx.includes('!revealed&&animatedBack&&(budgetedBacks?<ViewportVideo'));
@@ -60,6 +60,17 @@ test('Penny alone receives muted inline looping video backs until reveal',()=>{
  assert.ok(jsx.includes('src="/static/penny-back.webm" poster="/static/penny-back.webp" autoPlay muted loop playsInline'));
  assert.ok(jsx.includes('animatedBack={penny}'));
  assert.ok(css.includes('pointer-events:none'));
+});
+
+test('Kandy uses her own budgeted animated back and reduced-motion poster until reveal',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
+ assert.ok(jsx.includes("kandyBack={host==='kandy'}"));
+ assert.ok(jsx.includes('!revealed&&kandyBack&&<ViewportVideo'));
+ assert.ok(jsx.includes('src="/static/Kandy_Tarot_Back_Loop.mp4" poster="/static/Kandy_Tarot_Back_Poster.webp" loop budgeted respectReducedMotion'));
+ assert.ok(css.includes(".wc-tarot--kandy{--tarot-card-back:url('/static/Kandy_Tarot_Back_Poster.webp')}"));
+ assert.equal(readFileSync(new URL('../public/static/Kandy_Tarot_Back_Poster.webp',import.meta.url)).toString('ascii',0,4),'RIFF');
+ assert.equal(readFileSync(new URL('../public/static/Kandy_Tarot_Back_Loop.mp4',import.meta.url)).toString('ascii',4,8),'ftyp');
 });
 
 test('Celtic Cross center cards occupy separate rows so the challenge never covers the current situation',()=>{

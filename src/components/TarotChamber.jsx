@@ -3,12 +3,13 @@ import {drawReading,interpret,SPREADS,synthesize} from './tarotEngine.js';
 import ViewportVideo from './ViewportVideo.jsx';
 import './TarotChamber.css';
 
-function CardFace({entry,index,revealed,onReveal,animatedBack=false,budgetedBacks=false}){
+function CardFace({entry,index,revealed,onReveal,animatedBack=false,budgetedBacks=false,kandyBack=false}){
  const {card,position,reversed}=entry;
  return <div className="wc-tarot__slot" data-position={index+1}>
   <span className="wc-tarot__position">{index+1}. {position.label}</span>
   <button type="button" className={'wc-tarot__card'+(revealed?' is-revealed':'')} aria-label={revealed?card.name+', '+(reversed?'reversed':'upright'):'Reveal '+position.label+' card'} disabled={revealed} onClick={onReveal}>
    {!revealed&&animatedBack&&(budgetedBacks?<ViewportVideo className="wc-tarot__video-back" src="/static/penny-back.webm" poster="/static/penny-back.webp" loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1}/>:<video className="wc-tarot__video-back" src="/static/penny-back.webm" poster="/static/penny-back.webp" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}/>)}
+   {!revealed&&kandyBack&&<ViewportVideo className="wc-tarot__video-back" src="/static/Kandy_Tarot_Back_Loop.mp4" poster="/static/Kandy_Tarot_Back_Poster.webp" loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1}/>}
    <span className="wc-tarot__frame" aria-hidden="true">
     {revealed?<><span className="wc-tarot__number">{card.group} · {card.number}</span><span className={'wc-tarot__glyph'+(reversed?' is-reversed':'')}>{card.glyph}</span><strong>{card.name}</strong><small>{reversed?'Reversed':'Upright'}</small></>:<><span className="wc-tarot__number">✦</span><span className="wc-tarot__glyph">☽</span><strong>WildCard Tarot</strong><small>Tap to reveal</small></>}
    </span>
@@ -30,7 +31,7 @@ export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=f
  const reset=()=>{setReading([]);setRevealed([])};
  const deal=()=>{setReading(drawReading(spread,reversals));setRevealed([])};
  const reveal=i=>setRevealed(previous=>previous.includes(i)?previous:[...previous,i]);
- const renderCard=i=><CardFace key={reading[i].card.id} entry={reading[i]} index={i} revealed={revealed.includes(i)} onReveal={()=>reveal(i)} animatedBack={penny} budgetedBacks={budgetedBacks}/>;
+ const renderCard=i=><CardFace key={reading[i].card.id} entry={reading[i]} index={i} revealed={revealed.includes(i)} onReveal={()=>reveal(i)} animatedBack={penny} budgetedBacks={budgetedBacks} kandyBack={host==='kandy'}/>;
  const spoken=reading.filter((_,i)=>revealed.includes(i)).map(x=>x.position.label+'. '+x.card.name+', '+(x.reversed?'reversed':'upright')+'. '+interpret(x)).join(' ') +(complete?' '+synthesize(reading):'');
  const canSpeak=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
  return <section ref={chamberRef} className={'wc-tarot wc-tarot--'+host} id={host+'-tarot-chamber'} aria-label={name+"'s Tarot Chamber"}>
