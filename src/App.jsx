@@ -2509,19 +2509,12 @@ export default function App() {
                 rel="noreferrer"
                 aria-label="WildCard Party"
               >
-                <span
-                  className="penny-link-card-icon penny-link-card-icon--party"
-                  aria-hidden="true"
-                >
-                  <img
-                    className="penny-party-spade"
-                    src={pennySpadeLogo}
-                    alt=""
-                  />
-                  <FacebookIcon />
-                </span>
+                <picture className="penny-link-card-art" aria-hidden="true">
+                  <source media="(prefers-reduced-motion: reduce)" srcSet="/static/penny-farcebook-arcade.png" />
+                  <img src="/static/penny-farcebook-arcade.gif" alt="" width="128" height="128" />
+                </picture>
                 <span className="penny-link-card-label">
-                  PARTY
+                  FarceBook
                 </span>
               </a>
 

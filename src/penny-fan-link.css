@@ -9,11 +9,13 @@
   color: #ffb4e4;
   transform: translateY(-.12rem);
 }
+.penny-link-card--party,
 .penny-link-card--fans,
 .penny-link-card--stripagram {
   position: relative;
   overflow: hidden;
 }
+.penny-link-card--party .penny-link-card-art,
 .penny-link-card--fans .penny-link-card-art,
 .penny-link-card--stripagram .penny-link-card-art {
   position: absolute;
@@ -27,6 +29,7 @@
   object-fit: cover;
   image-rendering: pixelated;
 }
+.penny-link-card--party .penny-link-card-label,
 .penny-link-card--fans .penny-link-card-label,
 .penny-link-card--stripagram .penny-link-card-label {
   position: relative;
@@ -111,6 +114,7 @@
 }
 
 /* Keep the full name readable on narrow tiles. */
+.penny-link-card--party .penny-link-card-label,
 .penny-link-card--fans .penny-link-card-label,
 .penny-link-card--stripagram .penny-link-card-label {
   max-width: 100%;
@@ -121,6 +125,7 @@
 }
 
 @media (max-width: 360px) and (prefers-reduced-motion: reduce) {
+  .penny-link-card--party .penny-link-card-label,
   .penny-link-card--fans .penny-link-card-label,
   .penny-link-card--stripagram .penny-link-card-label {
     position: absolute;
