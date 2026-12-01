@@ -62,3 +62,50 @@
 @media (prefers-reduced-motion: no-preference) {
   .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(4) { --mini-angle: 270deg; }
 }
+
+/* Size Penny's four-card orbit to its actual column, not the viewport. */
+@supports (width: 1cqw) {
+  .identity-card--penny .penny-link-deck.mini-spinner {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .identity-card--penny .penny-link-deck.mini-spinner .penny-link-card {
+    grid-template-rows: minmax(0, 1fr) auto;
+    box-sizing: border-box;
+  }
+  .identity-card--penny .penny-link-deck.mini-spinner .penny-link-card-art img {
+    object-fit: contain;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .identity-card--penny .penny-link-deck.mini-spinner {
+      container-type: inline-size;
+      --mini-radius: min(31cqw, 6rem);
+      --mini-card-width: min(52cqw, 10rem);
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 5 / 4;
+    }
+    .identity-card--penny .penny-link-deck.mini-spinner .mini-spinner-track > a {
+      width: var(--mini-card-width);
+      height: var(--mini-card-width);
+      min-height: 0;
+      padding: .35rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .identity-card--penny .penny-link-deck.mini-spinner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .45fr) minmax(0, 1fr);
+    }
+    .identity-card--penny .penny-link-deck.mini-spinner .penny-link-card {
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 1;
+      padding: .25rem;
+    }
+    .identity-card--penny .penny-link-deck.mini-spinner .penny-link-hub {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+}
