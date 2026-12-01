@@ -2559,7 +2559,7 @@ export default function App() {
                   <source media="(prefers-reduced-motion: reduce)" srcSet="/static/penny-stripagram-arcade.png" />
                   <img src="/static/penny-stripagram-arcade.gif" alt="" width="128" height="128" />
                 </picture>
-                <span className="penny-link-card-label">STRIPA</span>
+                <span className="penny-link-card-label">Strip-a-Gram</span>
               </a>
               </div>
               <div
