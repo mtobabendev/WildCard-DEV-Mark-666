@@ -2555,7 +2555,10 @@ export default function App() {
                 <span className="penny-link-card-label">FANS</span>
               </a>
               <a className="penny-link-card penny-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=penny" target="_blank" rel="noopener noreferrer" aria-label="Penny on Stripagram" title="Penny on Stripagram">
-                <span className="penny-link-card-icon" aria-hidden="true"><StripagramIcon /></span>
+                <picture className="penny-link-card-art" aria-hidden="true">
+                  <source media="(prefers-reduced-motion: reduce)" srcSet="/static/penny-stripagram-arcade.png" />
+                  <img src="/static/penny-stripagram-arcade.gif" alt="" width="128" height="128" />
+                </picture>
                 <span className="penny-link-card-label">STRIPA</span>
               </a>
               </div>
