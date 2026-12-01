@@ -2548,7 +2548,10 @@ export default function App() {
                 aria-label="Penny's After Hours fan page concept"
                 title="Penny's After Hours · Original fan page mockup"
               >
-                <span className="penny-link-card-icon penny-link-card-icon--fans" aria-hidden="true">♠</span>
+                <picture className="penny-link-card-art" aria-hidden="true">
+                  <source media="(prefers-reduced-motion: reduce)" srcSet="/static/penny-fans-arcade.png" />
+                  <img src="/static/penny-fans-arcade.gif" alt="" width="128" height="128" />
+                </picture>
                 <span className="penny-link-card-label">FANS</span>
               </a>
               <a className="penny-link-card penny-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=penny" target="_blank" rel="noopener noreferrer" aria-label="Penny on Stripagram" title="Penny on Stripagram">

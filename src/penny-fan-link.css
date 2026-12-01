@@ -9,9 +9,29 @@
   color: #ffb4e4;
   transform: translateY(-.12rem);
 }
-.penny-link-card-icon--fans {
-  font: 900 1.4rem/1 Georgia, serif;
-  text-shadow: 0 0 8px rgba(255, 110, 205, .8);
+.penny-link-card--fans {
+  position: relative;
+  overflow: hidden;
+}
+.penny-link-card--fans .penny-link-card-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.penny-link-card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.penny-link-card--fans .penny-link-card-label {
+  position: relative;
+  grid-row: 2;
+  z-index: 1;
+  padding: .12rem .25rem;
+  border-radius: .2rem;
+  background: rgba(10, 8, 29, .85);
 }
 .identity-card--penny .penny-link-card--fans:hover,
 .identity-card--penny .penny-link-card--fans:focus-visible {
