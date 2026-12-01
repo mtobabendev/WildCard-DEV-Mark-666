@@ -93,3 +93,11 @@ test('Gray Man collection lists all novels in publication order and identifies t
  assert.ok(collection.includes('>Dark Union</a><small>Upcoming: February 16, 2027</small>'));
  assert.ok(collection.includes('https://www.penguinrandomhouse.com/series/AYX/gray-man/'));
 });
+test('Dragonlance Legends features the complete trilogy and wider saga guide',()=>{
+ const page=readFileSync(new URL('../src/PennyAfterHours.jsx',import.meta.url),'utf8');
+ const collection=page.split('Dragonlance Legends (3 novels)')[1].split('</details>')[0];
+ assert.deepEqual([...collection.matchAll(/<li>([^<]+)<\/li>/g)].map(m=>m[1]),['Time of the Twins','War of the Twins','Test of the Twins']);
+ assert.ok(collection.includes('Raistlin and Caramon Majere'));
+ assert.ok(collection.includes('https://www.penguinrandomhouse.com/books/804621/dragonlance-legends-by-margaret-weis-and-tracy-hickman/'));
+ assert.ok(collection.includes('https://dragonlancenexus.com/recommended-dragonlance-reading-list/'));
+});

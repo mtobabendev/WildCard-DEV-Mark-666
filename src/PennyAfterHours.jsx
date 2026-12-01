@@ -713,6 +713,17 @@ export default function PennyAfterHours() {
                 </ol>
                 <p><a href="https://www.penguinrandomhouse.com/series/AYX/gray-man/" target="_blank" rel="noopener noreferrer">Explore the complete series at the publisher</a></p>
               </details>
+              <details className="penny-fans__reading-collection">
+                <summary>Dragonlance Legends (3 novels)</summary>
+                <p>The owner's favorite trilogy. Margaret Weis and Tracy Hickman follow Raistlin and Caramon Majere through a tale of magic, ambition and brotherhood.</p>
+                <ol className="penny-fans__reading-list">
+                  <li>Time of the Twins</li>
+                  <li>War of the Twins</li>
+                  <li>Test of the Twins</li>
+                </ol>
+                <p><a href="https://www.penguinrandomhouse.com/books/804621/dragonlance-legends-by-margaret-weis-and-tracy-hickman/" target="_blank" rel="noopener noreferrer">Collected trilogy - official publisher</a></p>
+                <p><a href="https://dragonlancenexus.com/recommended-dragonlance-reading-list/" target="_blank" rel="noopener noreferrer">Explore the wider Dragonlance saga - recommended reading order</a></p>
+              </details>
               <button type="button" onClick={() => setBottomPage(null)}>Back</button>
             </div>
           )}
