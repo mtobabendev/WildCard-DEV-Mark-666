@@ -42,13 +42,21 @@ test('Celtic Cross maps all ten cards to traditional positions and retains indep
  assert.ok(css.includes('[data-position="2"]>.wc-tarot__card{grid-row:4;width:min(100%,max(44px,66%));rotate:90deg;z-index:1}'));
 });
 
-test('only Penny displays her existing card back in the chamber introduction',()=>{
+test('Penny retains her existing static card back in the chamber introduction',()=>{
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
  assert.ok(jsx.includes('{penny&&<img className="wc-tarot__intro-art" src="/static/penny-back.webp"'));
  assert.ok(css.includes('.wc-tarot--penny .wc-tarot__intro{display:grid;grid-template-columns:minmax(0,1fr)'));
  assert.ok(css.includes('.wc-tarot--penny .wc-tarot__intro-art{'));
  assert.equal(readFileSync(new URL('../public/static/penny-back.webp',import.meta.url)).toString('ascii',0,4),'RIFF');
+});
+
+test('Kandy invitation uses her existing animated back on the right',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
+ assert.ok(jsx.includes("{host==='kandy'&&<ViewportVideo className="));
+ assert.ok(jsx.includes('src="/static/Kandy_Tarot_Back_Loop.mp4" poster="/static/Kandy_Tarot_Back_Poster.webp" width={224} height={320} loop budgeted respectReducedMotion'));
+ assert.ok(css.includes('.wc-tarot--kandy .wc-tarot__intro{display:grid;grid-template-columns:minmax(0,1fr)'));
 });
 
 test('Penny retains her muted inline looping video backs until reveal',()=>{

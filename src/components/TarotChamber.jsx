@@ -38,7 +38,7 @@ export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=f
   <div className="wc-tarot__intro"><div className="wc-tarot__intro-copy">
   <header><span className="wc-tarot__eyebrow">{penny?'♠':'♦'} WILDCARD DEV / THE CARDS</span><h2>{name}'s Tarot Chamber</h2><p>{penny?'Behind the velvet curtain, the cards await.':'A little intuition, a little mystery, and a moment for yourself.'}</p></header>
   <button type="button" className="wc-tarot__primary" aria-expanded={open} onClick={()=>{setOpen(!open);if(open&&canSpeak)window.speechSynthesis.cancel()}}>{open?'Close tarot chamber':'Enter the tarot chamber ✦'}</button>
-  </div>{penny&&<img className="wc-tarot__intro-art" src="/static/penny-back.webp" alt="" width="880" height="1536" loading="lazy" decoding="async"/>}</div>
+  </div>{penny&&<img className="wc-tarot__intro-art" src="/static/penny-back.webp" alt="" width="880" height="1536" loading="lazy" decoding="async"/>}{host==='kandy'&&<ViewportVideo className="wc-tarot__intro-art" src="/static/Kandy_Tarot_Back_Loop.mp4" poster="/static/Kandy_Tarot_Back_Poster.webp" width={224} height={320} loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1}/>}</div>
   {open&&<div className="wc-tarot__body">
    <label>Choose your spread<select value={spread} onChange={e=>{setSpread(e.target.value);reset()}}>{Object.entries(SPREADS).map(([key,value])=><option key={key} value={key}>{value.label}</option>)}</select></label>
    <label>Question or intention (optional)<textarea value={question} maxLength={300} onChange={e=>setQuestion(e.target.value)} placeholder="What would you like to reflect on?"/></label>
