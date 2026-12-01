@@ -3,6 +3,12 @@ import ViewportVideo from './ViewportVideo.jsx';
 const TOON = '/static/JennToon.webm';
 const TOON_POSTER = '/static/JennToon.webp';
 
+// The intro's final scene fills the full 2:3 source. Allow a small
+// lead-in so the transition never clips that scene.
+function fitJennIntro({ currentTarget: video }) {
+  video.toggleAttribute('data-full-frame', video.currentTime >= 29.75);
+}
+
 export default function JennPanel({ videoActive, links }) {
   return (
     <article className="identity-card identity-card--jenn" aria-labelledby="jenn-panel-title">
@@ -62,7 +68,7 @@ export default function JennPanel({ videoActive, links }) {
           position: relative;
           box-sizing: border-box;
           width: 100%;
-          height: clamp(6.5rem, 18vh, 10rem);
+          height: auto;
           padding: 0;
           overflow: hidden;
           border: 1px solid var(--jenn-frame-orange);
@@ -74,10 +80,13 @@ export default function JennPanel({ videoActive, links }) {
         .identity-card--jenn .jenn-toon-frame video {
           display: block;
           width: 100%;
-          height: 100%;
+          height: auto;
           object-fit: contain;
           border-radius: 0;
           margin: 0;
+        }
+        .identity-card--jenn .jenn-toon-frame video {
+          aspect-ratio: auto 25 / 34;
         }
         .identity-card--jenn .jenn-toon-credit {
           margin: 0;
@@ -111,6 +120,10 @@ export default function JennPanel({ videoActive, links }) {
           <ViewportVideo budgeted
             src="/static/JennIntro.webm"
             loop
+            onTimeUpdate={fitJennIntro}
+            onSeeking={fitJennIntro}
+            onLoadedMetadata={fitJennIntro}
+            onEmptied={fitJennIntro}
             aria-label="Jenn’s introduction"
           />
         )}
