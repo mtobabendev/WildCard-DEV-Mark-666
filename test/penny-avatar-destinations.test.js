@@ -29,5 +29,5 @@ test('Penny portrait is a viewport-aware looping video below the destination lin
  const copy = panel.indexOf('<div className="penny-copy">');
  assert.ok(pills > 0 && card > pills && copy > card);
  assert.match(panel.slice(card,copy), /href=\{PENNY_PORTRAIT_PORTAL_URL\}[\s\S]*?aria-disabled=\{!PENNY_PORTRAIT_PORTAL_URL \|\| undefined\}[\s\S]*?<ViewportVideo budgeted budgetExempt respectReducedMotion[\s\S]*?active=\{pennyVideoActive\}[\s\S]*?src="\/static\/5472-panel\.mp4"[\s\S]*?poster="\/static\/5472-panel\.webp"[\s\S]*?fallbackSrc="\/static\/5472-panel\.webm"[\s\S]*?\bloop\b/);
- assert.match(css, /\.identity-card--penny \.penny-portrait-portal > video\s*\{[^}]*aspect-ratio: 3 \/ 4;[^}]*object-fit: contain;/s);
+ assert.match(css, /\.identity-card--penny \.penny-portrait-portal > video\s*\{[^}]*aspect-ratio: 1 \/ 1;[^}]*object-fit: contain;/s);
 });
