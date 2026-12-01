@@ -24,6 +24,9 @@ test('all four actions work on mobile and desktop, with a compact sticky bar', (
   assert.match(actions, /getBoundingClientRect\(\)\.bottom <= 66/)
   assert.match(actions, /penny-profile-actions__sticky/)
   assert.match(actionCss, /position: fixed; z-index: 90/)
+  assert.ok(actions.includes("document.querySelector('.ah-desktop__center > .ah-desktop__sticky')"))
+  assert.ok(actions.includes('createPortal(stickyActions, desktopHeader)'))
+  assert.match(actionCss, /\.ah-desktop__sticky > \.penny-profile-actions__sticky \{\s*position: static;/)
 })
 
 test('social pills form one swipeable row on both layouts', () => {
