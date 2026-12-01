@@ -2552,6 +2552,13 @@ export default function App() {
                 </picture>
                 <span className="penny-link-card-label">Strip-a-Gram</span>
               </a>
+              <a className="penny-link-card penny-link-card--linkedout" href="/penny/linkedout/" aria-label="Penny Sanchez on LinkedOut">
+                <picture className="penny-link-card-art" aria-hidden="true">
+                  <source media="(prefers-reduced-motion: reduce)" srcSet="/static/penny-sanchez-arcade.png" />
+                  <img src="/static/Penny_Sanchez_Loop.gif" alt="" width="128" height="128" />
+                </picture>
+                <span className="penny-link-card-label">LinkedOut</span>
+              </a>
               </div>
               <div
                 className="penny-link-hub"

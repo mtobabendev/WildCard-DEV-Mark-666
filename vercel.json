@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/penny/linkedout",
+      "destination": "/penny/linkedout/index.html"
+    },
+    {
+      "source": "/penny/linkedout/",
+      "destination": "/penny/linkedout/index.html"
+    },
+    {
       "source": "/erica/after-hours/",
       "destination": "/index.html"
     },
