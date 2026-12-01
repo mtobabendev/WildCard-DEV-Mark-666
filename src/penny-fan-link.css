@@ -111,6 +111,7 @@
 }
 
 /* Keep the full name readable on narrow tiles. */
+.penny-link-card--fans .penny-link-card-label,
 .penny-link-card--stripagram .penny-link-card-label {
   max-width: 100%;
   box-sizing: border-box;
@@ -120,6 +121,7 @@
 }
 
 @media (max-width: 360px) and (prefers-reduced-motion: reduce) {
+  .penny-link-card--fans .penny-link-card-label,
   .penny-link-card--stripagram .penny-link-card-label {
     position: absolute;
     inset: auto 1px 1px;
