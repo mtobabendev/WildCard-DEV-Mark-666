@@ -665,7 +665,13 @@ export default function PennyAfterHours() {
         </nav>
         <dialog ref={bottomDialogRef} className="penny-fans__bottom-dialog" aria-labelledby="penny-bottom-title" onClose={() => setBottomPage(null)} onClick={(event) => { if (event.target === event.currentTarget) setBottomPage(null); }}>
           {bottomPage && (
-            <div>
+            <>
+              <div className="penny-fans__reading-wallpaper" aria-hidden="true">
+                <ViewportVideo src="/static/penny_suggested_reading_bg.mp4"
+                  poster="/static/penny_suggested_reading_bg.webp"
+                  viewportRef={bottomDialogRef} budgeted respectReducedMotion loop />
+              </div>
+              <div className="penny-fans__reading-content">
               <header>
                 <h2 id="penny-bottom-title">Penny's Suggested Reading</h2>
                 <button type="button" onClick={() => setBottomPage(null)} aria-label="Close">×</button>
@@ -725,7 +731,8 @@ export default function PennyAfterHours() {
                 <p><a href="https://dragonlancenexus.com/recommended-dragonlance-reading-list/" target="_blank" rel="noopener noreferrer">Explore the wider Dragonlance saga - recommended reading order</a></p>
               </details>
               <button type="button" onClick={() => setBottomPage(null)}>Back</button>
-            </div>
+              </div>
+            </>
           )}
         </dialog>
 
