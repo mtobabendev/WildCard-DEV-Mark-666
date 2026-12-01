@@ -5817,19 +5817,55 @@ body {
 .identity-card--penny .directors-mini-panel__label strong { font-size: .9rem; }
 .identity-card--penny .directors-mini-panel__label span { font-size: .65rem; color: #ffb5e8; }
 
-/* Independent compact director orbits, without changing Penny's or Jenn's orbit. */
+/* Square director cards follow their own avatar columns. */
 .identity-card--penny .directors-mini-panel .mini-spinner--two-person {
   width: 100%; margin: .15rem auto 0;
 }
-.identity-card--penny .directors-mini-panel .identity-link-card { min-width:0; padding-inline:.12rem; }
-.identity-card--penny .directors-mini-panel .identity-link-card-label { font-size:.49rem; }
+.identity-card--penny .directors-mini-panel .identity-link-card {
+  min-width: 0; min-height: 0; aspect-ratio: 1;
+  box-sizing: border-box; grid-template-rows: minmax(0,1fr) auto;
+  padding: .15rem; overflow: hidden;
+}
+.identity-card--penny .directors-mini-panel .identity-link-card-label {
+  max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+  text-align: center; font-size: .52rem; letter-spacing: 0;
+}
+.director-stripagram-art {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.director-stripagram-art img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  image-rendering: pixelated;
+}
+.identity-card--penny .directors-mini-panel .ashley-link-card--stripagram .identity-link-card-label {
+  position: relative; grid-row: 2; z-index: 1;
+  background: rgba(10,8,29,.85); border-radius: .2rem; padding: .12rem;
+}
 @media (prefers-reduced-motion: no-preference) {
   .identity-card--penny .directors-mini-panel .mini-spinner--two-person {
-    --mini-radius: 1.15rem; --mini-card-width: 2.5rem;
-    height: 3.5rem; min-height:3.5rem;
+    container-type: inline-size;
+    --mini-radius: .65rem; --mini-card-width: 82%;
+    height: auto; min-height: 0; aspect-ratio: 1;
+  }
+  .identity-card--penny .directors-mini-panel .mini-spinner-track > a {
+    width: var(--mini-card-width); height: auto; min-height: 0;
+  }
+  @supports (width: 1cqw) {
+    .identity-card--penny .directors-mini-panel .mini-spinner--two-person {
+      --mini-radius: 18cqw;
+    }
   }
   .directors-mini-panel .two-person-link-hub { width:1.5rem; height:1.5rem; }
   .directors-mini-panel .two-person-link-hub img { width:1.15rem; height:1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-card--penny .directors-mini-panel .mini-spinner--two-person {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0;
+  }
+  .identity-card--penny .directors-mini-panel .identity-link-card {
+    width: 82%; height: auto; flex: none; position: relative;
+  }
 }
 
 /* Quiet awareness links in Penny's upper-right corner. */

@@ -566,7 +566,7 @@ function releaseMiniSpinnerLink(event) {
   track?.style.removeProperty('transform');
 }
 
-function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram, memorial }) {
+function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram, memorial, stripagramArt }) {
   return (
     <div className={'identity-link-deck mini-spinner mini-spinner--two-person' + (facebook && stripagram ? (memorial ? ' mini-spinner--four-person' : ' mini-spinner--three-person') : '')} role="group"
       aria-label={person + ' links'}
@@ -588,8 +588,11 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
           <span className="identity-link-card-label">{label}</span>
         </a>
         {stripagram && <a className="identity-link-card ashley-link-card--stripagram" href={stripagram} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Stripagram'} title={person + ' on Stripagram'}>
-          <span className="identity-link-card-icon" aria-hidden="true"><StripagramIcon /></span>
-          <span className="identity-link-card-label">STRIPA</span>
+          {stripagramArt ? <picture className="director-stripagram-art" aria-hidden="true">
+            <source media="(prefers-reduced-motion: reduce)" srcSet={stripagramArt + '.webp'} />
+            <img src={stripagramArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+          </picture> : <span className="identity-link-card-icon" aria-hidden="true"><StripagramIcon /></span>}
+          <span className="identity-link-card-label">{stripagramArt ? 'Strip-a-Gram' : 'STRIPA'}</span>
         </a>}
         {memorial && <a className="identity-link-card ashley-link-card--memorial" href={memorial} target="_blank" rel="noopener noreferrer" aria-label="In Loving Memory — Remembering Ashley Stilwell" title="In Loving Memory — Remembering Ashley Stilwell">
           <span className="identity-link-card-icon" aria-hidden="true">🕯️</span>
@@ -2583,7 +2586,7 @@ export default function App() {
                     fallbackSrc="/static/LucyEnters.webm"
                     poster="/static/LucyAthleticDirector.webp"
                     loop aria-label="Lucy" />
-                  <TwoLinkSpinner person="Lucy" destination="/lucy/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=lucy" />
+                  <TwoLinkSpinner person="Lucy" destination="/lucy/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=lucy" stripagramArt="/static/Lucy_Stripagram_Loop" />
                 </div>
                 <div className="directors-mini-panel__person">
                   <div className="directors-mini-panel__label">
@@ -2594,7 +2597,7 @@ export default function App() {
                     src="/static/EricaDirectorIT.webm"
                     poster="/static/EricaDirectorIT.webp"
                     loop aria-label="Erica" />
-                  <TwoLinkSpinner person="Erica" destination="/erica/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=erica" />
+                  <TwoLinkSpinner person="Erica" destination="/erica/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=erica" stripagramArt="/static/Erica_Stripagram_Loop" />
                 </div>
               </aside>
             )}

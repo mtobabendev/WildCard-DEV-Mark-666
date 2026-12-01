@@ -27,3 +27,14 @@ test('both director spinners route independently to their two intended profile s
   }
  }
 })
+
+test('director Stripagram artwork uses independent loops and reduced-motion posters',()=>{
+ const app=read('src/App.jsx'), css=read('src/styles.css')
+ for(const name of ['Lucy','Erica']){
+  assert.ok(app.includes('stripagramArt="/static/'+name+'_Stripagram_Loop"'))
+  for(const ext of ['gif','webp']) assert.ok(existsSync(new URL('../public/static/'+name+'_Stripagram_Loop.'+ext,import.meta.url)))
+ }
+ assert.ok(app.includes("srcSet={stripagramArt + '.webp'}"))
+ assert.ok(app.includes("src={stripagramArt + '.gif'}"))
+ assert.ok(css.includes('--mini-card-width: 82%'))
+})
