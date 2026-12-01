@@ -3,6 +3,7 @@ import './DiceTray.css';
 import PolyDie from './PolyDie.jsx';
 import ViewportVideo from './ViewportVideo.jsx';
 import { usePerformance } from './use-performance.js';
+import { DICE_COLORS, DEFAULT_DICE_COLOR, diceColorStyle } from './dice-colors.js';
 
 const PATTERNS = {
   1: [4], 2: [0, 8], 3: [0, 4, 8],
@@ -35,7 +36,7 @@ function initialDice(count) {
   }));
 }
 
-function Die({ die, dieType, rolling, hasRolled }) {
+function Die({ die, dieType, rolling, hasRolled, color }) {
   const result = hasRolled && !rolling ? die.value : null;
   return (
     <div
@@ -65,17 +66,17 @@ function Die({ die, dieType, rolling, hasRolled }) {
       ) : dieType === 'd100' ? (
         <div className="dice-lab__percentile">
           <div className="dice-lab__percentile-face">
-            <PolyDie sides={10} value={Math.floor((die.value % 100) / 10)}
+            <PolyDie color={color} sides={10} value={Math.floor((die.value % 100) / 10)}
               rollKey={die.rollKey} tens />
             <span aria-hidden="true">TENS</span>
           </div>
           <div className="dice-lab__percentile-face">
-            <PolyDie sides={10} value={die.value % 10} rollKey={die.rollKey} />
+            <PolyDie color={color} sides={10} value={die.value % 10} rollKey={die.rollKey} />
             <span aria-hidden="true">ONES</span>
           </div>
         </div>
       ) : (
-        <PolyDie sides={Number(dieType.slice(1))}
+        <PolyDie color={color} sides={Number(dieType.slice(1))}
           value={dieType === 'd10' ? die.value % 10 : die.value}
           rollKey={die.rollKey} />
       )}
@@ -92,6 +93,7 @@ export default function DiceTray({ compact = false, onRoll }) {
   const [dice, setDice] = useState(() => initialDice(2));
   const [count, setCount] = useState(2);
   const [dieType, setDieType] = useState('d6');
+  const [color, setColor] = useState(DEFAULT_DICE_COLOR);
   const [rolling, setRolling] = useState(false);
   const [last, setLast] = useState(null);
   const turns = useRef(0);
@@ -157,7 +159,7 @@ export default function DiceTray({ compact = false, onRoll }) {
   };
 
   return (
-    <section className={`dice-lab__panel${compact ? ' dice-lab__panel--compact' : ''}`} aria-label="Three-dimensional dice tray">
+    <section className={`dice-lab__panel${compact ? ' dice-lab__panel--compact' : ''}`} style={diceColorStyle(color)} aria-label="Three-dimensional dice tray">
               <div className="dice-lab__panel-top">
                 <span>THE ROLLING TABLE</span>
                 <span>THE WHOLE DICE SET · PLAY OFFLINE</span>
@@ -192,7 +194,7 @@ export default function DiceTray({ compact = false, onRoll }) {
                 </div>
                 <div className="dice-lab__dice" data-count={count}>
                   {dice.map(die => (
-                    <Die key={dieType + '-' + die.id} die={die} dieType={dieType} rolling={rolling} hasRolled={last !== null} />
+                    <Die key={dieType + '-' + die.id} die={die} dieType={dieType} color={color} rolling={rolling} hasRolled={last !== null} />
                   ))}
                 </div>
                 <span className="dice-lab__swipe-note">Swipe the tray or press Roll</span>
@@ -218,6 +220,14 @@ export default function DiceTray({ compact = false, onRoll }) {
                     <button type="button" disabled={rolling || count === 5} onClick={() => changeCount(count + 1)} aria-label="Add one die">+</button>
                   </div>
                 </div>
+                <label className="dice-lab__color">
+                  <span>DICE COLOR</span>
+                  <select value={color} disabled={rolling} onChange={event => setColor(event.target.value)}>
+                    {Object.entries(DICE_COLORS).map(([id, palette]) => (
+                      <option key={id} value={id}>{palette.label}</option>
+                    ))}
+                  </select>
+                </label>
                 <button className="dice-lab__roll" type="button" onClick={roll} disabled={rolling}>
                   <span aria-hidden="true">⚄</span> {rolling ? 'ROLLING…' : 'ROLL DICE'}
                 </button>

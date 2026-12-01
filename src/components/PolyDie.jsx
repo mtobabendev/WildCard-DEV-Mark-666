@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { dicePalette, DEFAULT_DICE_COLOR } from './dice-colors.js';
 
 /* Actual convex polyhedra, projected onto canvas with face lighting. No 3D dependency. */
 const PHI = (1 + Math.sqrt(5)) / 2;
@@ -137,9 +138,10 @@ const rotate = (q, point) => {
   return point.map((x, i) => x + q[3] * t[i] + c[i]);
 };
 
-function drawSolid(canvas, geometry, quaternion, sides, tens) {
+function drawSolid(canvas, geometry, quaternion, sides, tens, color) {
   const context = canvas.getContext('2d');
   if (!context) return;
+  const palette = dicePalette(color);
   const size = 200;
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
   const actual = Math.round(size * ratio);
@@ -171,18 +173,18 @@ function drawSolid(canvas, geometry, quaternion, sides, tens) {
       else context.lineTo(x, y);
     });
     context.closePath();
-    // Obsidian faces, subtle facets, and the original frostfire edge lighting.
+    // Selected face color, subtle facets, and the original frostfire edge lighting.
     const minX = Math.min(...points.map(p => p[0]));
     const maxY = Math.max(...points.map(p => p[1]));
     const maxX = Math.max(...points.map(p => p[0]));
     const minY = Math.min(...points.map(p => p[1]));
     const ice = context.createLinearGradient(minX, minY, maxX + 1, maxY + 1);
     ice.addColorStop(0, 'rgb(' +
-      [52, 52, 52].map(c => Math.round(c * intensity)).join(',') + ')');
+      palette.faces[0].map(c => Math.round(c * intensity)).join(',') + ')');
     ice.addColorStop(.46, 'rgb(' +
-      [22, 22, 22].map(c => Math.round(c * intensity)).join(',') + ')');
+      palette.faces[1].map(c => Math.round(c * intensity)).join(',') + ')');
     ice.addColorStop(1, 'rgb(' +
-      [5, 5, 5].map(c => Math.round(c * intensity)).join(',') + ')');
+      palette.faces[2].map(c => Math.round(c * intensity)).join(',') + ')');
     context.fillStyle = ice;
     context.fill();
 
@@ -227,8 +229,8 @@ function drawSolid(canvas, geometry, quaternion, sides, tens) {
     context.font = '900 ' + Math.min(29, Math.max(12, sizeOfFace * (tens ? 0.77 : 1.07))) + 'px system-ui, sans-serif';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.fillStyle = '#ffffff';
-    context.shadowColor = '#000000';
+    context.fillStyle = palette.marking;
+    context.shadowColor = palette.shadow;
     context.shadowBlur = 2;
     const label = sides === 10
       ? (tens ? String(face.number * 10).padStart(2, '0') : String(face.number))
@@ -238,9 +240,10 @@ function drawSolid(canvas, geometry, quaternion, sides, tens) {
   }
 }
 
-export default function PolyDie({ sides, value, rollKey, tens = false }) {
+export default function PolyDie({ sides, value, rollKey, tens = false, color = DEFAULT_DICE_COLOR }) {
   const canvas = useRef(null);
   const orientation = useRef([0, 0, 0, 1]);
+  const previousRoll = useRef(0);
   useEffect(() => {
     const surface = canvas.current;
     if (!surface) return undefined;
@@ -249,7 +252,8 @@ export default function PolyDie({ sides, value, rollKey, tens = false }) {
     const target = qFromTo(face.normal, [0, 0, 1]);
     const initial = orientation.current;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = !rollKey || reduced ? 0 : 1050;
+    const duration = !rollKey || reduced || previousRoll.current === rollKey ? 0 : 1050;
+    previousRoll.current = rollKey;
     const start = performance.now();
     let frame = 0;
     const render = time => {
@@ -259,13 +263,13 @@ export default function PolyDie({ sides, value, rollKey, tens = false }) {
       const spin = duration && t < 1
         ? qAxis([0.6, 0.9, 0.4], (1 - t) * Math.PI * (8 + (rollKey % 3) * 2))
         : [0, 0, 0, 1];
-      drawSolid(surface, geometry, qMultiply(spin, interpolated), sides, tens);
+      drawSolid(surface, geometry, qMultiply(spin, interpolated), sides, tens, color);
       if (t < 1) frame = requestAnimationFrame(render);
       else orientation.current = target;
     };
     render(start);
     return () => cancelAnimationFrame(frame);
-  }, [sides, value, rollKey, tens]);
+  }, [sides, value, rollKey, tens, color]);
 
   return <canvas
     className="dice-lab__polyhedron"
