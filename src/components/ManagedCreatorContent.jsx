@@ -22,7 +22,7 @@ export function managedAsset(data,field) {
   return item ? {...item,src:src(item.id)} : null
 }
 // A new asset gets a fresh element and playback state.
-function ManagedCoverVideo({video,className}) {
+function ManagedCoverVideo({video,className,poster,onFailure}) {
   const ref=useRef(null)
   const [paused,setPaused]=useState(false)
   const [problem,setProblem]=useState('')
@@ -31,7 +31,10 @@ function ManagedCoverVideo({video,className}) {
     if(!element)return
     element.muted=true
     element.play()?.catch(error=>{
-      if(error?.name!=='AbortError' && ref.current===element){setPaused(true);setProblem('Tap to play cover video.')}
+      if(error?.name!=='AbortError' && ref.current===element){
+        if(error?.name==='NotSupportedError' && onFailure){onFailure();return}
+        setPaused(true);setProblem('Tap to play cover video.')
+      }
     })
   }
   useEffect(()=>{
@@ -44,20 +47,22 @@ function ManagedCoverVideo({video,className}) {
   },[])
   return <>
     <video ref={ref} className={className} src={video.src} muted loop playsInline preload="metadata"
-      aria-label="Creator cover video" onPlaying={()=>{setPaused(false);setProblem('')}}
-      onError={()=>{setPaused(true);setProblem('Cover video could not be played. Tap to retry.')}} />
+      poster={poster} aria-label="Creator cover video" onPlaying={()=>{setPaused(false);setProblem('')}}
+      onError={()=>{if(onFailure){onFailure();return}setPaused(true);setProblem('Cover video could not be played. Tap to retry.')}} />
     <button type="button" className={className==='ah-desktop__cover-video'?'ah-desktop__cover-pause':'penny-fans__cover-control'}
       aria-pressed={paused} aria-label={paused?'Resume cover animation':'Pause cover animation'} title={problem||undefined}
       onClick={()=>{const element=ref.current;if(!element)return;if(element.paused){if(element.error)element.load();start()}else{element.pause();setPaused(true)}}}>&#128520;</button>
     {problem&&<span role="status" style={{position:'absolute',bottom:8,left:8,zIndex:3,background:'#22152c',color:'white',padding:4,fontSize:12}}>{problem}</span>}
   </>
 }
-export function ManagedCover({data,className,children}) {
+export function ManagedCover({data,className,children,fallbackPoster}) {
   const item=lookup(data,data.content.bannerId)
   const [failed,setFailed]=useState(null)
+  const [failedVideo,setFailedVideo]=useState(null)
   const video=managedAsset(data,'coverVideoId')
-  if (video && ['video/mp4','video/webm'].includes(video.type)) {
-    return <ManagedCoverVideo key={video.id} video={video} className={className}/>
+  if (video && video.id!==failedVideo && ['video/mp4','video/webm'].includes(video.type)) {
+    return <ManagedCoverVideo key={video.id} video={video} className={className} poster={fallbackPoster}
+      onFailure={fallbackPoster ? ()=>setFailedVideo(video.id) : undefined}/>
   }
   if(!item?.type?.startsWith('image/')||failed===item.id)return children
   return <img className={className} src={src(item.id)} alt="Creator cover" onError={()=>setFailed(item.id)}/>

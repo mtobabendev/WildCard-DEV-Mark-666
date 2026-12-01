@@ -176,3 +176,23 @@ test('constrained playback ignores slivers of visibility and releases source bel
   observe([{target,isIntersecting:true,intersectionRatio:.25}]); assert.equal(video.source,'/panel.webm');
   observe([{target,isIntersecting:true,intersectionRatio:.1}]); assert.equal(video.source,null);assert.equal(video.pauses,1);stop();
 });
+
+test('failed cover falls through to the alternate video, then reports exhaustion', async () => {
+  const page=Object.assign(new EventTarget(),{hidden:false});
+  let failures=0;
+  const video=Object.assign(new EventTarget(),{
+    source:null, attempts:[],
+    getAttribute(){return this.source},
+    setAttribute(_,value){this.source=value},
+    play(){this.attempts.push(this.source);return Promise.reject(Object.assign(new Error('bad source'),{name:'NotSupportedError'}))},
+    pause(){}
+  });
+  const stop=bindViewportPlayback(video,'/missing.mp4',{page,Observer:null,fallbackSrc:'/fallback.mp4',onPlaybackFailure:()=>failures++});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(video.attempts,['/missing.mp4','/fallback.mp4']);
+  assert.equal(failures,1);
+  stop();
+  video.dispatchEvent(new Event('error'));
+  assert.equal(failures,1);
+});
+

@@ -1,7 +1,7 @@
 import TarotChamber from './TarotChamber.jsx';
 import { PENNY_CONTACT_HREF } from './penny-contact-email.js';
 import { pennyPrivateMedia } from './privateMediaUrl.js';
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { PANEL_IMAGES } from './PennyAfterHoursSpinner.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
 import UserLoopVideo from './UserLoopVideo.jsx'
@@ -125,6 +125,8 @@ export default function AfterHoursDesktop() {
   const [layout, setLayout] = useState('grid')
   const [showInfo, setShowInfo] = useState(false)
   const [coverPaused, setCoverPaused] = useState(false)
+  const [coverUnavailable, setCoverUnavailable] = useState(false)
+  const coverFailed = useCallback(() => setCoverUnavailable(true), [])
   const [avatarExpanded, setAvatarExpanded] = useState(false)
   const [avatarPaused, setAvatarPaused] = useState(false)
   const [selected, setSelected] = useState(null)
@@ -230,11 +232,11 @@ export default function AfterHoursDesktop() {
       </div>
       <section className="ah-desktop__cover" aria-label="Penny After Hours profile header">
         <PennyCoverCount />
-        <ManagedCover data={managed} className="ah-desktop__cover-video"><><ViewportVideo className="ah-desktop__cover-video" src={pennyPrivateMedia('wc-vault__Penny Cover Art__5066.mp4')} fallbackSrc='/static/penny-wallpaper-teaser.mp4'
+        <ManagedCover data={managed} className="ah-desktop__cover-video" fallbackPoster="/static/penny-wallpaper-poster.webp"><>{coverUnavailable ? <img className="ah-desktop__cover-video" src="/static/penny-wallpaper-poster.webp" alt="Penny cover artwork" /> : <ViewportVideo className="ah-desktop__cover-video" src={pennyPrivateMedia('wc-vault__Penny Cover Art__5066.mp4')} fallbackSrc='/static/penny-wallpaper-teaser.mp4'
           poster="/static/penny-wallpaper-poster.webp" width={720} height={1080}
-          active={!coverPaused} respectReducedMotion loop aria-hidden="true" />
-        <button className="ah-desktop__cover-pause" type="button" onClick={() => setCoverPaused(v => !v)}
-          aria-label={coverPaused ? 'Play cover animation' : 'Pause cover animation'} aria-pressed={coverPaused}>
+          active={!coverPaused} respectReducedMotion loop onPlaybackFailure={coverFailed} aria-hidden="true" />}
+        <button className="ah-desktop__cover-pause" type="button" onClick={() => { if (coverUnavailable) { setCoverUnavailable(false); setCoverPaused(false) } else setCoverPaused(v => !v) }}
+          aria-label={coverUnavailable ? 'Retry cover animation' : coverPaused ? 'Play cover animation' : 'Pause cover animation'} aria-pressed={coverPaused || coverUnavailable}>
           <span aria-hidden="true">😈</span></button></></ManagedCover>
       </section>
 

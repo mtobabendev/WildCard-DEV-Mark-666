@@ -3,7 +3,7 @@
 export function bindViewportPlayback(
   video, src, {
     target = video, page = globalThis.document,
-    Observer = globalThis.IntersectionObserver, motion, releaseOffscreen = false, fallbackSrc, budget,
+    Observer = globalThis.IntersectionObserver, motion, releaseOffscreen = false, fallbackSrc, budget, onPlaybackFailure,
   } = {},
 ) {
   let visible = !Observer;
@@ -26,7 +26,10 @@ export function bindViewportPlayback(
 
   function play() {
     try {
-      video.play()?.catch(() => {});
+      const attempted = currentSource;
+      video.play()?.catch(error => {
+        if (error?.name === 'NotSupportedError' && attempted === currentSource) onError();
+      });
     } catch {
       // An autoplay restriction must not break the surrounding interface.
     }
@@ -49,8 +52,8 @@ export function bindViewportPlayback(
   }
 
   function onError() {
-    if (disposed || !requested || nextFallback >= fallbacks.length
-        || video.getAttribute('src') !== currentSource) return;
+    if (disposed || !requested || video.getAttribute('src') !== currentSource) return;
+    if (nextFallback >= fallbacks.length) { onPlaybackFailure?.(); return; }
     currentSource = fallbacks[nextFallback++];
     video.setAttribute('src', currentSource);
     play();
@@ -73,7 +76,7 @@ export function bindViewportPlayback(
   }, { threshold: budget ? [0, 0.15, 0.25, 0.5, 0.75, 1] : releaseOffscreen ? [0, 0.15] : 0 }) : null;
 
   page.addEventListener('visibilitychange', update);
-  if (fallbacks.length) video.addEventListener('error', onError);
+  if (fallbacks.length || onPlaybackFailure) video.addEventListener('error', onError);
   if (motion?.addEventListener) motion.addEventListener('change', update);
   else motion?.addListener?.(update);
   observer?.observe(target);
@@ -87,7 +90,7 @@ export function bindViewportPlayback(
     if (budget) { interactive?.removeEventListener?.('pointerenter',enter); interactive?.removeEventListener?.('pointerleave',leave); interactive?.removeEventListener?.('focusin',enter); interactive?.removeEventListener?.('focusout',leave); }
     observer?.disconnect();
     page.removeEventListener('visibilitychange', update);
-    if (fallbacks.length) video.removeEventListener('error', onError);
+    if (fallbacks.length || onPlaybackFailure) video.removeEventListener('error', onError);
     if (motion?.removeEventListener) motion.removeEventListener('change', update);
     else motion?.removeListener?.(update);
   };
