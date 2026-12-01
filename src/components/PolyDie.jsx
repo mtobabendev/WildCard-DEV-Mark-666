@@ -171,18 +171,18 @@ function drawSolid(canvas, geometry, quaternion, sides, tens) {
       else context.lineTo(x, y);
     });
     context.closePath();
-    // Frosted glass, refracted facets, and a warm line of fire along each edge.
+    // Obsidian faces, subtle facets, and the original frostfire edge lighting.
     const minX = Math.min(...points.map(p => p[0]));
     const maxY = Math.max(...points.map(p => p[1]));
     const maxX = Math.max(...points.map(p => p[0]));
     const minY = Math.min(...points.map(p => p[1]));
     const ice = context.createLinearGradient(minX, minY, maxX + 1, maxY + 1);
     ice.addColorStop(0, 'rgb(' +
-      [218, 253, 255].map(c => Math.round(c * intensity)).join(',') + ')');
+      [52, 52, 52].map(c => Math.round(c * intensity)).join(',') + ')');
     ice.addColorStop(.46, 'rgb(' +
-      [112, 221, 243].map(c => Math.round(c * intensity)).join(',') + ')');
+      [22, 22, 22].map(c => Math.round(c * intensity)).join(',') + ')');
     ice.addColorStop(1, 'rgb(' +
-      [27, 107, 167].map(c => Math.round(c * intensity)).join(',') + ')');
+      [5, 5, 5].map(c => Math.round(c * intensity)).join(',') + ')');
     context.fillStyle = ice;
     context.fill();
 
@@ -192,7 +192,7 @@ function drawSolid(canvas, geometry, quaternion, sides, tens) {
       points.reduce((sum, point) => sum + point[0], 0) / points.length,
       points.reduce((sum, point) => sum + point[1], 0) / points.length,
     ];
-    context.strokeStyle = 'rgba(232,255,255,.28)';
+    context.strokeStyle = 'rgba(232,255,255,.13)';
     context.lineWidth = 1;
     // Crystalline fracture lines remain attached to the rotating face.
     for (let n = 0; n < points.length; n += 2) {
@@ -227,9 +227,9 @@ function drawSolid(canvas, geometry, quaternion, sides, tens) {
     context.font = '900 ' + Math.min(29, Math.max(12, sizeOfFace * (tens ? 0.77 : 1.07))) + 'px system-ui, sans-serif';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.fillStyle = '#092639';
-    context.shadowColor = '#d6ffff';
-    context.shadowBlur = 3;
+    context.fillStyle = '#ffffff';
+    context.shadowColor = '#000000';
+    context.shadowBlur = 2;
     const label = sides === 10
       ? (tens ? String(face.number * 10).padStart(2, '0') : String(face.number))
       : String(face.number + 1);
