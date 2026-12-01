@@ -78,3 +78,10 @@ test('mobile navigation opens reading links and requests the existing tarot cham
  assert.ok(chamber.includes('setOpen(true)'));
  assert.ok(chamber.includes("scrollIntoView({block:'start',behavior:'auto'})"));
 });
+test('suggested reading preserves the free classics and includes all eight Greene titles',()=>{
+ const page=readFileSync(new URL('../src/PennyAfterHours.jsx',import.meta.url),'utf8');
+ for(const id of [43548,84,345])assert.ok(page.includes('https://www.gutenberg.org/ebooks/'+id+'"'));
+ const collection=page.split('className="penny-fans__reading-collection"')[1].split('</details>')[0];
+ for(const title of ['The 48 Laws of Power','The Art of Seduction','The 33 Strategies of War','The 50th Law','Mastery','The Laws of Human Nature','The Daily Laws','The Law of the Sublime'])assert.ok(collection.includes('>'+title+'</a>'));
+ assert.equal((collection.match(/<li>/g)||[]).length,8);
+});

@@ -676,6 +676,20 @@ export default function PennyAfterHours() {
                 <li><a href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener noreferrer">Frankenstein</a><small>Mary Shelley</small></li>
                 <li><a href="https://www.gutenberg.org/ebooks/345" target="_blank" rel="noopener noreferrer">Dracula</a><small>Bram Stoker</small></li>
               </ul>
+              <details className="penny-fans__reading-collection">
+                <summary>Robert Greene Collection (8 books)</summary>
+                <p>Power, strategy, human nature and self-mastery. Official publisher links.</p>
+                <ul className="penny-fans__reading-list">
+                  <li><a href="https://www.penguinrandomhouse.com/books/330912/the-48-laws-of-power-by-robert-greene/9781101042458/" target="_blank" rel="noopener noreferrer">The 48 Laws of Power</a></li>
+                  <li><a href="https://www.penguinrandomhouse.com/books/286423/the-art-of-seduction-by-robert-greene/9780142001196/" target="_blank" rel="noopener noreferrer">The Art of Seduction</a></li>
+                  <li><a href="https://www.penguinrandomhouse.com/books/291190/the-33-strategies-of-war-by-robert-greene/9780670034574/" target="_blank" rel="noopener noreferrer">The 33 Strategies of War</a></li>
+                  <li><a href="https://profilebooks.com/work/the-50th-law/" target="_blank" rel="noopener noreferrer">The 50th Law</a><small>With 50 Cent</small></li>
+                  <li><a href="https://www.penguinrandomhouse.com/books/302099/mastery-by-robert-greene/" target="_blank" rel="noopener noreferrer">Mastery</a></li>
+                  <li><a href="https://www.penguinrandomhouse.com/books/317474/the-laws-of-human-nature-by-robert-greene/" target="_blank" rel="noopener noreferrer">The Laws of Human Nature</a></li>
+                  <li><a href="https://www.penguinrandomhouse.com/books/673666/the-daily-laws-by-robert-greene/" target="_blank" rel="noopener noreferrer">The Daily Laws</a></li>
+                  <li><a href="https://www.penguinrandomhouse.com/books/634294/the-law-of-the-sublime-by-robert-greene/" target="_blank" rel="noopener noreferrer">The Law of the Sublime</a></li>
+                </ul>
+              </details>
               <button type="button" onClick={() => setBottomPage(null)}>Back</button>
             </div>
           )}

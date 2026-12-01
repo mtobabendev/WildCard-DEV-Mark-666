@@ -719,6 +719,8 @@ body { margin: 0; background: #0a0614; }
   color: var(--pf-text);
   background: #1d102c;
 }
+.penny-fans__reading-collection { margin: 1rem 0; }
+.penny-fans__reading-collection summary { cursor: pointer; color: #ffb5e8; font-weight: 650; min-height: 44px; padding: .6rem 0; }
 .penny-fans__reading-list { display: grid; gap: .75rem; padding-left: 1.2rem; margin: 1rem 0; }
 .penny-fans__reading-list a { color: #ffb5e8; text-decoration: underline; overflow-wrap: anywhere; }
 .penny-fans__reading-list small { display: block; color: var(--pf-muted); margin-top: .2rem; }
