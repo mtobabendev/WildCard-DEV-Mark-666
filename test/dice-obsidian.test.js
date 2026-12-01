@@ -27,3 +27,17 @@ test('three selectable palettes share colors across both renderers',()=>{
  assert.match(tray,/<select value=\{color\} disabled=\{rolling\} onChange=\{event => setColor\(event.target.value\)\}/);
  assert.ok(poly.includes('previousRoll.current === rollKey'));
 });
+
+test('special effects are color-specific, decorative and acid only appears on a roll',()=>{
+ const tray=read('DiceTray.jsx'),css=read('DiceTray.css');
+ assert.match(tray,/color === 'obsidian' && <span className="dice-lab__shadow-smoke" aria-hidden="true"/);
+ assert.match(tray,/color === 'acid' && rolling && \(\s*<span key=\{die.rollKey\} className="dice-lab__acid-splash" aria-hidden="true">\s*<i \/><i \/><i \/>/);
+ assert.match(css,/\.dice-lab__shadow-smoke\s*\{[^}]*pointer-events: none/);
+ assert.match(css,/\.dice-lab__acid-splash\s*\{[^}]*pointer-events: none/);
+ assert.ok(css.includes('animation: dice-shadow-drift'));
+ assert.ok(css.includes('animation: dice-acid-drop'));
+ assert.ok(css.includes('[data-performance="lightweight"] .dice-lab__acid-splash i { animation: none; }'));
+ assert.ok(css.includes('.dice-lab__acid-splash { display: none; }'));
+ assert.ok(css.includes('animation: frostfire-flame'));
+ assert.ok(css.includes('animation: frostfire-spark'));
+});

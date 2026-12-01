@@ -46,6 +46,12 @@ function Die({ die, dieType, rolling, hasRolled, color }) {
         + (rolling ? 'rolling' : result ?? 'ready')}
     >
       <div className="dice-lab__frostfire-shell">
+        {color === 'obsidian' && <span className="dice-lab__shadow-smoke" aria-hidden="true" />}
+        {color === 'acid' && rolling && (
+          <span key={die.rollKey} className="dice-lab__acid-splash" aria-hidden="true">
+            <i /><i /><i />
+          </span>
+        )}
         {dieType === 'd6' ? (
         <div className="dice-lab__cube-scene" aria-hidden="true">
           <div className="dice-lab__cube" style={{

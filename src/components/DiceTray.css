@@ -353,3 +353,55 @@
 }
 .dice-lab__panel--compact .dice-lab__color > span { font-size: .5rem; }
 .dice-lab__panel--compact .dice-lab__color select { min-height: 32px; font-size: .72rem; }
+
+/* Special dice: frostfire stays on the shell; bonus effects sit behind the markings. */
+.dice-lab__shadow-smoke {
+  position: absolute; inset: -27% -22% -8%; z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 42%, #08070bea 0%, #18101dd9 24%, #52345e66 37%, transparent 55%),
+    radial-gradient(ellipse at 68% 26%, #08070bea 0%, #211426d9 22%, #52345e66 35%, transparent 53%),
+    radial-gradient(ellipse at 78% 72%, #08070bd9 0%, #201323a8 25%, transparent 52%);
+  animation: dice-shadow-drift 3.8s ease-in-out infinite alternate;
+}
+@keyframes dice-shadow-drift {
+  from { transform: translate(-3%, 3%) rotate(-8deg) scale(.94); opacity: .76; }
+  to { transform: translate(4%, -12%) rotate(8deg) scale(1.12); opacity: .96; }
+}
+.dice-lab__acid-splash {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+.dice-lab__acid-splash i {
+  position: absolute; top: 64%; left: 50%; width: 12%; aspect-ratio: 1;
+  border-radius: 65% 35% 65% 65%;
+  background: radial-gradient(circle at 32% 28%, #e7ffb5 0%, #baff33 30%, #72db00 65%, #337900 100%);
+  box-shadow: 0 0 4px #baff33;
+  opacity: 0;
+  animation: dice-acid-drop .88s ease-out both;
+  --acid-x: -390%; --acid-y: 250%; --acid-turn: 48deg;
+}
+.dice-lab__acid-splash i:nth-child(2) {
+  left: 44%; width: 9%; --acid-x: 470%; --acid-y: 340%; --acid-turn: -40deg;
+  animation-delay: .12s;
+}
+.dice-lab__acid-splash i:nth-child(3) {
+  left: 57%; width: 7%; --acid-x: -240%; --acid-y: 520%; --acid-turn: 22deg;
+  animation-delay: .24s;
+}
+@keyframes dice-acid-drop {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
+  20% { opacity: 1; }
+  70% { opacity: 1; transform: translate(var(--acid-x), var(--acid-y)) rotate(var(--acid-turn)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--acid-x), var(--acid-y)) rotate(var(--acid-turn)) scale(1.25, .35); }
+}
+/* Keep extra visual effects inexpensive on constrained devices and respect reduced motion. */
+[data-performance="lightweight"] .dice-lab__shadow-smoke,
+[data-performance="balanced"] .dice-lab__shadow-smoke { animation: none; }
+[data-performance="lightweight"] .dice-lab__acid-splash i { animation: none; }
+[data-performance="lightweight"] .dice-lab__acid-splash i:first-child {
+  opacity: .9; transform: translate(-390%, 250%) rotate(48deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dice-lab__shadow-smoke { animation: none; }
+  .dice-lab__acid-splash { display: none; }
+}
