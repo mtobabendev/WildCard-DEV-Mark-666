@@ -5837,7 +5837,7 @@ body {
   display: block; width: 100%; height: 100%; object-fit: contain;
   image-rendering: pixelated;
 }
-.identity-card--penny .directors-mini-panel .ashley-link-card--stripagram .identity-link-card-label {
+.identity-card--penny .directors-mini-panel .identity-link-card-label {
   position: relative; grid-row: 2; z-index: 1;
   background: rgba(10,8,29,.85); border-radius: .2rem; padding: .12rem;
 }
@@ -5852,7 +5852,7 @@ body {
   }
   @supports (width: 1cqw) {
     .identity-card--penny .directors-mini-panel .mini-spinner--two-person {
-      --mini-radius: 18cqw;
+      --mini-radius: 24cqw;
     }
   }
   .directors-mini-panel .two-person-link-hub { width:1.5rem; height:1.5rem; }

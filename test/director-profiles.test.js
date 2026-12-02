@@ -38,3 +38,21 @@ test('director Stripagram artwork uses independent loops and reduced-motion post
  assert.ok(app.includes("src={stripagramArt + '.gif'}"))
  assert.ok(css.includes('--mini-card-width: 82%'))
 })
+
+test('directors have their own LinkedOut parody profiles and animated Fans cards',()=>{
+ const app=read('src/App.jsx'),conf=JSON.parse(read('vercel.json'))
+ for(const [name,role] of [['Lucy','Athletic Director'],['Erica','Director of IT']]){
+  const id=name.toLowerCase()
+  const line=app.split('\n').find(l=>l.includes('<TwoLinkSpinner person="'+name+'"'))
+  assert.ok(line.includes('fansArt="/static/'+name+'_OnlyFans_Loop"'))
+  assert.ok(line.includes('linkedOut="/'+id+'/linkedout/"'))
+  const profile=read('public/'+id+'/linkedout/index.html')
+  assert.ok(profile.includes('<h1 id="profile-name">'+name+'</h1>'))
+  assert.ok(profile.includes(role)&&profile.includes('Fictional profile'))
+  assert.ok(profile.includes("video.src = '/static/"+name+"_LinkedOut_Avatar.mp4'"))
+  assert.ok(profile.includes("video.removeAttribute('src')"))
+  for(const suffix of ['', '/']) assert.ok(conf.rewrites.some(r=>r.source==='/'+id+'/linkedout'+suffix&&r.destination==='/'+id+'/linkedout/index.html'))
+  for(const asset of ['OnlyFans_Loop.gif','OnlyFans_Loop.webp','LinkedOut_Avatar.mp4','LinkedOut_Avatar.webp']) assert.ok(existsSync(new URL('../public/static/'+name+'_'+asset,import.meta.url)))
+ }
+ assert.ok(app.includes('linkedOutArt="/static/Erica_LinkedOut_Loop"'))
+})

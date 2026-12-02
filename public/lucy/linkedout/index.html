@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, noarchive">
+<title>Lucy | LinkedOut | WildCard DEV</title>
+<meta name="description" content="A fictional professional-network parody from WildCard DEV.">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#100e1b;color:#f8edf9;line-height:1.5}
+*{box-sizing:border-box}body{margin:0}a{color:#ffade9}a:focus-visible{outline:2px solid white;outline-offset:4px}
+header{border-bottom:1px solid #52334e;background:#191324;padding:.8rem 1rem}
+nav{max-width:58rem;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap}
+.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.03em;color:#ff91dc}.brand span{color:#fff;background:#9a367c;padding:.04em .19em;border-radius:.15em}
+main{max-width:58rem;margin:1rem auto;padding:0 .8rem;display:grid;gap:.85rem}
+section{background:#1a1427;border:1px solid #57345b;border-radius:.85rem;padding:1rem;min-width:0;overflow-wrap:anywhere}
+.hero{padding:0;overflow:hidden}.banner{min-height:5.5rem;padding:1rem;background:linear-gradient(125deg,#641b38,#b32f4e 60%,#48162c);font-weight:800;letter-spacing:.1em;color:#fff}
+.identity{display:flex;align-items:flex-start;flex-wrap:wrap;gap:1rem;padding:1rem}.identity .avatar{flex:none;width:min(7rem,100%)}.avatar img,.avatar video{display:block;width:100%;height:auto;border-radius:.65rem;border:2px solid #f596dc}.avatar [hidden]{display:none}
+.identity-copy{flex:1 1 13rem;min-width:0}h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:0;line-height:1.1}h2{font-size:1.1rem;margin:0 0 .65rem}p{margin:.45rem 0}.muted{color:#d2bfd8;font-size:.87rem}.availability{display:inline-block;color:#b8ffda;border:1px solid #4d9a7c;border-radius:1rem;padding:.2rem .65rem;font-size:.8rem;font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.85rem}.stack{display:grid;align-content:start;gap:.85rem;min-width:0}.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none;margin:.4rem 0}.tags li{border:1px solid #855d94;border-radius:1rem;padding:.3rem .6rem;font-size:.85rem}.eyebrow{font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:#ff9fdf}footer{font-size:.78rem;text-align:center;color:#d2bfd8;padding:1rem}
+@media(max-width:540px){.layout{grid-template-columns:1fr}.identity{gap:.7rem}.identity .avatar{width:min(6rem,100%)}}
+@media(max-width:260px){main{padding:0 .35rem}section,.identity{padding:.65rem}.banner{padding:.65rem}header{padding:.5rem}}
+</style>
+</head>
+<body>
+<header><nav aria-label="LinkedOut navigation"><div class="brand">Linked<span>Out</span></div><a href="/">Back to WildCard DEV</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="profile-name">
+<div class="banner">WILDCARD DEV / ATHLETICS</div>
+<div class="identity">
+<div class="avatar"><img id="avatar-poster" src="/static/Lucy_LinkedOut_Avatar.webp" width="240" height="304" alt="Lucy profile avatar"><video id="avatar-video" width="240" height="304" muted loop playsinline autoplay preload="none" poster="/static/Lucy_LinkedOut_Avatar.webp" aria-label="Lucy profile avatar" hidden></video></div>
+<div class="identity-copy"><div class="eyebrow">Fictional profile &middot; LinkedOut parody</div><h1 id="profile-name">Lucy</h1><p><strong>Athletic Director</strong></p><p class="muted">WildCard DEV</p><p class="availability">Open to one more set</p></div>
+</div>
+</section>
+<div class="layout">
+<div class="stack">
+<section><h2>About</h2><p>Training, motivation and sustainable progress. Fitness should be challenging, enjoyable and adaptable to the person.</p></section>
+<section><h2>Experience</h2><p><strong>Athletic Director</strong></p><p class="muted">WildCard DEV &middot; Fictional role</p><p>Encouraging consistent movement, thoughtful recovery and realistic training goals.</p></section>
+<section><h2>Education</h2><p><strong>School of One More Set</strong></p><p class="muted">Fictional institution &middot; Parody credential</p></section>
+</div>
+<div class="stack">
+<section><h2>Skills &amp; endorsements</h2><ul class="tags"><li>Strength training</li><li>Motivation</li><li>Workout planning</li><li>Progress tracking</li><li>Recovery</li><li>Consistency</li></ul></section>
+<section><h2>Professional philosophy</h2><p>You don't have to be extreme. You just have to be consistent.</p></section>
+</div>
+</div>
+</main>
+<footer>LinkedOut is a fictional WildCard DEV parody, not LinkedIn or a real employment profile. No login, tracking or personal data collection on this page.</footer>
+<script>
+(() => {
+  const video = document.getElementById('avatar-video');
+  const poster = document.getElementById('avatar-poster');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const showPoster = () => { video.hidden = true; poster.hidden = false; };
+  video.addEventListener('playing', () => {
+    if (!motion.matches) { poster.hidden = true; video.hidden = false; }
+  });
+  video.addEventListener('error', showPoster);
+  const syncMotion = () => {
+    if (motion.matches) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      showPoster();
+      return;
+    }
+    video.muted = true;
+    video.src = '/static/Lucy_LinkedOut_Avatar.mp4';
+    const playback = video.play();
+    if (playback) playback.catch(showPoster);
+  };
+  syncMotion();
+  if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+  else if (motion.addListener) motion.addListener(syncMotion);
+})();
+</script>
+</body>
+</html>
