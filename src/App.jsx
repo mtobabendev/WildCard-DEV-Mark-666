@@ -17,6 +17,7 @@ import ViewportVideo from './components/ViewportVideo.jsx';
 import AshleyPanel from './components/AshleyPanel.jsx';
 const MarkThreeCarousel = lazy(() => import('./components/MarkThreeCarousel.jsx'));
 import DiceTray from './components/DiceTray.jsx';
+import PennyCoinHub from './components/PennyCoinHub.jsx';
 import VeilEffectsPlayground from './components/VeilEffectsPlayground.jsx';
 import mattAvatar from '../assets/matt-avatar-ui-v2.webp';
 import wildCardDevIcon from '../assets/wildcard-logo-main-ui.webp';
@@ -46,6 +47,7 @@ const CHANNELS = [
   { id: 'penny', number: '04', title: 'Penny', copy: 'The digital avatar of Lilith. Your guide to the WildCard worlds, keeper of the keys, and a little controlled chaos.', penny: true, video: pennyKandyAvaVideo },
   { id: 'automation', number: '05', title: 'Hell’s Little Helpers', copy: 'Let the imps handle the repetitive bullshit. We build tools that give good people more time to create, dream, and do what they love.', video: witchHalloweenIntro },
   { id: 'interface', number: '06', title: 'The Veil', copy: 'Every screen is a doorway. See that little spade on the right? That’s Penny’s Little Black Book. Go ahead. Give it a tap.', video: witchHalloweenReading },
+  { id: 'pennycoin', number: '07', title: 'PennyCoin', copy: 'Currency without captivity. Explore the Bank of Penny and WildCard financial technology.', video: '/static/PennyCoinBanker.mp4' },
 ];
 
 const GRIMOIRE_PROJECTS = [
@@ -1307,6 +1309,9 @@ function CombinationGate({
 
 function readNavigationState() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/pennycoin') {
+    return { siteMode: 'section', activeIndex: 6 };
+  }
   if (path === '/grimoire') {
     return { siteMode: 'section', activeIndex: 2 };
   }
@@ -1318,7 +1323,7 @@ function readNavigationState() {
     && Number.isInteger(saved.activeIndex)
     && saved.activeIndex >= 0
     && saved.activeIndex < CHANNELS.length
-    && (saved.siteMode === 'home' || saved.activeIndex !== 2)
+    && (saved.siteMode === 'home' || ![2, 6].includes(saved.activeIndex))
   ) {
     return saved;
   }
@@ -1443,7 +1448,7 @@ export default function App() {
       window.history.pushState(
         { wildcardDevNavigation: next },
         '',
-        index === 2 ? '/grimoire' : '/',
+        index === 2 ? '/grimoire' : index === 6 ? '/pennycoin' : '/',
       );
     }
     setContactPanelClosed(false);
@@ -1465,7 +1470,7 @@ export default function App() {
   );
 
   return (
-    <main className={`landing${open ? ' is-open' : ''}${isHome ? '' : ' is-section'}${!isHome && activeChannel.id === 'portfolio' ? ' is-grimoire' : ''}${!isHome && activeChannel.id === 'penny' ? ' is-penny-throne' : ''}${!isHome && activeChannel.id === 'automation' ? ' is-imp-workshop' : ''}${!isHome && activeChannel.id === 'interface' ? ' is-veil' : ''}${!isHome && activeChannel.id === 'systems' ? ' is-arcane-forge' : ''}${!isHome && activeChannel.id === 'contact' ? ' is-contact-reception' : ''}${pageVisible ? '' : ' is-page-hidden'}`}>
+    <main className={`landing${open ? ' is-open' : ''}${isHome ? '' : ' is-section'}${!isHome && activeChannel.id === 'portfolio' ? ' is-grimoire' : ''}${!isHome && activeChannel.id === 'pennycoin' ? ' is-pennycoin' : ''}${!isHome && activeChannel.id === 'penny' ? ' is-penny-throne' : ''}${!isHome && activeChannel.id === 'automation' ? ' is-imp-workshop' : ''}${!isHome && activeChannel.id === 'interface' ? ' is-veil' : ''}${!isHome && activeChannel.id === 'systems' ? ' is-arcane-forge' : ''}${!isHome && activeChannel.id === 'contact' ? ' is-contact-reception' : ''}${pageVisible ? '' : ' is-page-hidden'}`}>
       <header className="site-header">
         <div className="brand">
           <span
@@ -1527,7 +1532,7 @@ export default function App() {
       <div className="home-secondary-column">
       <section
         id="channel-content"
-        className={`context-window${open && !contactPanelDismissed ? ' is-active' : ''}${activeChannel.id === 'contact' ? ' context-window--contact' : ''}${activeChannel.id === 'systems' ? ' context-window--systems' : ''}${activeChannel.id === 'portfolio' ? ' context-window--portfolio' : ''}${activeChannel.id === 'penny' ? ' context-window--penny' : ''}${activeChannel.id === 'automation' ? ' context-window--automation' : ''}${activeChannel.id === 'interface' ? ' context-window--interface' : ''}`}
+        className={`context-window${open && !contactPanelDismissed ? ' is-active' : ''}${activeChannel.id === 'contact' ? ' context-window--contact' : ''}${activeChannel.id === 'systems' ? ' context-window--systems' : ''}${activeChannel.id === 'portfolio' ? ' context-window--portfolio' : ''}${activeChannel.id === 'pennycoin' ? ' context-window--pennycoin' : ''}${activeChannel.id === 'penny' ? ' context-window--penny' : ''}${activeChannel.id === 'automation' ? ' context-window--automation' : ''}${activeChannel.id === 'interface' ? ' context-window--interface' : ''}`}
         aria-live="polite"
         aria-hidden={!open || contactPanelDismissed}
         inert={!open || contactPanelDismissed}
@@ -1915,6 +1920,8 @@ export default function App() {
           </div>
           )
         )}
+
+        {activeChannel.id === 'pennycoin' && <PennyCoinHub active={open && pageVisible && !isWatch} />}
 
         {activeChannel.id === 'portfolio' && (
           <div className="grimoire-collections">

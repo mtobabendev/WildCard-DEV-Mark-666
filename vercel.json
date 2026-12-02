@@ -134,6 +134,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/pennycoin",
+      "destination": "/pennycoin/index.html"
+    },
+    {
+      "source": "/pennycoin/",
+      "destination": "/pennycoin/index.html"
+    },
+    {
       "source": "/grimoire",
       "destination": "/grimoire/index.html"
     },

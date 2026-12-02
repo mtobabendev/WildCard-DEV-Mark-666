@@ -1,6 +1,6 @@
 const INTRO_KEY = 'wildcard-intro-seen-v1';
 export function shouldSkipIntro(profile, win) {
-  if (profile.skipIntro || win.location.pathname.replace(/\/+$/, '') === '/grimoire'
+  if (profile.skipIntro || ['/grimoire', '/pennycoin'].includes(win.location.pathname.replace(/\/+$/, ''))
     || win.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
   try { return win.sessionStorage.getItem(INTRO_KEY) === '1'; } catch { return false; }
 }

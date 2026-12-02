@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         home: resolve(import.meta.dirname, 'index.html'),
         grimoire: resolve(import.meta.dirname, 'grimoire/index.html'),
+        pennycoin: resolve(import.meta.dirname, 'pennycoin/index.html'),
         dice: resolve(import.meta.dirname, 'dice/index.html'),
         askPenny: resolve(import.meta.dirname, 'ask-penny/index.html'),
       },
