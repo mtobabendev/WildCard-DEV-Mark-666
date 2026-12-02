@@ -5957,3 +5957,7 @@ body {
   outline: 2px solid #ff83b8;
   outline-offset: 2px;
 }
+
+/* Jenn animated link cards retain the existing two-card orbit. */
+.identity-card--jenn .mini-spinner--two-person .identity-link-card { overflow: hidden; grid-template-rows: minmax(0,1fr) auto; }
+.identity-card--jenn .mini-spinner--two-person .identity-link-card-label { position: relative; grid-row: 2; z-index: 1; background: rgba(10,8,29,.85); border-radius: .2rem; padding: .12rem; }

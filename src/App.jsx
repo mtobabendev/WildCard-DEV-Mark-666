@@ -566,7 +566,7 @@ function releaseMiniSpinnerLink(event) {
   track?.style.removeProperty('transform');
 }
 
-function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram, memorial, stripagramArt, fansArt, linkedOut, linkedOutArt }) {
+function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram, memorial, stripagramArt, fansArt, linkedOut, linkedOutArt, facebookArt, destinationArt }) {
   return (
     <div className={'identity-link-deck mini-spinner mini-spinner--two-person' + (facebook && stripagram ? (memorial ? ' mini-spinner--four-person' : ' mini-spinner--three-person') : linkedOut ? ' mini-spinner--three-person' : '')} role="group"
       aria-label={person + ' links'}
@@ -580,11 +580,17 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
       onBlurCapture={releaseMiniSpinnerLink}>
       <div className="mini-spinner-track">
         {facebook && <a className="identity-link-card" href={facebook} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Facebook'}>
-          <span className="identity-link-card-icon"><FacebookIcon /></span>
+          {facebookArt ? <picture className="director-stripagram-art" aria-hidden="true">
+            <source media="(prefers-reduced-motion: reduce)" srcSet={facebookArt + '.webp'} />
+            <img src={facebookArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+          </picture> : <span className="identity-link-card-icon"><FacebookIcon /></span>}
           <span className="identity-link-card-label">FB</span>
         </a>}
         <a className="identity-link-card" href={destination} aria-label={person + ' ' + label}>
-          {fansArt ? <picture className="director-stripagram-art" aria-hidden="true">
+          {destinationArt ? <picture className="director-stripagram-art" aria-hidden="true">
+            <source media="(prefers-reduced-motion: reduce)" srcSet={destinationArt + '.webp'} />
+            <img src={destinationArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+          </picture> : fansArt ? <picture className="director-stripagram-art" aria-hidden="true">
             <source media="(prefers-reduced-motion: reduce)" srcSet={fansArt + '.webp'} />
             <img src={fansArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
           </picture> : <span className="identity-link-card-icon" aria-hidden="true">{symbol}</span>}
@@ -2613,7 +2619,7 @@ export default function App() {
             )}
           </div>
         </article>
-        <JennPanel videoActive={pennyVideoActive} links={<TwoLinkSpinner person="Jenn" facebook="https://www.facebook.com/jennifer.mcbride.946517" destination="/jenn/art" label="ART" symbol="✦" />} />
+        <JennPanel videoActive={pennyVideoActive} links={<TwoLinkSpinner person="Jenn" facebook="https://www.facebook.com/jennifer.mcbride.946517" destination="/jenn/art" label="ART" facebookArt="/static/Jenn_Facebook_Loop" destinationArt="/static/Jenn_Art_Loop" symbol="✦" />} />
         </div>
       </section>
 
