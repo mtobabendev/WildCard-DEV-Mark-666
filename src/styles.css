@@ -5752,7 +5752,32 @@ body {
 .identity-card--kandy .kandy-link-card--stripagram { grid-area: stripagram; color: #ffb4d5; }
 @media (prefers-reduced-motion: no-preference) {
   .mini-spinner--kandy .mini-spinner-track > a:nth-child(6) { --mini-angle: 300deg; }
-  .identity-card--kandy .kandy-link-deck.mini-spinner { --mini-radius: 3.2rem; }
+  .identity-card--kandy .kandy-link-deck.mini-spinner {
+    --mini-radius: 4.4rem;
+    --mini-card-width: 4.4rem;
+    width: 100%;
+    max-width: 15rem;
+    height: 7rem;
+    min-height: 7rem;
+    margin-inline: auto;
+  }
+  .identity-card--kandy .mini-spinner--kandy .mini-spinner-track > a {
+    height: var(--mini-card-width);
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  @supports (width: 1cqw) {
+    .identity-card--kandy .kandy-link-deck.mini-spinner {
+      container-type: inline-size;
+      --mini-radius: min(42cqw, 5.1rem);
+      --mini-card-width: min(44cqw, 4.4rem);
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 5 / 3;
+    }
+  }
 }
 
 /* Ashley's optional third link is evenly spaced; Jenn retains two opposing cards. */
