@@ -92,8 +92,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .identity-card--penny .penny-link-deck.mini-spinner {
       container-type: inline-size;
-      --mini-radius: min(35cqw, 6.6rem);
-      --mini-card-width: min(50cqw, 9.4rem);
+      --mini-radius: min(42cqw, 8rem);
+      --mini-card-width: min(44cqw, 8.4rem);
       height: auto;
       min-height: 0;
       aspect-ratio: 5 / 4;
