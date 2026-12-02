@@ -977,9 +977,12 @@ function ContactPanels({
                   <span className="identity-link-card-icon" aria-hidden="true">✦</span>
                   <span className="identity-link-card-label">TAROT</span>
                 </a>
-                <a className="identity-link-card kandy-link-card--fans" href="/kandy/after-hours" aria-label="Kandy Fans: After Hours music, posts and galleries">
-                  <span className="identity-link-card-icon" aria-hidden="true">♦</span>
-                  <span className="identity-link-card-label">FANS</span>
+                <a className="identity-link-card kandy-link-card--fans" href="/kandy/after-hours" aria-label="Kandy Only Fans: After Hours music, posts and galleries">
+                  <picture className="director-stripagram-art" aria-hidden="true">
+                    <source media="(prefers-reduced-motion: reduce)" srcSet="/static/KandyOnlyFans2.jpg" />
+                    <img src="/static/Kandy_16bit_OnlyFans.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  </picture>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Only Fans</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=kandy" target="_blank" rel="noopener noreferrer" aria-label="Kandy on Stripagram" title="Kandy on Stripagram">
                   <span className="identity-link-card-icon" aria-hidden="true"><StripagramIcon /></span>
