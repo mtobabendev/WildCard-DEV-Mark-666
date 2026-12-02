@@ -1,0 +1,67 @@
+.doomsday-header-identity {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  min-width: 0;
+  gap: .15rem;
+}
+.doomsday-header-identity .brand { max-width: 100%; }
+.doomsday-trigger {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  max-width: 100%;
+  padding: .12rem .3rem;
+  color: #c7ff83;
+  background: #132318;
+  border: 1px solid #649b48;
+  border-radius: .35rem;
+  font-size: .65rem;
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.doomsday-label { text-transform: uppercase; font-size: .9em; }
+.doomsday-trigger:focus-visible,.doomsday-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.doomsday-panel {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(22rem, calc(100vw - 1.25rem));
+  max-width: calc(100vw - 1.25rem);
+  max-height: calc(100svh - 1.25rem);
+  padding: .85rem;
+  overflow: auto;
+  color: #d8ffc2;
+  border: 1px solid #87b55c;
+  border-radius: .8rem;
+  background: #101d17;
+  text-align: center;
+}
+.doomsday-panel::backdrop { background: rgba(0,0,0,.76); }
+.doomsday-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.doomsday-panel h2 { color: #b5ff77; font-size: clamp(.95rem,4vw,1.3rem); margin: 0; text-align: left; }
+.doomsday-close { flex: none; cursor: pointer; border: 1px solid #649b48; color: #d8ffc2; background: #203529; border-radius: .4rem; width: 2.1rem; height: 2.1rem; font-size: 1.4rem; }
+.doomsday-art { display: block; width: auto; max-width: 100%; height: min(40svh, 19rem); object-fit: contain; margin: .6rem auto; border-radius: .4rem; }
+.doomsday-digits { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .3rem; margin: .6rem 0; font-variant-numeric: tabular-nums; }
+.doomsday-digits > div { display: grid; padding: .4rem .15rem; background: #203529; border-radius: .35rem; }
+.doomsday-digits strong { color: #b5ff77; font-size: clamp(.9rem,5vw,1.45rem); }
+.doomsday-digits span,.doomsday-date { font-size: .68rem; }
+.doomsday-motto { font-weight: 700; margin: .5rem 0; }
+.doomsday-date { margin: .4rem 0 0; color: #c3d8c0; }
+@media (max-width: 430px) {
+  .doomsday-header-identity { flex: 0 1 auto; }
+  .doomsday-trigger { font-size: .58rem; gap: .2rem; padding-inline: .2rem; white-space: nowrap; }
+}
+@media (max-width: 320px) {
+  .doomsday-trigger { gap: .1rem; font-size: .54rem; }
+}
+@media (max-width: 240px) {
+  .doomsday-panel { padding: .45rem; }
+  .doomsday-art { height: min(33svh, 7rem); }
+}
+@media (min-width: 1100px) and (min-height: 821px) {
+  .landing:not(.is-section) > .site-header:has(.doomsday-header-identity) { position: sticky; top: 0; }
+}

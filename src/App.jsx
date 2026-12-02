@@ -6,6 +6,7 @@ import kandyBalanced from '../assets/KandyKandle-balanced.mp4';
 import kandyLightweight from '../assets/KandyKandle-lightweight.mp4';
 import kandyPoster from '../assets/KandyKandle-balanced.webp';
 import PerformanceControl from './components/PerformanceControl.jsx';
+import DoomsdayCountdown from './components/DoomsdayCountdown.jsx';
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import './styles.css';
@@ -1472,12 +1473,15 @@ export default function App() {
   return (
     <main className={`landing${open ? ' is-open' : ''}${isHome ? '' : ' is-section'}${!isHome && activeChannel.id === 'portfolio' ? ' is-grimoire' : ''}${!isHome && activeChannel.id === 'pennycoin' ? ' is-pennycoin' : ''}${!isHome && activeChannel.id === 'penny' ? ' is-penny-throne' : ''}${!isHome && activeChannel.id === 'automation' ? ' is-imp-workshop' : ''}${!isHome && activeChannel.id === 'interface' ? ' is-veil' : ''}${!isHome && activeChannel.id === 'systems' ? ' is-arcane-forge' : ''}${!isHome && activeChannel.id === 'contact' ? ' is-contact-reception' : ''}${pageVisible ? '' : ' is-page-hidden'}`}>
       <header className="site-header">
-        <div className="brand">
+        <div className="doomsday-header-identity">
+          <div className="brand">
           <span
             className="brand-dot"
             aria-hidden="true"
           />
           <span>WildCard DEV</span>
+          </div>
+          <DoomsdayCountdown isWatch={isWatch} />
         </div>
 
         <PerformanceControl />
