@@ -1008,7 +1008,7 @@ function ContactPanels({
             </div>
           </article>
         )}
-        <AshleyPanel active={open && pageVisible} links={<TwoLinkSpinner person="Ashley" facebook="https://www.facebook.com/profile.php?id=100083462238607" destination="/ashley/what-if" label="FANS" symbol="♠" stripagram="https://party.wildcarddev.com/stripagram/?profile=ashley" memorial="https://oilcity.news/general/2023/02/13/obituary-ashley-stilwell/" />} />
+        <AshleyPanel active={open && pageVisible} links={<TwoLinkSpinner person="Ashley" facebookArt="/static/Ashley_16bit_Candlelight" destinationArt="/static/Ashley_16bit_WhatIf" stripagramArt="/static/Ashley_16bit_NightOut" facebook="https://www.facebook.com/profile.php?id=100083462238607" destination="/ashley/what-if" label="FANS" symbol="♠" stripagram="https://party.wildcarddev.com/stripagram/?profile=ashley" memorial="https://oilcity.news/general/2023/02/13/obituary-ashley-stilwell/" />} />
       </div>
     </section>
   );
