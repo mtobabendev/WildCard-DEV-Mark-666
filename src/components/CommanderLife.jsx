@@ -49,8 +49,14 @@ export default function CommanderLife() {
         {game.life.slice(0, game.players).map((life, index) => (
           <section className="commander-life__player" key={index} aria-label={'Player ' + (index + 1)}>
             <span className="commander-life__name">Player {index + 1}</span>
-            <output aria-label={'Player ' + (index + 1) + ' life'} aria-live="polite" className="commander-life__total">{life}</output>
-            {life <= 0 && <span className="commander-life__zero"><img src="/wildcard-skull.png" alt="" /> 0 or less</span>}
+            <div className="commander-life__scoreline">
+              <picture aria-hidden="true">
+                <source media="(prefers-reduced-motion: reduce)" srcSet="/static/dice/PennySkullCrossbones.webp" />
+                <img className="commander-life__icon" src="/static/dice/PennySkullCrossbones.gif" alt="" width="64" height="64" loading="lazy" decoding="async" />
+              </picture>
+              <output aria-label={'Player ' + (index + 1) + ' life'} aria-live="polite" className="commander-life__total">{life}</output>
+            </div>
+            {life <= 0 && <span className="commander-life__zero">0 or less</span>}
             <div className="commander-life__buttons">
               {[-5, -1, 1, 5].map(amount => (
                 <button type="button" key={amount} onClick={() => adjust(index, amount)}

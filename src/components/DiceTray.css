@@ -423,3 +423,8 @@
 @media (max-width: 240px) {
   .commander-life__buttons { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.commander-life__scoreline { display: flex; align-items: center; justify-content: center; gap: .45rem; min-width: 0; }
+.commander-life__scoreline picture { display: block; flex: 0 0 auto; }
+.commander-life__icon { display: block; width: 48px; height: 48px; object-fit: contain; }
+.commander-life__scoreline output { min-width: 0; }
