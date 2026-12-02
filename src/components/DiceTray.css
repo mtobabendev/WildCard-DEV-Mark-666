@@ -405,3 +405,21 @@
   .dice-lab__shadow-smoke { animation: none; }
   .dice-lab__acid-splash { display: none; }
 }
+
+/* Optional local-first Commander scorekeeping, shared by both dice trays. */
+.commander-life { border-top: 1px solid #c58cea30; padding: .7rem; background: #180f24; }
+.commander-life summary { cursor: pointer; min-height: 44px; padding: .65rem .2rem; font-weight: 800; color: #efc9ff; }
+.commander-life__settings { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.commander-life__settings label { display: flex; align-items: center; gap: .4rem; }
+.commander-life button, .commander-life select { min-height: 44px; border: 1px solid #967ab4; border-radius: .5rem; background: #30203f; color: #f4ecff; padding: .35rem .5rem; font: inherit; touch-action: manipulation; }
+.commander-life__grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 200px),1fr)); gap: .5rem; }
+.commander-life__player { min-width: 0; padding: .5rem; border: 1px solid #9664b9; border-radius: .7rem; background: #110b1e; text-align: center; }
+.commander-life__name { display: block; font-size: .75rem; font-weight: 700; }
+.commander-life__total { display: block; font-size: clamp(2rem,6vw,3rem); font-weight: 900; color: #f4d29d; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.commander-life__zero { display: flex; align-items: center; justify-content: center; gap: .25rem; font-size: .75rem; color: #ffb5e8; }
+.commander-life__zero img { width: 24px; height: 24px; object-fit: contain; }
+.commander-life__buttons { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .25rem; }
+.commander-life__buttons button { min-width: 0; padding: .25rem 0; font-weight: 800; }
+@media (max-width: 240px) {
+  .commander-life__buttons { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

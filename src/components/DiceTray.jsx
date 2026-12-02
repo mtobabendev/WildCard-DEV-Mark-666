@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './DiceTray.css';
 import PolyDie from './PolyDie.jsx';
+import CommanderLife from './CommanderLife.jsx';
 import ViewportVideo from './ViewportVideo.jsx';
 import { usePerformance } from './use-performance.js';
 import { DICE_COLORS, DEFAULT_DICE_COLOR, diceColorStyle } from './dice-colors.js';
@@ -238,6 +239,7 @@ export default function DiceTray({ compact = false, onRoll }) {
                   <span aria-hidden="true">⚄</span> {rolling ? 'ROLLING…' : 'ROLL DICE'}
                 </button>
               </div>
+              <CommanderLife />
             </section>
   );
 }
