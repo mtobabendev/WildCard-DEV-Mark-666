@@ -959,13 +959,11 @@ function ContactPanels({
                     );
                   }}
                 >
-                  <span
-                    className="identity-link-card-icon"
-                    aria-hidden="true"
-                  >
-                    <SunoIcon />
-                  </span>
-                  <span className="identity-link-card-label">SUNO</span>
+                  <picture className="director-stripagram-art" aria-hidden="true">
+                    <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Kandy_16bit_Suno.png" />
+                    <img src="/static/Kandy_16bit_Suno.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  </picture>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>SUNO</span>
                 </a>
 
                 <a className="identity-link-card kandy-link-card--music" href="/kandy/after-hours?tab=music" aria-label="Listen to Kandy's music on WildCard DEV">
