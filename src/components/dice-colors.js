@@ -4,7 +4,7 @@ export const DICE_COLORS = Object.freeze({
   obsidian: { label: 'Obsidian', faces: [[52, 52, 52], [22, 22, 22], [5, 5, 5]], marking: '#ffffff', shadow: '#000000' },
   acid: { label: 'Acid green', faces: [[204, 255, 86], [147, 245, 28], [103, 201, 0]], marking: '#111111', shadow: '#d3ff9b' },
 });
-export const DEFAULT_DICE_COLOR = 'white';
+export const DEFAULT_DICE_COLOR = 'acid';
 export function dicePalette(color) {
   return Object.hasOwn(DICE_COLORS, color) ? DICE_COLORS[color] : DICE_COLORS[DEFAULT_DICE_COLOR];
 }
