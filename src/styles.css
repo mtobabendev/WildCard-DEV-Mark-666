@@ -5961,3 +5961,18 @@ body {
 /* Jenn animated link cards retain the existing two-card orbit. */
 .identity-card--jenn .mini-spinner--two-person .identity-link-card { overflow: hidden; grid-template-rows: minmax(0,1fr) auto; }
 .identity-card--jenn .mini-spinner--two-person .identity-link-card-label { position: relative; grid-row: 2; z-index: 1; background: rgba(10,8,29,.85); border-radius: .2rem; padding: .12rem; }
+
+/* Jenn: give the two animated cards the width of her art column. */
+.identity-card--jenn .mini-spinner--two-person { width: min(100%, 11rem); }
+.identity-card--jenn .mini-spinner--two-person .identity-link-card { aspect-ratio: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .identity-card--jenn .mini-spinner--two-person { container-type: inline-size; --mini-card-width: 84%; --mini-radius: 1rem; height: auto; min-height: 0; aspect-ratio: 1; }
+  .identity-card--jenn .mini-spinner--two-person .mini-spinner-track > a { height: auto; min-height: 0; }
+  @supports (width: 1cqw) {
+    .identity-card--jenn .mini-spinner--two-person { --mini-radius: 16cqw; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-card--jenn .mini-spinner--two-person { display: flex; flex-direction: column; align-items: center; }
+  .identity-card--jenn .mini-spinner--two-person .identity-link-card { width: 84%; height: auto; }
+}
