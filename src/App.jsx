@@ -2585,6 +2585,13 @@ export default function App() {
                 </picture>
                 <span className="penny-link-card-label">LinkedOut</span>
               </a>
+              <a className="penny-link-card penny-link-card--facebook" href="https://www.facebook.com/profile.php?id=61597359471255" target="_blank" rel="noopener noreferrer" aria-label="Penny on Facebook">
+                <picture className="penny-link-card-art" aria-hidden="true">
+                  <source media="(prefers-reduced-motion: reduce)" srcSet="/static/penny-facebook-comeback.png" />
+                  <img src="/static/Penny_Facebook_Comeback.gif" alt="" width="128" height="128" />
+                </picture>
+                <span className="penny-link-card-label">Facebook</span>
+              </a>
               </div>
               <div
                 className="penny-link-hub"

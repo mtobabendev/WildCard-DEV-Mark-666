@@ -13,6 +13,7 @@
 .penny-link-card--party,
 .penny-link-card--fans,
 .penny-link-card--linkedout,
+.penny-link-card--facebook,
 .penny-link-card--stripagram {
   position: relative;
   overflow: hidden;
@@ -21,6 +22,7 @@
 .penny-link-card--party .penny-link-card-art,
 .penny-link-card--fans .penny-link-card-art,
 .penny-link-card--linkedout .penny-link-card-art,
+.penny-link-card--facebook .penny-link-card-art,
 .penny-link-card--stripagram .penny-link-card-art {
   position: absolute;
   inset: 0;
@@ -37,6 +39,7 @@
 .penny-link-card--party .penny-link-card-label,
 .penny-link-card--fans .penny-link-card-label,
 .penny-link-card--linkedout .penny-link-card-label,
+.penny-link-card--facebook .penny-link-card-label,
 .penny-link-card--stripagram .penny-link-card-label {
   position: relative;
   grid-row: 2;
@@ -54,10 +57,10 @@
     --mini-radius: 3rem;
   }
   .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(2) {
-    --mini-angle: 72deg;
+    --mini-angle: 60deg;
   }
   .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(3) {
-    --mini-angle: 144deg;
+    --mini-angle: 120deg;
   }
 }
 
@@ -69,10 +72,10 @@
 }
 .identity-card--penny .penny-link-card--stripagram { color: #ffb4d5; }
 @media (prefers-reduced-motion: no-preference) {
-  .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(4) { --mini-angle: 216deg; }
+  .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(4) { --mini-angle: 180deg; }
 }
 
-/* Size Penny's five-card orbit to its actual column, not the viewport. */
+/* Size Penny's six-card orbit to its actual column, not the viewport. */
 @supports (width: 1cqw) {
   .identity-card--penny .penny-link-deck.mini-spinner {
     width: 100%;
@@ -123,6 +126,7 @@
 .penny-link-card--party .penny-link-card-label,
 .penny-link-card--fans .penny-link-card-label,
 .penny-link-card--linkedout .penny-link-card-label,
+.penny-link-card--facebook .penny-link-card-label,
 .penny-link-card--stripagram .penny-link-card-label {
   max-width: 100%;
   box-sizing: border-box;
@@ -135,6 +139,7 @@
   .penny-link-card--party .penny-link-card-label,
   .penny-link-card--fans .penny-link-card-label,
   .penny-link-card--linkedout .penny-link-card-label,
+  .penny-link-card--facebook .penny-link-card-label,
   .penny-link-card--stripagram .penny-link-card-label {
     position: absolute;
     inset: auto 1px 1px;
@@ -146,13 +151,26 @@
 
 .identity-card--penny .penny-link-card--linkedout { color: #ffb4e4; }
 @media (prefers-reduced-motion: no-preference) {
-  .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(5) { --mini-angle: 288deg; }
+  .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(5) { --mini-angle: 240deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .identity-card--penny .penny-link-deck.mini-spinner .penny-link-card--linkedout {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 3;
     justify-self: center;
-    width: 40%;
+    width: 100%;
+  }
+}
+
+.identity-card--penny .penny-link-card--facebook { color: #ffb4e4; }
+@media (prefers-reduced-motion: no-preference) {
+  .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(6) { --mini-angle: 300deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-card--penny .penny-link-deck.mini-spinner .penny-link-card--facebook {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: center;
+    width: 100%;
   }
 }
