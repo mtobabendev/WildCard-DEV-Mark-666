@@ -110,7 +110,7 @@ export default function JennPanel({ videoActive, links }) {
           }
           .identity-card--jenn .jenn-tiger-frame {
             display: block;
-            width: 75%;
+            width: 100%;
             margin: 0 auto;
             aspect-ratio: 16 / 17;
             overflow: hidden;
