@@ -2596,7 +2596,7 @@ export default function App() {
                     fallbackSrc="/static/LucyEnters.webm"
                     poster="/static/LucyAthleticDirector.webp"
                     loop aria-label="Lucy" />
-                  <TwoLinkSpinner person="Lucy" destination="/lucy/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=lucy" stripagramArt="/static/Lucy_Stripagram_Loop" fansArt="/static/Lucy_OnlyFans_Loop" linkedOut="/lucy/linkedout/" />
+                  <TwoLinkSpinner person="Lucy" destination="/lucy/after-hours" label="FANS" symbol="♥" stripagram="https://party.wildcarddev.com/stripagram/?profile=lucy" stripagramArt="/static/Lucy_Stripagram_Loop" fansArt="/static/Lucy_OnlyFans_Loop" linkedOut="/lucy/linkedout/" linkedOutArt="/static/Lucy_LinkedOut_Loop" />
                 </div>
                 <div className="directors-mini-panel__person">
                   <div className="directors-mini-panel__label">

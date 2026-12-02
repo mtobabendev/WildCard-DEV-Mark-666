@@ -54,5 +54,8 @@ test('directors have their own LinkedOut parody profiles and animated Fans cards
   for(const suffix of ['', '/']) assert.ok(conf.rewrites.some(r=>r.source==='/'+id+'/linkedout'+suffix&&r.destination==='/'+id+'/linkedout/index.html'))
   for(const asset of ['OnlyFans_Loop.gif','OnlyFans_Loop.webp','LinkedOut_Avatar.mp4','LinkedOut_Avatar.webp']) assert.ok(existsSync(new URL('../public/static/'+name+'_'+asset,import.meta.url)))
  }
- assert.ok(app.includes('linkedOutArt="/static/Erica_LinkedOut_Loop"'))
+ for(const name of ['Lucy','Erica']){
+  assert.ok(app.includes('linkedOutArt="/static/'+name+'_LinkedOut_Loop"'))
+  for(const ext of ['gif','webp']) assert.ok(existsSync(new URL('../public/static/'+name+'_LinkedOut_Loop.'+ext,import.meta.url)))
+ }
 })
