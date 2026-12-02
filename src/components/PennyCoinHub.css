@@ -12,10 +12,7 @@
 .pennycoin-hub__grid article { min-width: 0; padding: .8rem; border: 1px solid #ac649d66; border-radius: .75rem; background: #140c1c; }
 .pennycoin-hub__grid h4 { margin: 0 0 .4rem; color: #f6e2ff; }
 .pennycoin-hub a { color: #ffb4e8; overflow-wrap: anywhere; }
-.pennycoin-hub__bitcoin { display: block; width: min(100%, 190px); height: auto; padding: .55rem; margin: 0 0 .7rem; background: #fff; border-radius: .5rem; animation: pennycoin-bitcoin-glow 3s ease-in-out infinite alternate; }
-@keyframes pennycoin-bitcoin-glow { from { filter: drop-shadow(0 0 2px #f7931a55); } to { filter: drop-shadow(0 0 10px #f7931acc); } }
-@media (prefers-reduced-motion: reduce), (max-width: 240px) { .pennycoin-hub__bitcoin { animation: none; } }
-[data-performance="lightweight"] .pennycoin-hub__bitcoin { animation: none; }
+.pennycoin-hub__bitcoin { display: block; width: min(100%, 384px); height: auto; margin: 0 0 .7rem; border-radius: .5rem; }
 @media (max-width: 650px) { .pennycoin-hub__hero { grid-template-columns: minmax(0,1fr); } }
 .landing.is-section.is-pennycoin { display: block; width: 100%; height: 100svh; min-height: 100svh; padding: clamp(6.5rem,11vh,8rem) 0 2rem; overflow-x: hidden; overflow-y: auto; background: linear-gradient(180deg,#110718,#08050d); }
 .landing.is-pennycoin .context-window--pennycoin { position: relative; inset: auto; display: block; width: min(76rem,calc(100% - 1.5rem)); max-height: none; height: auto; margin: 0 auto; padding: 0; overflow: visible; border: 0; background: transparent; opacity: 1; transform: none; animation: none; }
