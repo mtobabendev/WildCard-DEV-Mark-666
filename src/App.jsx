@@ -934,13 +934,11 @@ function ContactPanels({
                   rel="noreferrer"
                   aria-label="Kandy on Facebook"
                 >
-                  <span
-                    className="identity-link-card-icon"
-                    aria-hidden="true"
-                  >
-                    <FacebookIcon />
-                  </span>
-                  <span className="identity-link-card-label">FB</span>
+                  <picture className="director-stripagram-art" aria-hidden="true">
+                    <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Kandy_16bit_Facebook.png" />
+                    <img src="/static/Kandy_16bit_Facebook.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  </picture>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>FB</span>
                 </a>
 
                 <a
@@ -983,8 +981,11 @@ function ContactPanels({
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Only Fans</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=kandy" target="_blank" rel="noopener noreferrer" aria-label="Kandy on Stripagram" title="Kandy on Stripagram">
-                  <span className="identity-link-card-icon" aria-hidden="true"><StripagramIcon /></span>
-                  <span className="identity-link-card-label">STRIPA</span>
+                  <picture className="director-stripagram-art" aria-hidden="true">
+                    <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Kandy_16bit_Stripagram.png" />
+                    <img src="/static/Kandy_16bit_Stripagram.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  </picture>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>STRIPA</span>
                 </a>
                 </div>
                 <div

@@ -1040,6 +1040,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .identity-card--kandy .kandy-link-card--facebook,
+  .identity-card--kandy .kandy-link-card--stripagram,
   .identity-card--kandy .kandy-link-card--suno { position: relative; overflow: hidden; }
 }
 
