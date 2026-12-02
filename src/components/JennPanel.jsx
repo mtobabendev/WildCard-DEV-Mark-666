@@ -2,6 +2,8 @@ import ViewportVideo from './ViewportVideo.jsx';
 
 const TOON = '/static/JennToon.webm';
 const TOON_POSTER = '/static/JennToon.webp';
+const TIGER = '/static/Jenn_White_Tiger_Loop.mp4';
+const TIGER_POSTER = '/static/Jenn_White_Tiger_Poster.webp';
 
 // The intro's final scene fills the full 2:3 source. Allow a small
 // lead-in so the transition never clips that scene.
@@ -95,8 +97,36 @@ export default function JennPanel({ videoActive, links }) {
           font-weight: 700;
           color: #ffb5e8;
         }
+        .identity-card--jenn > .jenn-intro-column { display: contents; }
+        .identity-card--jenn .jenn-tiger-frame { display: none; }
+        @media (min-width: 241px) and (max-width: 600px) {
+          .identity-card--jenn > .jenn-intro-column {
+            display: grid;
+            grid-column: 1;
+            grid-row: 1;
+            align-self: center;
+            gap: .35rem;
+            min-width: 0;
+          }
+          .identity-card--jenn .jenn-tiger-frame {
+            display: block;
+            width: 75%;
+            margin: 0 auto;
+            aspect-ratio: 16 / 17;
+            overflow: hidden;
+            border: 1px solid var(--jenn-frame-orange);
+            border-radius: .8rem;
+          }
+          .identity-card--jenn .jenn-tiger-frame > :is(video, img) {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+          .identity-card--jenn .jenn-intro-column > .jenn-video-shell { grid-row: 2; }
+        }
         @media (max-width: 600px) {
-          .identity-card--jenn > .jenn-video-shell {
+          .identity-card--jenn .jenn-video-shell {
             grid-column: 1;
             grid-row: 1;
             align-self: center;
@@ -115,6 +145,14 @@ export default function JennPanel({ videoActive, links }) {
         <path d="M64 20 Q74 29 62 45 L20 99" stroke="#ffb15c" strokeWidth="1.5" fill="none" opacity=".6" />
       </svg>
       </a>
+      <div className="jenn-intro-column">
+        <div className="jenn-tiger-frame">
+          {videoActive ? (
+            <ViewportVideo budgeted src={TIGER} poster={TIGER_POSTER} loop respectReducedMotion aria-label="Jenn's white tiger animation" />
+          ) : (
+            <img src={TIGER_POSTER} alt="Jenn's white tiger" loading="lazy" decoding="async" />
+          )}
+        </div>
       <div className="jenn-video-shell">
         {videoActive && (
           <ViewportVideo budgeted
@@ -127,6 +165,7 @@ export default function JennPanel({ videoActive, links }) {
             aria-label="Jenn’s introduction"
           />
         )}
+      </div>
       </div>
       <div className="jenn-panel-copy">
         <h2 id="jenn-panel-title">Jenn</h2>
