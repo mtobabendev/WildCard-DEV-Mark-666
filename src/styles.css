@@ -1039,6 +1039,10 @@ body {
   transform: rotate(2deg);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .identity-card--kandy .kandy-link-card--suno { position: relative; overflow: hidden; }
+}
+
 .identity-card--kandy .kandy-link-card--music {
   grid-area: music;
   transform: rotate(-1deg);
