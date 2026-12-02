@@ -1034,6 +1034,16 @@ body {
   transform: rotate(-2deg);
 }
 
+.identity-card--kandy .mini-spinner--kandy .identity-link-card-label {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
 .identity-card--kandy .kandy-link-card--suno {
   grid-area: suno;
   transform: rotate(2deg);

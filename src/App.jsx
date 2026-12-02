@@ -938,7 +938,7 @@ function ContactPanels({
                     <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Kandy_16bit_Facebook.png" />
                     <img src="/static/Kandy_16bit_Facebook.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
-                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>FB</span>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>FaceBook</span>
                 </a>
 
                 <a
@@ -961,31 +961,31 @@ function ContactPanels({
                     <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Kandy_16bit_Suno.png" />
                     <img src="/static/Kandy_16bit_Suno.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
-                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>SUNO</span>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Suno</span>
                 </a>
 
                 <a className="identity-link-card kandy-link-card--music" href="/kandy/after-hours?tab=music" aria-label="Listen to Kandy's music on WildCard DEV">
                   <span className="identity-link-card-icon" aria-hidden="true">♫</span>
-                  <span className="identity-link-card-label">MUSIC</span>
+                  <span className="identity-link-card-label">Music</span>
                 </a>
 
                 <a className="identity-link-card kandy-link-card--tarot" href="/kandy/showcase" aria-label="Kandy Art and Tarot creative portfolio">
                   <span className="identity-link-card-icon" aria-hidden="true">✦</span>
-                  <span className="identity-link-card-label">TAROT</span>
+                  <span className="identity-link-card-label">Tarot</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--fans" href="/kandy/after-hours" aria-label="Kandy Only Fans: After Hours music, posts and galleries">
                   <picture className="director-stripagram-art" aria-hidden="true">
                     <source media="(prefers-reduced-motion: reduce)" srcSet="/static/KandyOnlyFans2.jpg" />
                     <img src="/static/Kandy_16bit_OnlyFans.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
-                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Only Fans</span>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Only Fanshawe</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=kandy" target="_blank" rel="noopener noreferrer" aria-label="Kandy on Stripagram" title="Kandy on Stripagram">
                   <picture className="director-stripagram-art" aria-hidden="true">
                     <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Kandy_16bit_Stripagram.png" />
                     <img src="/static/Kandy_16bit_Stripagram.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
-                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>STRIPA</span>
+                  <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Strip-a-Gram</span>
                 </a>
                 </div>
                 <div
