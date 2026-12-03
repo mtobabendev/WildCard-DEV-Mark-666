@@ -5803,12 +5803,12 @@ body {
   .mini-spinner--two-person.mini-spinner--three-person .mini-spinner-track > a:nth-child(3) { --mini-angle: 240deg; }
 }
 
-/* Ashley's three portrait tiles use the existing artwork treatment. */
-.identity-card--ashley .mini-spinner--two-person .mini-spinner-track > a:not(.ashley-link-card--memorial) {
+/* Ashley's portrait tiles use the existing artwork treatment. */
+.identity-card--ashley .mini-spinner--two-person .mini-spinner-track > a {
   overflow: hidden;
   grid-template-rows: minmax(0, 1fr) auto;
 }
-.identity-card--ashley .mini-spinner--two-person .mini-spinner-track > a:not(.ashley-link-card--memorial) .identity-link-card-label {
+.identity-card--ashley .mini-spinner--two-person .mini-spinner-track > a .identity-link-card-label {
   position: relative;
   grid-row: 2;
   z-index: 1;
@@ -5823,7 +5823,7 @@ body {
   padding: .12rem;
 }
 @media (prefers-reduced-motion: reduce) {
-  .identity-card--ashley .mini-spinner--two-person .mini-spinner-track > a:not(.ashley-link-card--memorial) { position: relative; }
+  .identity-card--ashley .mini-spinner--two-person .mini-spinner-track > a { position: relative; }
 }
 
 /* Ashley's memorial link completes her four-card orbit without changing other link trees. */
