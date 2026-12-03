@@ -5840,6 +5840,35 @@ body {
   .mini-spinner--two-person.mini-spinner--four-person .mini-spinner-track > a:nth-child(4) { --mini-angle: 270deg; }
 }
 
+/* Ashley: enlarge only her four-card orbit and retain its existing angles. */
+.identity-card--ashley .mini-spinner--two-person.mini-spinner--four-person {
+  width: 100%;
+  max-width: 20rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity-card--ashley .mini-spinner--two-person.mini-spinner--four-person {
+    --mini-card-width: 5.4rem;
+    --mini-radius: 4.6rem;
+    height: 8rem;
+    min-height: 8rem;
+  }
+  .identity-card--ashley .mini-spinner--two-person.mini-spinner--four-person .mini-spinner-track > a {
+    height: var(--mini-card-width);
+    min-height: 0;
+    box-sizing: border-box;
+  }
+  @supports (width: 1cqw) {
+    .identity-card--ashley .mini-spinner--two-person.mini-spinner--four-person {
+      container-type: inline-size;
+      --mini-card-width: min(33cqw, 5.4rem);
+      --mini-radius: min(30cqw, 4.6rem);
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 5 / 2;
+    }
+  }
+}
+
 /* Compact directors' introductions, scoped to Penny's home card. */
 .identity-card--penny .directors-mini-panel {
   display: grid;
