@@ -6071,3 +6071,64 @@ body {
   .identity-card--jenn .mini-spinner--two-person { display: flex; flex-direction: column; align-items: center; }
   .identity-card--jenn .mini-spinner--two-person .identity-link-card { width: 84%; height: auto; }
 }
+
+/* Owner's animated five-card link tree, independent of every other orbit. */
+.identity-card--matt .owner-link-deck.mini-spinner .mini-spinner-track > a {
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr) auto;
+  box-sizing: border-box;
+}
+.identity-card--matt .owner-link-deck.mini-spinner .identity-link-card-label {
+  position: relative;
+  grid-row: 2;
+  z-index: 1;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0;
+  background: rgba(10,8,29,.85);
+  border-radius: .2rem;
+  padding: .12rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity-card--matt .owner-link-deck.mini-spinner {
+    --mini-card-width: 4.5rem;
+    --mini-radius: 4.2rem;
+    width: 100%;
+    max-width: 16rem;
+    height: 7rem;
+    min-height: 7rem;
+    justify-self: center;
+  }
+  .identity-card--matt .owner-link-deck.mini-spinner .mini-spinner-track > a {
+    height: var(--mini-card-width);
+    min-height: 0;
+  }
+  @supports (width: 1cqw) {
+    .identity-card--matt .owner-link-deck.mini-spinner {
+      container-type: inline-size;
+      --mini-card-width: min(37cqw, 4.5rem);
+      --mini-radius: min(32cqw, 4.2rem);
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 5 / 3;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-card--matt .owner-link-deck.mini-spinner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "x linkedin github" "discord hub facebook";
+    width: 100%;
+    max-width: 16rem;
+  }
+  .identity-card--matt .owner-link-deck.mini-spinner .mini-spinner-track > a {
+    position: relative;
+    min-width: 0;
+    min-height: 44px;
+    aspect-ratio: 1;
+  }
+}

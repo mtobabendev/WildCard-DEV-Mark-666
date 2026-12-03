@@ -742,12 +742,10 @@ function ContactPanels({
               rel="noreferrer"
               aria-label="WildCard DEV on X"
             >
-              <span
-                className="identity-link-card-icon"
-                aria-hidden="true"
-              >
-                <XIcon />
-              </span>
+              <picture className="director-stripagram-art" aria-hidden="true">
+                <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Matt_16bit_X.webp" />
+                <img src="/static/Matt_16bit_X.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              </picture>
               <span className="identity-link-card-label">X</span>
             </a>
 
@@ -758,13 +756,11 @@ function ContactPanels({
               rel="noreferrer"
               aria-label="Matt Tobaben on LinkedIn"
             >
-              <span
-                className="identity-link-card-icon"
-                aria-hidden="true"
-              >
-                <LinkedInIcon />
-              </span>
-              <span className="identity-link-card-label">IN</span>
+              <picture className="director-stripagram-art" aria-hidden="true">
+                <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Matt_16bit_LinkedIn.webp" />
+                <img src="/static/Matt_16bit_LinkedIn.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              </picture>
+              <span className="identity-link-card-label">LinkedIn</span>
             </a>
 
             <a
@@ -774,13 +770,11 @@ function ContactPanels({
               rel="noreferrer"
               aria-label="Matt Tobaben on GitHub"
             >
-              <span
-                className="identity-link-card-icon"
-                aria-hidden="true"
-              >
-                <GitHubIcon />
-              </span>
-              <span className="identity-link-card-label">GH</span>
+              <picture className="director-stripagram-art" aria-hidden="true">
+                <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Matt_16bit_GitHub.webp" />
+                <img src="/static/Matt_16bit_GitHub.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              </picture>
+              <span className="identity-link-card-label">GitHub</span>
             </a>
 
             <a
@@ -791,13 +785,11 @@ function ContactPanels({
               aria-label="Join the WildCard DEV Discord server"
               title="Join the WildCard DEV Discord server"
             >
-              <span
-                className="identity-link-card-icon"
-                aria-hidden="true"
-              >
-                <DiscordIcon />
-              </span>
-              <span className="identity-link-card-label">DC</span>
+              <picture className="director-stripagram-art" aria-hidden="true">
+                <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Matt_16bit_Discord.webp" />
+                <img src="/static/Matt_16bit_Discord.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              </picture>
+              <span className="identity-link-card-label">Discord</span>
             </a>
 
             <a
@@ -807,13 +799,11 @@ function ContactPanels({
               rel="noreferrer"
               aria-label="WildCard DEV on Facebook"
             >
-              <span
-                className="identity-link-card-icon"
-                aria-hidden="true"
-              >
-                <FacebookIcon />
-              </span>
-              <span className="identity-link-card-label">FB</span>
+              <picture className="director-stripagram-art" aria-hidden="true">
+                <source media="(prefers-reduced-motion: reduce)" srcSet="/static/Matt_16bit_Facebook.webp" />
+                <img src="/static/Matt_16bit_Facebook.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              </picture>
+              <span className="identity-link-card-label">Facebook</span>
             </a>
             </div>
             <div
