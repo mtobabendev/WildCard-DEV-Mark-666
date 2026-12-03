@@ -1,0 +1,9 @@
+.pny-wallet{background:#100c19;color:#f7eefb;border:1px solid #82516e;border-radius:.7rem;padding:.65rem;margin:.75rem 0;min-width:0;overflow-wrap:anywhere}
+.pny-wallet__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem}
+.pny-wallet__top small{font-size:.65rem;color:#d7b2d0}
+.pny-wallet__top h3{margin:.2rem 0;font-size:1rem}
+.pny-wallet__top strong{color:#b4ff56;font-size:clamp(.95rem,4vw,1.4rem)}
+.pny-wallet p,.pny-wallet details{font-size:.78rem;line-height:1.45;margin:.45rem 0}
+.pny-wallet__actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.pny-wallet__actions button,.pny-wallet__actions a{border:1px solid #b95a96;border-radius:.45rem;background:#27172e;color:white;padding:.45rem .55rem;font:inherit;font-size:.75rem;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pny-wallet__actions button:disabled{opacity:.55}
