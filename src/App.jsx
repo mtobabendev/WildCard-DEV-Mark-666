@@ -569,7 +569,7 @@ function releaseMiniSpinnerLink(event) {
   track?.style.removeProperty('transform');
 }
 
-function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram, memorial, stripagramArt, fansArt, linkedOut, linkedOutArt, facebookArt, destinationArt, memorialArt, facebookLabel = 'FB' }) {
+function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagram, memorial, stripagramArt, fansArt, linkedOut, linkedOutArt, facebookArt, destinationArt, memorialArt, stripagramAnimation = '.gif', facebookLabel = 'FB' }) {
   return (
     <div className={'identity-link-deck mini-spinner mini-spinner--two-person' + (facebook && stripagram ? (memorial ? ' mini-spinner--four-person' : ' mini-spinner--three-person') : linkedOut ? ' mini-spinner--three-person' : '')} role="group"
       aria-label={person + ' links'}
@@ -602,7 +602,7 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
         {stripagram && <a className="identity-link-card ashley-link-card--stripagram" href={stripagram} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Stripagram'} title={person + ' on Stripagram'}>
           {stripagramArt ? <picture className="director-stripagram-art" aria-hidden="true">
             <source media="(prefers-reduced-motion: reduce)" srcSet={stripagramArt + '.webp'} />
-            <img src={stripagramArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <img src={stripagramArt + stripagramAnimation} alt="" width="128" height="128" loading="lazy" decoding="async" />
           </picture> : <span className="identity-link-card-icon" aria-hidden="true"><StripagramIcon /></span>}
           <span className="identity-link-card-label">{stripagramArt ? 'Strip-a-Gram' : 'STRIPA'}</span>
         </a>}
@@ -1001,7 +1001,7 @@ function ContactPanels({
             </div>
           </article>
         )}
-        <AshleyPanel active={open && pageVisible} links={<TwoLinkSpinner person="Ashley" facebookLabel="Facebook" memorialArt="/static/Ashley_16bit_In_Loving_Memory" facebookArt="/static/Ashley_16bit_Candlelight" destinationArt="/static/Ashley_16bit_WhatIf" stripagramArt="/static/Ashley_16bit_NightOut" facebook="https://www.facebook.com/profile.php?id=100083462238607" destination="/ashley/what-if" label="FANS" symbol="♠" stripagram="https://party.wildcarddev.com/stripagram/?profile=ashley" memorial="https://oilcity.news/general/2023/02/13/obituary-ashley-stilwell/" />} />
+        <AshleyPanel active={open && pageVisible} links={<TwoLinkSpinner person="Ashley" facebookLabel="Facebook" memorialArt="/static/Ashley_16bit_In_Loving_Memory" facebookArt="/static/Ashley_16bit_Candlelight" destinationArt="/static/Ashley_16bit_WhatIf" stripagramArt="/static/Ashley_Stripagram" stripagramAnimation=".animated.webp" facebook="https://www.facebook.com/profile.php?id=100083462238607" destination="/ashley/what-if" label="FANS" symbol="♠" stripagram="https://party.wildcarddev.com/stripagram/?profile=ashley" memorial="https://oilcity.news/general/2023/02/13/obituary-ashley-stilwell/" />} />
       </div>
     </section>
   );

@@ -35,7 +35,12 @@ test('director Stripagram artwork uses independent loops and reduced-motion post
   for(const ext of ['gif','webp']) assert.ok(existsSync(new URL('../public/static/'+name+'_Stripagram_Loop.'+ext,import.meta.url)))
  }
  assert.ok(app.includes("srcSet={stripagramArt + '.webp'}"))
- assert.ok(app.includes("src={stripagramArt + '.gif'}"))
+ assert.ok(app.includes("stripagramAnimation = '.gif'"))
+ assert.ok(app.includes("src={stripagramArt + stripagramAnimation}"))
+ for(const name of ['Lucy','Erica']){
+  const line=app.split('\n').find(l=>l.includes('<TwoLinkSpinner person="'+name+'"'))
+  assert.ok(!line.includes('stripagramAnimation='))
+ }
  assert.ok(css.includes('--mini-card-width: 82%'))
 })
 
@@ -58,4 +63,31 @@ test('directors have their own LinkedOut parody profiles and animated Fans cards
   assert.ok(app.includes('linkedOutArt="/static/'+name+'_LinkedOut_Loop"'))
   for(const ext of ['gif','webp']) assert.ok(existsSync(new URL('../public/static/'+name+'_LinkedOut_Loop.'+ext,import.meta.url)))
  }
+})
+
+test('Ashley uses the animated WebP and a static reduced-motion poster',()=>{
+ const app=read('src/App.jsx')
+ const line=app.split('\n').find(l=>l.includes('<TwoLinkSpinner person="Ashley"'))
+ assert.ok(line.includes('stripagramArt="/static/Ashley_Stripagram" stripagramAnimation=".animated.webp"'))
+ assert.ok(line.includes('stripagram="https://party.wildcarddev.com/stripagram/?profile=ashley"'))
+ const motion=readFileSync(new URL('../public/static/Ashley_Stripagram.animated.webp',import.meta.url))
+ const poster=readFileSync(new URL('../public/static/Ashley_Stripagram.webp',import.meta.url))
+ const chunks=buffer=>{
+  const result=[]
+  assert.equal(buffer.toString('ascii',0,4),'RIFF')
+  assert.equal(buffer.toString('ascii',8,12),'WEBP')
+  for(let pos=12;pos+8<=buffer.length;){
+   const size=buffer.readUInt32LE(pos+4)
+   result.push({tag:buffer.toString('ascii',pos,pos+4),offset:pos+8})
+   pos+=8+size+(size%2)
+  }
+  return result
+ }
+ const parts=chunks(motion)
+ assert.equal(parts.filter(c=>c.tag==='ANMF').length,60)
+ const anim=parts.find(c=>c.tag==='ANIM')
+ assert.ok(anim)
+ assert.equal(motion.readUInt16LE(anim.offset+4),0)
+ assert.ok(!chunks(poster).some(c=>c.tag==='ANIM'||c.tag==='ANMF'))
+ assert.ok(motion.length<450000)
 })
