@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import DiceTray from './components/DiceTray.jsx';
+import PennyVideoSlots from './components/PennyVideoSlots.jsx';
 
 const STORE_KEY = 'wildcard-dice-lab-rolls-v1';
 
@@ -16,6 +17,7 @@ function readHistory() {
 
 export default function DiceLab() {
   const [history, setHistory] = useState(readHistory);
+  const [mode, setMode] = useState('dice');
 
   useEffect(() => {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(history)); } catch { /* private mode */ }
@@ -41,7 +43,11 @@ export default function DiceLab() {
           <p>Real 3D dice. Real random rolls. Your browser is the table.</p>
         </div>
 
-        <DiceTray onRoll={onRoll} />
+        <nav className="dice-lab__modes" aria-label="Penny Casino games">
+          <button type="button" aria-pressed={mode === 'dice'} onClick={() => setMode('dice')}>Dice Tray</button>
+          <button type="button" aria-pressed={mode === 'slots'} onClick={() => setMode('slots')}>Penny Video Slots</button>
+        </nav>
+        {mode === 'slots' ? <PennyVideoSlots /> : <DiceTray onRoll={onRoll} />}
 
         <details className="dice-lab__history" aria-label="Roll history">
           <summary className="dice-lab__history-summary">

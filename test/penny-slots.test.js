@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {SYMBOLS,TOTAL_WEIGHT,drawSymbol,lineWin,makeGrid,settleSpin,readWallet,applySpin,WALLET_KEY} from '../src/components/penny-slots-engine.js';
+test('weights and grid',()=>{assert.equal(TOTAL_WEIGHT,100);assert.equal(drawSymbol(()=>0),'black-cat');assert.equal(drawSymbol(()=>99),'tarot-scatter');assert.deepEqual(makeGrid(()=>0),Array.from({length:5},()=>Array(3).fill('black-cat')));});
+test('wild substitution and jackpot exclusion',()=>{assert.equal(lineWin(['wild-penny','heart','heart','heart','heart']).multiplier,40);assert.equal(lineWin(['hellfire-jackpot','wild-penny','hellfire-jackpot','hellfire-jackpot','hellfire-jackpot']),null);assert.equal(lineWin(Array(5).fill('hellfire-jackpot')).multiplier,500);});
+test('line and scatter payout, wager and wallet settlement',()=>{const grid=makeGrid(()=>0);const result=settleSpin(grid,10,10);assert.equal(result.wager,100);assert.equal(result.payout,2500);const updated=applySpin({balance:6666,history:[]},result);assert.equal(updated.balance,9066);assert.throws(()=>applySpin({balance:0,history:[]},result));assert.equal(settleSpin(makeGrid(()=>99),10,5).payout,100);});
+test('wallet defaults and persistence',()=>{assert.equal(readWallet({getItem:()=>null}).balance,6666);assert.equal(readWallet({getItem:k=>k===WALLET_KEY?'{"balance":123,"history":[]}':null}).balance,123);});
