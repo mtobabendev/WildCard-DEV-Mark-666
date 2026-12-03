@@ -1,6 +1,7 @@
 import { websiteContactEmail } from './components/penny-contact-email.js';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import './little-black-book.css';
+import PennyAccountWallet from './components/PennyAccountWallet.jsx';
 
 const TarotChamber = lazy(() => import('./components/TarotChamber.jsx'));
 
@@ -739,6 +740,7 @@ export default function LittleBlackBook({ initiallyOpen = false }) {
             ['contacts', 'CONTACTS'],
             ['calculator', 'CALCULATOR'],
             ['tarot', 'TAROT'],
+            ['wallet', 'PNY'],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -1299,6 +1301,9 @@ export default function LittleBlackBook({ initiallyOpen = false }) {
                 <button type="button" onClick={calculatorDecimal}>.</button>
               </div>
             </div>
+          </section>
+          <section id="lbb-panel-wallet" className="lbb-panel" role="tabpanel" aria-labelledby="lbb-tab-wallet" hidden={activeTab !== 'wallet'}>
+            {isOpen && activeTab === 'wallet' && <PennyAccountWallet />}
           </section>
           <section
             id="lbb-panel-tarot"
