@@ -15,7 +15,7 @@ const FACES = [
   ['front', 1], ['back', 6], ['right', 3],
   ['left', 4], ['top', 2], ['bottom', 5],
 ];
-const ORIENT = {
+export const ORIENT = {
   1: [0, 0], 2: [90, 0], 3: [0, -90],
   4: [0, 90], 5: [-90, 0], 6: [0, 180],
 };
@@ -37,7 +37,7 @@ function initialDice(count) {
   }));
 }
 
-function Die({ die, dieType, rolling, hasRolled, color }) {
+export function Die({ die, dieType, rolling, hasRolled, color }) {
   const result = hasRolled && !rolling ? die.value : null;
   return (
     <div

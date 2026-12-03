@@ -67,5 +67,5 @@ export function applySpin(wallet,result) {
   if(wallet.balance<result.wager)throw new RangeError('Insufficient PNY');
   const balance=wallet.balance-result.wager+result.payout;
   if(!Number.isSafeInteger(balance))throw new RangeError('Balance limit');
-  return {balance,history:[{game:'Lucky 666',time:Date.now(),wager:result.wager,payout:result.payout,balance},...wallet.history].slice(0,30)};
+  return {...wallet,balance,history:[{game:'Lucky 666',time:Date.now(),wager:result.wager,payout:result.payout,balance},...wallet.history].slice(0,30)};
 }

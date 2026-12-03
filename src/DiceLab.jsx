@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import DiceTray from './components/DiceTray.jsx';
 import PennyVideoSlots from './components/PennyVideoSlots.jsx';
+import PennyCraps from './components/PennyCraps.jsx';
 
 const STORE_KEY = 'wildcard-dice-lab-rolls-v1';
 
@@ -46,8 +47,9 @@ export default function DiceLab() {
         <nav className="dice-lab__modes" aria-label="Penny Casino games">
           <button type="button" aria-pressed={mode === 'dice'} onClick={() => setMode('dice')}>Dice Tray</button>
           <button type="button" aria-pressed={mode === 'slots'} onClick={() => setMode('slots')}>Penny Video Slots</button>
+                  <button type="button" aria-pressed={mode === 'craps'} onClick={() => setMode('craps')}>Craps Table</button>
         </nav>
-        {mode === 'slots' ? <PennyVideoSlots /> : <DiceTray onRoll={onRoll} />}
+        {mode === 'slots' ? <PennyVideoSlots /> : mode === 'craps' ? <PennyCraps /> : <DiceTray onRoll={onRoll} />}
 
         <details className="dice-lab__history" aria-label="Roll history">
           <summary className="dice-lab__history-summary">
