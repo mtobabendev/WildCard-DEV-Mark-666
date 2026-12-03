@@ -1,0 +1,169 @@
+{
+  "set": "Penny Video Slots \u2014 Lucky 666",
+  "background": "black matte, not transparent",
+  "symbols": [
+    {
+      "id": "penny-portrait",
+      "file": "penny-portrait.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 16828
+    },
+    {
+      "id": "crowned-skull",
+      "file": "crowned-skull.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 14032
+    },
+    {
+      "id": "black-cat",
+      "file": "black-cat.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 11522
+    },
+    {
+      "id": "tarot-moon",
+      "file": "tarot-moon.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 16502
+    },
+    {
+      "id": "kiss",
+      "file": "kiss.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 11040
+    },
+    {
+      "id": "heart",
+      "file": "heart.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 12362
+    },
+    {
+      "id": "dice",
+      "file": "dice.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 11178
+    },
+    {
+      "id": "pny-coin",
+      "file": "pny-coin.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 18208
+    },
+    {
+      "id": "lucky-seven",
+      "file": "lucky-seven.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 13644
+    },
+    {
+      "id": "trident",
+      "file": "trident.webp",
+      "role": "standard",
+      "width": 256,
+      "height": 256,
+      "bytes": 11052
+    },
+    {
+      "id": "wild-penny",
+      "file": "wild-penny.webp",
+      "role": "special",
+      "width": 256,
+      "height": 256,
+      "bytes": 19852
+    },
+    {
+      "id": "hellfire-jackpot",
+      "file": "hellfire-jackpot.webp",
+      "role": "special",
+      "width": 256,
+      "height": 256,
+      "bytes": 21098
+    },
+    {
+      "id": "tarot-scatter",
+      "file": "tarot-scatter.webp",
+      "role": "special",
+      "width": 256,
+      "height": 256,
+      "bytes": 21290
+    },
+    {
+      "id": "potion",
+      "file": "potion.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 17408
+    },
+    {
+      "id": "casino-chip",
+      "file": "casino-chip.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 11168
+    },
+    {
+      "id": "ankh",
+      "file": "ankh.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 12390
+    },
+    {
+      "id": "masquerade",
+      "file": "masquerade.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 16062
+    },
+    {
+      "id": "rose",
+      "file": "rose.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 14384
+    },
+    {
+      "id": "cherries",
+      "file": "cherries.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 12022
+    },
+    {
+      "id": "crown",
+      "file": "crown.webp",
+      "role": "extra",
+      "width": 256,
+      "height": 256,
+      "bytes": 15544
+    }
+  ],
+  "revision": "Canon refresh \u2014 blonde Penny with flame-red streak",
+  "source": "neon_gothic_lucky_666_symbol_sheet.png",
+  "currency_art_note": "Coin art reads PNY; approved gameplay ticker is PYN. Artwork retained as approved; reconcile before integration."
+}
