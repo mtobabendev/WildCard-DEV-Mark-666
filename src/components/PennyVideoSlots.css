@@ -11,8 +11,6 @@
 .pvs__cell img{width:100%;height:100%;object-fit:contain}
 .pvs__mark{font-size:clamp(.5rem,3vw,1.7rem);text-align:center;overflow-wrap:anywhere;color:#ff80ca}
 .pvs__cell--win{border:2px solid #d5ff99;box-shadow:inset 0 0 12px #a0ff46;outline:1px solid #fff;outline-offset:-3px}
-.pvs__reels--spinning .pvs__cell{animation:pvs-reel .42s ease-out}
-@keyframes pvs-reel{0%{filter:blur(3px);transform:translateY(-3px)}100%{filter:none;transform:none}}
 .pvs__controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:.5rem;align-items:end;margin-top:1rem}
 .pvs__controls label,.pvs__total{display:grid;gap:.3rem;font-size:.75rem;color:#dfcde6}
 .pvs select,.pvs button,.dice-lab__modes button{border:1px solid #79516f;border-radius:.5rem;color:#fff;background:#211329;padding:.55rem;min-height:44px;font:inherit}
@@ -25,4 +23,12 @@
 .pvs__paytable{overflow-x:auto}.pvs table{border-collapse:collapse;width:100%;text-align:left}.pvs td,.pvs th{padding:.3rem;border-bottom:1px solid #41243b}
 .dice-lab__modes{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1rem}
 .dice-lab__modes button[aria-pressed="true"]{border-color:#f16eb9;background:#57213f}
-@media(prefers-reduced-motion:reduce){.pvs__reels--spinning .pvs__cell{animation:none}}
+
+
+.pvs__reel{display:flex;flex-direction:column;min-width:0;aspect-ratio:1/3;overflow:hidden;border-radius:.3rem;position:relative;background:#000}
+.pvs__reel>.pvs__cell,.pvs__strip>.pvs__cell{flex:none;width:100%;aspect-ratio:1;margin:0}
+.pvs__strip{display:flex;flex-direction:column;flex:none;width:100%;animation:pvs-scroll 1.05s linear infinite;will-change:transform}
+@keyframes pvs-scroll{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.pvs__spin{grid-column:1/-1;justify-self:center;width:min(100%,18rem)}
+.pvs__spin--stop{background:#551d2c!important;border-color:#ff9ab6!important}
+@media(prefers-reduced-motion:reduce){.pvs__strip{animation:none}}

@@ -5,3 +5,22 @@ test('weights and grid',()=>{assert.equal(TOTAL_WEIGHT,100);assert.equal(drawSym
 test('wild substitution and jackpot exclusion',()=>{assert.equal(lineWin(['wild-penny','heart','heart','heart','heart']).multiplier,40);assert.equal(lineWin(['hellfire-jackpot','wild-penny','hellfire-jackpot','hellfire-jackpot','hellfire-jackpot']),null);assert.equal(lineWin(Array(5).fill('hellfire-jackpot')).multiplier,500);});
 test('line and scatter payout, wager and wallet settlement',()=>{const grid=makeGrid(()=>0);const result=settleSpin(grid,10,10);assert.equal(result.wager,100);assert.equal(result.payout,2500);const updated=applySpin({balance:6666,history:[]},result);assert.equal(updated.balance,9066);assert.throws(()=>applySpin({balance:0,history:[]},result));assert.equal(settleSpin(makeGrid(()=>99),10,5).payout,100);});
 test('wallet defaults and persistence',()=>{assert.equal(readWallet({getItem:()=>null}).balance,6666);assert.equal(readWallet({getItem:k=>k===WALLET_KEY?'{"balance":123,"history":[]}':null}).balance,123);});
+
+test('ordinary pairs award two times the line stake without changing jackpot rules',()=>{
+ assert.deepEqual(lineWin(['heart','heart','kiss','dice','black-cat']),{symbol:'heart',count:2,multiplier:2});
+ assert.equal(lineWin(['wild-penny','heart','kiss','dice','black-cat']).multiplier,2);
+ assert.equal(lineWin(['hellfire-jackpot','hellfire-jackpot','kiss','dice','black-cat']),null);
+ assert.equal(lineWin(['heart','heart','heart','dice','black-cat']).multiplier,5);
+ assert.equal(lineWin(['tarot-scatter','tarot-scatter','kiss','dice','black-cat']),null);
+});
+test('published single-line hit rate and average return match exact reel weights',()=>{
+ let hit=0,expected=0;
+ function visit(ids,p){
+  if(ids.length===5){const win=lineWin(ids);if(win){hit+=p;expected+=p*win.multiplier;}return;}
+  for(const s of SYMBOLS)visit([...ids,s.id],p*s.weight/TOTAL_WEIGHT);
+ }
+ visit([],1);
+ const scatter=1-.98**15-15*.02*.98**14-105*.02**2*.98**13;
+ assert.ok(Math.abs(hit-.333701)<1e-9);
+ assert.ok(Math.abs(expected+2*scatter-1.484742966126382)<1e-9);
+});

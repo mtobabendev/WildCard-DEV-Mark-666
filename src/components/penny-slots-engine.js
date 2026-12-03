@@ -39,8 +39,8 @@ export function lineWin(ids) {
     for(const id of ids){
       if(id===s.id || (allowWild && id==='wild-penny'))count++; else break;
     }
-    if(count<3)continue;
-    const multiplier=s.pays[count-3];
+    if(count<2 || (count===2 && s.id==='hellfire-jackpot'))continue;
+    const multiplier=count===2?2:s.pays[count-3];
     if(!best || multiplier>best.multiplier)best={symbol:s.id,count,multiplier};
   }
   return best;
