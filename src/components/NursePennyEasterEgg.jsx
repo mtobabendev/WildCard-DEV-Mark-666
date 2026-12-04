@@ -1,34 +1,27 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import ViewportVideo from './ViewportVideo.jsx'
+import { pennyPrivateMedia } from './privateMediaUrl.js'
 import './NursePennyEasterEgg.css'
 
-// One tap swaps the media in Penny's existing post. No vault or workstation dependency.
 const PHOTO = '/static/NursePennyPortrait.jpg'
-const VIDEO = '/static/SpermBankPennyLoop.webm'
+const PRIMARY = pennyPrivateMedia('NursePenny.mp4')
+const ALTERNATE = '/static/SpermBankPennyLoop.webm'
 
 export default function NursePennyEasterEgg({ className = '' }) {
-  const [showVideo, setShowVideo] = useState(false)
+  const [alternate, setAlternate] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const onFailure = useCallback(() => setFailed(true), [])
+  const source = alternate ? ALTERNATE : PRIMARY
 
   return <button
     type="button"
     className={'nurse-penny-easter-egg ' + className}
-    aria-label={showVideo ? 'Return to Nurse Penny photo' : 'Play Nurse Penny secret loop'}
-    aria-pressed={showVideo}
-    title={showVideo ? 'Tap to show photo' : 'Tap for a little surprise'}
-    onClick={() => setShowVideo(previous => !previous)}
+    aria-label={alternate ? 'Return to Nurse Morningstar video' : 'Switch to Nurse Morningstar alternate video'}
+    aria-pressed={alternate}
+    title="Tap to switch videos"
+    onClick={() => { setFailed(false); setAlternate(previous => !previous) }}
   >
-    {showVideo ? <video
-      key="nurse-loop"
-      className="nurse-penny-easter-egg__video"
-      src={VIDEO}
-      poster={PHOTO}
-      autoPlay muted loop playsInline
-      preload="metadata"
-      disablePictureInPicture
-      controlsList="nodownload nofullscreen noremoteplayback"
-      onError={() => setShowVideo(false)}
-      aria-hidden="true"
-    /> : <img
-      key="nurse-photo"
+    {failed ? <img
       className="nurse-penny-easter-egg__photo"
       src={PHOTO}
       width="1496"
@@ -36,6 +29,17 @@ export default function NursePennyEasterEgg({ className = '' }) {
       alt=""
       loading="lazy"
       decoding="async"
+    /> : <ViewportVideo
+      key={source}
+      className="nurse-penny-easter-egg__video"
+      src={source}
+      poster={PHOTO}
+      budgeted respectReducedMotion
+      loop
+      disablePictureInPicture
+      controlsList="nodownload nofullscreen noremoteplayback"
+      onPlaybackFailure={onFailure}
+      aria-hidden="true"
     />}
   </button>
 }

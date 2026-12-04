@@ -12,16 +12,18 @@ test('Nurse Penny tap toggle reuses one component on mobile and desktop', () => 
   assert.match(desktop, /onClick=\{\(\) => setSelected\(post\.media\)\}/)
 })
 
-test('tap starts the approved muted autoplay loop; second tap restores unchanged photo', () => {
+test('Nurse post starts with the private video and taps toggle the original loop', () => {
   const component = source('../src/components/NursePennyEasterEgg.jsx')
-  assert.match(component, /const VIDEO = '\/static\/SpermBankPennyLoop\.webm'/)
-  assert.match(component, /PHOTO = '\/static\/NursePennyPortrait\.jpg'/)
-  assert.match(component, /setShowVideo\(previous => !previous\)/)
-  assert.match(component, /autoPlay muted loop playsInline/)
-  assert.match(component, /showVideo \? <video/)
-  assert.match(component, /: <img/)
-  assert.match(component, /onError=\{\(\) => setShowVideo\(false\)\}/)
-  assert.doesNotMatch(component, /pennyPrivateMedia|api\/afterhours\/media\?/)
+  assert.ok(component.includes("const PRIMARY = pennyPrivateMedia('NursePenny.mp4')"))
+  assert.ok(component.includes("const ALTERNATE = '/static/SpermBankPennyLoop.webm'"))
+  assert.ok(component.includes('useState(false)'))
+  assert.ok(component.includes('alternate ? ALTERNATE : PRIMARY'))
+  assert.ok(component.includes('setAlternate(previous => !previous)'))
+  assert.ok(component.includes('<ViewportVideo'))
+  assert.ok(component.includes('budgeted respectReducedMotion'))
+  assert.ok(component.includes('loop'))
+  assert.ok(component.includes('failed ? <img'))
+  assert.ok(component.includes('onPlaybackFailure={onFailure}'))
 })
 
 test('nurse media styles preserve the existing image footprint and clickable area', () => {

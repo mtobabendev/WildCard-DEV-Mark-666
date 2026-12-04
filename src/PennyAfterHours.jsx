@@ -373,7 +373,7 @@ export default function PennyAfterHours() {
                   <strong>Penny Bella Morningstar ♏</strong>
                   <small>@PennyAfterHours ♏ · Character announcement</small>
                 </div>
-                <span className="penny-fans__featured-label">PHOTO</span>
+                <span className="penny-fans__featured-label">VIDEO</span>
               </header>
               <div className="penny-fans__featured-copy">
                 <p className="penny-fans__eyebrow">DRESS-UP NIGHT / NURSE MORNINGSTAR</p>
