@@ -63,7 +63,7 @@ export default function PennyVideoSlots({compact=false}={}){
    {grid.map((col,c)=>{
     const moving=busy&&c>=stopped&&!lowFx;
     return <div className="pvs__reel" key={c} data-spinning={moving}>
-     {moving?<div className="pvs__strip" aria-hidden="true" style={{animationDuration:(1050+c*65)+'ms'}}>
+     {moving?<div className="pvs__strip" aria-hidden="true" style={{animationDuration:(525+c*32.5)+'ms'}}>
       {Array.from({length:12},(_,i)=>{
        const id=SYMBOLS[(c*2+i%6)%SYMBOLS.length].id;
        return <div className="pvs__cell" key={i}><SymbolArt id={id}/></div>;
