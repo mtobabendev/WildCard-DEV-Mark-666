@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {SYMBOLS,TOTAL_WEIGHT,STARTING_BALANCE,WALLET_KEY,makeGrid,settleSpin,readWallet,applySpin,PAYLINES} from './penny-slots-engine.js';
+import ViewportVideo from './ViewportVideo.jsx';
 import './PennyVideoSlots.css';
 const byId=Object.fromEntries(SYMBOLS.map(s=>[s.id,s]));
 const initial=[['heart','black-cat','dice'],['kiss','lucky-seven','trident'],['tarot-moon','pny-coin','heart'],['dice','crowned-skull','kiss'],['black-cat','wild-penny','tarot-scatter']];
@@ -8,7 +9,7 @@ function SymbolArt({id}){
  const s=byId[id];
  return failed?<span className="pvs__mark" aria-label={s.label}>{s.mark}</span>:<img src={'/static/dice/lucky-666/'+id+'.webp'} alt={s.label} width="256" height="256" onError={()=>setFailed(true)} draggable="false"/>;
 }
-export default function PennyVideoSlots(){
+export default function PennyVideoSlots({compact=false}={}){
  const [wallet,setWallet]=useState(readWallet),[bet,setBet]=useState(10),[lines,setLines]=useState(1);
  const [practice,setPractice]=useState(false),[grid,setGrid]=useState(initial),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [lowFx,setLowFx]=useState(()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
@@ -52,8 +53,12 @@ export default function PennyVideoSlots(){
   timer.current=setTimeout(stop,5000);
  };
  const winning=new Set(result?.wins.flatMap(w=>PAYLINES[w.line-1].slice(0,w.count).map((r,c)=>c+':'+r))??[]);
- return <section className="pvs" aria-label="Penny Video Slots">
+ return <section className={compact?"pvs pvs--compact":"pvs"} aria-label="Penny Video Slots">
   <header className="pvs__header"><div><p>PENNY VIDEO SLOTS</p><h2>LUCKY <span>666</span></h2><p>Fictional credits. No cash value.</p></div><div className="pvs__wallet"><small>LOCAL WALLET</small><strong>{wallet.balance.toLocaleString()} PNY</strong><small>Starting grant: {STARTING_BALANCE.toLocaleString()} PNY</small></div></header>
+  <div className="pvs__machine">
+   {compact && <div className="pvs__host">
+    <ViewportVideo src="/static/dice/PennyCasinoHost.mp4" poster="/static/dice/PennyCasinoHost.webp" loop budgeted respectReducedMotion active={!lowFx} aria-hidden="true" />
+   </div>}
   <div className={'pvs__reels'+(busy?' pvs__reels--spinning':'')} aria-label="Five reels, three rows" aria-busy={busy}>
    {grid.map((col,c)=>{
     const moving=busy&&c>=stopped&&!lowFx;
@@ -67,6 +72,7 @@ export default function PennyVideoSlots(){
     </div>;
    })}
   </div>
+  </div>
   <div className="pvs__controls">
    <label>PNY per line<select value={bet} onChange={e=>setBet(Number(e.target.value))} disabled={busy}>{[10,25,50,100].map(n=><option key={n}>{n}</option>)}</select></label>
    <label>Paylines<select value={lines} onChange={e=>setLines(Number(e.target.value))} disabled={busy}>{[1,5,10].map(n=><option key={n}>{n}</option>)}</select></label>
@@ -77,5 +83,6 @@ export default function PennyVideoSlots(){
   <p className="pvs__status" role="status">{error||(result?(result.payout?('Payout: '+result.payout+' PNY · '+(result.payout-result.wager>=0?'+':'')+(result.payout-result.wager)+' net'+(result.bonus?' · Tarot scatter bonus '+result.bonus:'')+(practice?' · practice only':'')):'No payout.'):busy?(stopping?'Reels stopping…':'Press STOP to reveal your result, or wait for automatic stop.'):wallet.balance<bet*lines&&!practice?'Free practice is available without PNY.':'Penny welcomes you to Lucky 666.')}</p>
   <details><summary>Rules, symbols and odds</summary><p>The mathematical average return, including the scatter payout, is approximately 148.47% of fictional credits wagered over many spins. Individual results vary. Each reel cell is independently drawn from the weights below. Two matching ordinary symbols (including Wild Penny) pay 2× the per-line stake; three or more matching symbols pay the best combination per active line. Hellfire requires at least three actual jackpot symbols. The single-line win frequency is approximately 33.4%, before scatter bonuses. STOP only reveals the preselected random outcome; it does not change the odds. Wild Penny substitutes except for jackpot or scatter. Three or more Tarot scatters anywhere pay twice the total wager in addition to line wins. No real money, redemption, or automatic spins.</p><div className="pvs__paytable"><table><thead><tr><th>Symbol</th><th>Weight</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>{SYMBOLS.map(s=><tr key={s.id}><td>{s.label}</td><td>{s.weight}/{TOTAL_WEIGHT}</td>{s.pays?<><td>{s.id === 'hellfire-jackpot' ? '—' : '2×'}</td>{s.pays.map((p,i)=><td key={i}>{p}×</td>)}</>:<td colSpan="4">Scatter</td>}</tr>)}</tbody></table></div><p>Line paths (top=1, middle=2, bottom=3): {PAYLINES.map((p,i)=>(i+1)+': '+p.map(n=>n+1).join('')).join(' · ')}</p></details>
   <details><summary>Local transactions ({wallet.history.length})</summary>{wallet.history.length?<ol>{wallet.history.map((h,i)=><li key={h.time+':'+i}>{h.game||'Lucky 666'} · {h.wager} wager / {h.payout} paid / {h.balance} PNY balance</li>)}</ol>:<p>No transactions yet.</p>}<button onClick={()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(readWallet(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pennycoin-wallet.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>Export wallet history</button><p>Local to this browser; not an account or cross-device treasury.</p></details>
+  {compact && <a className="pvs__casino-link" href="/dice?mode=slots">Open Penny's full casino →</a>}
  </section>;
 }

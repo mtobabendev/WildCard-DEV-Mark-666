@@ -18,7 +18,7 @@ function readHistory() {
 
 export default function DiceLab() {
   const [history, setHistory] = useState(readHistory);
-  const [mode, setMode] = useState('dice');
+  const [mode, setMode] = useState(() => new URLSearchParams(window.location.search).get('mode') === 'slots' ? 'slots' : 'dice');
 
   useEffect(() => {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(history)); } catch { /* private mode */ }
