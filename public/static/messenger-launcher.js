@@ -2,6 +2,20 @@
 (() => {
   'use strict'
   if (window.top !== window || document.querySelector('wildcard-messenger')) return
+  function constrainedMedia() {
+    const nav = window.navigator || {};
+    const narrow = window.matchMedia?.('(max-width: 480px) and (max-height: 480px)').matches;
+    let preference = '';
+    try { preference = new URL(location.href).searchParams.get('performance') || window.localStorage?.getItem('wildcard-performance') || ''; } catch {}
+    const resolved = document.documentElement?.dataset?.performance;
+    if (preference === 'cinematic') return false;
+    if (resolved === 'balanced' || resolved === 'lightweight' || preference === 'balanced' || preference === 'lightweight') return true;
+    return Boolean(narrow || nav.connection?.saveData || ['slow-2g','2g','3g'].includes(nav.connection?.effectiveType) ||
+      /\bAFT[A-Z0-9]+\b|\bFire\s?TV\b/i.test(nav.userAgent || '') ||
+      (/linux/i.test((nav.userAgent || '') + ' ' + (nav.platform || '')) && /arm|aarch64/i.test((nav.userAgent || '') + ' ' + (nav.platform || '')) && !/android/i.test(nav.userAgent || '')) ||
+      (Number.isFinite(nav.deviceMemory) && nav.deviceMemory <= 4) ||
+      (Number.isFinite(nav.hardwareConcurrency) && nav.hardwareConcurrency <= 4));
+  }
   const PARTY = 'https://party.wildcarddev.com'
   const FULL = PARTY + '/?app=messenger'
   const BRIDGE = 'wildcard:messenger:v1:'
@@ -79,7 +93,10 @@
   const frame = document.createElement('iframe')
   frame.className = 'frame'; frame.title = 'WildCard Messenger inbox'; frame.referrerPolicy = 'origin'
   frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox')
-  frame.src = PARTY + '/messenger-embed.html?parent=' + encodeURIComponent(location.origin)
+  const bridgeUrl = PARTY + '/messenger-embed.html?parent=' + encodeURIComponent(location.origin)
+  let started = false
+  function startBridge() { if (!started) { started = true; frame.src = bridgeUrl } }
+  if (!constrainedMedia()) startBridge()
   dialog.append(bar, status, frame); shadow.append(dialog)
 
   let ready = false, count = null, signedIn = false, priorFocus = null, timeout = null
@@ -90,7 +107,7 @@
     priorFocus = source || document.activeElement
     toast.hidden = true
     setStatus(ready ? 'Opening inbox…' : 'Connecting to Messenger…')
-    dialog.showModal(); launcher.setAttribute('aria-expanded', 'true'); close.focus(); tell()
+    dialog.showModal(); launcher.setAttribute('aria-expanded', 'true'); close.focus(); startBridge(); tell()
     clearTimeout(timeout)
     timeout = setTimeout(() => { if (dialog.open && !status.hidden) setStatus('Messenger could not connect. Use Open full Messenger above.') }, 10000)
   }

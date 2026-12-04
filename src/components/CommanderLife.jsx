@@ -1,3 +1,4 @@
+import PerformanceStillSource from './PerformanceStillSource.jsx';
 ﻿import { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'wildcard.commander.life.v1';
@@ -51,7 +52,7 @@ export default function CommanderLife() {
             <span className="commander-life__name">Player {index + 1}</span>
             <div className="commander-life__scoreline">
               <picture aria-hidden="true">
-                <source media="(prefers-reduced-motion: reduce)" srcSet="/static/dice/PennySkullCrossbones.webp" />
+                <PerformanceStillSource srcSet="/static/dice/PennySkullCrossbones.webp" />
                 <img className="commander-life__icon" src="/static/dice/PennySkullCrossbones.gif" alt="" width="64" height="64" loading="lazy" decoding="async" />
               </picture>
               <output aria-label={'Player ' + (index + 1) + ' life'} aria-live="polite" className="commander-life__total">{life}</output>

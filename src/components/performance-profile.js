@@ -7,9 +7,9 @@ export const PROFILES = Object.freeze({
   lightweight: Object.freeze({ name: 'lightweight', skipIntro: true, releaseOffscreen: true, selectedSpinnerOnly: true, reduceEffects: true, decorativeLimit: 1 }),
 });
 
-export function detectPerformance({ userAgent = '', platform = '', deviceMemory, hardwareConcurrency, saveData = false } = {}) {
+export function detectPerformance({ userAgent = '', platform = '', deviceMemory, hardwareConcurrency, saveData = false, watchLike = false, effectiveType = '' } = {}) {
   if (/\bAFT[A-Z0-9]+\b|\bFire\s?TV\b/i.test(userAgent)) return 'lightweight';
-  if (saveData || (Number.isFinite(deviceMemory) && deviceMemory <= 2)) return 'lightweight';
+  if (watchLike || saveData || ['slow-2g','2g','3g'].includes(effectiveType) || (Number.isFinite(deviceMemory) && deviceMemory <= 2)) return 'lightweight';
   if (/linux/i.test(userAgent + ' ' + platform) && /arm|aarch64/i.test(userAgent + ' ' + platform) && !/android/i.test(userAgent)) return 'lightweight';
   // Chromium may mask ARM as x86_64. Four-core Linux desktops are a conservative low-end default.
   if (/linux/i.test(userAgent + ' ' + platform) && !/android/i.test(userAgent) && Number.isFinite(hardwareConcurrency) && hardwareConcurrency <= 4) return 'lightweight';
@@ -46,6 +46,7 @@ export function initializePerformance(win = globalThis.window, doc = globalThis.
   const profile = resolvePerformance({
     userAgent: nav.userAgent, platform: nav.platform, deviceMemory: nav.deviceMemory, hardwareConcurrency: nav.hardwareConcurrency,
     saveData: Boolean(nav.connection?.saveData),
+    effectiveType: nav.connection?.effectiveType, watchLike: Boolean(win.matchMedia?.('(max-width: 480px) and (max-height: 480px)').matches),
   }, preference);
   applyPerformance(profile, doc);
   return cached;

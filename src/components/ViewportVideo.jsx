@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { decorativeActivation } from './decorative-activation.js';
 import { bindViewportPlayback, bindViewportMetadata } from './viewport-video-playback.js';
 import { usePerformance } from './use-performance.js';
 import { decorativeVideoBudget } from './decorative-video-budget.js';
@@ -17,9 +18,11 @@ export default function ViewportVideo({
   const lightSource = lightweightSrc || variants.lightweightSrc;
   const poster = compatibilityPoster || variants.compatibilityPoster;
   const softwareSrc = variants.softwareSrc;
+  const interacted = useSyncExternalStore(decorativeActivation.subscribe,decorativeActivation.snapshot,()=>false);
+  const waitingForInteraction = profile.name === 'lightweight' && budgeted && Boolean(props.poster || poster) && !interacted;
   useEffect(() => {
     const video = ref.current;
-    if (!active || !video) return undefined;
+    if (!active || !video || waitingForInteraction) return undefined;
     const candidate = profile.name === 'lightweight'
       ? lightSource || compatibilitySrc : compatibilitySrc || lightSource;
     // The Pi's Chromium can advertise H.264 but still fail to decode it. Keep a low-resolution VP8 alternative.
@@ -30,13 +33,13 @@ export default function ViewportVideo({
     const [source, ...fallbacks] = [...new Set(sources)];
     return bindViewportPlayback(video, source, {
       target: viewportRef?.current || video,
-      budget: budgeted && !budgetExempt && profile.releaseOffscreen ? decorativeVideoBudget : undefined,
-      motion: respectReducedMotion || (budgeted && profile.releaseOffscreen) ? window.matchMedia('(prefers-reduced-motion: reduce)') : undefined,
+      budget: budgeted && (!budgetExempt || profile.name === 'lightweight') && profile.releaseOffscreen ? decorativeVideoBudget : undefined,
+      motion: budgeted && profile.releaseOffscreen ? window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 480px) and (max-height: 480px)') : respectReducedMotion ? window.matchMedia('(prefers-reduced-motion: reduce)') : undefined,
       releaseOffscreen: profile.releaseOffscreen,
       fallbackSrc: fallbacks,
       onPlaybackFailure,
     });
-  }, [active, src, compatibilitySrc, lightSource, softwareSrc, fallbackSrc, viewportRef, respectReducedMotion, budgeted, budgetExempt, profile, onPlaybackFailure]);
+  }, [active, src, compatibilitySrc, lightSource, softwareSrc, fallbackSrc, viewportRef, respectReducedMotion, budgeted, budgetExempt, profile, onPlaybackFailure, waitingForInteraction]);
 
   return <video {...props} poster={props.poster || (profile.releaseOffscreen ? poster : undefined)}
     ref={ref} muted playsInline preload="none" />;

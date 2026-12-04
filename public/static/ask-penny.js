@@ -2,6 +2,20 @@
 (() => {
   'use strict'
   if (document.querySelector('wildcard-ask-penny')) return
+  function constrainedMedia() {
+    const nav = window.navigator || {};
+    const narrow = window.matchMedia?.('(max-width: 480px) and (max-height: 480px)').matches;
+    let preference = '';
+    try { preference = new URL(location.href).searchParams.get('performance') || window.localStorage?.getItem('wildcard-performance') || ''; } catch {}
+    const resolved = document.documentElement?.dataset?.performance;
+    if (preference === 'cinematic') return false;
+    if (resolved === 'balanced' || resolved === 'lightweight' || preference === 'balanced' || preference === 'lightweight') return true;
+    return Boolean(narrow || nav.connection?.saveData || ['slow-2g','2g','3g'].includes(nav.connection?.effectiveType) ||
+      /\bAFT[A-Z0-9]+\b|\bFire\s?TV\b/i.test(nav.userAgent || '') ||
+      (/linux/i.test((nav.userAgent || '') + ' ' + (nav.platform || '')) && /arm|aarch64/i.test((nav.userAgent || '') + ' ' + (nav.platform || '')) && !/android/i.test(nav.userAgent || '')) ||
+      (Number.isFinite(nav.deviceMemory) && nav.deviceMemory <= 4) ||
+      (Number.isFinite(nav.hardwareConcurrency) && nav.hardwareConcurrency <= 4));
+  }
   const HUB = 'https://www.wildcarddev.com'
   if (window.top === window && !document.querySelector('script[data-wildcard-messenger]')) {
     const messenger = document.createElement('script')
@@ -57,7 +71,7 @@
     avatar.replaceChildren()
     if (document.hidden || motion.matches || button.getAttribute('aria-expanded') === 'true') { avatar.textContent = '♠'; return }
     const image = document.createElement('img')
-    image.src = HUB + '/static/Ask_Penny_16bit_Animated.gif'
+    image.src = HUB + (constrainedMedia() ? '/static/performance-v2/ask-penny-16bit-still.webp' : '/static/Ask_Penny_16bit_Animated.gif')
     image.alt = ''
     image.decoding = 'async'
     image.referrerPolicy = 'no-referrer'
