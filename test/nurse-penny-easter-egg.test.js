@@ -12,9 +12,9 @@ test('Nurse Penny tap toggle reuses one component on mobile and desktop', () => 
   assert.match(desktop, /onClick=\{\(\) => setSelected\(post\.media\)\}/)
 })
 
-test('Nurse post starts with the private video and taps toggle the original loop', () => {
+test('Nurse post starts with the static video and taps toggle the original loop', () => {
   const component = source('../src/components/NursePennyEasterEgg.jsx')
-  assert.ok(component.includes("const PRIMARY = pennyPrivateMedia('NursePenny.mp4')"))
+  assert.ok(component.includes("const PRIMARY = '/static/NursePenny.mp4'"))
   assert.ok(component.includes("const ALTERNATE = '/static/SpermBankPennyLoop.webm'"))
   assert.ok(component.includes('useState(false)'))
   assert.ok(component.includes('alternate ? ALTERNATE : PRIMARY'))

@@ -1,3 +1,4 @@
+import PennyFirstPost from './components/PennyFirstPost.jsx';
 import OctoberMagazine from './components/OctoberMagazine.jsx';
 import TarotChamber from './components/TarotChamber.jsx';
 import { pennyWebsiteMailto } from './components/penny-contact-email.js';
@@ -358,6 +359,7 @@ export default function PennyAfterHours() {
 
         {tab === 'posts' ? (
           <section className="penny-fans__feed" aria-label="Penny's creator posts">
+            <PennyFirstPost />
             <ManagedPosts data={managed} name="Penny" />
             {builtinVisible(managed,'nurse')&&(<article className="penny-fans__featured-post penny-fans__image-post" aria-labelledby="penny-nurse-news">
               <header className="penny-fans__featured-header">

@@ -1,10 +1,9 @@
 import { useCallback, useState } from 'react'
 import ViewportVideo from './ViewportVideo.jsx'
-import { pennyPrivateMedia } from './privateMediaUrl.js'
 import './NursePennyEasterEgg.css'
 
 const PHOTO = '/static/NursePennyPortrait.jpg'
-const PRIMARY = pennyPrivateMedia('NursePenny.mp4')
+const PRIMARY = '/static/NursePenny.mp4'
 const ALTERNATE = '/static/SpermBankPennyLoop.webm'
 
 export default function NursePennyEasterEgg({ className = '' }) {
