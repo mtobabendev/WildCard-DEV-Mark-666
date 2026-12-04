@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { detectPerformance, resolvePerformance } from '../src/components/performance-profile.js';
+import { createDecorativeActivation } from '../src/components/decorative-activation.js';
 import { bindViewportPlayback } from '../src/components/viewport-video-playback.js';
 
 test('only Fire TV and evidence of constrained devices select lower modes', () => {
@@ -80,4 +81,22 @@ test('compatibility media error falls back once and releases the fallback on hid
   assert.equal(video.source, '/original.webm');
   stop();
   assert.equal(video.source, null);
+});
+
+test('watch-sized viewports and slow connections choose lightweight unless overridden',()=>{
+ assert.equal(detectPerformance({watchLike:true}),'lightweight');
+ for(const effectiveType of ['slow-2g','2g','3g'])assert.equal(detectPerformance({effectiveType}),'lightweight');
+ assert.equal(resolvePerformance({watchLike:true},'cinematic').name,'cinematic');
+});
+
+test('decorative motion waits for one interaction without a persistent listener',()=>{
+ const win=Object.assign(new EventTarget(),{navigator:{}});
+ const gate=createDecorativeActivation(win);
+ let a=0,b=0;
+ const off1=gate.subscribe(()=>a++),off2=gate.subscribe(()=>b++);
+ assert.equal(gate.snapshot(),false);
+ win.dispatchEvent(new Event('pointerdown'));
+ assert.equal(gate.snapshot(),true);assert.equal(a,1);assert.equal(b,1);
+ win.dispatchEvent(new Event('keydown'));assert.equal(a,1);assert.equal(b,1);
+ off1();off2();
 });

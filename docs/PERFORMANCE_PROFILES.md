@@ -25,3 +25,19 @@ Use original masters, never overwrite files. Omit `--silent` for audio that must
 Full-resolution SSIM versus the corresponding master, after frame-rate alignment: existing WebMs 0.966395 / 0.954504; Balanced candidates 0.973553 / 0.966931. At lightweight resolution, candidates 0.972855 / 0.967613. These are objective comparisons, not a claim of mathematically lossless or perceptually identical playback. Visual and hardware review required before release.
 
 Preserve original masters and WebM assets. No production rollout until Owner Gate.
+
+## Ecosystem optimization, December 4, 2026
+
+- Auto additionally recognizes slow effective connection types and watch-sized viewports. Existing explicit profile preferences remain authoritative.
+- Balanced/Lightweight choose existing reduced-motion still artwork for the homepage social cards, Commander counters, Bitcoin emblem and concierge launcher; Cinematic retains motion.
+- Lightweight starts budgeted decorative clips with available posters only after the first page interaction; watch-sized constrained views suppress their motion. Previously exempt decorative clips participate in the Lightweight one-decoder limit. User-controlled playback is unchanged.
+- Shared Messenger launcher leaves its bridge unconnected until opened on constrained devices. After opening, the existing unread flow remains available. Cinematic retains background unread notifications.
+- Related Party changes: constrained feed defaults to still images (manual toggle preserved); Stripagram reuses viewport playback/budget logic, releasing offscreen sources, including on tab hide and DOM removal. Native user-controlled players are not enrolled.
+
+Candidate Firefox measurements (requested 390x780 window, actual 500x695 inner viewport, cache disabled; recorded decoded media resource bytes, not compressed total network traffic):
+- Lightweight homepage: live baseline 2,927,230 bytes, candidate idle 1,304,068 bytes; zero GIF requests and zero active video before interaction. Candidate after interaction 2,351,741 bytes with one active decoder.
+- Balanced: live baseline 3,149,423 bytes, initial candidate 2,388,773 bytes; no GIF requests.
+- Party: candidate lightweight entry 24,116 measured same-origin poster bytes, zero video requests/playback. Explicit animation toggle tested.
+- Stripagram: baseline three offscreen playing videos; candidate zero. Visible clip playback and repeated scroll-away source release passed.
+
+The 750 KB lightweight entry target is not yet met on Main. Current asset ceiling checks prevent regressions while further static-thumbnail and background optimization is planned. Actual Pi/Watch/Fire TV timing and authenticated playback remain pending. No media masters modified.

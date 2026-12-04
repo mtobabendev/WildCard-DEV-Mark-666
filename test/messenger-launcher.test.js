@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../public/static/messenger-launcher.js', im
 const PARTY = 'https://party.wildcarddev.com';
 const PREFIX = 'wildcard:messenger:v1:';
 
-function harness(origin = 'https://www.wildcarddev.com') {
+function harness(origin = 'https://www.wildcarddev.com', mode = '') {
   class Events {
     listeners = new Map();
     addEventListener(type, fn) { this.listeners.set(type, [...(this.listeners.get(type) || []), fn]); }
@@ -35,7 +35,7 @@ function harness(origin = 'https://www.wildcarddev.com') {
     if (tag === 'iframe') node.contentWindow = { postMessage: (data, target) => sent.push({data,target}) };
     return node;
   };
-  const window = new Events(); window.top = window;
+  const window = new Events(); window.top = window; window.localStorage = {getItem:()=>mode};
   runInNewContext(source, { window, document, location: {origin, href:origin+'/'}, URL, Element:Node, Event:class {constructor(type){this.type=type;}}, setTimeout:()=>1, clearTimeout:()=>{} });
   const host = document.querySelector('wildcard-messenger');
   const nodes = host?.shadowRoot.children || [];
@@ -88,4 +88,15 @@ test('cross-site aliases use full-app fallback and unknown hosts receive no widg
   assert.equal(alias.launcher.href,PARTY+'/?app=messenger');
   assert.equal(alias.dialog,undefined);
   assert.equal(harness('https://evil.test').host,null);
+});
+
+test('constrained Messenger defers the bridge until opening and does not restart it',()=>{
+ const h=harness('https://www.wildcarddev.com','lightweight');
+ assert.equal(h.frame.src,undefined);
+ h.launcher.dispatchEvent({type:'click'});
+ assert.equal(h.frame.src,PARTY+'/messenger-embed.html?parent='+encodeURIComponent('https://www.wildcarddev.com'));
+ h.receive('ready');
+ assert.equal(h.sent.at(-1).data.open,true);
+ h.receive('close');h.launcher.dispatchEvent({type:'click'});
+ assert.equal(h.dialog.open,true);
 });

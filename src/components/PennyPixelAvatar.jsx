@@ -24,6 +24,6 @@ export default function PennyPixelAvatar() {
     }
   }, [])
   return animate
-    ? <img className="penny-pixel-avatar" src={profile.name === 'lightweight' ? '/static/performance-v2/ask-penny-16bit-still.webp' : GIF} alt="" decoding="async" aria-hidden="true" />
+    ? <img className="penny-pixel-avatar" src={profile.reduceEffects ? '/static/performance-v2/ask-penny-16bit-still.webp' : GIF} alt="" decoding="async" aria-hidden="true" />
     : <span className="penny-pixel-avatar penny-pixel-avatar--still" aria-hidden="true">♠</span>
 }
