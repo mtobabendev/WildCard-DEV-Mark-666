@@ -7,11 +7,14 @@ test('new homepage media variants retain smaller files and preserve original sou
  for(const [original,optimized] of [
  ['public/static/JennToon.webm','public/static/performance-v3/jenn-toon.webm'],
  ['public/static/kandy-suno.webm','public/static/performance-v3/kandy-suno.webm'],
+ ['public/static/kandy-looking-glass.webm','public/static/performance-v3/kandy-looking-glass.webm'],
  ['assets/PennyWildCardIntro-new-mobile-optimized.webm','assets/PennyWildCardIntro-mobile-v3.webm'],
  ['assets/wildcard-logo-penny.png','assets/wildcard-logo-penny-ui.webp']]){
   assert.ok(size(optimized)<size(original)*.6);
  }
- assert.match(read('src/App.jsx'),/<ViewportVideo budgeted respectReducedMotion\s+poster="\/static\/performance-v3\/kandy-suno.webp"\s+src="\/static\/kandy-suno.webm"/);
+ assert.match(read('src/App.jsx'), /<ViewportVideo budgeted respectReducedMotion\s+poster="\/static\/performance-v3\/kandy-looking-glass.webp"\s+src="\/static\/kandy-looking-glass.webm"/);
+ assert.doesNotMatch(read('src/App.jsx'), /className="kandy-suno-cta"/);
+ assert.match(read('src/App.jsx'), /className="kandy-suno-video-label"/);
  assert.match(read('src/main.jsx'),/max-width: 600px/);
  assert.match(read('src/main.jsx'),/source src=\{pennySaysHelloWebm\}/);
 });

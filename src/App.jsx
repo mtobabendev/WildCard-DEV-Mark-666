@@ -848,24 +848,6 @@ function ContactPanels({
               <div className="kandy-suno-feature">
                 <p>Original music and cover art by Kopacetic Kandle.</p>
                 <a
-                  className="kandy-suno-cta"
-                  href={KANDY_SUNO_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => {
-                    trackAnalyticsEvent(
-                      'kandy_suno_playlist_click',
-                      {
-                        source: 'kandy_card',
-                        link_url: KANDY_SUNO_URL,
-                      },
-                    );
-                  }}
-                >
-                  Listen to Kandy on Suno
-                </a>
-
-                <a
                   className="kandy-suno-video-link"
                   href={KANDY_SUNO_URL}
                   target="_blank"
@@ -882,8 +864,9 @@ function ContactPanels({
                     boxSizing: 'border-box',
                     width: '100%',
                     maxWidth: '11rem',
+                    position: 'relative',
                     margin: '.45rem auto 0',
-                    aspectRatio: '1 / 1',
+                    aspectRatio: '13 / 17',
                     overflow: 'hidden',
                     border: '1px solid rgba(255, 91, 214, .5)',
                     borderRadius: '.8rem',
@@ -891,8 +874,9 @@ function ContactPanels({
                   }}
                 >
                   <ViewportVideo budgeted respectReducedMotion
-                    poster="/static/performance-v3/kandy-suno.webp"
-                    src="/static/kandy-suno.webm"
+                    poster="/static/performance-v3/kandy-looking-glass.webp"
+                    src="/static/kandy-looking-glass.webm"
+                    fallbackSrc="/static/performance-v3/kandy-looking-glass.mp4"
                     active={open && pageVisible}
                     loop
                     aria-hidden="true"
@@ -900,10 +884,11 @@ function ContactPanels({
                       display: 'block',
                       width: '100%',
                       height: '100%',
-                      objectFit: 'contain',
+                      objectFit: 'cover',
                       pointerEvents: 'none',
                     }}
                   />
+                  <span className="kandy-suno-video-label" aria-hidden="true">Listen on Suno &#8599;</span>
                 </a>
               </div>
 
