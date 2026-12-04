@@ -26,3 +26,8 @@
 @keyframes oct-mag-turn{from{opacity:.5;transform:rotateY(-7deg)}to{opacity:1;transform:rotateY(0)}}
 @media(max-width:340px){.oct-mag__spread{grid-template-columns:1fr}.oct-mag__page{min-height:9rem}}
 @media(prefers-reduced-motion:reduce){.oct-mag__spread{animation:none}.oct-mag__fold-panel{transition:none}}
+
+.oct-mag__page .oct-mag__body{white-space:pre-wrap}
+.oct-mag__page .oct-mag__byline{font-style:italic;color:#694756}
+.oct-mag__editorial-image{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;margin:.6rem auto}
+.oct-mag__page a{color:#68234d;text-decoration:underline}

@@ -581,7 +581,7 @@ export default function PennyAfterHours() {
         </>
         ) : (
           <section className="penny-fans__about" aria-label="About Penny">
-            <OctoberMagazine />
+            <OctoberMagazine data={managed} />
             <p className="penny-fans__eyebrow">BEHIND THE VELVET CURTAIN</p>
             <h2>A little danger looks good in pink. ♠</h2>
             <ManagedProfileVideo data={managed} />

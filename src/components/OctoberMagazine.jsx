@@ -6,8 +6,8 @@ const pages = [
   { title: 'Contents', subtitle: 'In this issue', contents: [ ['Letters', 1], ['Editor’s favorites', 2], ['Pictorial', 3], ['Fold-out', 4], ['Back cover', 5] ] },
   { title: 'Letters After Dark', subtitle: 'Correspondence', body: 'Editorial preview. This spread is reserved for correspondence.' },
   { title: 'The mailbag', subtitle: 'Letters continued', body: 'A second page for reader correspondence.' },
-  { title: 'Penny’s favorites', subtitle: 'Editor’s picks', body: 'A selection of art, music and creative projects.' },
-  { title: 'From the studio', subtitle: 'Creative spotlight', body: 'Independent art, thoughtful design and a little Halloween flair.' },
+  { title: 'Correspondence III', subtitle: 'Letters continued', body: 'Another page for reader correspondence.' },
+  { title: 'Favorites', subtitle: 'Editor picks', body: 'Independent art, music and creative projects.' },
   { title: 'October pictorial', subtitle: 'Photography', body: 'Photo essay preview.' },
   { title: 'Behind the scenes', subtitle: 'Photography', body: 'Full-page editorial artwork belongs here.' },
   { title: 'October fold-out', subtitle: 'Special feature', foldout: true },
@@ -16,7 +16,17 @@ const pages = [
   { title: 'WildCard DEV', subtitle: 'Back cover', body: 'Nobody gets caught, everybody gets paid.' },
 ];
 
-export default function OctoberMagazine() {
+function editorialPage(page, index, data) {
+  const issue = data?.content?.magazine;
+  const edit = issue?.published === true ? issue.pages?.[index] : null;
+  if (!edit || index === 1) return page;
+  const image = Array.isArray(data?.media) && data.media.find(item => item.id === edit.imageId && item.type?.startsWith('image/'));
+  return {...page, title: edit.title || page.title, author: edit.author, body: edit.body,
+    image: image ? 'https://party.wildcarddev.com/api/afterhours/media?id=' + encodeURIComponent(image.id) : null,
+    link: typeof edit.link === 'string' && /^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(edit.link) ? edit.link : null};
+}
+
+export default function OctoberMagazine({ data }) {
   const dialog = useRef(null);
   const trigger = useRef(null);
   const touchStart = useRef(null);
@@ -62,13 +72,16 @@ export default function OctoberMagazine() {
             const dy = event.changedTouches[0].clientY - y;
             if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) go(spread + (dx < 0 ? 1 : -1));
           }} onTouchCancel={() => { touchStart.current = null; }}>
-          {pages.slice(spread * 2, spread * 2 + 2).map((page, index) => <article className="oct-mag__page" key={page.title}>
+          {pages.slice(spread * 2, spread * 2 + 2).map((page, index) => editorialPage(page, spread * 2 + index, data)).map((page, index) => <article className="oct-mag__page" key={spread * 2 + index}>
             <p className="oct-mag__kicker">{page.subtitle}</p>
             <h3>{page.title}</h3>
-            {page.body && <p>{page.body}</p>}
+            {page.author && <p className="oct-mag__byline">{page.author}</p>}
+            {page.body && <p className="oct-mag__body">{page.body}</p>}
+            {page.image && !page.foldout && <img className="oct-mag__editorial-image" src={page.image} alt={page.title} loading="lazy" decoding="async" />}
+            {page.link && <p><a href={page.link}>Open related page</a></p>}
             {page.contents && <nav aria-label="Magazine contents">{page.contents.map(([name, destination]) => <button type="button" key={name} onClick={() => go(destination)}>{name} <span>→</span></button>)}</nav>}
             {page.foldout && <button type="button" className={'oct-mag__foldout' + (foldout ? ' is-open' : '')} aria-expanded={foldout} onClick={() => setFoldout(value => !value)}>
-              <span className="oct-mag__fold-panel" aria-hidden="true">♠</span>
+              <span className="oct-mag__fold-panel">{page.image ? (foldout ? <img className="oct-mag__editorial-image" src={page.image} alt={page.title} decoding="async" /> : <span aria-hidden="true">♠</span>) : <span aria-hidden="true">♠</span>}</span>
               <span>{foldout ? 'Fold back' : 'Unfold feature'}</span>
             </button>}
             <small className="oct-mag__number">{spread * 2 + index + 1}</small>

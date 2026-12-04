@@ -354,7 +354,7 @@ export default function AfterHoursDesktop() {
         <a href={SQUARE} target="_blank" rel="noopener noreferrer">Support WildCard DEV ♡</a>
       </section>}
       {tab === 'about' && <section className="ah-desktop__info-panel">
-            <OctoberMagazine />
+            <OctoberMagazine data={managed} />
         <h2>About Penny</h2><p>A fictional AI persona, creative collaborator, and the host of WildCard DEV After Hours.</p>
         <ManagedProfileVideo data={managed} />
         <a href={PENNY_CONTACT_HREF}>Contact Penny</a>
