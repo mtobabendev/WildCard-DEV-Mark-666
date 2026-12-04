@@ -31,3 +31,20 @@
 .oct-mag__page .oct-mag__byline{font-style:italic;color:#694756}
 .oct-mag__editorial-image{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;margin:.6rem auto}
 .oct-mag__page a{color:#68234d;text-decoration:underline}
+
+/* Expanded editorial layout. Only the current spread is mounted. */
+.oct-mag__staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.oct-mag__staff figure{margin:0;text-align:center;font-size:.85rem}
+.oct-mag__staff-avatar{display:block;width:min(100%,88px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto .3rem}
+.oct-mag__image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:start}
+.oct-mag__image-grid .oct-mag__editorial-image{margin:0;max-height:none}
+.oct-mag__directory a{display:block;padding:.45rem 0;overflow-wrap:anywhere;border-bottom:1px solid #b39c9f}
+.oct-mag__dialog--unfolded{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border:0;border-radius:0;background:#160d1c;overflow:auto}
+.oct-mag__full-feature{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;animation:oct-mag-unfold .35s ease-out;transform-origin:top center}
+.oct-mag__full-image{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
+.oct-mag__full-placeholder{display:grid;place-items:center;width:100%;height:100vh;height:100dvh;background:#391b36;color:#fff}
+.oct-mag__fold-toolbar{position:absolute;top:max(.5rem,env(safe-area-inset-top));left:.5rem;right:.5rem;display:flex;justify-content:space-between;z-index:1}
+.oct-mag__fold-toolbar button{min-height:44px;padding:.4rem .7rem;border:1px solid #e5a9cf;background:#391b36;color:#fff;border-radius:.4rem;font:inherit;cursor:pointer}
+@keyframes oct-mag-unfold{from{transform:scaleY(.06);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@media(max-width:600px){.oct-mag__spread{grid-template-columns:1fr}.oct-mag__page:first-child,.oct-mag__page:last-child{background:#f8eedc}.oct-mag__page{min-height:12rem}}
+@media(prefers-reduced-motion:reduce){.oct-mag__full-feature{animation:none}}
