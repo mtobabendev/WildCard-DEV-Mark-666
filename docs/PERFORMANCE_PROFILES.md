@@ -41,3 +41,9 @@ Candidate Firefox measurements (requested 390x780 window, actual 500x695 inner v
 - Stripagram: baseline three offscreen playing videos; candidate zero. Visible clip playback and repeated scroll-away source release passed.
 
 The 750 KB lightweight entry target is not yet met on Main. Current asset ceiling checks prevent regressions while further static-thumbnail and background optimization is planned. Actual Pi/Watch/Fire TV timing and authenticated playback remain pending. No media masters modified.
+
+## Static thumbnail follow-up, December 4, 2026
+
+- Twelve constrained-mode homepage stills use new versioned WebP derivatives; original PNG/JPEG and Cinematic animations remain untouched. Eleven pixel-art PNGs were encoded losslessly at their original dimensions; the large photographic JPEG uses a 416px-wide derivative.
+- Asset total: 747,844 to 218,552 bytes. Same-session Chromium (390x780, Lightweight, four-second idle, fresh browser pages, local static build): 2,031,236 to 1,501,944 decoded media bytes, zero GIF requests and zero playing videos in both; 12/12 new thumbnails loaded. Different browser/viewport from the earlier Firefox test, so these are separate comparisons.
+- 750 KB target remains unmet. Candidate build succeeded; the local full suite was blocked by missing @vercel/functions in the reused dependency directory. CI on the isolated candidate must pass before release.

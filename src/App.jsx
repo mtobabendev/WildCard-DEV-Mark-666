@@ -915,7 +915,7 @@ function ContactPanels({
                   aria-label="Kandy on Facebook"
                 >
                   <picture className="director-stripagram-art" aria-hidden="true">
-                    <PerformanceStillSource srcSet="/static/Kandy_16bit_Facebook.png" />
+                    <PerformanceStillSource srcSet="/static/performance-v3/thumbs/Kandy_16bit_Facebook.webp" />
                     <img src="/static/Kandy_16bit_Facebook.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>FaceBook</span>
@@ -938,7 +938,7 @@ function ContactPanels({
                   }}
                 >
                   <picture className="director-stripagram-art" aria-hidden="true">
-                    <PerformanceStillSource srcSet="/static/Kandy_16bit_Suno.png" />
+                    <PerformanceStillSource srcSet="/static/performance-v3/thumbs/Kandy_16bit_Suno.webp" />
                     <img src="/static/Kandy_16bit_Suno.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Suno</span>
@@ -946,7 +946,7 @@ function ContactPanels({
 
                 <a className="identity-link-card kandy-link-card--music" href="/kandy/after-hours?tab=music" aria-label="Listen to Kandy's music on WildCard DEV">
                   <picture className="director-stripagram-art" aria-hidden="true">
-                    <PerformanceStillSource srcSet="/static/Kandy_16bit_Music.png" />
+                    <PerformanceStillSource srcSet="/static/performance-v3/thumbs/Kandy_16bit_Music.webp" />
                     <img src="/static/Kandy_16bit_Music.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Music</span>
@@ -954,21 +954,21 @@ function ContactPanels({
 
                 <a className="identity-link-card kandy-link-card--tarot" href="/kandy/showcase" aria-label="Kandy Art and Tarot creative portfolio">
                   <picture className="director-stripagram-art" aria-hidden="true">
-                    <PerformanceStillSource srcSet="/static/Kandy_16bit_Tarot.png" />
+                    <PerformanceStillSource srcSet="/static/performance-v3/thumbs/Kandy_16bit_Tarot.webp" />
                     <img src="/static/Kandy_16bit_Tarot.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Tarot</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--fans" href="/kandy/after-hours" aria-label="Kandy Only Fans: After Hours music, posts and galleries">
                   <picture className="director-stripagram-art" aria-hidden="true">
-                    <PerformanceStillSource srcSet="/static/KandyOnlyFans2.jpg" />
+                    <PerformanceStillSource srcSet="/static/performance-v3/thumbs/KandyOnlyFans2.webp" />
                     <img src="/static/Kandy_16bit_OnlyFans.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Only Fans</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=kandy" target="_blank" rel="noopener noreferrer" aria-label="Kandy on Stripagram" title="Kandy on Stripagram">
                   <picture className="director-stripagram-art" aria-hidden="true">
-                    <PerformanceStillSource srcSet="/static/Kandy_16bit_Stripagram.png" />
+                    <PerformanceStillSource srcSet="/static/performance-v3/thumbs/Kandy_16bit_Stripagram.webp" />
                     <img src="/static/Kandy_16bit_Stripagram.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                   </picture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Strip-a-Gram</span>
@@ -2529,7 +2529,7 @@ export default function App() {
                 aria-label="WildCard Party"
               >
                 <picture className="penny-link-card-art" aria-hidden="true">
-                  <PerformanceStillSource srcSet="/static/penny-farcebook-arcade.png" />
+                  <PerformanceStillSource srcSet="/static/performance-v3/thumbs/penny-farcebook-arcade.webp" />
                   <img src="/static/penny-farcebook-arcade.gif" alt="" width="128" height="128" />
                 </picture>
                 <span className="penny-link-card-label">
@@ -2545,7 +2545,7 @@ export default function App() {
                 aria-label="WildCard DEV on X"
               >
                 <picture className="penny-link-card-art" aria-hidden="true">
-                  <PerformanceStillSource srcSet="/static/penny-x-arcade.png" />
+                  <PerformanceStillSource srcSet="/static/performance-v3/thumbs/penny-x-arcade.webp" />
                   <img src="/static/penny-x-arcade.gif" alt="" width="128" height="128" />
                 </picture>
                 <span className="penny-link-card-label">
@@ -2559,28 +2559,28 @@ export default function App() {
                 title="Penny's After Hours · Original fan page mockup"
               >
                 <picture className="penny-link-card-art" aria-hidden="true">
-                  <PerformanceStillSource srcSet="/static/penny-fans-arcade.png" />
+                  <PerformanceStillSource srcSet="/static/performance-v3/thumbs/penny-fans-arcade.webp" />
                   <img src="/static/penny-fans-arcade.gif" alt="" width="128" height="128" />
                 </picture>
                 <span className="penny-link-card-label">Only Fans</span>
               </a>
               <a className="penny-link-card penny-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=penny" target="_blank" rel="noopener noreferrer" aria-label="Penny on Stripagram" title="Penny on Stripagram">
                 <picture className="penny-link-card-art" aria-hidden="true">
-                  <PerformanceStillSource srcSet="/static/penny-stripagram-arcade.png" />
+                  <PerformanceStillSource srcSet="/static/performance-v3/thumbs/penny-stripagram-arcade.webp" />
                   <img src="/static/penny-stripagram-arcade.gif" alt="" width="128" height="128" />
                 </picture>
                 <span className="penny-link-card-label">Strip-a-Gram</span>
               </a>
               <a className="penny-link-card penny-link-card--linkedout" href="/penny/linkedout/" aria-label="Penny Sanchez on LinkedOut">
                 <picture className="penny-link-card-art" aria-hidden="true">
-                  <PerformanceStillSource srcSet="/static/penny-sanchez-arcade.png" />
+                  <PerformanceStillSource srcSet="/static/performance-v3/thumbs/penny-sanchez-arcade.webp" />
                   <img src="/static/Penny_Sanchez_Loop.gif" alt="" width="128" height="128" />
                 </picture>
                 <span className="penny-link-card-label">LinkedOut</span>
               </a>
               <a className="penny-link-card penny-link-card--facebook" href="https://www.facebook.com/profile.php?id=61597359471255" target="_blank" rel="noopener noreferrer" aria-label="Penny on Facebook">
                 <picture className="penny-link-card-art" aria-hidden="true">
-                  <PerformanceStillSource srcSet="/static/penny-facebook-comeback.png" />
+                  <PerformanceStillSource srcSet="/static/performance-v3/thumbs/penny-facebook-comeback.webp" />
                   <img src="/static/Penny_Facebook_Comeback.gif" alt="" width="128" height="128" />
                 </picture>
                 <span className="penny-link-card-label">Facebook</span>
