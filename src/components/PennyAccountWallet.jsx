@@ -1,5 +1,6 @@
 import {useState,useRef,useEffect} from 'react';
 import {readWallet,WALLET_KEY} from './penny-slots-engine.js';
+import {readTable,heldTotal} from './penny-table-engine.js';
 import {fetchAccountWallet,playAccount,exportAccount} from './pny-account-client.js';
 import './PennyAccountWallet.css';
 const MODE='wildcard-pny-account-mode-v1';
@@ -58,7 +59,7 @@ export function PennyWalletPanel({account,compact=false}){
  }
  return <section className="pny-wallet" aria-label="PennyCoin wallet">
   <div className="pny-wallet__top"><div><small>PENNYCOIN · FICTIONAL CREDITS</small><h3>{account.selected?'Account wallet':'Browser-local wallet'}</h3></div>{!compact&&<strong>{account.selected?(account.snapshot?account.snapshot.wallet.balance.toLocaleString()+' PNY':'—'):(localBalance.toLocaleString()+' PNY')}</strong>}</div>
-  {account.selected&&account.snapshot&&<p>{account.status==="error"?"Last connected as @":"Signed in as @"}{account.snapshot.account.handle}{!compact&&account.snapshot.wallet.craps?' · '+account.snapshot.wallet.craps.bet+' PNY held at point '+account.snapshot.wallet.craps.point:''}</p>}
+  {account.selected&&account.snapshot&&<p>{account.status==="error"?"Last connected as @":"Signed in as @"}{account.snapshot.account.handle}{!compact&&heldTotal(readTable(account.snapshot.wallet))>0?' - '+heldTotal(readTable(account.snapshot.wallet))+' PNY held on craps table':''}</p>}
   <p>{account.selected?'Account play synchronizes through WildCard Party. Your separate local wallet is untouched.':'Guest play stays in this browser. Connect your existing WildCard account for a separate 6,666 PNY starting grant and cross-device balance.'}</p>
   <div className="pny-wallet__actions">
    <button type="button" disabled={busy} onClick={()=>{setError('');void account.refresh()}}>{account.selected?'Refresh account':'Connect account'}</button>

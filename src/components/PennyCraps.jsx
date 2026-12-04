@@ -1,91 +1,95 @@
 import {useEffect,useRef,useState} from 'react';
 import {Die,ORIENT} from './DiceTray.jsx';
 import {diceColorStyle,DEFAULT_DICE_COLOR} from './dice-colors.js';
-import {readWallet,WALLET_KEY} from './penny-slots-engine.js';
-import {POINTS,BETS,sideLabel,readRound,rollPair,resolveCraps,applyCrapsRoll} from './penny-craps-engine.js';
+import {readWallet,WALLET_KEY,STARTING_BALANCE} from './penny-slots-engine.js';
+import {rollPair} from './penny-craps-engine.js';
+import {TABLE_POINTS,CHIPS,SPOT_GROUPS,spotLabel,betKey,removable,readTable,heldTotal,availableSpots,applyTableRoll} from './penny-table-engine.js';
 import './PennyCraps.css';
 
 const initialDice=[0,1].map(id=>({id,value:1,rx:0,ry:0,rollKey:0}));
-const reasons={
- natural:'Natural',craps:'Craps', 'bar-12':'Twelve', 'point-established':'Point established',
- 'point-made':'Point made','seven-out':'Seven out','point-continues':'Point remains',
-};
+const practiceStart=()=>({balance:STARTING_BALANCE,history:[]});
 export default function PennyCraps({account=null}){
- const [localWallet,setWallet]=useState(readWallet),[side,setSide]=useState('pass'),[bet,setBet]=useState(10);
- const [practice,setPractice]=useState(false),[practiceRound,setPracticeRound]=useState(null);
- const [dice,setDice]=useState(initialDice),[result,setResult]=useState(null),[rolling,setRolling]=useState(false),[error,setError]=useState('');
+ const [localWallet,setWallet]=useState(readWallet),[chip,setChip]=useState(10);
+ const [practice,setPractice]=useState(false),[practiceWallet,setPracticeWallet]=useState(practiceStart);
+ const [draft,setDraft]=useState({}),[removals,setRemovals]=useState([]);
+ const [dice,setDice]=useState(initialDice),[result,setResult]=useState(null),[rolling,setRolling]=useState(false),[requesting,setRequesting]=useState(false),[error,setError]=useState('');
  const [lowFx,setLowFx]=useState(()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
- const [requesting,setRequesting]=useState(false);
- const alive=useRef(true),frozen=useRef(null);
- const wallet=account?(rolling||requesting?frozen.current:account.snapshot?.wallet)??{balance:0,history:[]}:localWallet;
- const busy=useRef(false),timer=useRef(null),turns=useRef(0);
- const round=practice?practiceRound:readRound(wallet),activeSide=round?.side??side,stake=round?.bet??bet;
+ const alive=useRef(true),frozen=useRef(null),busy=useRef(false),timer=useRef(null),turns=useRef(0);
+ const wallet=practice?practiceWallet:account?((rolling||requesting?frozen.current:account.snapshot?.wallet)??{balance:0,history:[]}):localWallet;
+ const table=readTable(wallet),held=heldTotal(table);
+ const afterRemove={...table,bets:table.bets.filter(b=>!removals.includes(b.spot))};
+ const allowed=new Set(availableSpots(afterRemove));
+ const pending=Object.entries(draft).filter(([,stake])=>stake>0).map(([spot,stake])=>({spot,stake}));
+ const wager=pending.reduce((n,b)=>n+b.stake,0),refund=held-heldTotal(afterRemove);
+ const locked=rolling||requesting||(!practice&&!!account&&account.status!=='ready');
  useEffect(()=>{
   alive.current=true;
-  const update=e=>{if(e.key===WALLET_KEY||e.key===null)setWallet(readWallet());};
-  window.addEventListener('storage',update);
-  return()=>{alive.current=false;window.removeEventListener('storage',update);clearTimeout(timer.current);};
+  const update=e=>{if(!e||e.type==='focus'||e.key===WALLET_KEY||e.key===null)setWallet(readWallet());};
+  window.addEventListener('storage',update);window.addEventListener('focus',update);
+  return()=>{alive.current=false;window.removeEventListener('storage',update);window.removeEventListener('focus',update);clearTimeout(timer.current)};
  },[]);
+ function add(spot){
+  const amount=spot==='horn'?chip*4:chip;
+  if(locked||!allowed.has(spot)||(draft[spot]||0)+amount>1000||wager+amount>wallet.balance+refund)return;
+  setDraft(v=>({...v,[spot]:(v[spot]||0)+amount}));setError('');
+ }
+ function takeDown(spot){
+  if(locked)return;
+  setRemovals(v=>v.includes(spot)?v.filter(x=>x!==spot):[...v,spot]);
+ }
  async function roll(){
-  if(busy.current)return;
-  busy.current=true;setError('');frozen.current=account?.snapshot?.wallet;
-  let values=account&&!practice?null:rollPair();
-  const total=values?values[0]+values[1]:null;
-  let next,settled;
+  if(busy.current||locked||wager>wallet.balance+refund)return;
+  busy.current=true;setError('');frozen.current=wallet;
+  const action={game:'craps-table',add:pending,remove:removals};
+  let next,settled,values;
   try{
-   if(practice){
-    const chosen=practiceRound??{side,bet};
-    const r=resolveCraps(chosen.side,practiceRound?.point??null,total);
-    settled={...r,side:chosen.side,bet:chosen.bet,total,dice:values,payout:r.outcome==='win'?2*chosen.bet:r.outcome==='push'?chosen.bet:0};
-    next=r.outcome==='pending'?{side:chosen.side,bet:chosen.bet,point:r.point}:null;
-   }else if(account){
+   if(!practice&&account){
     setRequesting(true);
-    const updated=await account.play({game:'craps',side:activeSide,bet:stake});
-    if(!alive.current)return;
-    next=updated.wallet;settled=updated.result;values=settled.dice;
+    const updated=await account.play(action);next=updated.wallet;settled=updated.result;values=settled.dice;
    }else{
-    const updated=applyCrapsRoll(readWallet(),{side,bet},values);
-    localStorage.setItem(WALLET_KEY,JSON.stringify(updated.wallet));
+    values=rollPair();
+    const updated=applyTableRoll(practice?practiceWallet:readWallet(),action,values);
     next=updated.wallet;settled=updated.result;
+    if(!practice)localStorage.setItem(WALLET_KEY,JSON.stringify(next));
    }
-  }catch(e){if(alive.current){setError(e.message||'Wallet unavailable. Free practice is available.');setRequesting(false)}busy.current=false;return;}
-  if(!alive.current)return;setResult(null);setRolling(true);setRequesting(false);
+  }catch(e){if(alive.current){setError(e.message||'Wallet unavailable');setRequesting(false)}busy.current=false;return}
+  if(!alive.current)return;
+  setDraft({});setRemovals([]);setResult(null);setRolling(true);setRequesting(false);
   const spin=++turns.current;
-  setDice(values.map((value,id)=>{
-   const [x,y]=ORIENT[value];
-   return {id,value,rx:spin*1080+id*360+x,ry:spin*720+id*360+y,rollKey:spin};
-  }));
+  setDice(values.map((value,id)=>{const [x,y]=ORIENT[value];return {id,value,rx:spin*1080+id*360+x,ry:spin*720+id*360+y,rollKey:spin}}));
   function finish(){
-   if(practice)setPracticeRound(next);else if(!account)setWallet(readWallet());
+   if(practice)setPracticeWallet(next);else if(!account)setWallet(readWallet());
    setResult(settled);setRolling(false);busy.current=false;
   }
   if(lowFx)finish();else timer.current=setTimeout(finish,1150);
  }
- const locked=rolling||requesting||!!round;
- const label=result?(result.outcome==='win'?'WIN · +'+result.bet+' PNY':result.outcome==='loss'?'LOSS · -'+result.bet+' PNY':result.outcome==='push'?'PUSH · stake returned':'POINT '+result.point+' · wager held'):'';
  return <section className="pcr" aria-label="Penny's Craps Table">
-  <header className="pcr__header"><div><p>PENNY'S CASINO</p><h2>CRAPS <span>TABLE</span></h2><p>Two dice. Standard line bets. Fictional PNY only.</p></div><div className="pcr__wallet"><small>{account?"SHARED ACCOUNT WALLET":"SHARED LOCAL WALLET"}</small><strong>{account&&!account.snapshot?"—":wallet.balance.toLocaleString()+" PNY"}</strong>{!practice&&round&&<small>{round.bet} PNY on the table</small>}</div></header>
+  <header className="pcr__header"><div><p>PENNY'S CASINO</p><h2>CRAPS <span>TABLE</span></h2><p>Fictional PNY only. No cash value or redemption.</p></div><div className="pcr__wallet"><small>{practice?'PRACTICE BALANCE':account?'SHARED ACCOUNT WALLET':'SHARED LOCAL WALLET'}</small><strong>{!practice&&account&&!account.snapshot?'—':wallet.balance.toLocaleString()+' PNY'}</strong><small>{held.toLocaleString()} PNY held</small></div></header>
   <div className="pcr__felt">
-   <div className="pcr__points" aria-label="Point numbers">
-    {POINTS.map(n=><div key={n} className={'pcr__number'+(round?.point===n?' pcr__number--active':'')}><strong>{n}</strong>{round?.point===n&&<span>ON</span>}</div>)}
-   </div>
+   <div className="pcr__points" aria-label="Point numbers">{TABLE_POINTS.map(n=><div key={n} className={'pcr__number'+(table.point===n?' pcr__number--active':'')}><strong>{n}</strong>{table.point===n&&<span>ON</span>}</div>)}</div>
    <div className="pcr__shoot" style={diceColorStyle(DEFAULT_DICE_COLOR)} data-reduced={lowFx}>
-    <div className="pcr__puck" data-on={!!round}>{round?'POINT '+round.point:'OFF · COME OUT'}</div>
+    <div className="pcr__puck" data-on={table.point!==null}>{table.point!==null?'POINT '+table.point:'OFF · COME OUT'}</div>
     <div className="pcr__dice">{dice.map(d=><Die key={d.id} die={d} dieType="d6" rolling={rolling} hasRolled={!!result} color={DEFAULT_DICE_COLOR}/>)}</div>
     <div className="pcr__roll-total">{rolling?'Rolling…':result?'TOTAL '+result.total:'ROLL TWO DICE'}</div>
    </div>
-   <div className="pcr__lines" role="group" aria-label="Select line bet">
-    {['pass','dont-pass'].map(s=><button type="button" key={s} aria-pressed={activeSide===s} disabled={locked} onClick={()=>{setSide(s);setResult(null);}}>{sideLabel(s)}<small>{s==='pass'?'7 / 11 on come-out':'2 / 3 on come-out'}</small>{round?.side===s&&<span>{round.bet} PNY held</span>}</button>)}
-   </div>
+   <div className="pcr__chip-row" role="group" aria-label="Select fictional chip">{CHIPS.map(n=><button type="button" className="pcr__chip" key={n} aria-pressed={chip===n} disabled={locked} onClick={()=>setChip(n)}>{n}<small>PNY</small></button>)}</div>
+   {SPOT_GROUPS.map(([label,spots])=><section className="pcr__bet-group" key={label} aria-label={label}>
+     <h3>{label}</h3><div className="pcr__bet-grid">{spots.filter(([spot])=>label!=='Odds'||allowed.has(spot)||table.bets.some(b=>b.spot===spot)).map(([spot,title])=>{
+      const active=table.bets.filter(b=>b.spot===spot).reduce((n,b)=>n+b.stake,0);
+      return <button type="button" key={spot} className="pcr__spot" data-held={active>0} disabled={locked||!allowed.has(spot)||wager+(spot==='horn'?4*chip:chip)>wallet.balance+refund||(draft[spot]||0)+(spot==='horn'?4*chip:chip)>1000} onClick={()=>add(spot)}>
+       <strong>{title}</strong>{active>0&&<small>{active} held</small>}{draft[spot]>0&&<small>+{draft[spot]} queued</small>}</button>
+     })}</div>{label==='Odds'&&!spots.some(([spot])=>allowed.has(spot)||table.bets.some(b=>b.spot===spot))&&<p>Available behind established line and come wagers.</p>}</section>)}
   </div>
   <div className="pcr__controls">
-   <label>Line stake<select value={stake} disabled={locked} onChange={e=>setBet(Number(e.target.value))}>{BETS.map(n=><option key={n} value={n}>{n} PNY</option>)}</select></label>
-   <div className="pcr__stake"><small>{practice?'PRACTICE':round?'ALREADY WAGERED':'WAGER'}</small><strong>{practice?'FREE':stake+' PNY'}</strong></div>
-   <button type="button" className="pcr__roll" onClick={roll} disabled={rolling||requesting||(!practice&&((account&&account.status!=="ready")||(!round&&wallet.balance<bet)))}>{requesting?'CONNECTING…':rolling?'ROLLING…':round?'ROLL FOR POINT':'ROLL DICE'}</button>
+   <div className="pcr__stake"><small>QUEUED / HELD</small><strong>{wager} / {held} PNY</strong>{refund>0&&<small>{refund} to return</small>}</div>
+   <button type="button" className="pcr__roll" disabled={locked||wager>wallet.balance+refund} onClick={roll}>{requesting?'CONNECTING…':rolling?'ROLLING…':'ROLL DICE'}</button>
   </div>
-  <div className="pcr__options"><label><input type="checkbox" checked={practice} disabled={rolling||requesting} onChange={e=>{setPractice(e.target.checked);setPracticeRound(null);setResult(null);}}/> Free practice</label><label><input type="checkbox" checked={lowFx} disabled={rolling||requesting} onChange={e=>setLowFx(e.target.checked)}/> Reduced motion</label></div>
-  <p className="pcr__status" role="status">{requesting?"Waiting for account result…":error||(rolling?'Dice are rolling…':result?reasons[result.reason]+' · '+label+(practice?' · practice only':''):round?'Point '+round.point+' established. Roll to finish your held wager.':wallet.balance<bet&&!practice?'Not enough PNY for this stake. Free practice is available.':'Select your line and roll the come-out.')}</p>
-  <details><summary>How to play</summary><p>Pass Line: come-out 7 or 11 wins; 2, 3 or 12 loses. Don't Pass: come-out 2 or 3 wins; 7 or 11 loses; 12 pushes (stake returned). A 4, 5, 6, 8, 9 or 10 establishes the point. Roll the point before 7 to win Pass; roll 7 before the point to win Don't Pass. Other totals leave the point unchanged. Wins pay 1:1 profit plus the returned stake.</p><p>Your stake is deducted on the first roll only. If a point is established, your bet stays locked and persists across tabs, reloads and game switches. Practice uses no wallet credits. No real money or redemption.</p></details>
-  <details><summary>Shared {account?"account":"local"} transactions ({wallet.history.length})</summary>{wallet.history.length?<ol>{wallet.history.map((h,i)=><li key={h.time+':'+i}>{h.game||'Lucky 666'} · {h.wager} wager / {h.payout} paid / {h.balance} PNY balance{h.outcome?' · '+h.outcome:''}</li>)}</ol>:<p>No transactions yet.</p>}</details>
+  {(pending.length>0||removals.length>0)&&<section className="pcr__ledger"><h3>Queued for next roll</h3>{pending.map(b=><div key={b.spot}><span>{spotLabel(b.spot)} · {b.stake} PNY</span><button type="button" disabled={locked} onClick={()=>setDraft(v=>{const n={...v};delete n[b.spot];return n})}>Remove</button></div>)}<button type="button" disabled={locked} onClick={()=>{setDraft({});setRemovals([])}}>Clear queued changes</button></section>}
+  {table.bets.length>0&&<section className="pcr__ledger"><h3>On the table</h3>{table.bets.map(b=><div key={betKey(b)}><span>{spotLabel(b.spot)}{b.point?' · '+b.point:''} · {b.stake} PNY{removals.includes(b.spot)?' · return queued':''}</span>{removable(b)?<button type="button" disabled={locked} onClick={()=>takeDown(b.spot)}>{removals.includes(b.spot)?'Keep':'Take down'}</button>:<small>Contract</small>}</div>)}</section>}
+  <div className="pcr__options"><label><input type="checkbox" checked={practice} disabled={rolling||requesting} onChange={e=>{setPractice(e.target.checked);setPracticeWallet(practiceStart());setDraft({});setRemovals([]);setResult(null);setError('')}}/> Free practice</label><label><input type="checkbox" checked={lowFx} disabled={rolling||requesting} onChange={e=>setLowFx(e.target.checked)}/> Reduced motion</label></div>
+  <p className="pcr__status" role="status">{error||(requesting?'Waiting for account result…':rolling?'Dice are rolling…':result?'Total '+result.total+' · '+result.payout+' returned/paid · '+result.held+' held'+(practice?' · practice only':''):'Select chips and table areas, then roll.')}</p>
+  {result&&<details open><summary>Last roll settlement</summary><ul>{result.bets.map((b,i)=><li key={i}>{spotLabel(b.spot)}{b.point?' · '+b.point:''}: {b.outcome} · {b.payout} PNY paid</li>)}</ul></details>}
+  <details><summary>Table rules and payout conventions</summary><p>Pass and Don't Pass open only on come-out. Come and Don't Come open when a point is on. Flat contracts stay until resolved. Odds can be added behind established contracts up to three times the flat stake. Place, Buy, Hardways and Come odds are off on come-out; other wagers work. Inactive Come odds return if their flat contract resolves. Winning wagers are paid and removed, not automatically repeated. Take-downs return on the next roll.</p><p>Place profits: 9:5 on 4/10, 7:5 on 5/9, 7:6 on 6/8. True odds: 2:1, 3:2, 6:5 respectively; lay/don't odds reverse these. Buy commission on wins is 5% of stake; Lay commission on wins is 5% of potential profit. Whole PNY profits round down and commissions round up. Field pays even money except 2/12 pay 2:1. Big 6/8 pay even money. Hard 4/10 pay 7:1, hard 6/8 pay 9:1. Any Seven pays 4:1, Any Craps 7:1. Horn splits the stake into four equal bets on 2, 3, 11, 12; 2/12 pay 30:1 and 3/11 pay 15:1 on the winning portion. Contract stakes and other held wagers persist across reloads and game switches. Practice is separate and resets on entering it.</p></details>
+  <details><summary>Recent transactions ({wallet.history.length})</summary>{wallet.history.length?<ol>{wallet.history.map((h,i)=><li key={h.time+':'+i}>{h.game||'Lucky 666'} · {h.wager} wager / {h.payout} paid / {h.balance} PNY balance</li>)}</ol>:<p>No transactions yet.</p>}</details>
  </section>;
 }

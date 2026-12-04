@@ -8,7 +8,7 @@ PNY is fictional, nonredeemable play money. The account wallet uses WildCard Par
 - The server computes both game outcomes. Clients send only game selection, stake, expected account identity, revision, and unique action ID.
 - A revision-guarded SQL update and action receipt commit in one statement. Duplicate IDs replay the original outcome; stale revisions require refresh.
 - The recent wallet history is limited to 30 settlement entries; full account action receipts are retained and exportable in revision order.
-- Refresh account retrieves current balances and held craps wagers. No owner issuance interface or automatic rewards in this change.
+- Refresh account retrieves current balances and held craps wagers. Owner-only issuance is available from the Party member administration screen, with explicit confirmation and unique request IDs. No automated rewards.
 - The copied server engines must remain in sync with the approved client rules.
 
 ## Release order
@@ -20,3 +20,5 @@ PNY is fictional, nonredeemable play money. The account wallet uses WildCard Par
 5. Confirm export and held point persistence.
 
 Local tests used a synthetic identity and in-memory wallet store with the actual API handler and built browser UI. This does not replace real PostgreSQL and session-cookie verification.
+
+Expanded table: legacy held line bets migrate into the new table on its first roll. All table changes and outcomes settle together; old account clients cannot start a legacy roll while an expanded table is active. House conventions: 3x odds, double field 2/12, 5% win-only commission, integer profit rounded down, commission rounded up, resolved stakes removed. Guest and practice modes stay separate.

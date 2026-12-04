@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {SYMBOLS,TOTAL_WEIGHT,STARTING_BALANCE,WALLET_KEY,makeGrid,settleSpin,readWallet,applySpin,PAYLINES} from './penny-slots-engine.js';
 import ViewportVideo from './ViewportVideo.jsx';
+import {useAccountWallet} from './PennyAccountWallet.jsx';
 import './PennyVideoSlots.css';
 const byId=Object.fromEntries(SYMBOLS.map(s=>[s.id,s]));
 const initial=[['heart','black-cat','dice'],['kiss','lucky-seven','trident'],['tarot-moon','pny-coin','heart'],['dice','crowned-skull','kiss'],['black-cat','wild-penny','tarot-scatter']];
@@ -9,7 +10,14 @@ function SymbolArt({id}){
  const s=byId[id];
  return failed?<span className="pvs__mark" aria-label={s.label}>{s.mark}</span>:<img src={'/static/dice/lucky-666/'+id+'.webp'} alt={s.label} width="256" height="256" onError={()=>setFailed(true)} draggable="false"/>;
 }
-export default function PennyVideoSlots({account=null,compact=false}={}){
+function CompactSlots(){
+ const account=useAccountWallet();
+ return <Slots compact key={account.selected?(account.snapshot?.account.id??'account-loading'):'local'} account={account.selected?account:null}/>;
+}
+export default function PennyVideoSlots(props={}){
+ return props.compact?<CompactSlots/>:<Slots {...props}/>;
+}
+function Slots({account=null,compact=false}={}){
  const [localWallet,setWallet]=useState(readWallet),[bet,setBet]=useState(10),[lines,setLines]=useState(1);
  const [practice,setPractice]=useState(false),[grid,setGrid]=useState(initial),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [lowFx,setLowFx]=useState(()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
