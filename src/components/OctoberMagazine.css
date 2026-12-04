@@ -1,9 +1,6 @@
 .oct-mag{margin:0 0 1.25rem;min-width:0}
-.oct-mag__cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;width:min(100%,22rem);aspect-ratio:3/4;margin:auto;padding:1rem;background:radial-gradient(ellipse at center,#4c1739,#120b18 72%);border:1px solid #d875a9;border-radius:.4rem;color:#fff6ee;cursor:pointer;box-shadow:0 8px 22px #0005;text-align:center}
-.oct-mag__masthead{font-size:clamp(1.1rem,5vw,2rem);font-weight:900;letter-spacing:-.04em}
-.oct-mag__edition{font-weight:900;font-style:italic;color:#ff8ab9;font-size:1.3rem}
-.oct-mag__symbol{font-size:clamp(3rem,15vw,7rem);color:#ff85b9;line-height:1.2}
-.oct-mag__cover small{color:#eed0e1}
+.oct-mag__cover{display:block;width:min(100%,22rem);margin:auto;padding:0;background:#120b18;border:1px solid #d875a9;border-radius:.4rem;overflow:hidden;cursor:pointer;box-shadow:0 8px 22px #0005}
+.oct-mag__cover-art{display:block;width:100%;height:auto;aspect-ratio:959/1240;object-fit:contain}
 .oct-mag__dialog{padding:0;border:1px solid #a65c85;border-radius:.65rem;background:#1a1020;color:#fff6ee;width:min(95vw,70rem);max-width:95vw;max-height:94vh;max-height:94dvh;overflow:auto;margin:auto;box-sizing:border-box}
 .oct-mag__dialog::backdrop{background:#08050be8}
 .oct-mag__reader{padding:clamp(.4rem,2vw,1rem);display:grid;gap:.65rem}

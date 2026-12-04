@@ -41,13 +41,9 @@ export default function OctoberMagazine() {
     }
   }
   return <section className="oct-mag" aria-label="October magazine">
-    <button type="button" ref={trigger} className="oct-mag__cover" onClick={open} aria-haspopup="dialog">
-      <span className="oct-mag__masthead">WILDCARD DEV</span>
-      <span className="oct-mag__edition">AFTER HOURS</span>
-      <span className="oct-mag__symbol" aria-hidden="true">♠</span>
-      <span>OCTOBER EDITION</span>
-      <strong>Open the magazine</strong>
-      <small>Editorial preview · Tap to read</small>
+    <button type="button" ref={trigger} className="oct-mag__cover" onClick={open} aria-haspopup="dialog" aria-label="Open October After Hours magazine">
+      <img className="oct-mag__cover-art" src="/static/October-After-Hours-Cover.webp"
+        alt="WildCard DEV After Hours, October issue featuring Penny" width={959} height={1240} decoding="async" />
     </button>
     <dialog ref={dialog} className="oct-mag__dialog" aria-labelledby="oct-mag-title" onKeyDown={onKey}
       onClose={() => trigger.current?.focus()} onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}>
