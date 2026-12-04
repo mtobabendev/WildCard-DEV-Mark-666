@@ -1,0 +1,31 @@
+.oct-mag{margin:0 0 1.25rem;min-width:0}
+.oct-mag__cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;width:min(100%,22rem);aspect-ratio:3/4;margin:auto;padding:1rem;background:radial-gradient(ellipse at center,#4c1739,#120b18 72%);border:1px solid #d875a9;border-radius:.4rem;color:#fff6ee;cursor:pointer;box-shadow:0 8px 22px #0005;text-align:center}
+.oct-mag__masthead{font-size:clamp(1.1rem,5vw,2rem);font-weight:900;letter-spacing:-.04em}
+.oct-mag__edition{font-weight:900;font-style:italic;color:#ff8ab9;font-size:1.3rem}
+.oct-mag__symbol{font-size:clamp(3rem,15vw,7rem);color:#ff85b9;line-height:1.2}
+.oct-mag__cover small{color:#eed0e1}
+.oct-mag__dialog{padding:0;border:1px solid #a65c85;border-radius:.65rem;background:#1a1020;color:#fff6ee;width:min(95vw,70rem);max-width:95vw;max-height:94vh;max-height:94dvh;overflow:auto;margin:auto;box-sizing:border-box}
+.oct-mag__dialog::backdrop{background:#08050be8}
+.oct-mag__reader{padding:clamp(.4rem,2vw,1rem);display:grid;gap:.65rem}
+.oct-mag__toolbar{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.oct-mag__toolbar h2{margin:0;font-size:clamp(.85rem,3vw,1.2rem);color:#fff6ee}
+.oct-mag__toolbar button{background:#3a2040;color:#fff;border:1px solid #c48bab;border-radius:.35rem;min-height:44px;padding:.4rem .6rem;cursor:pointer;font:inherit}
+.oct-mag__toolbar button:disabled{opacity:.45;cursor:default}
+.oct-mag__navigation{font-size:clamp(.7rem,2.5vw,.95rem)}
+.oct-mag__spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));perspective:1000px;touch-action:pan-y;animation:oct-mag-turn .3s ease-out;box-shadow:0 5px 18px #0008}
+.oct-mag__page{position:relative;min-width:0;min-height:clamp(13rem,49vw,29rem);padding:clamp(.6rem,3vw,2rem) clamp(.6rem,2.5vw,1.8rem) 2.3rem;background:#f8eedc;color:#30212b;overflow-wrap:anywhere;font-family:Georgia,serif;box-sizing:border-box}
+.oct-mag__page:first-child{background:linear-gradient(90deg,#f8eedc 94%,#d6c8b6)}
+.oct-mag__page:last-child{background:linear-gradient(90deg,#d6c8b6,#f8eedc 6%)}
+.oct-mag__page h3{font-size:clamp(1rem,4vw,2rem);line-height:1.12;margin:.6rem 0 1rem;color:#401a34}
+.oct-mag__page p{font-size:clamp(.8rem,2.4vw,1.15rem);line-height:1.6;margin:.5rem 0;color:#30212b}
+.oct-mag__page .oct-mag__kicker{text-transform:uppercase;font:bold clamp(.65rem,1.6vw,.85rem) system-ui;color:#8c2457;letter-spacing:.07em}
+.oct-mag__page nav{display:grid;gap:.35rem}
+.oct-mag__page nav button{display:flex;justify-content:space-between;gap:.25rem;text-align:left;background:transparent;border:0;border-bottom:1px solid #b39c9f;color:#401a34;min-height:44px;font:inherit;cursor:pointer}
+.oct-mag__number{position:absolute;bottom:.7rem;right:1rem;color:#694756}
+.oct-mag__foldout{display:grid;gap:.5rem;width:100%;padding:.5rem;background:#391b36;border:0;color:#fff;cursor:pointer;perspective:500px;font:inherit}
+.oct-mag__fold-panel{display:grid;place-items:center;min-height:6rem;font-size:3rem;background:#702d58;color:#fff;transform:rotateY(-65deg);transform-origin:left center;transition:transform .35s ease}
+.oct-mag__foldout.is-open .oct-mag__fold-panel{transform:rotateY(0)}
+.oct-mag button:focus-visible{outline:3px solid #f4a1c9;outline-offset:2px}
+@keyframes oct-mag-turn{from{opacity:.5;transform:rotateY(-7deg)}to{opacity:1;transform:rotateY(0)}}
+@media(max-width:340px){.oct-mag__spread{grid-template-columns:1fr}.oct-mag__page{min-height:9rem}}
+@media(prefers-reduced-motion:reduce){.oct-mag__spread{animation:none}.oct-mag__fold-panel{transition:none}}

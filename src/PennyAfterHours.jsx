@@ -1,3 +1,4 @@
+import OctoberMagazine from './components/OctoberMagazine.jsx';
 import TarotChamber from './components/TarotChamber.jsx';
 import { pennyWebsiteMailto } from './components/penny-contact-email.js';
 import { pennyPrivateMedia } from './components/privateMediaUrl.js';
@@ -580,6 +581,7 @@ export default function PennyAfterHours() {
         </>
         ) : (
           <section className="penny-fans__about" aria-label="About Penny">
+            <OctoberMagazine />
             <p className="penny-fans__eyebrow">BEHIND THE VELVET CURTAIN</p>
             <h2>A little danger looks good in pink. ♠</h2>
             <ManagedProfileVideo data={managed} />

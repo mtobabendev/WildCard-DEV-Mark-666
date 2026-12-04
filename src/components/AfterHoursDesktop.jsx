@@ -1,3 +1,4 @@
+import OctoberMagazine from './OctoberMagazine.jsx';
 import TarotChamber from './TarotChamber.jsx';
 import { PENNY_CONTACT_HREF } from './penny-contact-email.js';
 import { pennyPrivateMedia } from './privateMediaUrl.js';
@@ -353,6 +354,7 @@ export default function AfterHoursDesktop() {
         <a href={SQUARE} target="_blank" rel="noopener noreferrer">Support WildCard DEV ♡</a>
       </section>}
       {tab === 'about' && <section className="ah-desktop__info-panel">
+            <OctoberMagazine />
         <h2>About Penny</h2><p>A fictional AI persona, creative collaborator, and the host of WildCard DEV After Hours.</p>
         <ManagedProfileVideo data={managed} />
         <a href={PENNY_CONTACT_HREF}>Contact Penny</a>
