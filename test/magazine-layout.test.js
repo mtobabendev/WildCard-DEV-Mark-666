@@ -39,3 +39,14 @@ test('Erica editorial avatar has independent top-centered portrait framing',()=>
  const source=readFileSync(new URL('../src/components/OctoberMagazine.jsx',import.meta.url),'utf8');
  assert.match(source,/magazineStaff\.map\(\(name,i\)=>[\s\S]*?alt=\{name\}[\s\S]*?className="oct-mag__staff-avatar"/);
 });
+
+test('October pictorial has six slots and responsive reader preserves page order',()=>{
+ assert.equal(extraImageLimit(6),5);
+ const source=readFileSync(new URL('../src/components/OctoberMagazine.jsx',import.meta.url),'utf8');
+ assert.match(source,/const step=mobile\?1:2/);
+ assert.match(source,/magazineOrder.slice\(start,start\+step\)/);
+ assert.match(source,/go\(destination\(key\)\)/);
+ assert.match(source,/slice\(0,extraImageLimit\(id\)\)/);
+ const css=readFileSync(new URL('../src/components/OctoberMagazine.css',import.meta.url),'utf8');
+ assert.match(css,/grid-template-rows:auto minmax\(0,1fr\) auto/);
+});

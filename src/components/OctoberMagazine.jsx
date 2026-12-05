@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react';
+import {useRef,useState,useSyncExternalStore} from 'react';
 import {magazineOrder,magazineTitles,magazineStaff,magazineHref,extraImageLimit,magazineLinkLimit} from './magazineLayout.js';
 import ViewportVideo from './ViewportVideo.jsx';
 import {pennyPrivateMedia} from './privateMediaUrl.js';
@@ -14,7 +14,13 @@ const defaults={
  25:{subtitle:'Illustration special'}
 };
 const contents=[['Reader letters',2],['Web directory',5],['October pictorial',6],['Centerfold',8],['Companion pictorials',15],['Pictorial I',22],['Pictorial II',23],['Pictorial III',24],['Anime Penny',25],['Closing editorial',10]];
-const destination=id=>Math.floor(magazineOrder.indexOf(id)/2);
+const destination=id=>magazineOrder.indexOf(id);
+const narrow=()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 760px)').matches;
+function subscribeNarrow(callback){
+ const mq=window.matchMedia('(max-width: 760px)');
+ mq.addEventListener('change',callback);
+ return ()=>mq.removeEventListener('change',callback);
+}
 function imageUrl(data,id){
  if(!id||!Array.isArray(data?.media)||!data.media.some(m=>m.id===id&&m.type?.startsWith('image/')))return null;
  return 'https://party.wildcarddev.com/api/afterhours/media?id='+encodeURIComponent(id);
@@ -34,21 +40,24 @@ function EditorialLink({href,children}){
 }
 export default function OctoberMagazine({data}){
  const dialog=useRef(null),trigger=useRef(null),touchStart=useRef(null),foldButton=useRef(null);
- const [spread,setSpread]=useState(0),[foldout,setFoldout]=useState(false),[opened,setOpened]=useState(false);
- const last=Math.ceil(magazineOrder.length/2)-1;
+ const [page,setPage]=useState(0),[foldout,setFoldout]=useState(false),[opened,setOpened]=useState(false);
+ const mobile=useSyncExternalStore(subscribeNarrow,narrow,()=>false);
+ const step=mobile?1:2;
+ const start=mobile?page:Math.floor(page/2)*2;
+ const last=magazineOrder.length-step;
  const issue=data?.content?.magazine?.published===true?data.content.magazine:null;
  function go(next){
-  const target=Math.max(0,Math.min(last,next));
-  if(target===spread)return;
-  setFoldout(false);setSpread(target);if(dialog.current)dialog.current.scrollTop=0;
+  const target=Math.max(0,Math.min(magazineOrder.length-1,next));
+  if(target===page)return;
+  setFoldout(false);setPage(target);if(dialog.current)dialog.current.scrollTop=0;
  }
- function open(){setSpread(0);setFoldout(false);setOpened(true);dialog.current?.showModal();}
+ function open(){setPage(0);setFoldout(false);setOpened(true);dialog.current?.showModal();}
  function close(){dialog.current?.close();}
  function unfold(){setFoldout(true);if(dialog.current)dialog.current.scrollTop=0;}
  function fold(){setFoldout(false);requestAnimationFrame(()=>foldButton.current?.focus());}
  function onKey(event){
   if(foldout)return;
-  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(spread+(event.key==='ArrowRight'?1:-1));}
+  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(start+(event.key==='ArrowRight'?step:-step));}
  }
  return <section className="oct-mag" aria-label="October magazine">
   <button type="button" ref={trigger} className="oct-mag__cover" onClick={open} aria-haspopup="dialog" aria-label="Open October After Hours magazine">
@@ -61,11 +70,11 @@ export default function OctoberMagazine({data}){
     {pageData(data,8).image?<img className="oct-mag__full-image" src={pageData(data,8).image} alt={pageData(data,8).title} decoding="async"/>:<div className="oct-mag__full-placeholder">Fold-out feature</div>}
    </div>:<div className="oct-mag__reader">
     <header className="oct-mag__toolbar"><h2>After Hours · October</h2><button type="button" onClick={close} aria-label="Close magazine">✕</button></header>
-    <div className="oct-mag__spread" key={spread}
+    <div className="oct-mag__spread" key={start+":"+step}
      onTouchStart={e=>{touchStart.current=[e.touches[0].clientX,e.touches[0].clientY]}}
-     onTouchEnd={e=>{if(!touchStart.current)return;const [x,y]=touchStart.current;touchStart.current=null;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)go(spread+(dx<0?1:-1))}}
+     onTouchEnd={e=>{if(!touchStart.current)return;const [x,y]=touchStart.current;touchStart.current=null;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)go(start+(dx<0?step:-step))}}
      onTouchCancel={()=>{touchStart.current=null}}>
-     {magazineOrder.slice(spread*2,spread*2+2).map((id,index)=>{
+     {magazineOrder.slice(start,start+step).map((id,index)=>{
       if(id===10)return <article className="oct-mag__page oct-mag__page--farewell" key={id}>
        <h3>Until next time</h3>
        <ViewportVideo className="oct-mag__farewell-video" src={pennyPrivateMedia('PennyAnimeFinal.mp4')}
@@ -85,11 +94,11 @@ export default function OctoberMagazine({data}){
        {id===8?<button type="button" ref={foldButton} className="oct-mag__foldout" aria-expanded={false} onClick={unfold}><span className="oct-mag__fold-panel" aria-hidden="true">♠</span><span>Unfold feature ↓</span></button>:<EditorialImage src={p.image} alt={p.title}/>}
        {p.images?.length>0&&<div className="oct-mag__image-grid">{p.images.map((src,i)=><EditorialImage key={i} src={src} alt={p.title+' · '+(i+2)}/>)}</div>}
        {p.link&&<p><EditorialLink href={p.link}>Open related page</EditorialLink></p>}
-       <small className="oct-mag__number">{spread*2+index+1}</small>
+       <small className="oct-mag__number">{start+index+1}</small>
       </article>
      })}
     </div>
-    <footer className="oct-mag__toolbar oct-mag__navigation"><button type="button" onClick={()=>go(spread-1)} disabled={spread===0}>← Previous</button><span aria-live="polite">Spread {spread+1} of {last+1}</span><button type="button" onClick={()=>go(spread+1)} disabled={spread===last}>Next →</button></footer>
+    <footer className="oct-mag__toolbar oct-mag__navigation"><button type="button" onClick={()=>go(start-step)} disabled={start===0}>← Previous</button><span aria-live="polite">{mobile?"Page "+(start+1)+" of "+magazineOrder.length:"Spread "+(start/2+1)+" of "+Math.ceil(magazineOrder.length/2)}</span><button type="button" onClick={()=>go(start+step)} disabled={start>=last}>Next →</button></footer>
    </div>)}
   </dialog>
  </section>;
