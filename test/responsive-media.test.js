@@ -18,3 +18,10 @@ test('fixed frame previews cover the available box and zoom viewers retain full-
  assert.match(css,/\.penny-fans__post-video\s*\{[^}]*object-fit: cover;/s)
  assert.match(css,/\.penny-fans__media-viewport img, \.penny-fans__media-viewport video\s*\{[^}]*object-fit: contain;/s)
 })
+
+test('public fixed-size motion previews fill their allocated frames',()=>{
+ assert.match(read('src/components/PennyVideoSlots.css'),/\.pvs__host video\s*\{[^}]*object-fit:cover/)
+ assert.match(read('src/styles.css'),/\.identity-card--penny \.directors-mini-panel video\s*\{[^}]*object-fit: cover;/s)
+ assert.match(read('src/components/JennPanel.jsx'),/\.jenn-tiger-frame > :is\(video, img\)\s*\{[^}]*object-fit: cover;/s)
+ assert.match(read('src/components/PennyCoinHub.css'),/\.pennycoin-hub__video\s*\{[^}]*aspect-ratio: auto 480 \/ 250;[^}]*object-fit: cover;/s)
+})

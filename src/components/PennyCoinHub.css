@@ -6,7 +6,7 @@
 .pennycoin-hub__overline { color: #f8a8e3; font-size: .72rem; letter-spacing: .1em; }
 .pennycoin-hub__tagline { font-weight: 700; color: #f8a8e3; }
 .pennycoin-hub__grant { display: block; margin-top: .7rem; color: #f7ca7c; font-size: clamp(1.5rem,4vw,2.5rem); font-variant-numeric: tabular-nums; }
-.pennycoin-hub__video { width: 100%; height: auto; aspect-ratio: 480 / 250; object-fit: contain; border-radius: .7rem; background: #120b17; }
+.pennycoin-hub__video { width: 100%; height: auto; aspect-ratio: auto 480 / 250; object-fit: cover; border-radius: .7rem; background: #120b17; }
 .pennycoin-hub__section h3 { color: #f8a8e3; margin: 0 0 .6rem; }
 .pennycoin-hub__grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: .65rem; margin: 1rem 0; }
 .pennycoin-hub__grid article { min-width: 0; padding: .8rem; border: 1px solid #ac649d66; border-radius: .75rem; background: #140c1c; }

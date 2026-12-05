@@ -121,7 +121,7 @@ export default function JennPanel({ videoActive, links }) {
             display: block;
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
           }
           .identity-card--jenn .jenn-intro-column > .jenn-video-shell { grid-row: 2; }
         }
