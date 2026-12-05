@@ -51,9 +51,9 @@ test('October pictorial has six slots and responsive reader preserves page order
  assert.match(css,/grid-template-rows:auto minmax\(0,1fr\) auto/);
 });
 
-test('Behind the scenes has six images without changing other page capacities',()=>{
- assert.equal(extraImageLimit(7)+1,6);
- assert.equal(extraImageLimit('7'),5);
+test('Behind the scenes has nine images without changing other page capacities',()=>{
+ assert.equal(extraImageLimit(7)+1,9);
+ assert.equal(extraImageLimit('7'),8);
  assert.equal(extraImageLimit(6)+1,6);
  for(const id of [0,8,9,15])assert.equal(extraImageLimit(id),0);
 });
