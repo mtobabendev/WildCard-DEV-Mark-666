@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ViewportVideo from './ViewportVideo.jsx';
 
 const MEMORY_PHOTO = '/static/AshleyPenthouseMemory.webp';
 const FLIP_INTERVAL_MS = 30000;
@@ -97,15 +98,18 @@ export default function AshleyPanel({ active, links }) {
         <button
           type="button"
           className="ashley-video-shell ashley-memory-flip"
-          aria-label={showPhoto ? "Show Ashley’s memorial artwork" : "Show Ashley’s memory photograph"}
+          aria-label={showPhoto ? "Show Ashley’s introduction video" : "Show Ashley’s memory photograph"}
           aria-pressed={showPhoto}
           onClick={() => { if (active) { setPhotoRequested(true); setFlipped(value => !value); } }}
         >
           <span className="ashley-memory-flip__inner">
             <span className="ashley-memory-flip__face" aria-hidden={showPhoto}>
               {active && (
-                <img className="ashley-video" src="/static/Ashley_16bit_In_Loving_Memory.webp"
-                  alt="Ashley in loving memory" loading="lazy" />
+                <ViewportVideo budgeted className="ashley-video"
+                  src="/static/ashley-landing-intro.mp4"
+                  fallbackSrc="/static/ashley-landing-intro.webm"
+                  poster="/static/ashley-landing-intro.webp"
+                  active={!showPhoto} loop aria-label="Ashley introduction" />
               )}
             </span>
             <span className="ashley-memory-flip__face ashley-memory-flip__back" aria-hidden={!showPhoto}>
@@ -127,8 +131,11 @@ export default function AshleyPanel({ active, links }) {
           aria-label="Open Ashley's Fans Only. Member access required."
         >
           {active && (
-            <img className="ashley-video" src="/static/Ashley_16bit_WhatIf.webp"
-              alt="" loading="lazy" />
+            <ViewportVideo budgeted className="ashley-video"
+              src="/static/ashley-landing-fans.mp4"
+              fallbackSrc="/static/ashley-landing-fans.webm"
+              poster="/static/ashley-landing-fans.webp"
+              loop aria-hidden="true" />
           )}
           <span className="ashley-video-portal-label" aria-hidden="true">
             <span className="ashley-video-lock">🔒</span>

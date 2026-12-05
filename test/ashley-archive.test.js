@@ -21,3 +21,15 @@ test('old route redirects to the membership gate; archive media is not public', 
   }
   assert.doesNotMatch(read('../src/components/AshleyPanel.jsx'), /AshleyHotLoop|AshleyIntroLoopmp4/)
 })
+
+test('new public Ashley clips retain the flip and direct member link', () => {
+  const panel = read('../src/components/AshleyPanel.jsx')
+  assert.match(panel, /href="\/ashley\/after-hours"/)
+  assert.match(panel, /active=\{!showPhoto\}/)
+  for (const name of ['ashley-landing-intro','ashley-landing-fans']) {
+    for (const ext of ['mp4','webm','webp']) {
+      assert.ok(panel.includes('/static/' + name + '.' + ext))
+      assert.ok(existsSync(new URL('../public/static/' + name + '.' + ext, import.meta.url)))
+    }
+  }
+})
