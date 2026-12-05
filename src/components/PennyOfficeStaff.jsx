@@ -7,8 +7,14 @@ const staff = [
 ]
 
 export default function PennyOfficeStaff({ data }) {
+  const teamItem = data.media.find(asset => asset.name === 'wc-vault__Office Team__PennyTeam.webp' && asset.type === 'image/webp')
+  const teamPhoto = managedAsset({ ...data, content: { teamMediaId: teamItem?.id } }, 'teamMediaId')
   return <section aria-label="Penny's office team" style={{ borderTop: '1px solid rgba(250, 180, 237, .26)', paddingTop: '1rem', marginTop: '1.25rem' }}>
     <h2>Meet Penny's Office Team</h2>
+    {teamPhoto && <figure style={{ margin: '0 auto 1.25rem', maxWidth: 560 }}>
+      <img src={teamPhoto.src} alt="Penny, Beth and Jenna together in the WildCard DEV office" width={960} height={1200} loading="lazy" decoding="async" className="wcd-fluid-media" style={{ width: '100%', height: 'auto', borderRadius: 12 }} />
+      <figcaption style={{ textAlign: 'center', marginTop: '.5rem' }}>Penny, Beth and Jenna</figcaption>
+    </figure>}
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
       {staff.map(member => {
         const item = data.media.find(asset => asset.name === member.filename && asset.type === member.type)

@@ -29,3 +29,14 @@ test('staff roles, contact links, and private media names are exact', () => {
   for(const name of ['Beth-Intern-profile.mp4','Jenna-Administrative-Assistant.webp'])
     assert.equal(existsSync(new URL('../public/static/'+name,import.meta.url)),false)
 })
+
+test('team portrait is private, responsive and placed before the staff cards', () => {
+  const source=read('src/components/PennyOfficeStaff.jsx')
+  assert.match(source,/wc-vault__Office Team__PennyTeam.webp/)
+  assert.match(source,/teamPhoto = managedAsset\(/)
+  assert.match(source,/\{teamPhoto && <figure/)
+  assert.match(source,/src=\{teamPhoto.src\}/)
+  assert.match(source,/width=\{960\} height=\{1200\} loading="lazy"/)
+  assert.ok(source.indexOf('<figure') < source.indexOf('staff.map('))
+  assert.equal(existsSync(new URL('../public/static/PennyTeam.webp',import.meta.url)),false)
+})
