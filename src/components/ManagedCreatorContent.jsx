@@ -68,8 +68,8 @@ export function BuiltinMedia({data,id,title,children}){
   if(p.mediaMode!=='replace')return children
   const item=lookup(data,p.mediaId)
   if(!item)return <p role="status">Assigned media unavailable.</p>
-  return item.type.startsWith('image/')?<img src={src(item.id)} alt={title} loading="lazy" style={{display:'block',width:'100%',maxHeight:'75vh',objectFit:'contain'}}/>:
-    <ViewportVideo key={item.id} src={src(item.id)} loop budgeted respectReducedMotion aria-label={title} style={{display:'block',width:'100%',maxHeight:'75vh',objectFit:'contain'}}/>
+  return item.type.startsWith('image/')?<img src={src(item.id)} alt={title} loading="lazy" className="wcd-fluid-media"/>:
+    <ViewportVideo key={item.id} src={src(item.id)} loop budgeted respectReducedMotion aria-label={title} className="wcd-fluid-media"/>
 }
 export function BuiltinLink({data,id}){
   const link=builtinOverride(data,id).link
@@ -81,8 +81,8 @@ export function ManagedPosts({data,name,desktop=false,query=''}) {
     const item=lookup(data,p.mediaId)
     return <article key={p.id} className={desktop?'ah-desktop__post':'penny-fans__featured-post'} aria-label={p.title}>
       <div style={{padding:16}}><small>{name} ♠</small><h2>{p.title}</h2><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{p.body}</p>
-      {item?.type?.startsWith('image/')&&<img loading="lazy" src={src(item.id)} alt={p.title} style={{display:'block',maxWidth:'100%',width:'100%',maxHeight:'75vh',objectFit:'contain'}}/>}
-      {item?.type?.startsWith('video/')&&<ViewportVideo key={item.id} loop budgeted respectReducedMotion src={src(item.id)} aria-label={p.title} style={{display:'block',width:'100%',maxHeight:'75vh'}}/>}
+      {item?.type?.startsWith('image/')&&<img loading="lazy" src={src(item.id)} alt={p.title} className="wcd-fluid-media"/>}
+      {item?.type?.startsWith('video/')&&<ViewportVideo key={item.id} loop budgeted respectReducedMotion src={src(item.id)} aria-label={p.title} className="wcd-fluid-media"/>}
       {typeof p.link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(p.link)&&<p><a href={p.link}>Open page ↗</a></p>}</div>
     </article>
   })
@@ -97,6 +97,6 @@ export function ManagedProfileVideo({data}) {
     {failed===item.id ? <p role="status">Profile video unavailable.</p> :
       <ViewportVideo key={item.id} loop budgeted respectReducedMotion src={src(item.id)}
         aria-label="Profile video" onPlaybackFailure={markFailed}
-        style={{display:'block',width:'100%',maxHeight:'75dvh',objectFit:'contain',background:'#100a18',borderRadius:12}} />}
+        className="wcd-fluid-media" style={{borderRadius:12}} />}
   </section>
 }

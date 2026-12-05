@@ -1,5 +1,6 @@
 import { initializePerformance, startAdaptivePerformance } from './components/performance-profile.js';
 import './performance.css';
+import './responsive-media.css';
 import './little-black-book.css';
 import { shouldSkipIntro, rememberIntro, deferAnalytics } from './components/startup-policy.js';
 import PennyContactRouter from './components/PennyContactRouter.jsx';

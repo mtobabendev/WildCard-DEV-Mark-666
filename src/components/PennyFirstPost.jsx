@@ -12,7 +12,7 @@ export default function PennyFirstPost({ desktop = false, query = '' }) {
       <h2>{TITLE}</h2>
       <p>{COPY}</p>
       <ViewportVideo src="/static/PennyOFFun.mp4" poster="/static/PennyOFFun-poster.webp" loop budgeted respectReducedMotion width={512} height={576} aria-label={TITLE}
-        style={{display:'block',width:'100%',height:'auto',maxHeight:'75vh',objectFit:'contain'}} />
+        className="wcd-fluid-media" />
     </div>
   </article>
 }
