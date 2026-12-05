@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import GallerySlideshow from './GallerySlideshow.jsx';
 import ExhibitVideoPreview from './ExhibitVideoPreview.jsx';
 import ViewportVideo from './ViewportVideo.jsx';
-import UserLoopVideo from './UserLoopVideo.jsx';
+import GalleryLoopVideo from './GalleryLoopVideo.jsx';
 import { galleryStep } from './gallery-slideshow.js';
 import './PennyAfterHoursSpinner.css';
 import './CreatorDisplayOrbit.css';
@@ -19,7 +19,7 @@ export default function CreatorDisplayOrbit({ name, symbol, items, slideshow = f
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const [selected, setSelected] = useState(null);
-  const [videoPlaying, setVideoPlaying] = useState(false);
+
   const count = items.length;
   const active = selected === null ? null : items[selected];
 
@@ -29,7 +29,7 @@ export default function CreatorDisplayOrbit({ name, symbol, items, slideshow = f
     if (selected !== null && !node.open) node.showModal();
     if (selected === null && node.open) node.close();
   }, [selected]);
-  const step = useCallback(direction => { setVideoPlaying(false); setSelected(index => index === null ? null : galleryStep(index, count, direction)); }, [count]);
+  const step = useCallback(direction => { setSelected(index => index === null ? null : galleryStep(index, count, direction)); }, [count]);
   const advance = useCallback(() => step(1), [step]);
   const end = event => {
     if (pointer.current?.id !== event.pointerId) return;
@@ -51,8 +51,7 @@ export default function CreatorDisplayOrbit({ name, symbol, items, slideshow = f
       return <div className="creator-display__card-art">
         {item.poster
           ? <img src={item.poster} alt="" loading="lazy" decoding="async" />
-          : <video src={item.video + '#t=0.1'} muted playsInline preload="metadata" aria-hidden="true"
-              className="creator-display__card-video" />}
+          : <span className="creator-display__face" aria-hidden="true">{item.icon || symbol}</span>}
         {(moving || tile) && previewActive && <ViewportVideo
           budgeted respectReducedMotion loop
           src={item.video} poster={item.poster}
@@ -104,17 +103,17 @@ export default function CreatorDisplayOrbit({ name, symbol, items, slideshow = f
         <div className="penny-after-orbit__toolbar"><span>Drag to rotate · Arrow keys supported</span><button type="button" onClick={() => setPaused(value => !value)}>{paused ? 'Resume spin' : 'Pause spin'}</button></div>
       </div>}
       <dialog ref={dialog} className="penny-after-orbit__viewer creator-display__viewer" aria-label={name + ' exhibit viewer'}
-        onClose={() => { setSelected(null); setVideoPlaying(false); trigger.current?.focus(); }}
+        onClose={() => { setSelected(null); trigger.current?.focus(); }}
         onKeyDown={event => { if (['ArrowLeft','ArrowRight'].includes(event.key) && event.target.tagName !== 'VIDEO') { event.preventDefault(); step(event.key === 'ArrowRight' ? 1 : -1); } }}
         onClick={event => { if (event.target === event.currentTarget) setSelected(null); }}>
         {active && <div className="penny-after-orbit__viewer-inner">
           <header><strong>{active.title}</strong><button type="button" onClick={() => setSelected(null)}>Close ✕</button></header>
-          {active.video && <UserLoopVideo key={active.video} src={active.video} poster={active.poster} controls playsInline preload="metadata" aria-label={active.title} onPlay={() => setVideoPlaying(true)} onPause={() => setVideoPlaying(false)} onEnded={() => setVideoPlaying(false)} />}
+          {active.video && <GalleryLoopVideo key={active.video} src={active.video} poster={active.poster} label={active.title} />}
           {!active.video && <div className="creator-display__emblem" aria-hidden="true">{active.icon || symbol}</div>}
           <p>{active.description}</p>
           {active.href && <a href={active.href}>Explore {active.title} →</a>}
           <nav aria-label="Exhibit navigation"><button type="button" onClick={() => step(-1)}>← Previous</button><span>{selected+1} / {count}</span><button type="button" onClick={() => step(1)}>Next →</button></nav>
-          {slideshow && <GallerySlideshow enabled={slideshow} open={selected !== null} count={count} onAdvance={advance} blocked={videoPlaying} />}
+          {slideshow && <GallerySlideshow enabled={slideshow} open={selected !== null} count={count} onAdvance={advance} />}
         </div>}
       </dialog>
     </section>

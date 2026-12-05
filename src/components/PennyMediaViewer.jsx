@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import UserLoopVideo from './UserLoopVideo.jsx';
+import GalleryLoopVideo from './GalleryLoopVideo.jsx';
 
 export default function PennyMediaViewer({ kind, items, initialIndex, onClose }) {
   const dialogRef = useRef(null);
@@ -86,18 +86,8 @@ export default function PennyMediaViewer({ kind, items, initialIndex, onClose })
               style={mediaZoomStyle}
             />
           ) : (
-            <UserLoopVideo
-              key={current.src}
-              controls
-              playsInline
-              preload="metadata"
-              poster={current.poster}
-              aria-label={current.title}
-              style={mediaZoomStyle}
-            >
-              <source src={current.src} type="video/webm" />
-              Your browser does not support this video.
-            </UserLoopVideo>
+            <GalleryLoopVideo key={current.src} src={current.src} poster={current.poster}
+              label={current.title} style={mediaZoomStyle} />
           )}
         </div>
         <nav className="penny-fans__media-viewer-nav" aria-label="Media navigation">

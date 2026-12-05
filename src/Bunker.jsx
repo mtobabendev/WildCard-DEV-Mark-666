@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import ViewportVideo from './components/ViewportVideo.jsx';
 import './bunker.css';
 import { WILDCARD_DISCORD_INVITE, DISCORD_DOWNLOAD_URL } from './components/discord-community.js';
 import bunkerVideo from '../assets/LilithPortal-bunker-silent-optimized.webm';
@@ -28,48 +29,14 @@ function useMediaQuery(query) {
 }
 
 export default function Bunker() {
-  const videoRef = useRef(null);
+
   const reducedMotion = useMediaQuery(
     '(prefers-reduced-motion: reduce)',
   );
   const watchWidth = useMediaQuery('(max-width: 240px)');
   const animateWallpaper = !reducedMotion && !watchWidth;
 
-  useEffect(() => {
-    const video = videoRef.current;
 
-    if (!video || !animateWallpaper) {
-      return undefined;
-    }
-
-    const syncPlayback = () => {
-      if (document.hidden) {
-        video.pause();
-        return;
-      }
-
-      const playAttempt = video.play();
-
-      if (playAttempt?.catch) {
-        playAttempt.catch(() => {});
-      }
-    };
-
-    syncPlayback();
-
-    document.addEventListener(
-      'visibilitychange',
-      syncPlayback,
-    );
-
-    return () => {
-      document.removeEventListener(
-        'visibilitychange',
-        syncPlayback,
-      );
-      video.pause();
-    };
-  }, [animateWallpaper]);
 
   return (
     <main
@@ -80,22 +47,8 @@ export default function Bunker() {
       }}
     >
       {animateWallpaper && (
-        <video
-          ref={videoRef}
-          className="bunker-wallpaper"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={bunkerFallback}
-          aria-hidden="true"
-        >
-          <source
-            src={bunkerVideo}
-            type="video/webm"
-          />
-        </video>
+        <ViewportVideo className="bunker-wallpaper" src={bunkerVideo}
+          poster={bunkerFallback} loop budgeted respectReducedMotion aria-hidden="true" />
       )}
 
       <div

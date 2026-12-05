@@ -4,7 +4,7 @@ import TarotChamber from './components/TarotChamber.jsx';
 import { pennyWebsiteMailto } from './components/penny-contact-email.js';
 import { pennyPrivateMedia } from './components/privateMediaUrl.js';
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './PennyAfterHours.css';
 import PennyOfficeStaff from './components/PennyOfficeStaff.jsx';
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './components/ManagedCreatorContent.jsx';
@@ -130,8 +130,9 @@ export default function PennyAfterHours() {
   const bottomDialogRef = useRef(null);
   const [activeMedia, setActiveMedia] = useState(null);
   const [showClassicCards, setShowClassicCards] = useState(false);
-  const profileVideoRef = useRef(null);
   const [profileExpanded, setProfileExpanded] = useState(false);
+  const [profileRetry, setProfileRetry] = useState(0);
+  const profileFailed = useCallback(() => setProfilePaused(true), []);
   const [bioExpanded, setBioExpanded] = useState(false);
   const [bannerPaused, setBannerPaused] = useState(false);
   const [postPaused, setPostPaused] = useState({});
@@ -184,37 +185,6 @@ export default function PennyAfterHours() {
     setProfilePaused(false);
   }, [avatarAsset?.id]);
 
-  useEffect(() => {
-    if (isDesktop) return undefined;
-    const video = profileVideoRef.current;
-    if (!video) return undefined;
-    let inView = typeof IntersectionObserver === 'undefined';
-
-    const syncProfile = () => {
-      if (profilePaused || document.hidden || !inView) {
-        video.pause();
-        return;
-      }
-      video.muted = true;
-      video.play()?.catch?.(() => {});
-    };
-
-    const observer = typeof IntersectionObserver === 'undefined' ? null :
-      new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.target === video)) {
-          inView = entries.find(entry => entry.target === video).isIntersecting;
-          syncProfile();
-        }
-      }, { threshold: 0 });
-    observer?.observe(video);
-    document.addEventListener('visibilitychange', syncProfile);
-    syncProfile();
-    return () => {
-      observer?.disconnect();
-      document.removeEventListener('visibilitychange', syncProfile);
-      video.pause();
-    };
-  }, [isDesktop, profilePaused, avatarAsset?.id]);
 
   if (isDesktop) return <AfterHoursDesktop />;
 
@@ -263,18 +233,10 @@ export default function PennyAfterHours() {
             aria-pressed={profileExpanded}
             onClick={() => setProfileExpanded((value) => !value)}
           >
-            {avatarAsset?.type?.startsWith('image/') ? <img className="penny-fans__avatar" src={avatarAsset.src} alt="Penny profile artwork" /> : <video
-              key={avatarAsset?.id || 'legacy'}
-              ref={profileVideoRef}
+            {avatarAsset?.type?.startsWith('image/') ? <img className="penny-fans__avatar" src={avatarAsset.src} alt="Penny profile artwork" /> : <ViewportVideo key={(avatarAsset?.id || 'legacy') + ':' + profileRetry} onPlaybackFailure={profileFailed} active={!profilePaused && !activeMedia && !bottomPage} budgeted respectReducedMotion
               className="penny-fans__avatar"
               src={avatarAsset?.src||pennyPrivateMedia('PennyOnlyFanzProfile-web.webm')}
-              poster="/static/NursePennyPortrait.jpg"
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-              width="128"
+              poster="/static/NursePennyPortrait.jpg" loop aria-hidden="true" width="128"
               height="128"
             />}
           </button>
@@ -283,19 +245,7 @@ export default function PennyAfterHours() {
             className="penny-fans__avatar-control"
             aria-label={profilePaused ? 'Play Penny profile animation' : 'Pause Penny profile animation'}
             aria-pressed={profilePaused}
-            onClick={() => {
-              const video = profileVideoRef.current;
-              if (!video) return;
-              if (video.paused) {
-                if (video.error) video.load();
-                video.muted = true;
-                setProfilePaused(false);
-                video.play()?.catch?.(() => { if (profileVideoRef.current === video) setProfilePaused(true); });
-              } else {
-                video.pause();
-                setProfilePaused(true);
-              }
-            }}
+            onClick={() => { if (profilePaused) setProfileRetry(value => value + 1); setProfilePaused(value => !value); }}
           >
             <span aria-hidden="true">👀</span>
           </button>}
@@ -565,8 +515,7 @@ export default function PennyAfterHours() {
                     aria-label={'Open video: ' + video.title}
                     onClick={() => setActiveMedia({ kind: 'video', index })}
                   >
-                    <video src={video.src} poster={video.poster} muted playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
-                    <span aria-hidden="true">▶</span>
+                    <ViewportVideo src={video.src} poster={video.poster} active={!activeMedia} loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1} />
                   </button>                  <div className="penny-fans__gallery-video-info">
                     <h3>{video.title}</h3>
                     <span>VIDEO {video.runtime ? '· ' + video.runtime : ''}</span>

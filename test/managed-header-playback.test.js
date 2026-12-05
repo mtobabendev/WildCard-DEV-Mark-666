@@ -9,9 +9,9 @@ test('assigned cover is isolated by media ID and uses a visibility-controlled lo
  assert.ok(cover.includes('setRetry(value=>value+1)'))
  assert.ok(cover.includes('onPlaying='))
 })
-test('changing the avatar resets pause state and old rejected play cannot latch it',()=>{
+test('changing the avatar resets pause state and failed playback can be retried',()=>{
  assert.ok(penny.includes('setProfilePaused(false);\n  }, [avatarAsset?.id])'))
- assert.ok(penny.includes("key={avatarAsset?.id || 'legacy'}"))
- assert.ok(penny.includes('video.play()?.catch?.(() => {})'))
- assert.ok(penny.includes('if (video.error) video.load()'))
+ assert.ok(penny.includes("key={(avatarAsset?.id || 'legacy') + ':' + profileRetry}"))
+ assert.ok(penny.includes('onPlaybackFailure={profileFailed}'))
+ assert.ok(penny.includes('if (profilePaused) setProfileRetry(value => value + 1)'))
 })

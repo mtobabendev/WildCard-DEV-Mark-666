@@ -2098,15 +2098,9 @@ export default function App() {
                       {isExpanded && experiment.name === '3D Video Carousel' && (
                         <details className="mark3-carousel__recording">
                           <summary>Watch the archived recording</summary>
-                          <video
-                            className="grimoire-accordion-video"
-                            src={experiment.video}
-                            controls
-                            muted
-                            playsInline
-                            preload="none"
-                            aria-label="3D Video Carousel archive recording"
-                          />
+                          <ViewportVideo className="grimoire-accordion-video" src={experiment.video}
+                            poster={experiment.poster} loop budgeted respectReducedMotion
+                            aria-label="3D Video Carousel archive recording" />
                         </details>
                       )}
                       {isExpanded && experiment.video && experiment.name !== '3D Video Carousel' && (

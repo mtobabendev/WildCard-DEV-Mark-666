@@ -6,7 +6,7 @@ import { pennyPrivateMedia } from './privateMediaUrl.js';
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PANEL_IMAGES } from './PennyAfterHoursSpinner.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
-import UserLoopVideo from './UserLoopVideo.jsx'
+import GalleryLoopVideo from './GalleryLoopVideo.jsx'
 import PennyAfterHoursSpinner from './PennyAfterHoursSpinner.jsx'
 import PennyThoughtBubble from './PennyThoughtBubble.jsx'
 import AskPenny from './AskPenny.jsx'
@@ -123,11 +123,12 @@ export default function AfterHoursDesktop() {
   const coverFailed = useCallback(() => setCoverUnavailable(true), [])
   const [avatarExpanded, setAvatarExpanded] = useState(false)
   const [avatarPaused, setAvatarPaused] = useState(false)
+  const [avatarRetry, setAvatarRetry] = useState(0)
+  const avatarFailed = useCallback(() => setAvatarPaused(true), [])
   const [selected, setSelected] = useState(null)
   const [status, setStatus] = useState('')
   const [saved, toggleSaved] = useSavedItems()
   const modalRef = useRef(null)
-  const avatarRef = useRef(null)
   const friendsRef = useRef(null)
 
   useEffect(() => {
@@ -141,30 +142,6 @@ export default function AfterHoursDesktop() {
     if (!selected && modal.open) modal.close()
   }, [selected])
 
-  useEffect(() => {
-    const avatar = avatarRef.current
-    if (!avatar) return undefined
-    let inView = typeof IntersectionObserver === 'undefined'
-    const sync = () => {
-      if (avatarPaused || document.hidden || !inView) avatar.pause()
-      else avatar.play()?.catch?.(() => setAvatarPaused(true))
-    }
-    const observer = typeof IntersectionObserver === 'undefined' ? null :
-      new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.target === avatar)) {
-          inView = entries.find(entry => entry.target === avatar).isIntersecting
-          sync()
-        }
-      }, { threshold: 0 })
-    observer?.observe(avatar)
-    document.addEventListener('visibilitychange', sync)
-    sync()
-    return () => {
-      observer?.disconnect()
-      document.removeEventListener('visibilitychange', sync)
-      avatar.pause()
-    }
-  }, [avatarPaused,avatarAsset?.id])
 
   useEffect(() => {
     const row = friendsRef.current;
@@ -241,11 +218,11 @@ export default function AfterHoursDesktop() {
             aria-pressed={avatarExpanded}
             aria-label={avatarExpanded ? 'Reduce Penny profile video to normal size' : 'Enlarge Penny profile video'}
             title={avatarExpanded ? 'Click to shrink' : 'Click to enlarge'}>
-            {avatarAsset?.type?.startsWith('image/') ? <img className="penny-fans__avatar" src={avatarAsset.src} alt="Penny profile artwork" /> : <video ref={avatarRef} muted loop playsInline preload="metadata"
+            {avatarAsset?.type?.startsWith('image/') ? <img className="penny-fans__avatar" src={avatarAsset.src} alt="Penny profile artwork" /> : <ViewportVideo key={(avatarAsset?.id || 'legacy') + ':' + avatarRetry} onPlaybackFailure={avatarFailed} active={!avatarPaused && !selected} loop budgeted respectReducedMotion
               src={avatarAsset?.src||pennyPrivateMedia('PennyOnlyFanzProfile-web.webm')} poster="/static/NursePennyPortrait.jpg" aria-hidden="true" />}
           </button>
           {!avatarAsset?.type?.startsWith('image/')&&<button className="ah-desktop__avatar-pause" type="button"
-            onClick={() => setAvatarPaused(value => !value)}
+            onClick={() => { if (avatarPaused) setAvatarRetry(value => value + 1); setAvatarPaused(value => !value); }}
             aria-label={avatarPaused ? 'Play Penny profile video' : 'Pause Penny profile video'}
             aria-pressed={avatarPaused}
             title={avatarPaused ? 'Play avatar video' : 'Pause avatar video'}>
@@ -412,8 +389,8 @@ export default function AfterHoursDesktop() {
       }}>
       {selected && <div className="ah-desktop__dialog-content">
         <header><strong>{selected.title}</strong><button type="button" onClick={() => setSelected(null)}>Close ✕</button></header>
-        {selected.type === 'video' ? <UserLoopVideo key={selected.id} controls playsInline preload="metadata"
-          src={selected.src} poster={selected.poster} aria-label={selected.title} />
+        {selected.type === 'video' ? <GalleryLoopVideo key={selected.id}
+          src={selected.src} poster={selected.poster} label={selected.title} />
           : <img src={selected.src} alt={selected.alt} />}
         {selectedIndex>=0&&<nav aria-label="Media viewer navigation">
           <button type="button" onClick={() => goMedia(-1)}>← Previous</button>
