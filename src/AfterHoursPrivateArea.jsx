@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ashleyArchivePosts } from './ashleyArchive.js'
 import { LABEL } from './components/AfterHoursPublicProfile.jsx'
 import PennyProfileActions from './components/PennyProfileActions.jsx'
 import PennyPrivateCollections from './components/PennyPrivateCollections.jsx'
@@ -47,6 +48,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const profile = LABEL[area]
   const TABS = area === 'kandy' ? ['posts', 'photos', 'videos', 'music', 'profile'] : ['posts', 'photos', 'videos', 'profile']
   const managed = useManagedContent(area)
+  const archive = area === 'ashley' ? {...managed, content: {...managed.content, posts: ashleyArchivePosts(managed)}} : null
   const [tab, setTab] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get('tab')
     return TABS.includes(requested) ? requested : 'posts'
@@ -132,6 +134,7 @@ export default function AfterHoursPrivateArea({ area }) {
     {tab === 'posts' ? <section className={desktop ? 'ah-desktop__posts' : 'penny-fans__feed'} aria-label={name + ' posts'}>
       <label className="creator-member__search">Search posts <input type="search" value={query} onChange={e=>setQuery(e.target.value)} /></label>
       <ManagedPosts data={managed} name={name} desktop={desktop} query={query} />
+      {archive && <ManagedPosts data={archive} name={name} desktop={desktop} query={query} />}
       {builtinVisible(managed,'spotlight')&&(!query.trim()||(spotlight.title+' '+spotlight.copy).toLowerCase().includes(query.trim().toLowerCase()))&&<article className={desktop ? 'ah-desktop__post' : 'penny-fans__featured-post'}>
         <header className="creator-member__post-header"><img src={profile.image} alt="" /><div><strong>{name} ♠</strong><small>Creator spotlight</small></div></header>
         <div className="penny-fans__featured-copy"><h2>{spotlight.title}</h2><p style={{whiteSpace:'pre-wrap'}}>{spotlight.copy}</p></div>

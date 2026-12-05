@@ -29,10 +29,9 @@ export const LABEL = {
   ashley: {
     name: 'Ashley', short: 'Ashley',
     headline: 'A story remembered · WildCard DEV',
-    description: 'Visit Ashley’s Time Capsule and memorial collection. Her story remains an important part of WildCard DEV.',
+    description: 'Remember Ashley through her memorial and member-only Time Capsule. Her story remains an important part of WildCard DEV.',
     image: '/static/AshleyPenthouseMemory.webp',
     links: [
-      { name: 'Ashley’s Crazy Nights', href: '/ashley/what-if' },
       { name: 'Ashley Memorial', href: '/ashley/memorial' },
     ],
   },

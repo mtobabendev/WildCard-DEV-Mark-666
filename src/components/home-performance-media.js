@@ -26,8 +26,6 @@ const variants = new Map([
   [pennyKandyAvaVideo, {"lightweightSrc":"/static/performance-v2/pennykandyava.mp4","compatibilityPoster":"/static/performance-v2/pennykandyava.webp","softwareSrc":"/static/performance-v2/pennykandyava.webm"}],
   [witchHalloweenIntro, {"lightweightSrc":"/static/performance-v2/witchpennyintrokandy.mp4","compatibilityPoster":"/static/performance-v2/witchpennyintrokandy.webp","softwareSrc":"/static/performance-v2/witchpennyintrokandy.webm"}],
   [witchHalloweenReading, {"lightweightSrc":"/static/performance-v2/witchpennykandytarotreading.mp4","compatibilityPoster":"/static/performance-v2/witchpennykandytarotreading.webp","softwareSrc":"/static/performance-v2/witchpennykandytarotreading.webm"}],
-  ["/static/AshleyIntroLoopmp4.webm", {"lightweightSrc":"/static/performance-v2/ashleyintroloopmp4.mp4","compatibilityPoster":"/static/performance-v2/ashleyintroloopmp4.webp","softwareSrc":"/static/performance-v2/ashleyintroloopmp4.webm"}],
-  ["/static/AshleyHotLoop.webm", {"lightweightSrc":"/static/performance-v2/ashleyhotloop.mp4","compatibilityPoster":"/static/performance-v2/ashleyhotloop.webp","softwareSrc":"/static/performance-v2/ashleyhotloop.webm"}],
   ["/static/JennIntro.webm", {"lightweightSrc":"/static/performance-v2/jennintro.mp4","compatibilityPoster":"/static/performance-v2/jennintro.webp","softwareSrc":"/static/performance-v2/jennintro.webm"}],
 ]);
 export const getHomeMedia = source => variants.get(source) || {};

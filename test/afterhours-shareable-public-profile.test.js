@@ -36,7 +36,7 @@ test('shareable Kandy and Ashley landing sections link to their existing WildCar
   assert.match(guest, /kandy: \{/)
   assert.match(guest, /ashley: \{/)
   assert.match(guest, /href: '\/kandy\/showcase'/)
-  assert.match(guest, /href: '\/ashley\/what-if'/)
+  assert.doesNotMatch(guest, /href: '\/ashley\/what-if'/)
   assert.match(guest, /href: '\/ashley\/memorial'/)
   const actions = file('../src/components/PennyProfileActions.jsx')
   assert.match(guest, /<PennyProfileActions area=\{area\} name=\{profile.short\} \/>/)

@@ -235,18 +235,7 @@ if (Object.hasOwn(showcaseRoutes, normalizedPath)) {
     })
     .catch(() => { window.location.replace('/'); });
 } else if (normalizedPath === '/ashley/what-if') {
-  import('./AshleyTimeCapsule.jsx')
-    .then(({ default: AshleyTimeCapsule }) => {
-      root.render(
-        <StrictMode>
-          <AshleyTimeCapsule />
-          <MessengerLauncher />
-        <PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm" /></StrictMode>,
-      );
-    })
-    .catch(() => {
-      window.location.replace('/');
-    });
+  window.location.replace('/ashley/after-hours' + window.location.search + window.location.hash);
 } else if (normalizedPath === '/penny/after-hours') {
   import('./PennyAfterHours.jsx')
     .then(({ default: PennyAfterHours }) => {

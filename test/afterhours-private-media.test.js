@@ -101,7 +101,7 @@ test('one Messenger gate replaced the old 216 combination', () => {
 
 test('shared public branding and Ashley memorial media are preserved', () => {
   for (const file of ['Penny.gif', 'NursePennyPortrait.jpg',
-    'AnimePenny3.webm', 'AshleyPenthouseMemory.webp', 'NaughtyAshley.webm']) {
+    'AnimePenny3.webm', 'AshleyPenthouseMemory.webp']) {
     assert.equal(existsSync(new URL(file, base)), true, file)
   }
 })
