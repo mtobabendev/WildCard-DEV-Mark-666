@@ -1,0 +1,31 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync, existsSync} from 'node:fs'
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
+
+test('office staff appear in both protected profile tabs without replacing Penny’s video', () => {
+  for (const path of ['src/PennyAfterHours.jsx','src/components/AfterHoursDesktop.jsx']) {
+    const source=read(path)
+    assert.match(source,/import PennyOfficeStaff from /)
+    assert.match(source,/<ManagedProfileVideo data=\{managed\} \/>/)
+    assert.equal(source.split('<PennyOfficeStaff data={managed} />').length,2)
+    assert.match(source,/<ManagedProfileVideo data=\{managed\} \/>\s*<PennyOfficeStaff data=\{managed\} \/>/)
+  }
+  assert.doesNotMatch(read('src/components/AfterHoursPublicProfile.jsx'), /PennyOfficeStaff/)
+})
+
+test('staff roles, contact links, and private media names are exact', () => {
+  const source=read('src/components/PennyOfficeStaff.jsx')
+  assert.match(source,/name: 'Beth', role: 'Intern', email: 'beth@wildcarddev.com'/)
+  assert.match(source,/name: 'Jenna', role: 'Administrative Assistant', email: 'jenna@wildcarddev.com'/)
+  assert.match(source,/tel:\+14029150789/)
+  assert.match(source,/href=\{'mailto:' \+ member.email\}/)
+  assert.match(source,/asset.name === member.filename && asset.type === member.type/)
+  assert.match(source,/managedAsset\(/)
+  assert.match(source,/<ManagedProfileVideo/)
+  assert.match(source,/wc-vault__Beth__Beth-Intern-profile.mp4/)
+  assert.match(source,/wc-vault__Jenna__Jenna-Administrative-Assistant.webp/)
+  assert.doesNotMatch(source,/\/static\//)
+  for(const name of ['Beth-Intern-profile.mp4','Jenna-Administrative-Assistant.webp'])
+    assert.equal(existsSync(new URL('../public/static/'+name,import.meta.url)),false)
+})

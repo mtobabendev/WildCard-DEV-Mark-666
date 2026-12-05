@@ -6,6 +6,7 @@ import { pennyPrivateMedia } from './components/privateMediaUrl.js';
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import { useEffect, useRef, useState } from 'react';
 import './PennyAfterHours.css';
+import PennyOfficeStaff from './components/PennyOfficeStaff.jsx';
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './components/ManagedCreatorContent.jsx';
 import PennyAfterHoursSpinner, { PANEL_IMAGES } from './components/PennyAfterHoursSpinner.jsx';
 import PennyClassicCards from './components/PennyClassicCards.jsx';
@@ -582,6 +583,7 @@ export default function PennyAfterHours() {
             <p className="penny-fans__eyebrow">BEHIND THE VELVET CURTAIN</p>
             <h2>A little danger looks good in pink. ♠</h2>
             <ManagedProfileVideo data={managed} />
+            <PennyOfficeStaff data={managed} />
             <p>
               I'm Penny Bella Morningstar, WildCard DEV's digital after-dark hostess.
               I like clever conversation, beautiful art, a little burlesque, and

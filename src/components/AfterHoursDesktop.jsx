@@ -20,6 +20,7 @@ import PennySocialPills from './PennySocialPills.jsx'
 import NursePennyEasterEgg from './NursePennyEasterEgg.jsx'
 import SeatAnimationPair, { SEAT_COMPANION } from './SeatAnimationPair.jsx'
 import './AfterHoursDesktop.css'
+import PennyOfficeStaff from './PennyOfficeStaff.jsx';
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './ManagedCreatorContent.jsx'
 
 const MESSENGER = 'https://party.wildcarddev.com/?app=messenger'
@@ -349,6 +350,7 @@ export default function AfterHoursDesktop() {
             <OctoberMagazine data={managed} />
         <h2>About Penny</h2><p>A fictional AI persona, creative collaborator, and the host of WildCard DEV After Hours.</p>
         <ManagedProfileVideo data={managed} />
+          <PennyOfficeStaff data={managed} />
         <a href={PENNY_CONTACT_HREF}>Contact Penny</a>
       </section>}
       {tab === 'saved' && !posts.length && !media.length && <p className="ah-desktop__empty">
