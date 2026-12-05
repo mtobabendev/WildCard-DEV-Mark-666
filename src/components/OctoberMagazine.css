@@ -36,6 +36,7 @@
 .oct-mag__staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 .oct-mag__staff figure{margin:0;text-align:center;font-size:.85rem}
 .oct-mag__staff-avatar{display:block;width:min(100%,88px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto .3rem}
+.oct-mag__staff-avatar[alt="Erica"]{object-position:center top}
 .oct-mag__image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:start}
 .oct-mag__image-grid .oct-mag__editorial-image{margin:0;max-height:none}
 .oct-mag__directory a{display:block;padding:.45rem 0;overflow-wrap:anywhere;border-bottom:1px solid #b39c9f}

@@ -32,3 +32,10 @@ test('closing editorial renders only its fixed heading and protected viewport vi
  const css=readFileSync(new URL('../src/components/OctoberMagazine.css',import.meta.url),'utf8');
  assert.match(css,/\.oct-mag__farewell-video\s*\{[^}]*width: 100%;[^}]*height: auto;[^}]*aspect-ratio: 3\/2;[^}]*object-fit: cover;/s);
 });
+
+test('Erica editorial avatar has independent top-centered portrait framing',()=>{
+ const css=readFileSync(new URL('../src/components/OctoberMagazine.css',import.meta.url),'utf8');
+ assert.match(css,/\.oct-mag__staff-avatar\[alt="Erica"\]\{object-position:center top\}/);
+ const source=readFileSync(new URL('../src/components/OctoberMagazine.jsx',import.meta.url),'utf8');
+ assert.match(source,/magazineStaff\.map\(\(name,i\)=>[\s\S]*?alt=\{name\}[\s\S]*?className="oct-mag__staff-avatar"/);
+});
