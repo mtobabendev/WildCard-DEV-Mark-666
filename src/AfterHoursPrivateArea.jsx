@@ -48,6 +48,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const profile = LABEL[area]
   const TABS = area === 'kandy' ? ['posts', 'photos', 'videos', 'music', 'profile'] : ['posts', 'photos', 'videos', 'profile']
   const managed = useManagedContent(area)
+  const annieVideo = area === 'erica' ? managed.media.find(item => item.name === 'wc-vault__Annie__Annie-Administrative-Assistant.mp4' && item.type === 'video/mp4') : null
   const archive = area === 'ashley' ? {...managed, content: {...managed.content, posts: ashleyArchivePosts(managed)}} : null
   const [tab, setTab] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get('tab')
@@ -150,6 +151,11 @@ export default function AfterHoursPrivateArea({ area }) {
       <ManagedProfileVideo data={managed} />
       {profile.video && !managed.content.profileVideoId && <ViewportVideo src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} />}
       <p>{profile.description}</p>
+      {annieVideo && <section aria-label="Annie - Administrative Assistant" style={{marginTop:16}}>
+        <h3>Annie ♠</h3>
+        <p>Administrative Assistant to Erica</p>
+        <ManagedProfileVideo data={{...managed,content:{...managed.content,profileVideoId:annieVideo.id}}} />
+      </section>}
       <nav className="creator-member__links">{profile.links.map(link=><a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
     </section> : <PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />}
   </>
