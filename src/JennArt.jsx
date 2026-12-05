@@ -33,7 +33,7 @@ export default function JennArt() {
         <div className="jenn-art__grid">
           {exhibits.map(exhibit => (
             <figure key={exhibit.video}>
-              <video src={exhibit.video} poster={exhibit.poster} controls playsInline preload={exhibit.poster ? 'none' : 'metadata'} aria-label={exhibit.title} />
+              <ViewportVideo src={exhibit.video} poster={exhibit.poster} loop budgeted respectReducedMotion aria-label={exhibit.title} />
               <figcaption>{exhibit.caption || exhibit.title}</figcaption>
             </figure>
           ))}

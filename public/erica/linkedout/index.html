@@ -30,7 +30,7 @@ section{background:#1a1427;border:1px solid #57345b;border-radius:.85rem;padding
 <section class="hero" aria-labelledby="profile-name">
 <div class="banner">WILDCARD DEV / TECHNOLOGY</div>
 <div class="identity">
-<div class="avatar"><img id="avatar-poster" src="/static/Erica_LinkedOut_Avatar.webp" width="240" height="320" alt="Erica profile avatar"><video id="avatar-video" width="240" height="320" muted loop playsinline autoplay preload="none" poster="/static/Erica_LinkedOut_Avatar.webp" aria-label="Erica profile avatar" hidden></video></div>
+<div class="avatar"><img id="avatar-poster" src="/static/Erica_LinkedOut_Avatar.webp" width="240" height="320" alt="Erica profile avatar"><video id="avatar-video" width="240" height="320" muted loop playsinline preload="none" poster="/static/Erica_LinkedOut_Avatar.webp" aria-label="Erica profile avatar" hidden></video></div>
 <div class="identity-copy"><div class="eyebrow">Fictional profile &middot; LinkedOut parody</div><h1 id="profile-name">Erica</h1><p><strong>Director of IT</strong></p><p class="muted">WildCard DEV</p><p class="availability">Open to eliminating unnecessary dependencies</p></div>
 </div>
 </section>
@@ -57,6 +57,7 @@ section{background:#1a1427;border:1px solid #57345b;border-radius:.85rem;padding
     if (!motion.matches) { poster.hidden = true; video.hidden = false; }
   });
   video.addEventListener('error', showPoster);
+  let visible = !window.IntersectionObserver;
   const syncMotion = () => {
     if (motion.matches) {
       video.pause();
@@ -65,11 +66,17 @@ section{background:#1a1427;border:1px solid #57345b;border-radius:.85rem;padding
       showPoster();
       return;
     }
+    if (!visible || document.hidden) { video.pause(); return; }
     video.muted = true;
-    video.src = '/static/Erica_LinkedOut_Avatar.mp4';
+    if (!video.getAttribute("src")) video.src = '/static/Erica_LinkedOut_Avatar.mp4';
     const playback = video.play();
     if (playback) playback.catch(showPoster);
   };
+  if (window.IntersectionObserver) {
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncMotion(); });
+    observer.observe(video.parentElement);
+  }
+  document.addEventListener("visibilitychange", syncMotion);
   syncMotion();
   if (motion.addEventListener) motion.addEventListener('change', syncMotion);
   else if (motion.addListener) motion.addListener(syncMotion);

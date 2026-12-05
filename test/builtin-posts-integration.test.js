@@ -8,7 +8,7 @@ test('all original mobile posts are editable and retain specialized original ren
  assert.match(s,/POSTS.filter\(post=>builtinVisible/)
  assert.match(s,/<SeatAnimationPair/)
  assert.match(s,/<NursePennyEasterEgg/)
- assert.match(s,/<UserLoopVideo/)
+ assert.match(s,/<ViewportVideo[^>]*PennyAfterHoursPatchNotes/)
 })
 test('desktop uses identical stable keys and includes the existing vault post',()=>{
  const s=read('components/AfterHoursDesktop.jsx')

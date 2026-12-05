@@ -12,7 +12,6 @@ import PennyClassicCards from './components/PennyClassicCards.jsx';
 import PennyMediaViewer from './components/PennyMediaViewer.jsx';
 import AskPenny from './components/AskPenny.jsx';
 import ViewportVideo from './components/ViewportVideo.jsx';
-import UserLoopVideo from './components/UserLoopVideo.jsx';
 import AfterHoursDesktop from './components/AfterHoursDesktop.jsx';
 import { FRIENDS, PennyFriendCard } from './components/PennyFriends.jsx';
 import { PennyAfterHoursBio, PennyAfterHoursMoreInfo } from './components/PennyAfterHoursIntro.jsx';
@@ -413,20 +412,16 @@ export default function PennyAfterHours() {
                 <h2 id="penny-velvet-post-title">{builtinOverride(managed,'velvet').title??"Velvet After Dark ♠"}</h2>
                 <BuiltinBody data={managed} id="velvet"><p>Close the door, turn the lights down, and tell me you can handle a little temptation. 💋</p>
                 <p>Pink satin, wicked company, and just enough mystery to keep you coming back.</p>
-                <p>Press play, darling. I make no promises about your concentration. 🔥</p></BuiltinBody>
+                <p>Enjoy the show, darling. I make no promises about your concentration. 🔥</p></BuiltinBody>
               </div>
               <BuiltinMedia data={managed} id="velvet" title={builtinOverride(managed,'velvet').title??"Velvet After Dark ♠"}>
               <div className="penny-fans__featured-media">
-                <UserLoopVideo
-                  controls
-                  playsInline
-                  preload="none"
+                <ViewportVideo
+                  src={pennyPrivateMedia('PennyAfterHoursPatchNotes.webm')}
+                  loop budgeted respectReducedMotion
                   poster="/static/penny-roleplay-poster.webp"
                   aria-label="Penny's Velvet After Dark video"
-                >
-                  <source src={pennyPrivateMedia('PennyAfterHoursPatchNotes.webm')} type="video/webm" />
-                  Your browser does not support WebM playback.
-                </UserLoopVideo>
+                />
               </div>
               </BuiltinMedia>
               <BuiltinLink data={managed} id="velvet" />

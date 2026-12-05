@@ -42,7 +42,7 @@ export default function ViewportVideo({
   }, [active, src, compatibilitySrc, lightSource, softwareSrc, fallbackSrc, viewportRef, respectReducedMotion, budgeted, budgetExempt, profile, onPlaybackFailure, waitingForInteraction]);
 
   return <video {...props} poster={props.poster || (profile.releaseOffscreen ? poster : undefined)}
-    ref={ref} muted playsInline preload="none" />;
+    ref={ref} muted playsInline controls={false} autoPlay={false} loop={props.loop ?? true} preload="none" />;
 }
 
 // Native controls and audio remain available; defer metadata only.

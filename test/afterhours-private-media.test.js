@@ -84,7 +84,7 @@ test('private content and approved Friends loops use authenticated Party media w
   }
   assert.match(sources[0], /AfterHoursDesktop/)
   assert.match(sources[0], /PennyFriendCard/)
-  assert.match(sources[0], /UserLoopVideo/)
+  assert.match(sources[0], /ViewportVideo/)
   assert.match(sources[1], /AfterHoursDesktop/)
   assert.match(sources[2], /Snow Bird/)
   assert.match(sources[2], /Karley Stokes/)

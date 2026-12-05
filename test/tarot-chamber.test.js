@@ -64,8 +64,8 @@ test('Penny retains her muted inline looping video backs until reveal',()=>{
  const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
  assert.ok(jsx.includes('!revealed&&animatedBack&&(budgetedBacks?<ViewportVideo'));
  assert.ok(jsx.includes('loop budgeted respectReducedMotion aria-hidden'));
- assert.ok(jsx.includes('>:<video className='));
- assert.ok(jsx.includes('src="/static/penny-back.webm" poster="/static/penny-back.webp" autoPlay muted loop playsInline'));
+ assert.ok(jsx.includes('>:<ViewportVideo className='));
+ assert.ok(jsx.includes('src="/static/penny-back.webm" poster="/static/penny-back.webp" loop respectReducedMotion'));
  assert.ok(jsx.includes('animatedBack={penny}'));
  assert.ok(css.includes('pointer-events:none'));
 });

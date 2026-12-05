@@ -1994,16 +1994,11 @@ export default function App() {
                         <div className="grimoire-accordion-content">
                           <div className="grimoire-accordion-body">
                             {isExpanded && project.video && (
-                              <video
+                              <ViewportVideo
                                 className="grimoire-accordion-video"
                                 src={project.video}
                                 poster={project.poster}
-                                autoPlay={project.name === "Penny's Garage" || (project.name === 'WildCard Party' || project.name === 'WildCard Labs' || project.name === 'Web & App Showroom')}
-                                muted={project.name === "Penny's Garage" || (project.name === 'WildCard Party' || project.name === 'WildCard Labs' || project.name === 'Web & App Showroom')}
-                                loop={project.name === "Penny's Garage" || (project.name === 'WildCard Party' || project.name === 'WildCard Labs' || project.name === 'Web & App Showroom')}
-                                controls
-                                playsInline
-                                preload="metadata"
+                                loop budgeted respectReducedMotion
                                 aria-label={`${project.name} project video`}
                               />
                             )}
@@ -2045,15 +2040,10 @@ export default function App() {
                   )}
                 >
                   {expandedGrimoireEntry === 'archive:mark3' && (
-                    <video
+                    <ViewportVideo
                       className="grimoire-accordion-video"
                       src="/static/PennyCard3.webm"
-                      autoPlay
-                      muted
-                      loop
-                      controls
-                      playsInline
-                      preload="metadata"
+                      loop budgeted respectReducedMotion
                       aria-label="WildCard Mark III archive video"
                     />
                   )}
@@ -2112,16 +2102,11 @@ export default function App() {
                         </details>
                       )}
                       {isExpanded && experiment.video && experiment.name !== '3D Video Carousel' && (
-                        <video
+                        <ViewportVideo
                           className="grimoire-accordion-video"
                           src={experiment.video}
                           poster={experiment.poster}
-                          autoPlay={(experiment.name === '3D Video Carousel' || experiment.name === 'Dice Prototypes' || experiment.name === 'Flashcards')}
-                          muted={(experiment.name === '3D Video Carousel' || experiment.name === 'Dice Prototypes' || experiment.name === 'Flashcards')}
-                          loop={(experiment.name === '3D Video Carousel' || experiment.name === 'Dice Prototypes' || experiment.name === 'Flashcards')}
-                          controls
-                          playsInline
-                          preload="metadata"
+                          loop budgeted respectReducedMotion
                           aria-label={`${experiment.name} archive video`}
                         />
                       )}
@@ -2150,15 +2135,10 @@ export default function App() {
                   )}
                 >
                   {expandedGrimoireEntry === 'creative:kandy' && (
-                    <video
+                    <ViewportVideo
                       className="grimoire-accordion-video"
                       src="/static/KandyRealTarotHot.webm"
-                      autoPlay
-                      muted
-                      loop
-                      controls
-                      playsInline
-                      preload="metadata"
+                      loop budgeted respectReducedMotion
                       aria-label="Kandy’s Soundtrack video"
                     />
                   )}

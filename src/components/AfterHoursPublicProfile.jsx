@@ -111,7 +111,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
             <p>Friends, features and a little midnight mischief.</p>
           </article>
           <article>
-            <video src={PUBLIC_ROLEPLAY} muted loop playsInline controls preload="none"
+            <ViewportVideo src={PUBLIC_ROLEPLAY} loop budgeted respectReducedMotion
               poster="/static/penny-roleplay-poster.webp" aria-label="Penny roleplay public promo" />
             <h3>Penny Roleplay</h3>
             <p>A short public preview from Penny’s creative collection.</p>

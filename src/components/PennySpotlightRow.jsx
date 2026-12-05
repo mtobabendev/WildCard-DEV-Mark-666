@@ -36,7 +36,7 @@ function PennyRoleplayTile() {
           <strong>Penny Roleplay · After Hours</strong>
           <button type="button" onClick={close} aria-label="Close Roleplay video">✕</button>
         </div>
-        {open && <video src={ROLEPLAY} poster={POSTER} controls autoPlay muted loop playsInline
+        {open && <ViewportVideo src={ROLEPLAY} poster={POSTER} loop respectReducedMotion
           className="penny-spotlight__dialog-video" aria-label="Penny Roleplay video" />}
       </dialog>
     </div>

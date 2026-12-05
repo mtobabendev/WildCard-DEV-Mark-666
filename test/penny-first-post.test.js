@@ -10,7 +10,8 @@ test('Penny first post precedes managed posts on both layouts', () => {
   }
   const post = read('../src/components/PennyFirstPost.jsx')
   assert.match(post, /src="\/static\/PennyOFFun\.mp4"/)
-  assert.match(post, /ViewportMetadataVideo/)
+  assert.match(post, /<ViewportVideo[^>]*loop budgeted respectReducedMotion/)
+  assert.doesNotMatch(post, /\bcontrols\b/)
   assert.doesNotMatch(post, /pennyPrivateMedia|api\/afterhours/)
 })
 test('Both optimized clips ship as static media', () => {

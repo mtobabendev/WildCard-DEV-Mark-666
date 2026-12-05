@@ -8,5 +8,5 @@ test('optional profile video appears under the profile heading only when configu
  assert.match(page,/<h2>A little danger looks good in pink\. ♠<\/h2>\s*<ManagedProfileVideo data=\{managed\} \/>/)
  assert.match(managed,/profileVideoId:null/)
  assert.match(managed,/if \(!item \|\| !\['video\/mp4','video\/webm'\]\.includes\(item.type\)\) return null/)
- assert.match(managed,/<video key=\{item.id\} controls loop playsInline preload="metadata"/)
+ assert.match(managed,/<ViewportVideo key=\{item.id\} loop budgeted respectReducedMotion/)
 })

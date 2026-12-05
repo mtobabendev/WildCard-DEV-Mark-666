@@ -85,24 +85,15 @@ function useSavedItems() {
 }
 
 function DesktopPostVideo({ item, onOpen }) {
-  const videoRef = useRef(null)
-  const [paused, setPaused] = useState(true)
-
-  const togglePlayback = () => {
-    const video = videoRef.current
-    if (!video) return
-    if (video.paused) video.play()?.catch?.(() => setPaused(true))
-    else video.pause()
-  }
+  const [paused, setPaused] = useState(false)
 
   return <div className="ah-desktop__post-video-wrap">
-    <UserLoopVideo controlRef={videoRef} controls playsInline preload="none"
-      poster={item.poster} src={item.src} aria-label={item.title}
-      onPause={() => setPaused(true)} onPlay={() => setPaused(false)} />
+    <ViewportVideo active={!paused} loop budgeted respectReducedMotion
+      poster={item.poster} src={item.src} aria-label={item.title} />
     <div className="ah-desktop__post-video-actions">
-      <button type="button" onClick={() => { videoRef.current?.pause(); onOpen(item) }}
+      <button type="button" onClick={() => { setPaused(true); onOpen(item) }}
         aria-label={'Enlarge ' + item.title + ' video'} title="Enlarge video">↗</button>
-      <button type="button" onClick={togglePlayback} aria-pressed={paused}
+      <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}
         aria-label={(paused ? 'Play ' : 'Pause ') + item.title + ' video'}
         title={paused ? 'Play' : 'Pause'}>👀</button>
     </div>
