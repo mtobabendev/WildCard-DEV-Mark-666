@@ -1,5 +1,7 @@
 import {useRef,useState} from 'react';
 import {magazineOrder,magazineTitles,magazineStaff,magazineHref,extraImageLimit,magazineLinkLimit} from './magazineLayout.js';
+import ViewportVideo from './ViewportVideo.jsx';
+import {pennyPrivateMedia} from './privateMediaUrl.js';
 import './OctoberMagazine.css';
 
 const defaults={
@@ -8,7 +10,7 @@ const defaults={
  2:{subtitle:'Correspondence'},3:{subtitle:'Correspondence'},4:{subtitle:'Correspondence'},12:{subtitle:'Correspondence'},13:{subtitle:'Correspondence'},14:{subtitle:'Correspondence'},
  5:{subtitle:'Editor picks',body:'Independent art, music and creative projects.'},
  6:{subtitle:'Photography'},7:{subtitle:'Photography'},8:{subtitle:'Special feature'},9:{subtitle:'October special',body:'A fold-out format inspired by classic print magazines.'},
- 10:{subtitle:'From WildCard DEV',body:'Local-first. Creative always.'},11:{subtitle:'Back cover',body:'Nobody gets caught, everybody gets paid.'},
+ 11:{subtitle:'Back cover',body:'Nobody gets caught, everybody gets paid.'},
  25:{subtitle:'Illustration special'}
 };
 const contents=[['Reader letters',2],['Web directory',5],['October pictorial',6],['Centerfold',8],['Companion pictorials',15],['Pictorial I',22],['Pictorial II',23],['Pictorial III',24],['Anime Penny',25],['Closing editorial',10]];
@@ -64,6 +66,11 @@ export default function OctoberMagazine({data}){
      onTouchEnd={e=>{if(!touchStart.current)return;const [x,y]=touchStart.current;touchStart.current=null;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)go(spread+(dx<0?1:-1))}}
      onTouchCancel={()=>{touchStart.current=null}}>
      {magazineOrder.slice(spread*2,spread*2+2).map((id,index)=>{
+      if(id===10)return <article className="oct-mag__page oct-mag__page--farewell" key={id}>
+       <h3>Until next time</h3>
+       <ViewportVideo className="oct-mag__farewell-video" src={pennyPrivateMedia('PennyAnimeFinal.mp4')}
+        width={672} height={448} loop budgeted respectReducedMotion aria-label="Until next time" />
+      </article>;
       const p=pageData(data,id);
       return <article className="oct-mag__page" key={id}>
        <p className="oct-mag__kicker">{p.subtitle}</p><h3>{p.title}</h3>

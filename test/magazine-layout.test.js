@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {magazineOrder,magazineSlots,magazineStaff,extraImageLimit,magazineHref,magazineLinkLimit} from '../src/components/magazineLayout.js';
 test('expanded reader retains all legacy IDs and provides requested page capacities',()=>{
  assert.equal(magazineOrder.length,26);
@@ -17,4 +18,17 @@ test('reader links permit safe external HTTPS without credentials or active sche
  assert.equal(magazineHref('https://example.com/path?x=1#art'),'https://example.com/path?x=1#art');
  assert.equal(magazineHref('/creators'),'/creators');
  for(const href of ['//example.com','http://example.com','javascript:alert(1)','data:text/html,test','https://a:b@example.com','https://'])assert.equal(magazineHref(href),null);
+});
+
+test('closing editorial renders only its fixed heading and protected viewport video',()=>{
+ const source=readFileSync(new URL('../src/components/OctoberMagazine.jsx',import.meta.url),'utf8');
+ const special=source.match(/if\(id===10\)return <article[\s\S]*?<\/article>;/)?.[0];
+ assert.ok(special);
+ assert.match(special,/<h3>Until next time<\/h3>/);
+ assert.match(special,/src=\{pennyPrivateMedia\('PennyAnimeFinal\.mp4'\)\}/);
+ assert.match(special,/loop budgeted respectReducedMotion/);
+ assert.doesNotMatch(special,/pageData|<p\b|<small|EditorialImage|EditorialLink|controls/);
+ assert.ok(source.indexOf(special)<source.indexOf('const p=pageData(data,id);'));
+ const css=readFileSync(new URL('../src/components/OctoberMagazine.css',import.meta.url),'utf8');
+ assert.match(css,/\.oct-mag__farewell-video\s*\{[^}]*width: 100%;[^}]*height: auto;[^}]*aspect-ratio: 3\/2;[^}]*object-fit: cover;/s);
 });
