@@ -668,6 +668,16 @@ function ContactPanels({
                 />
               </div>
             )}
+            {ownerFeatureVideoSupported && (
+              <a className="owner-stripagram-tile" href="https://party.wildcarddev.com/stripagram/?profile=penny" aria-label="Penny's Strip-A-Gram">
+                <ViewportVideo budgeted respectReducedMotion
+                  src="/static/Penny-Owner-Stripagram.mp4"
+                  poster="/static/Penny-Owner-Stripagram.webp"
+                  active={open && pageVisible}
+                  loop aria-hidden="true"
+                />
+              </a>
+            )}
           </div>
 
           <div className="owner-brand-heading">

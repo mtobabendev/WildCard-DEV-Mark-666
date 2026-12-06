@@ -18,3 +18,13 @@ test('owner heading has one name and a two-column brand layout',()=>{
  assert.equal((panel.match(/<h2>Matt Tobaben<\/h2>/g)||[]).length,1);
  assert.match(read('src/styles.css'),/grid-template-columns: minmax\(0, 1fr\) min\(45%, 5\.625rem\)/);
 })
+
+test('Owner lower-left tile preserves existing links and viewport playback',()=>{
+ const app=read('src/App.jsx')
+ const panel=app.slice(app.indexOf('<article className="identity-card identity-card--matt">'),app.indexOf('className="owner-project-pills"'))
+ assert.ok(panel.includes('className="owner-stripagram-tile" href="https://party.wildcarddev.com/stripagram/?profile=penny"'))
+ assert.ok(panel.includes('src="/static/Penny-Owner-Stripagram.mp4"'))
+ assert.ok(panel.includes('poster="/static/Penny-Owner-Stripagram.webp"'))
+ assert.ok(statSync(new URL('../public/static/Penny-Owner-Stripagram.mp4',import.meta.url)).size<350000)
+ assert.ok(statSync(new URL('../public/static/Penny-Owner-Stripagram.webp',import.meta.url)).size<30000)
+})
