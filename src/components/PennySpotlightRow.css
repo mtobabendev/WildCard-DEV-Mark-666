@@ -60,7 +60,7 @@
   min-width: 44px; min-height: 44px; border: 1px solid #c587b5;
   border-radius: 8px; background: #542955; color: white; cursor: pointer;
 }
-.penny-spotlight__dialog-video { display: block; width: 100%; max-height: 75dvh; object-fit: contain; }
+.penny-spotlight__dialog-video { display: block; width: auto; height: auto; max-width: 100%; max-height: 75dvh; margin-inline: auto; object-fit: contain; }
 @media (max-width: 540px) {
   .penny-spotlight__list { gap: .6rem; }
   .penny-spotlight__list > .penny-kandy-reel,

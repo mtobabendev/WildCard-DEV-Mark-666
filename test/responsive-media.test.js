@@ -33,3 +33,12 @@ test('inline feed media preserves intrinsic aspect ratios independently of heigh
  assert.match(css,/\.penny-fans__post-photo\s*\{[^}]*height: auto;[^}]*object-fit: contain;/s)
  assert.doesNotMatch(css,/\.penny-fans__post--vault \.penny-fans__post-art\s*\{[^}]*aspect-ratio:/s)
 })
+
+test('featured modal uses intrinsic sizing and inline frames do not add dark padding',()=>{
+ const spotlight=read('src/components/PennySpotlightRow.css')
+ assert.match(spotlight,/\.penny-spotlight__dialog-video\s*\{[^}]*width: auto; height: auto; max-width: 100%; max-height: 75dvh; margin-inline: auto; object-fit: contain;/)
+ const css=read('src/PennyAfterHours.css')
+ assert.match(css,/\.penny-fans__featured-media\s*\{[^}]*background: transparent;/)
+ assert.doesNotMatch(css,/\.penny-fans__gallery-video video\s*\{[^}]*aspect-ratio:/)
+ assert.match(read('src/components/SeatAnimationPair.css'),/justify-self: center; align-self: center; max-width: 100%;/)
+})

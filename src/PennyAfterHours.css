@@ -396,7 +396,7 @@ body { margin: 0; background: #0a0614; }
 .penny-fans__photo-dialog-body nav span { color: #ffc9ed; font-weight: 800; font-variant-numeric: tabular-nums; }
 .penny-fans__video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
 .penny-fans__gallery-video { overflow: hidden; border: 1px solid rgba(255, 176, 228, .34); border-radius: .95rem; background: #1d102c; }
-.penny-fans__gallery-video video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 416; background: #080410; }
+.penny-fans__gallery-video video { display: block; width: 100%; height: auto; background: transparent; }
 .penny-fans__gallery-video-info { padding: .95rem 1rem; }
 .penny-fans__gallery-video-info h3 { margin: 0 0 .5rem; font-size: 1.08rem; }
 .penny-fans__gallery-video-info span { color: #d6afd8; font-size: .75rem; letter-spacing: .05em; }
@@ -483,7 +483,7 @@ body { margin: 0; background: #0a0614; }
 .penny-fans__patch-notes strong { color: #ffc0e5; }
 .penny-fans__featured-media {
   width: 100%;
-  background: #080410;
+  background: transparent;
 }
 .penny-fans__featured-media video {
   display: block;
