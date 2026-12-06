@@ -254,10 +254,10 @@ if (Object.hasOwn(showcaseRoutes, normalizedPath)) {
   const area = normalizedPath.split('/')[1];
   import('./AfterHoursPrivateArea.jsx')
     .then(async ({ default: AfterHoursPrivateArea }) => {
-      if (area === 'erica') {
+      if (area === 'erica' || area === 'lucy') {
         try {
-          const { playEricaEntrance } = await import('./components/erica-entrance.js');
-          await playEricaEntrance('/static/erica-entrance.mp4');
+          const { playCreatorEntrance } = await import('./components/creator-entrance.js');
+          await playCreatorEntrance(area === 'erica' ? 'Erica' : 'Lucy', '/static/' + area + '-entrance.mp4');
         } catch { /* Never prevent access to the existing profile. */ }
       }
       root.render(
