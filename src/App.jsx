@@ -724,31 +724,31 @@ function ContactPanels({
 
           <div className="owner-project-pills">
             <a
-              className="owner-labs-pill"
+              className="owner-project-icon"
               href="https://labs.wildcarddev.com/"
               target="_blank"
               rel="noreferrer"
               aria-label="See WildCard Labs live"
             >
-              LABS
+              <img src="/static/Penny-Labs.webp" alt="LABS" width="320" height="320" decoding="async" />
             </a>
 
             <a
-              className="owner-labs-pill owner-possibilities-pill"
+              className="owner-project-icon"
               href="https://pennysoffice.wildcarddev.com/"
               target="_blank"
               rel="noreferrer"
               aria-label="Explore the possibilities with Penny's Garage"
             >
-              THE POSSIBILITIES
+              <img src="/static/Penny-Possibilities.webp" alt="THE POSSIBILITIES" width="320" height="320" decoding="async" />
             </a>
 
             <a
-              className="owner-labs-pill"
+              className="owner-project-icon"
               href="https://party.wildcarddev.com/?app=afterhours-admin"
               aria-label="Owner Gate — manage members and access"
             >
-              ♠ OWNER GATE
+              <img src="/static/Penny-Owner-Gate.webp" alt="OWNER GATE" width="320" height="320" decoding="async" />
             </a>
           </div>
 

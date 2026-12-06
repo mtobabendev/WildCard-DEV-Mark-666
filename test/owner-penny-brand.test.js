@@ -16,7 +16,7 @@ test('Owner panel brand tile uses existing viewport playback and links to Penny 
 test('owner heading has one name and a two-column brand layout',()=>{
  const app=read('src/App.jsx'); const start=app.indexOf('<article className="identity-card identity-card--matt">'); const panel=app.slice(start,app.indexOf('className="owner-project-pills"',start));
  assert.equal((panel.match(/<h2>Matt Tobaben<\/h2>/g)||[]).length,1);
- assert.match(read('src/styles.css'),/grid-template-columns: minmax\(0, 1fr\) min\(45%, 5\.625rem\)/);
+ assert.match(read('src/styles.css'),/grid-template-columns: minmax\(0, 1fr\) min\(48%, 7rem\)/);
 })
 
 test('Owner lower-left tile preserves existing links and viewport playback',()=>{
@@ -27,4 +27,13 @@ test('Owner lower-left tile preserves existing links and viewport playback',()=>
  assert.ok(panel.includes('poster="/static/Penny-Owner-Stripagram.webp"'))
  assert.ok(statSync(new URL('../public/static/Penny-Owner-Stripagram.mp4',import.meta.url)).size<350000)
  assert.ok(statSync(new URL('../public/static/Penny-Owner-Stripagram.webp',import.meta.url)).size<30000)
+})
+
+test('Owner custom icon shortcuts preserve existing destinations',()=>{
+ const app=read('src/App.jsx')
+ const panel=app.slice(app.indexOf('<div className="owner-project-pills">'),app.indexOf('className="identity-link-deck owner-link-deck'))
+ for(const [url,file] of [['https://labs.wildcarddev.com/','Penny-Labs'],['https://pennysoffice.wildcarddev.com/','Penny-Possibilities'],['https://party.wildcarddev.com/?app=afterhours-admin','Penny-Owner-Gate']]){
+  assert.ok(panel.includes('href="'+url+'"'))
+  assert.ok(panel.includes('/static/'+file+'.webp'))
+ }
 })

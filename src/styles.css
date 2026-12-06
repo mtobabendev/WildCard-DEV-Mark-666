@@ -6213,7 +6213,7 @@ body {
 .identity-card--matt > .owner-brand-heading {
   grid-column: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(45%, 5.625rem);
+  grid-template-columns: minmax(0, 1fr) min(48%, 7rem);
   align-items: start;
   gap: .15rem .35rem;
   min-width: 0;
@@ -6256,10 +6256,10 @@ body {
 .identity-card--matt .owner-stripagram-tile {
   display: block;
   flex: 0 0 auto;
-  width: min(100%, 5.625rem);
+  width: min(100%, 7rem);
   aspect-ratio: 8 / 9;
   align-self: start;
-  margin: auto 0 0;
+  margin: 0;
   overflow: hidden;
   border: 1px solid rgba(255,91,214,.45);
   border-radius: .6rem;
@@ -6276,9 +6276,62 @@ body {
   outline-offset: 2px;
 }
 @media (max-width: 520px) {
-  .identity-card--matt .owner-media-stack { align-self: stretch; }
+  .identity-card--matt .owner-media-stack { align-self: start; }
 }
 @media (min-width: 900px) and (max-width: 1099px),
        (min-width: 1100px) and (max-height: 820px) {
   .identity-card--matt .owner-stripagram-tile { grid-column: 1; grid-row: 9; }
+}
+
+/* Custom Owner shortcuts: compact, labeled square art rather than pills. */
+.identity-card--matt .owner-project-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+  width: 100%;
+}
+.identity-card--matt .owner-project-pills > .owner-project-icon {
+  display: block;
+  grid-column: auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: .65rem;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+.owner-project-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.owner-project-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .identity-pair .identity-card--matt {
+    grid-template-rows: repeat(4, auto) minmax(0, 1fr);
+    align-content: start;
+  }
+  .identity-card--matt .owner-media-stack {
+    grid-row: 1 / span 5;
+    align-self: start;
+  }
+  .identity-card--matt .owner-stripagram-tile { width: 100%; }
+  .identity-card--matt .owner-project-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .identity-card--matt .owner-project-pills > .owner-project-icon:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - .35rem) / 2);
+    justify-self: center;
+  }
+  .identity-card--matt .owner-link-deck {
+    grid-row: 5;
+    align-self: start;
+  }
 }
