@@ -5238,16 +5238,6 @@ body {
   .concierge-pair .identity-card--penny {
     grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
   }
-  /* The landscape second clip uses its intrinsic ratio on the compact layout.
-     Vite preserves the asset basename when adding its production hash. */
-  .concierge-pair .penny-video-shell:has(> .penny-loop-video[src*="ClubPennyLapDance1"]) {
-    height: auto;
-    aspect-ratio: auto;
-  }
-  .concierge-pair .penny-loop-video[src*="ClubPennyLapDance1"] {
-    height: auto;
-    aspect-ratio: auto 16 / 9;
-  }
   .card-stage.is-active .identity-card--jenn {
     animation: none;
     opacity: 1;
@@ -6151,44 +6141,51 @@ body {
   }
 }
 
+/* Homepage media frames: native proportions at every viewport, independent of source loading. */
+.landing:not(.is-section) .concierge-pair .penny-video-shell {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+.landing:not(.is-section) .concierge-pair .penny-video-shell:has(> video[data-clip-index="1"]) {
+  aspect-ratio: 2 / 3;
+}
+.landing:not(.is-section) .concierge-pair .penny-video-shell:has(> video[data-clip-index="2"]) {
+  aspect-ratio: 31 / 37;
+}
+.landing:not(.is-section) .concierge-pair .penny-video-shell > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.landing:not(.is-section) .ashley-video-pair > .ashley-video-shell {
+  aspect-ratio: 80 / 107;
+  max-height: none;
+}
+.landing:not(.is-section) .ashley-video-pair > .ashley-memory-flip[aria-pressed="true"] {
+  aspect-ratio: 457 / 500;
+  align-self: center;
+}
+.landing:not(.is-section) .ashley-video-pair > .ashley-video-shell .ashley-video {
+  object-fit: contain;
+}
+
 /* Desktop homepage: use the available column widths, including browser zoom.
-   Keep the mobile/watch layout and every orbit's geometry unchanged. */
+   Keep desktop-only placement separate from shared media sizing. */
 @media (min-width: 900px) {
   .landing:not(.is-section) > .site-header {
     background: #100a1b;
     border-bottom: 1px solid rgba(141,114,255,.25);
   }
-  .landing:not(.is-section) .concierge-pair .penny-video-shell {
-    height: auto;
-    aspect-ratio: 3 / 2;
-  }
-  .landing:not(.is-section) .concierge-pair .penny-video-shell:has(> video[data-clip-index="1"]) {
-    aspect-ratio: 2 / 3;
-  }
-  .landing:not(.is-section) .concierge-pair .penny-video-shell:has(> video[data-clip-index="2"]) {
-    aspect-ratio: 31 / 37;
-  }
-  .landing:not(.is-section) .concierge-pair .penny-video-shell > video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: contain;
-  }
+
   .landing:not(.is-section) .home-primary-column > .home-dice-panel:has(> .pvs--compact) {
     width: min(42rem, 100%);
   }
   .landing:not(.is-section) .home-dice-panel:has(> .pvs--compact) > .dice-lab__panel {
     width: 100%;
   }
-  .landing:not(.is-section) .ashley-video-pair > .ashley-video-shell {
-    aspect-ratio: 80 / 107;
-    max-height: none;
-  }
-  .landing:not(.is-section) .ashley-video-pair > .ashley-memory-flip[aria-pressed="true"] {
-    aspect-ratio: 457 / 500;
-    align-self: center;
-  }
+
 }
 @media (min-width: 900px) and (max-width: 1099px),
        (min-width: 900px) and (max-height: 820px) {
