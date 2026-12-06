@@ -19,7 +19,7 @@
   height: auto;
 }
 .nurse-penny-easter-egg__video {
-  aspect-ratio: 1496 / 1023;
+  aspect-ratio: auto 1496 / 1023;
   object-fit: contain;
   pointer-events: none;
   background: #080410;

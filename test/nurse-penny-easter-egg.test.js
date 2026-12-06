@@ -28,7 +28,7 @@ test('Nurse post starts with the static video and taps toggle the original loop'
 
 test('nurse media styles preserve the existing image footprint and clickable area', () => {
   const css = source('../src/components/NursePennyEasterEgg.css')
-  assert.match(css, /aspect-ratio: 1496 \/ 1023/)
+  assert.match(css, /aspect-ratio: auto 1496 \/ 1023/)
   assert.match(css, /object-fit: contain/)
   assert.match(css, /pointer-events: none/)
   assert.match(css, /focus-visible/)

@@ -25,3 +25,11 @@ test('public fixed-size motion previews fill their allocated frames',()=>{
  assert.match(read('src/components/JennPanel.jsx'),/\.jenn-tiger-frame > :is\(video, img\)\s*\{[^}]*object-fit: cover;/s)
  assert.match(read('src/components/PennyCoinHub.css'),/\.pennycoin-hub__video\s*\{[^}]*aspect-ratio: auto 480 \/ 250;[^}]*object-fit: cover;/s)
 })
+
+test('inline feed media preserves intrinsic aspect ratios independently of height caps',()=>{
+ const pair=read('src/components/SeatAnimationPair.css')
+ assert.match(pair,/\.seat-pair__clip video\s*\{[^}]*width: auto; height: auto; max-width: 100%; object-fit: contain;/)
+ const css=read('src/PennyAfterHours.css')
+ assert.match(css,/\.penny-fans__post-photo\s*\{[^}]*height: auto;[^}]*object-fit: contain;/s)
+ assert.doesNotMatch(css,/\.penny-fans__post--vault \.penny-fans__post-art\s*\{[^}]*aspect-ratio:/s)
+})
