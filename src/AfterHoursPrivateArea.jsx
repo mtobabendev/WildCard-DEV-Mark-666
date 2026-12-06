@@ -10,11 +10,11 @@ import PennyAfterHoursSpinner from './components/PennyAfterHoursSpinner.jsx'
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import AskPenny from './components/AskPenny.jsx'
 import ViewportVideo from './components/ViewportVideo.jsx'
-import { FRIENDS, PennyFriendCard } from './components/PennyFriends.jsx'
+import { FRIENDS, ERICA_CREATOR_FRIEND, PennyFriendCard } from './components/PennyFriends.jsx'
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './components/ManagedCreatorContent.jsx'
 
 const PARTY = 'https://party.wildcarddev.com'
-const CREATORS = ['penny', 'kandy', 'ashley']
+const CREATORS = ['penny', 'kandy', 'ashley', 'erica']
 
 const ASHLEY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Ashley')
 const KANDY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Kandy')
@@ -31,6 +31,7 @@ function CreatorFriends({ area, desktop = false }) {
     <div className="penny-fans__friend-list">
       {CREATORS.filter(id => id !== area).map(id => {
         if (id === 'penny') return <PennyFriendCard key={id} friend={PENNY_CREATOR_FRIEND} />
+        if (id === 'erica') return <PennyFriendCard key={id} friend={ERICA_CREATOR_FRIEND} />
         if (id === 'kandy' && KANDY_CREATOR_FRIEND) return <PennyFriendCard key={id} friend={KANDY_CREATOR_FRIEND} />
         if (area === 'kandy' && id === 'ashley' && ASHLEY_CREATOR_FRIEND) {
           return <PennyFriendCard key={id} friend={{ ...ASHLEY_CREATOR_FRIEND, url: '/ashley/after-hours' }} />

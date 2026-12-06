@@ -16,5 +16,5 @@ test('all eight restored slide sheets retain their original cover and avatar fra
  assert.ok(source.includes('setCoverIndex((current) => (current + 1) % frames)'))
  assert.ok(source.includes('setAvatarIndex((current) =>'))
  assert.ok(source.includes("accent: 'snow-bird'"))
- assert.equal([...source.matchAll(/name: '[^']+', initial:/g)].length,13)
+ assert.equal([...source.matchAll(/name: '[^']+', initial:/g)].length,14)
 })

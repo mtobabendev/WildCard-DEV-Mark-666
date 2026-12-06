@@ -1,14 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { pennyPrivateMedia } from './privateMediaUrl.js';
+import { useManagedContent, managedAsset } from './ManagedCreatorContent.jsx';
 const KANDY_FRIEND_COVER = '/static/friends/kandy-friend-cover.mp4';
 const KANDY_FRIEND_AVATAR = '/static/friends/kandy-friend-avatar.mp4';
 
 const ASHLEY_FRIEND_VIDEO = pennyPrivateMedia('ashley-friend-loop.mp4');
 const SNOW_BIRD_FRIEND_VIDEO = pennyPrivateMedia('snow-bird-friend-loop.mp4');
 
+export const ERICA_CREATOR_FRIEND = {
+  name: 'Erica', initial: 'E', url: '/erica/after-hours', platform: 'WildCard DEV',
+  image: '/static/EricaDirectorIT.webp', managedArea: 'erica',
+};
+
 export const FRIENDS = [
   { name: 'Kandy', initial: 'K', url: '/kandy/after-hours', platform: 'WildCard DEV', image: '/static/KandyOnlyFans2.jpg', videos: { cover: KANDY_FRIEND_COVER, avatar: KANDY_FRIEND_AVATAR } },
   { name: 'Ashley', initial: 'A', url: '/ashley/after-hours', platform: 'WildCard DEV', image: '/static/AshleyPenthouseMemory.webp', videos: { cover: ASHLEY_FRIEND_VIDEO, avatar: ASHLEY_FRIEND_VIDEO, avatarOffset: 10 } },
+  ERICA_CREATOR_FRIEND,
   { name: 'Mia Brookes', initial: 'M', handle: '@miabrookestv', videos: { cover: '/static/friends/mia-cover.mp4', avatar: '/static/friends/mia-avatar.mp4' }, slideshow: { src: '/static/friends/mia-slides.webp', frames: 6 }, url: 'https://onlyfans.com/itsmiabrookes?rec=603551670' },
   { name: 'Brooke', initial: 'B', handle: '@brookeshowsxx', slideshow: { src: '/static/friends/brooke-slides.webp', frames: 5 }, url: 'https://onlyfans.com/brookeshowsxx?rec=603551670' },
   { name: 'Aisha Moon', initial: 'A', handle: '@aaaisha_moon', slideshow: { src: '/static/friends/aisha-moon-slides.webp', frames: 8 }, url: 'https://onlyfans.com/aaaisha_moon?rec=603551670' },
@@ -110,11 +117,26 @@ function FriendLoop({ src, cardRef, ready, setReady, avatar = false, offset = 0 
 
 // A featured friend's cover advances in order and the avatar shuffles independently.
 export function PennyFriendCard({ friend }) {
+  return friend.managedArea === 'erica'
+    ? <EricaFriendCard friend={friend} />
+    : <FriendCard friend={friend} />;
+}
+
+function EricaFriendCard({ friend }) {
+  const data = useManagedContent('erica');
+  const cover = managedAsset(data, 'coverVideoId');
+  const avatar = managedAsset(data, 'avatarId');
+  const videoSrc = item => ['video/mp4', 'video/webm'].includes(item?.type) ? item.src : null;
+  const videos = { cover: videoSrc(cover), avatar: videoSrc(avatar) };
+  return <FriendCard friend={{ ...friend, videos }} />;
+}
+
+function FriendCard({ friend }) {
   const slideshow = friend.slideshow || null;
   const frames = slideshow?.frames ?? 0;
   const sheetFrames = slideshow?.avatarFrames ? frames * 2 : frames;
   const isFeatured = frames > 1;
-  const hasVideo = Boolean(friend.videos?.cover || friend.videos?.avatar);
+  const hasVideo = Boolean(friend.managedArea || friend.videos?.cover || friend.videos?.avatar);
   const cardRef = useRef(null);
   const visibleRef = useRef(true);
   const [coverReady, setCoverReady] = useState(false);
