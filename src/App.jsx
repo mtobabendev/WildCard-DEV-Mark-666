@@ -311,6 +311,7 @@ function PennyLoopVideo({ active }) {
     <ViewportVideo budgeted
       key={videoIndex}
       className="penny-loop-video"
+      data-clip-index={videoIndex}
       src={videos[videoIndex]}
       onEnded={() => setVideoIndex(current => (current + 1) % videos.length)}
       aria-label="Penny"
