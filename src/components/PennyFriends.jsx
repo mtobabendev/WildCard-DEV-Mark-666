@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { pennyPrivateMedia } from './privateMediaUrl.js';
-import KANDY_FRIEND_VIDEO from '../../assets/KandyKandle-balanced.mp4';
+const KANDY_FRIEND_COVER = '/static/friends/kandy-friend-cover.mp4';
+const KANDY_FRIEND_AVATAR = '/static/friends/kandy-friend-avatar.mp4';
 
 const ASHLEY_FRIEND_VIDEO = pennyPrivateMedia('ashley-friend-loop.mp4');
 const SNOW_BIRD_FRIEND_VIDEO = pennyPrivateMedia('snow-bird-friend-loop.mp4');
 
 export const FRIENDS = [
-  { name: 'Kandy', initial: 'K', url: '/kandy/after-hours', platform: 'WildCard DEV', image: '/static/KandyOnlyFans2.jpg', videos: { cover: KANDY_FRIEND_VIDEO, avatar: KANDY_FRIEND_VIDEO, avatarOffset: 10 } },
+  { name: 'Kandy', initial: 'K', url: '/kandy/after-hours', platform: 'WildCard DEV', image: '/static/KandyOnlyFans2.jpg', videos: { cover: KANDY_FRIEND_COVER, avatar: KANDY_FRIEND_AVATAR } },
   { name: 'Ashley', initial: 'A', url: '/ashley/after-hours', platform: 'WildCard DEV', image: '/static/AshleyPenthouseMemory.webp', videos: { cover: ASHLEY_FRIEND_VIDEO, avatar: ASHLEY_FRIEND_VIDEO, avatarOffset: 10 } },
   { name: 'Mia Brookes', initial: 'M', handle: '@miabrookestv', videos: { cover: '/static/friends/mia-cover.mp4', avatar: '/static/friends/mia-avatar.mp4' }, slideshow: { src: '/static/friends/mia-slides.webp', frames: 6 }, url: 'https://onlyfans.com/itsmiabrookes?rec=603551670' },
   { name: 'Brooke', initial: 'B', handle: '@brookeshowsxx', slideshow: { src: '/static/friends/brooke-slides.webp', frames: 5 }, url: 'https://onlyfans.com/brookeshowsxx?rec=603551670' },
