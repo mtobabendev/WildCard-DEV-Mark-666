@@ -10,15 +10,16 @@
 .oct-mag__toolbar button:disabled{opacity:.45;cursor:default}
 .oct-mag__navigation{font-size:clamp(.7rem,2.5vw,.95rem)}
 .oct-mag__spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));perspective:1000px;touch-action:pan-y;animation:oct-mag-turn .3s ease-out;box-shadow:0 5px 18px #0008}
-.oct-mag__page{position:relative;min-width:0;min-height:clamp(13rem,49vw,29rem);padding:clamp(.6rem,3vw,2rem) clamp(.6rem,2.5vw,1.8rem) 2.3rem;background:#f8eedc;color:#30212b;overflow-wrap:anywhere;font-family:Georgia,serif;box-sizing:border-box}
-.oct-mag__page:first-child{background:linear-gradient(90deg,#f8eedc 94%,#d6c8b6)}
-.oct-mag__page:last-child{background:linear-gradient(90deg,#d6c8b6,#f8eedc 6%)}
-.oct-mag__page h3{font-size:clamp(1rem,4vw,2rem);line-height:1.12;margin:.6rem 0 1rem;color:#401a34}
-.oct-mag__page p{font-size:clamp(.8rem,2.4vw,1.15rem);line-height:1.6;margin:.5rem 0;color:#30212b}
-.oct-mag__page .oct-mag__kicker{text-transform:uppercase;font:bold clamp(.65rem,1.6vw,.85rem) system-ui;color:#8c2457;letter-spacing:.07em}
+.oct-mag__page{position:relative;min-width:0;min-height:clamp(13rem,49vw,29rem);padding:clamp(.6rem,3vw,2rem) clamp(.6rem,2.5vw,1.8rem) 2.3rem;background:#1a1420;color:#f2e8f3;overflow-wrap:anywhere;font-family:Georgia,serif;box-sizing:border-box}
+.oct-mag__page:first-child{background:linear-gradient(90deg,#1a1420 94%,#100b16)}
+.oct-mag__page:last-child{background:linear-gradient(90deg,#100b16,#1a1420 6%)}
+.oct-mag__dialog .oct-mag__page h3{font-size:clamp(1rem,4vw,2rem);line-height:1.12;margin:.6rem 0 1rem;color:#fff6ee}
+.oct-mag__dialog .oct-mag__page p{font-size:clamp(.8rem,2.4vw,1.15rem);line-height:1.6;margin:.5rem 0;color:#f2e8f3}
+.oct-mag__dialog .oct-mag__page .oct-mag__kicker{text-transform:uppercase;font:bold clamp(.65rem,1.6vw,.85rem) system-ui;color:#ffb5df;letter-spacing:.07em}
+.oct-mag__dialog .oct-mag__page h4,.oct-mag__dialog .oct-mag__page figcaption{color:#f2e8f3}
 .oct-mag__page nav{display:grid;gap:.35rem}
-.oct-mag__page nav button{display:flex;justify-content:space-between;gap:.25rem;text-align:left;background:transparent;border:0;border-bottom:1px solid #b39c9f;color:#401a34;min-height:44px;font:inherit;cursor:pointer}
-.oct-mag__number{position:absolute;bottom:.7rem;right:1rem;color:#694756}
+.oct-mag__page nav button{display:flex;justify-content:space-between;gap:.25rem;text-align:left;background:transparent;border:0;border-bottom:1px solid #70516f;color:#fff6ee;min-height:44px;font:inherit;cursor:pointer}
+.oct-mag__number{position:absolute;bottom:.7rem;right:1rem;color:#ddc6df}
 .oct-mag__foldout{display:grid;gap:.5rem;width:100%;padding:.5rem;background:#391b36;border:0;color:#fff;cursor:pointer;perspective:500px;font:inherit}
 .oct-mag__fold-panel{display:grid;place-items:center;min-height:6rem;font-size:3rem;background:#702d58;color:#fff;transform:rotateY(-65deg);transform-origin:left center;transition:transform .35s ease}
 .oct-mag__foldout.is-open .oct-mag__fold-panel{transform:rotateY(0)}
@@ -28,9 +29,9 @@
 @media(prefers-reduced-motion:reduce){.oct-mag__spread{animation:none}.oct-mag__fold-panel{transition:none}}
 
 .oct-mag__page .oct-mag__body{white-space:pre-wrap}
-.oct-mag__page .oct-mag__byline{font-style:italic;color:#694756}
+.oct-mag__dialog .oct-mag__page .oct-mag__byline{font-style:italic;color:#ddc6df}
 .oct-mag__editorial-image{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;margin:.6rem auto}
-.oct-mag__page a{color:#68234d;text-decoration:underline}
+.oct-mag__dialog .oct-mag__page a{color:#ffc6e8;text-decoration:underline}
 
 /* Expanded editorial layout. Only the current spread is mounted. */
 .oct-mag__staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
@@ -39,7 +40,7 @@
 .oct-mag__staff-avatar[alt="Erica"]{object-position:center top}
 .oct-mag__image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:start}
 .oct-mag__image-grid .oct-mag__editorial-image{margin:0;max-height:none}
-.oct-mag__directory a{display:block;padding:.45rem 0;overflow-wrap:anywhere;border-bottom:1px solid #b39c9f}
+.oct-mag__directory a{display:block;padding:.45rem 0;overflow-wrap:anywhere;border-bottom:1px solid #70516f}
 .oct-mag__dialog--unfolded{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border:0;border-radius:0;background:#160d1c;overflow:auto}
 .oct-mag__full-feature{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;animation:oct-mag-unfold .35s ease-out;transform-origin:top center}
 .oct-mag__full-image{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
@@ -47,7 +48,7 @@
 .oct-mag__fold-toolbar{position:absolute;top:max(.5rem,env(safe-area-inset-top));left:.5rem;right:.5rem;display:flex;justify-content:space-between;z-index:1}
 .oct-mag__fold-toolbar button{min-height:44px;padding:.4rem .7rem;border:1px solid #e5a9cf;background:#391b36;color:#fff;border-radius:.4rem;font:inherit;cursor:pointer}
 @keyframes oct-mag-unfold{from{transform:scaleY(.06);opacity:.4}to{transform:scaleY(1);opacity:1}}
-@media(max-width:600px){.oct-mag__spread{grid-template-columns:1fr}.oct-mag__page:first-child,.oct-mag__page:last-child{background:#f8eedc}.oct-mag__page{min-height:12rem}}
+@media(max-width:600px){.oct-mag__spread{grid-template-columns:1fr}.oct-mag__page:first-child,.oct-mag__page:last-child{background:#1a1420}.oct-mag__page{min-height:12rem}}
 @media(prefers-reduced-motion:reduce){.oct-mag__full-feature{animation:none}}
 
 /* Closing feature: only the heading and the original 3:2 video frame. */
@@ -65,9 +66,9 @@
   .oct-mag__navigation button{font-size:.82rem;flex:0 0 auto}
   .oct-mag__navigation span{text-align:center;min-width:0}
   .oct-mag__spread{grid-template-columns:minmax(0,1fr);min-height:0;overflow:auto;overscroll-behavior:contain;box-shadow:none;animation:none;perspective:none}
-  .oct-mag__page,.oct-mag__page:first-child,.oct-mag__page:last-child{min-height:100%;padding:1rem 1rem 2.3rem;background:#f8eedc}
-  .oct-mag__page h3{font-size:clamp(1.3rem,6vw,1.9rem)}
-  .oct-mag__page p{font-size:1rem;line-height:1.6}
+  .oct-mag__page,.oct-mag__page:first-child,.oct-mag__page:last-child{min-height:100%;padding:1rem 1rem 2.3rem;background:#1a1420}
+  .oct-mag__dialog .oct-mag__page h3{font-size:clamp(1.3rem,6vw,1.9rem)}
+  .oct-mag__dialog .oct-mag__page p{font-size:1rem;line-height:1.6}
   .oct-mag__editorial-image{max-height:none}
   .oct-mag__image-grid{grid-template-columns:minmax(0,1fr);gap:1rem}
   .oct-mag__page--farewell{min-height:100%;justify-content:center}

@@ -57,3 +57,14 @@ test('Behind the scenes has nine images without changing other page capacities',
  assert.equal(extraImageLimit(6)+1,6);
  for(const id of [0,8,9,15])assert.equal(extraImageLimit(id),0);
 });
+
+test('all magazine pages use the dark print palette regardless of viewport',()=>{
+ const css=readFileSync(new URL('../src/components/OctoberMagazine.css',import.meta.url),'utf8');
+ assert.doesNotMatch(css,/#f8eedc|#d6c8b6|#30212b|#401a34|#694756|#68234d|#8c2457/i);
+ assert.match(css,/\.oct-mag__page\{[^}]*background:#1a1420;color:#f2e8f3/);
+ assert.match(css,/\.oct-mag__page:first-child\{background:linear-gradient\(90deg,#1a1420 94%,#100b16\)/);
+ assert.match(css,/\.oct-mag__page:last-child\{background:linear-gradient\(90deg,#100b16,#1a1420 6%\)/);
+ assert.match(css,/\.oct-mag__page,\.oct-mag__page:first-child,\.oct-mag__page:last-child\{[^}]*background:#1a1420/);
+ assert.match(css,/\.oct-mag__dialog \.oct-mag__page p\{[^}]*color:#f2e8f3/);
+ assert.match(css,/\.oct-mag__dialog \.oct-mag__page a\{color:#ffc6e8/);
+});
