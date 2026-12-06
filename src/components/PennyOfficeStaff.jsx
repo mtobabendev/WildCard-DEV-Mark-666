@@ -5,8 +5,8 @@ import { staffVideos } from './office-staff-media.js'
 
 const PHONE = 'tel:+14029150789'
 const staff = [
-  { name: 'Beth', role: 'Intern', email: 'beth@wildcarddev.com', filename: 'wc-vault__Beth__Beth-Intern-profile.mp4' },
-  { name: 'Jenna', role: 'Administrative Assistant', email: 'jenna@wildcarddev.com', filename: 'wc-vault__Jenna__Jenna-Administrative-Assistant-intro.mp4', fallback: 'wc-vault__Jenna__Jenna-Administrative-Assistant.webp' },
+  { name: 'Beth', role: 'Intern', email: 'beth@wildcarddev.com', description: "Penny's Intern and WildCard DEV Girl!", filename: 'wc-vault__Beth__Beth-Intern-profile.mp4' },
+  { name: 'Jenna', role: 'Administrative Assistant', email: 'jenna@wildcarddev.com', description: 'Administrative Assistant and WildCard DEV Girl!', filename: 'wc-vault__Jenna__Jenna-Administrative-Assistant-intro.mp4', fallback: 'wc-vault__Jenna__Jenna-Administrative-Assistant.webp' },
 ]
 
 export default function PennyOfficeStaff({ data }) {
@@ -21,7 +21,7 @@ export default function PennyOfficeStaff({ data }) {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
       {staff.map(member => <article key={member.name} aria-label={member.name + ' - ' + member.role} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
           <h3>{member.name} ♠</h3>
-          <p>{member.role}</p>
+          <p>{member.description}</p>
           <StaffVideoSwitcher data={data} member={member} />
           <p><a href={'mailto:' + member.email}>{member.email}</a></p>
           <p><a href={PHONE} aria-label={'Call ' + member.name + ' at the WildCard DEV company number'}>Call {member.name} · (402) 915-0789</a></p>
