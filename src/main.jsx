@@ -253,7 +253,13 @@ if (Object.hasOwn(showcaseRoutes, normalizedPath)) {
 } else if (['/kandy/after-hours', '/ashley/after-hours', '/lucy/after-hours', '/erica/after-hours'].includes(normalizedPath)) {
   const area = normalizedPath.split('/')[1];
   import('./AfterHoursPrivateArea.jsx')
-    .then(({ default: AfterHoursPrivateArea }) => {
+    .then(async ({ default: AfterHoursPrivateArea }) => {
+      if (area === 'erica') {
+        try {
+          const { playEricaEntrance } = await import('./components/erica-entrance.js');
+          await playEricaEntrance('/static/erica-entrance.mp4');
+        } catch { /* Never prevent access to the existing profile. */ }
+      }
       root.render(
         <StrictMode>
           <AfterHoursGate area={area}><AfterHoursPrivateArea area={area} /></AfterHoursGate>
