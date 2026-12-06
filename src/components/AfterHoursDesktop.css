@@ -147,7 +147,7 @@
   min-height: 103px;
   gap: 10px;
 }
-.ah-desktop__identity-top.is-avatar-expanded { min-height: 160px; }
+.ah-desktop__identity-top.is-avatar-expanded { min-height: 190px; flex-wrap: wrap; justify-content: flex-start; }
 .ah-desktop__avatar {
   position: relative;
   display: block;
@@ -165,9 +165,9 @@
   transition: width .22s ease, height .22s ease, flex-basis .22s ease, margin-top .22s ease;
 }
 .ah-desktop__avatar--expanded {
-  flex-basis: 236px;
-  width: 236px;
-  height: 236px;
+  flex-basis: 280px;
+  width: 280px;
+  height: 280px;
   margin-top: -94px;
   border-width: 5px;
   cursor: zoom-out;
@@ -201,8 +201,10 @@
   cursor: pointer;
 }
 .ah-desktop__identity-top.is-avatar-expanded .ah-desktop__avatar-pause {
-  left: 246px;
-  top: 0;
+  position: relative;
+  flex: 0 0 48px;
+  left: auto;
+  top: auto;
 }
 .ah-desktop__avatar-pause:focus-visible {
   outline: 2px solid #f9c8e6;

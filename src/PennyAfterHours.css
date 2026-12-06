@@ -119,7 +119,7 @@ body { margin: 0; background: #0a0614; }
   border-radius: 0 0 1.1rem 1.1rem;
 }
 .penny-fans__profile--avatar-expanded {
-  --pf-avatar-size: clamp(9rem, 42vw, 13rem);
+  --pf-avatar-size: min(56vw, 16rem);
 }
 .penny-fans__avatar-slot {
   position: absolute;

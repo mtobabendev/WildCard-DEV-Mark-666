@@ -98,7 +98,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const avatar = <button type="button"
     className={desktop ? 'ah-desktop__avatar' + (expanded ? ' ah-desktop__avatar--expanded' : '') : 'penny-fans__avatar-slot'}
     onClick={() => setExpanded(value => !value)} aria-pressed={expanded} aria-label={expanded ? 'Reduce profile portrait' : 'Enlarge profile portrait'}>
-    {avatarAnimated ? <ViewportVideo className="penny-fans__avatar" src={avatarVideo} poster={profile.image} active={!avatarPaused} respectReducedMotion loop aria-hidden="true" /> : <img className="penny-fans__avatar" src={avatarAsset?.src||profile.image} alt={name + ' profile artwork'} onError={e=>{if(e.currentTarget.getAttribute('src')!==profile.image)e.currentTarget.src=profile.image}} />}
+    {avatarAnimated ? <ViewportVideo className="penny-fans__avatar" style={area === 'ashley' ? {objectPosition: 'center 65%'} : undefined} src={avatarVideo} poster={profile.image} active={!avatarPaused} respectReducedMotion loop aria-hidden="true" /> : <img className="penny-fans__avatar" src={avatarAsset?.src||profile.image} alt={name + ' profile artwork'} onError={e=>{if(e.currentTarget.getAttribute('src')!==profile.image)e.currentTarget.src=profile.image}} />}
   </button>
   const intro = <>
     <h1>{profile.name} <span>♠</span></h1>
