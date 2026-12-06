@@ -270,7 +270,10 @@ export default function PennyAfterHours() {
             </button>
           </div>
           <PennySocialPills />
-          <PennySpotlightRow />
+          <PennySpotlightRow onOpenMagazine={() => {
+            selectBottomPage('profile');
+            requestAnimationFrame(() => document.querySelector('.oct-mag__cover')?.focus());
+          }} />
           <section className="penny-fans__friends" aria-labelledby="penny-friends-title">
             <h2 id="penny-friends-title">FRIENDS <span>{FRIENDS.length}</span><small>SWIPE ↔</small></h2>
             <div className="penny-fans__friend-list" role="region" aria-label="Penny friends, scroll left or right" tabIndex={0}>

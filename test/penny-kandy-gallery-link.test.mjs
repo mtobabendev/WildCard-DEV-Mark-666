@@ -1,15 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-test('featured Penny and Kandy tile links to the authenticated gallery without changing its artwork', () => {
-  const src = readFileSync(new URL('../src/components/PennyKandyReel.jsx', import.meta.url), 'utf8')
-  const gallery = src.match(/const GALLERY = '([^']+)'/)[1]
-  const url = new URL(gallery)
-  assert.equal(url.origin, 'https://party.wildcarddev.com')
-  assert.equal(url.pathname, '/afterhours-members.html')
-  assert.equal(url.searchParams.get('area'), 'penny')
-  assert.equal(url.searchParams.get('collection'), 'Penny and Kandy')
-  assert.equal(url.searchParams.get('view'), 'galleries')
-  assert.match(src, /href=\{GALLERY\}/)
-  assert.match(src, /penny-kandy-reel-teaser\.webp/)
+test('featured Penny and Kandy opens a modal and promotes the magazine rather than the empty gallery', () => {
+ const src=readFileSync(new URL('../src/components/PennyKandyReel.jsx',import.meta.url),'utf8')
+ assert.match(src,/showModal\(\)/)
+ assert.match(src,/aria-haspopup="dialog"/)
+ assert.match(src,/Penny_Kandy_Featured_Loop\.mp4/)
+ assert.match(src,/penny-kandy-reel-teaser\.webp/)
+ assert.match(src,/active=\{!open\}/)
+ assert.match(src,/\{open && <ViewportVideo/)
+ assert.match(src,/close\(\); onOpenMagazine\?\.\(\)/)
+ assert.doesNotMatch(src,/afterhours-members\.html|href=\{GALLERY\}/)
 })

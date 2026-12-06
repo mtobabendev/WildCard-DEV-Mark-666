@@ -40,3 +40,8 @@
 @media (prefers-reduced-motion: reduce) {
   .penny-kandy-reel__teaser { box-shadow: none; }
 }
+
+.penny-kandy-reel__promo{padding:.75rem 1rem 1rem;color:#ffeef9}
+.penny-kandy-reel__promo p{margin:0 0 .65rem;line-height:1.5;font-size:.9rem}
+.penny-kandy-reel__promo button{display:block;width:100%;min-height:44px;padding:.6rem;border:1px solid #c587b5;border-radius:8px;background:#542955;color:#fff;cursor:pointer;font:inherit}
+.penny-kandy-reel__promo button:focus-visible{outline:3px solid #ffd6f0;outline-offset:2px}

@@ -353,7 +353,10 @@ export default function AfterHoursDesktop() {
             <img src={item.poster || item.src} alt="" loading="lazy" onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/static/penny-roleplay-poster.webp" }} /></button>)}
         </div>
       </section>
-      <section className="ah-desktop__sidecard ah-desktop__spotlight-panel"><PennySpotlightRow /></section>
+      <section className="ah-desktop__sidecard ah-desktop__spotlight-panel"><PennySpotlightRow onOpenMagazine={() => {
+        chooseTab('about');
+        requestAnimationFrame(() => document.querySelector('.oct-mag__cover')?.focus());
+      }} /></section>
       <section id="ah-desktop-friends" className="ah-desktop__sidecard ah-desktop__friend-panel" aria-label="Penny's friends">
         <header className="ah-desktop__friend-panel-head">
           <h2>FRIENDS <span>{FRIENDS.length}</span></h2>

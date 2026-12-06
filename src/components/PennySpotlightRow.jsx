@@ -43,7 +43,7 @@ function PennyRoleplayTile() {
   )
 }
 
-export default function PennySpotlightRow() {
+export default function PennySpotlightRow({ onOpenMagazine }) {
   return (
     <section className="penny-spotlight" aria-label="Penny After Hours featured reels">
       <div className="penny-spotlight__heading">
@@ -51,7 +51,7 @@ export default function PennySpotlightRow() {
       </div>
       <div className="penny-fans__friend-list penny-spotlight__list" role="region"
         aria-label="Featured Penny reels, scroll horizontally" tabIndex={0}>
-        <PennyKandyReel />
+        <PennyKandyReel onOpenMagazine={onOpenMagazine} />
         <PennyRoleplayTile />
       </div>
     </section>
