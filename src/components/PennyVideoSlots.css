@@ -54,3 +54,27 @@
  .landing:not(.is-section) .home-primary-column > .home-dice-panel:has(> .pvs--compact){width:min(27rem,100%)}
  .home-dice-panel:has(> .pvs--compact) > .dice-lab__panel{width:min(17rem,100%);margin-inline:auto}
 }
+
+/* A bounded, one-shot payout flourish. Reuse the reel's existing PNY artwork. */
+.pvs__machine{position:relative}
+.pvs__coin-burst{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.pvs__coin-burst>span{
+ position:absolute;left:50%;top:50%;width:clamp(18px,5vw,44px);aspect-ratio:1;
+ border-radius:50%;background:url('/static/dice/lucky-666/pny-coin.webp') center/contain no-repeat;
+ animation:pvs-coin-splash 500ms cubic-bezier(.15,.65,.35,1) both;
+}
+.pvs__coin-burst>span:nth-child(1){--dx:-190%;--dy:-180%;--turn:-55deg}
+.pvs__coin-burst>span:nth-child(2){--dx:-280%;--dy:-25%;--turn:65deg}
+.pvs__coin-burst>span:nth-child(3){--dx:-170%;--dy:160%;--turn:-80deg}
+.pvs__coin-burst>span:nth-child(4){--dx:-35%;--dy:-240%;--turn:40deg}
+.pvs__coin-burst>span:nth-child(5){--dx:135%;--dy:-210%;--turn:75deg}
+.pvs__coin-burst>span:nth-child(6){--dx:280%;--dy:-30%;--turn:-50deg}
+.pvs__coin-burst>span:nth-child(7){--dx:185%;--dy:150%;--turn:90deg}
+.pvs__coin-burst>span:nth-child(8){--dx:15%;--dy:220%;--turn:-70deg}
+@keyframes pvs-coin-splash{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+ 15%{opacity:1}
+ 65%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--turn)) scale(.85)}
+}
+@media(prefers-reduced-motion:reduce){.pvs__coin-burst{display:none}}

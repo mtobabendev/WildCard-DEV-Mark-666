@@ -22,6 +22,7 @@ function Slots({account=null,compact=false}={}){
  const [practice,setPractice]=useState(false),[grid,setGrid]=useState(initial),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [lowFx,setLowFx]=useState(()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  const [requesting,setRequesting]=useState(false);
+ const [coinBurst,setCoinBurst]=useState(false),coinTimer=useRef(null);
  const alive=useRef(true),frozen=useRef(null);
  const wallet=account?(busy||requesting?frozen.current:account.snapshot?.wallet)??{balance:0,history:[]}:localWallet;
  const lock=useRef(false),timer=useRef(null),pending=useRef(null),stoppingRef=useRef(false);
@@ -30,7 +31,7 @@ function Slots({account=null,compact=false}={}){
   alive.current=true;
   const update=e=>{if(e.key===WALLET_KEY||e.key===null)setWallet(readWallet());};
   window.addEventListener('storage',update);
-  return()=>{alive.current=false;window.removeEventListener('storage',update);clearTimeout(timer.current);};
+  return()=>{alive.current=false;window.removeEventListener('storage',update);clearTimeout(timer.current);clearTimeout(coinTimer.current);};
  },[]);
  const stop=()=>{
   if(!pending.current||stoppingRef.current)return;
@@ -39,6 +40,11 @@ function Slots({account=null,compact=false}={}){
   setGrid(next);
   const finish=()=>{
    setStopped(5);setResult(r);setBusy(false);setStopping(false);
+   // Celebrate a genuine net gain, not a partial return on a losing wager.
+   if(r.payout>r.wager&&!lowFx&&!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    clearTimeout(coinTimer.current);setCoinBurst(true);
+    coinTimer.current=setTimeout(()=>setCoinBurst(false),500);
+   }
    if(!wasPractice&&!account)setWallet(readWallet());
    pending.current=null;stoppingRef.current=false;lock.current=false;
   };
@@ -52,7 +58,7 @@ function Slots({account=null,compact=false}={}){
  };
  const spin=async()=>{
   if(lock.current)return;
-  lock.current=true;setError('');
+  lock.current=true;setError('');clearTimeout(coinTimer.current);setCoinBurst(false);
   frozen.current=account?.snapshot?.wallet;
   let next,r;
   try {
@@ -81,6 +87,9 @@ function Slots({account=null,compact=false}={}){
  return <section className={compact?"pvs pvs--compact":"pvs"} aria-label="Penny Video Slots">
   <header className="pvs__header"><div><p>PENNY VIDEO SLOTS</p><h2>LUCKY <span>666</span></h2><p>Fictional credits. No cash value.</p></div><div className="pvs__wallet"><small>{account?"ACCOUNT WALLET":"LOCAL WALLET"}</small><strong>{account&&!account.snapshot?"—":wallet.balance.toLocaleString()+" PNY"}</strong><small>Starting grant: {STARTING_BALANCE.toLocaleString()} PNY</small></div></header>
   <div className="pvs__machine">
+   {coinBurst&&!lowFx&&<div className="pvs__coin-burst" aria-hidden="true">
+    {Array.from({length:8},(_,i)=><span key={i}/>)}
+   </div>}
    {compact && <div className="pvs__host">
     <ViewportVideo src="/static/dice/PennyCasinoHost.mp4" poster="/static/dice/PennyCasinoHost.webp" loop budgeted respectReducedMotion active={!lowFx} aria-hidden="true" />
    </div>}

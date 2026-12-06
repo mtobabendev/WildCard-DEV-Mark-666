@@ -35,3 +35,16 @@ test('homepage reuses the slot component immediately above the unchanged compact
  assert.match(slots,/href="\/dice\?mode=slots"/);
  assert.match(lab,/get\('mode'\) === 'slots' \? 'slots' : 'dice'/);
 });
+
+test('payout coin flourish is bounded and does not celebrate net losses',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const slots=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/components/PennyVideoSlots.css',import.meta.url),'utf8');
+ assert.match(slots,/r\.payout>r\.wager&&!lowFx&&!document\.hidden/);
+ assert.match(slots,/setTimeout\(\(\)=>setCoinBurst\(false\),500\)/);
+ assert.match(slots,/Array\.from\(\{length:8\}/);
+ assert.match(slots,/clearTimeout\(timer\.current\);clearTimeout\(coinTimer\.current\)/);
+ assert.match(css,/pvs-coin-splash 500ms/);
+ assert.match(css,/\.pvs__coin-burst\{[^}]*pointer-events:none/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.pvs__coin-burst\{display:none\}/);
+});
