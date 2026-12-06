@@ -670,7 +670,17 @@ function ContactPanels({
             )}
           </div>
 
-          <p className="eyebrow">Owner</p>
+          <div className="owner-brand-heading">
+            <p className="eyebrow">Owner</p>
+            <a className="owner-brand-tile" href="/penny/after-hours" aria-label="Penny's After Hours">
+              <ViewportVideo budgeted respectReducedMotion
+                src="/static/Penny-Owner-Brand.mp4"
+                poster="/static/Penny-Owner-Brand.webp"
+                active={open && pageVisible}
+                loop aria-hidden="true"
+              />
+            </a>
+          </div>
           <h2>Matt Tobaben</h2>
           <p>WildCard DEV</p>
 
