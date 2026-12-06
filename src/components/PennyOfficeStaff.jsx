@@ -1,9 +1,12 @@
-import { ManagedProfileVideo, managedAsset } from './ManagedCreatorContent.jsx'
+import { useState, useCallback } from 'react'
+import { managedAsset } from './ManagedCreatorContent.jsx'
+import ViewportVideo from './ViewportVideo.jsx'
+import { staffVideos } from './office-staff-media.js'
 
 const PHONE = 'tel:+14029150789'
 const staff = [
-  { name: 'Beth', role: 'Intern', email: 'beth@wildcarddev.com', type: 'video/mp4', filename: 'wc-vault__Beth__Beth-Intern-profile.mp4' },
-  { name: 'Jenna', role: 'Administrative Assistant', email: 'jenna@wildcarddev.com', type: 'image/webp', filename: 'wc-vault__Jenna__Jenna-Administrative-Assistant.webp' },
+  { name: 'Beth', role: 'Intern', email: 'beth@wildcarddev.com', filename: 'wc-vault__Beth__Beth-Intern-profile.mp4' },
+  { name: 'Jenna', role: 'Administrative Assistant', email: 'jenna@wildcarddev.com', filename: 'wc-vault__Jenna__Jenna-Administrative-Assistant-intro.mp4', fallback: 'wc-vault__Jenna__Jenna-Administrative-Assistant.webp' },
 ]
 
 export default function PennyOfficeStaff({ data }) {
@@ -16,19 +19,45 @@ export default function PennyOfficeStaff({ data }) {
       <figcaption style={{ textAlign: 'center', marginTop: '.5rem' }}>Penny, Beth and Jenna</figcaption>
     </figure>}
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
-      {staff.map(member => {
-        const item = data.media.find(asset => asset.name === member.filename && asset.type === member.type)
-        const asset = managedAsset({ ...data, content: { staffMediaId: item?.id } }, 'staffMediaId')
-        return <article key={member.name} aria-label={member.name + ' - ' + member.role} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+      {staff.map(member => <article key={member.name} aria-label={member.name + ' - ' + member.role} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
           <h3>{member.name} ♠</h3>
           <p>{member.role}</p>
-          {asset && (member.type === 'video/mp4'
-            ? <ManagedProfileVideo data={{ ...data, content: { ...data.content, profileVideoId: asset.id } }} />
-            : <img src={asset.src} alt={member.name + ' office portrait'} loading="lazy" decoding="async" className="wcd-fluid-media" style={{ borderRadius: 12, width: '100%', height: 'auto' }} />)}
+          <StaffVideoSwitcher data={data} member={member} />
           <p><a href={'mailto:' + member.email}>{member.email}</a></p>
           <p><a href={PHONE} aria-label={'Call ' + member.name + ' at the WildCard DEV company number'}>Call {member.name} · (402) 915-0789</a></p>
-        </article>
-      })}
+        </article>)}
     </div>
   </section>
+}
+
+function StaffVideoSwitcher({ data, member }) {
+  const clips = staffVideos(data.media, member)
+  const [selected, setSelected] = useState(null)
+  const [failed, setFailed] = useState(null)
+  const index = Math.max(0, clips.findIndex(item => item && item.id === selected))
+  const asset = managedAsset({ ...data, content: { staffMediaId: clips[index]?.id } }, 'staffMediaId')
+  const portrait = data.media.find(item => item.name === member.fallback && item.type === 'image/webp')
+  const photo = managedAsset({ ...data, content: { staffMediaId: portrait?.id } }, 'staffMediaId')
+  const markFailed = useCallback(() => setFailed(asset?.id), [asset?.id])
+  const media = asset && failed !== asset.id
+    ? <ViewportVideo key={asset.id} src={asset.src} poster={index === 0 ? photo?.src : undefined}
+        loop budgeted respectReducedMotion disablePictureInPicture
+        onPlaybackFailure={markFailed} className="wcd-fluid-media" aria-label={member.name + ' video'}
+        style={{borderRadius:12}} />
+    : photo ? <img src={photo.src} alt={member.name + ' office portrait'} loading="lazy" decoding="async"
+        className="wcd-fluid-media" style={{borderRadius:12,width:'100%',height:'auto'}} />
+      : <p role="status">Video unavailable.</p>
+  if (clips.length <= 1) return <div style={{margin:'1rem 0'}}>{media}</div>
+  return <div style={{margin:'1rem 0'}}>
+    <button type="button" aria-label={'Switch ' + member.name + ' video'}
+      title="Tap to switch videos" onClick={() => {
+        setFailed(null)
+        setSelected(clips[(index+1)%clips.length]?.id ?? null)
+      }} style={{display:'block',width:'100%',minHeight:44,padding:0,border:0,background:'transparent',color:'inherit'}}>
+      {media}
+    </button>
+    <p aria-live="polite" style={{textAlign:'center',fontSize:'.8rem',margin:'.4rem 0'}}>
+      {index === 0 ? 'Introduction' : 'Private video ' + index + ' of ' + (clips.length-1)} · Tap to switch
+    </p>
+  </div>
 }
