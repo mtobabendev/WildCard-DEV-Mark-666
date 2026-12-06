@@ -672,6 +672,8 @@ function ContactPanels({
 
           <div className="owner-brand-heading">
             <p className="eyebrow">Owner</p>
+            <h2>Matt Tobaben</h2>
+            <p>WildCard DEV</p>
             <a className="owner-brand-tile" href="/penny/after-hours" aria-label="Penny's After Hours">
               <ViewportVideo budgeted respectReducedMotion
                 src="/static/Penny-Owner-Brand.mp4"
@@ -681,8 +683,6 @@ function ContactPanels({
               />
             </a>
           </div>
-          <h2>Matt Tobaben</h2>
-          <p>WildCard DEV</p>
 
           <a
             href="mailto:matt@wildcarddev.com"
