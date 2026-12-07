@@ -147,7 +147,15 @@ export default function AshleyPanel({ active, links }) {
         <p className="eyebrow">In loving memory</p>
         <h2 id="ashley-panel-title">Ashley</h2>
         <p>Forever part of our story.</p>
-        {links}
+        <div className="ashley-lower-row">
+          <div className="ashley-tribute-tile">
+            {active && <ViewportVideo budgeted respectReducedMotion
+              src="/static/Ashley-Landing-Tribute.mp4"
+              poster="/static/Ashley-Landing-Tribute.webp"
+              loop aria-label="Ashley tribute video" />}
+          </div>
+          <div className="ashley-lower-links">{links}</div>
+        </div>
       </div>
     </article>
   );

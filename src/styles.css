@@ -6406,3 +6406,32 @@ body {
     justify-self: center;
   }
 }
+
+/* Ashley only: use the spare lower area for the landscape tribute and orbit. */
+.identity-card--ashley .ashley-copy { width: 100%; }
+.ashley-lower-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: .45rem;
+  width: 100%;
+  margin: .55rem auto 0;
+}
+.ashley-tribute-tile {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid rgba(255,157,192,.52);
+  border-radius: .65rem;
+  overflow: hidden;
+}
+.ashley-tribute-tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ashley-lower-links { min-width: 0; }
+.identity-card--ashley .ashley-lower-links .mini-spinner { margin: 0 auto; }
+@media (max-width: 280px) {
+  .ashley-lower-row { grid-template-columns: minmax(0,1fr); }
+}
