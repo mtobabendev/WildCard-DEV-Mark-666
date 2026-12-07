@@ -26,3 +26,14 @@ test('wallpaper and single roll button are inside the table, ahead of betting gr
  assert.match(css,/\.pcr__wallpaper\{[^}]*position:sticky[^}]*pointer-events:none/);
  assert.match(css,/\.pcr__wallpaper video\{[^}]*object-fit:cover/);
 });
+
+test('shared swipe handler restores touch rolls without intercepting table scrolling',()=>{
+ const tray=read('DiceTray.jsx'),craps=read('PennyCraps.jsx'),swipe=read('dice-swipe.js'),css=read('PennyCraps.css');
+ assert.ok(tray.includes('useDiceSwipe(roll,rolling)'));
+ assert.ok(craps.includes('useDiceSwipe(roll,locked)'));
+ assert.ok(craps.includes('{...swipe}'));
+ assert.match(swipe,/onPointerCancel/);
+ assert.match(swipe,/Math\.hypot.*>45/);
+ assert.match(css,/\.pcr__shoot\{touch-action:pan-y/);
+ assert.match(css,/@container \(min-width:480px\)\{[^}]*background-position:center top/);
+});

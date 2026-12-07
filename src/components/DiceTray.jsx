@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './DiceTray.css';
+import {useDiceSwipe} from './dice-swipe.js';
 import PolyDie from './PolyDie.jsx';
 import CommanderLife from './CommanderLife.jsx';
 import ViewportVideo from './ViewportVideo.jsx';
@@ -108,7 +109,6 @@ export default function DiceTray({ compact = false, onRoll, onOpenCraps }) {
   const turns = useRef(0);
   const busy = useRef(false);
   const timer = useRef(null);
-  const touch = useRef(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -156,16 +156,7 @@ export default function DiceTray({ compact = false, onRoll, onOpenCraps }) {
     }, reduced ? 0 : 1150);
   };
 
-  const onPointerDown = (event) => {
-    if (event.pointerType === 'mouse') return;
-    touch.current = [event.clientX, event.clientY];
-  };
-  const onPointerUp = (event) => {
-    if (!touch.current || event.pointerType === 'mouse') return;
-    const distance = Math.hypot(event.clientX - touch.current[0], event.clientY - touch.current[1]);
-    touch.current = null;
-    if (distance > 45) roll();
-  };
+  const {onPointerDown,onPointerUp,onPointerCancel}=useDiceSwipe(roll,rolling);
 
   return (
     <section className={`dice-lab__panel${compact ? ' dice-lab__panel--compact' : ''}`} style={diceColorStyle(color)} aria-label="Three-dimensional dice tray">
@@ -186,7 +177,7 @@ export default function DiceTray({ compact = false, onRoll, onOpenCraps }) {
                 ))}
               </div>
 
-              <div className="dice-lab__tray" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+              <div className="dice-lab__tray" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
                 <div className="dice-lab__tray-glow" aria-hidden="true" />
                 <div className="dice-lab__pliskin dice-lab__tiefling" aria-hidden="true">
                   {performance.name !== 'lightweight' && <ViewportVideo

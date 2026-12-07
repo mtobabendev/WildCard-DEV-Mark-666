@@ -54,7 +54,7 @@
 .pcr__chip:focus-visible,.pcr__spot:focus-visible,.pcr__ledger button:focus-visible{outline:2px solid white;outline-offset:2px}
 
 /* One sticky video surface follows the table, never intercepts a wager. */
-.pcr__felt{display:grid;isolation:isolate;position:relative;padding:0;grid-template-columns:minmax(0,1fr)}
+.pcr__felt{display:grid;isolation:isolate;position:relative;padding:0;grid-template-columns:minmax(0,1fr);container-type:inline-size}
 .pcr__wallpaper,.pcr__table-content{grid-area:1/1;min-width:0}
 .pcr__wallpaper{position:sticky;top:0;align-self:start;height:min(100vh,48rem);height:min(100svh,48rem);pointer-events:none;overflow:hidden;border-radius:.65rem;background:#141020 url('/static/dice/kandy-craps/kandy-poster.webp') center 24%/cover no-repeat}
 .pcr__wallpaper video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%}
@@ -69,3 +69,11 @@
 .pcr__status,.pcr__options,.pcr__controls{background:#0b161be0;padding:.4rem;border-radius:.4rem}
 .pcr__shoot .dice-lab__die-label,.pcr__roll-total{text-shadow:0 1px 4px #000,0 1px 2px #000}
 @media(max-height:480px){.pcr__wallpaper{height:100vh;height:100svh}.pcr__rollbar{top:0}}
+
+/* Keep the portrait's head inside wide desktop crops; leave phone framing unchanged. */
+@container (min-width:480px){
+ .pcr__wallpaper{background-position:center top}
+ .pcr__wallpaper video{object-position:center top}
+}
+.pcr__shoot{touch-action:pan-y;user-select:none}
+.pcr__swipe-note{display:block;color:#f7e8c5;font-size:.7rem;text-shadow:0 1px 3px #000}
