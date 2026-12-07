@@ -1010,3 +1010,29 @@ body { margin: 0; background: #0a0614; }
 .penny-fans__featured-avatar-slide { z-index: 1; }
 
 .penny-fans__friend-avatar > img { grid-area: 1 / 1; z-index: 1; }
+
+/* Contact details retain their links; the decorative clip occupies the spare column. */
+.penny-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(35%, 9rem);
+  align-items: center;
+  gap: .65rem;
+}
+.penny-contact-layout > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.penny-contact-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 160 / 203;
+  object-fit: contain;
+  border-radius: .75rem;
+}
+@media (max-width: 340px) {
+  .penny-contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .penny-contact-video { width: min(100%, 9rem); justify-self: center; }
+}

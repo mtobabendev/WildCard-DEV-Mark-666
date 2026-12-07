@@ -237,9 +237,14 @@ export default function AfterHoursDesktop() {
         <button className="ah-desktop__text-button" type="button" aria-expanded={showInfo}
           onClick={() => setShowInfo(v => !v)}>{showInfo ? 'Less info ↑' : 'More info ↓'}</button>
         {showInfo && <div className="ah-desktop__more-info">
-          <PennyAfterHoursMoreInfo />
-          <p>Contact: <a href={PENNY_CONTACT_HREF}>Penny@WildCardDEV.com</a></p>
-          <p><a href="https://party.wildcarddev.com/" target="_blank" rel="noopener noreferrer">WildCard Party</a> · <a href="https://pennytv.wildcarddev.com/" target="_blank" rel="noopener noreferrer">PennyTV</a></p>
+          <div className="penny-contact-layout">
+            <div>
+              <PennyAfterHoursMoreInfo />
+              <p>Contact: <a href={PENNY_CONTACT_HREF}>Penny@WildCardDEV.com</a></p>
+              <p><a href="https://party.wildcarddev.com/" target="_blank" rel="noopener noreferrer">WildCard Party</a> · <a href="https://pennytv.wildcarddev.com/" target="_blank" rel="noopener noreferrer">PennyTV</a></p>
+            </div>
+            <ViewportVideo className="penny-contact-video" src="/static/Penny-Contact.mp4" poster="/static/Penny-Contact.webp" loop budgeted respectReducedMotion aria-hidden="true" />
+          </div>
         </div>}
         <PennySocialPills />
       </section>

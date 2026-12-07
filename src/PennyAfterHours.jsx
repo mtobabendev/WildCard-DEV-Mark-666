@@ -548,12 +548,13 @@ export default function PennyAfterHours() {
             </p>
             <section aria-label="Penny's contact information" style={{ borderTop: '1px solid rgba(250, 180, 237, .26)', paddingTop: '1.1rem', marginTop: '1.25rem', marginBottom: '1.25rem' }}>
               <p className="penny-fans__eyebrow">CONTACT INFORMATION</p>
-              <dl style={{ display: 'grid', gap: '.85rem', margin: '.75rem 0', fontSize: '.95rem', overflowWrap: 'anywhere' }}>
-                <div>
+              <div className="penny-contact-layout">
+                <dl style={{ display: 'grid', gap: '.85rem', margin: '.75rem 0', fontSize: '.95rem', overflowWrap: 'anywhere' }}>
+                  <div>
                   <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Birthday</dt>
                   <dd style={{ margin: '.15rem 0 0' }}><time dateTime="--10-31">10/31</time></dd>
-                </div>
-                <div>
+                  </div>
+                  <div>
                   <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Phone</dt>
                   <dd style={{ margin: '.15rem 0 0' }}>
                     <details>
@@ -564,16 +565,18 @@ export default function PennyAfterHours() {
                       </div>
                     </details>
                   </dd>
-                </div>
-                <div>
+                  </div>
+                  <div>
                   <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Email</dt>
                   <dd style={{ margin: '.15rem 0 0' }}><a href={pennyWebsiteMailto("Hi Penny,\r\n\r\nI found you through Penny After Hours and wanted to get in touch.\r\n\r\n")}>Penny@WildCardDEV.com</a></dd>
-                </div>
-                <div>
+                  </div>
+                  <div>
                   <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Website</dt>
                   <dd style={{ margin: '.15rem 0 0' }}><a href="https://www.wildcarddev.com/">www.wildcarddev.com</a></dd>
-                </div>
-              </dl>
+                  </div>
+                </dl>
+                <ViewportVideo className="penny-contact-video" src="/static/Penny-Contact.mp4" poster="/static/Penny-Contact.webp" loop budgeted respectReducedMotion aria-hidden="true" />
+              </div>
             </section>
             <a href="https://party.wildcarddev.com/">Explore WildCard Party →</a>
           </section>
