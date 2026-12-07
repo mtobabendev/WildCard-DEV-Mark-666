@@ -6,7 +6,7 @@ export const DICE_COLORS = Object.freeze({
   'penny-pink': { label: 'Penny Pink', faces: [[242, 101, 185], [200, 37, 130], [106, 12, 68]], marking: '#ffffff', shadow: '#56082e' },
   'wildcard-purple': { label: 'WildCard Purple', faces: [[160, 107, 255], [102, 46, 198], [42, 13, 97]], marking: '#ffffff', shadow: '#21084a' },
 });
-export const DEFAULT_DICE_COLOR = 'acid';
+export const DEFAULT_DICE_COLOR = 'wildcard-purple';
 export function dicePalette(color) {
   return Object.hasOwn(DICE_COLORS, color) ? DICE_COLORS[color] : DICE_COLORS[DEFAULT_DICE_COLOR];
 }

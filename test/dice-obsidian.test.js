@@ -5,8 +5,8 @@ import {DICE_COLORS, DEFAULT_DICE_COLOR, dicePalette, diceColorStyle} from '../s
 const read=p=>readFileSync(new URL('../src/components/'+p,import.meta.url),'utf8');
 test('five selectable palettes share colors across both renderers',()=>{
  assert.deepEqual(Object.keys(DICE_COLORS),['white','obsidian','acid','penny-pink','wildcard-purple']);
- assert.equal(DEFAULT_DICE_COLOR,'acid');
- assert.equal(dicePalette('invalid'),DICE_COLORS.acid);
+ assert.equal(DEFAULT_DICE_COLOR,'wildcard-purple');
+ assert.equal(dicePalette('invalid'),DICE_COLORS['wildcard-purple']);
  for(const id of Object.keys(DICE_COLORS)){
   const p=dicePalette(id),style=diceColorStyle(id);
   assert.equal(style['--dice-marking'],p.marking);
