@@ -1011,28 +1011,48 @@ body { margin: 0; background: #0a0614; }
 
 .penny-fans__friend-avatar > img { grid-area: 1 / 1; z-index: 1; }
 
-/* Contact details retain their links; the decorative clip occupies the spare column. */
-.penny-contact-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(35%, 9rem);
-  align-items: center;
-  gap: .65rem;
+/* Compact contact card: local SVG art, native links, and existing viewport video. */
+.penny-contact-card { border-top: 1px solid rgba(250,180,237,.26); padding-top: 1rem; margin: 1.25rem 0; }
+.penny-contact-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,46%); align-items: center; gap: .55rem; }
+.penny-contact-controls { display: grid; gap: .35rem; min-width: 0; }
+.penny-contact-card .penny-contact-control,
+.penny-contact-card .penny-contact-party {
+  box-sizing: border-box; display: flex; align-items: center; gap: .4rem;
+  min-width: 0; min-height: 44px; margin: 0; padding: .3rem .4rem;
+  border: 1px solid #a64b9f; border-radius: .6rem; color: #ffd7f3;
+  background: linear-gradient(115deg,#361532,#140c25 70%,#281440);
+  text-decoration: none; text-align: left; font-weight: 600;
 }
-.penny-contact-layout > :first-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.penny-contact-label { display: grid; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.penny-contact-label strong { font-size: .83rem; color: #ffb6e5; }
+.penny-contact-label small { font-size: .68rem; color: #e7cde9; font-weight: 500; }
+.penny-contact-icon { width: 1.45rem; height: 1.45rem; flex: 0 0 1.45rem; color: #ff83d4; }
+.penny-contact-icon--web { color: #a9f797; }
+.penny-contact-icon--party { width: 2rem; height: 2rem; flex-basis: 2rem; }
+.penny-contact-phone { min-width: 0; }
+.penny-contact-phone summary { cursor: pointer; list-style: none; }
+.penny-contact-phone summary::-webkit-details-marker { display: none; }
+.penny-contact-phone-links { display: grid; gap: .15rem; padding: .25rem .4rem; overflow-wrap: anywhere; }
+.penny-contact-card .penny-contact-phone-links a { display: flex; align-items: center; min-height: 44px; margin: 0; font-size: .8rem; }
+.penny-contact-phone-links small { font-size: .65rem; }
+.penny-contact-video { display: block; width: 100%; height: auto; aspect-ratio: 160 / 203; object-fit: contain; border-radius: .75rem; }
+.penny-contact-card .penny-contact-party { margin-top: .65rem; padding: .55rem .75rem; min-height: 58px; border-color: #e55dc4; }
+.penny-contact-party .penny-contact-label { flex: 1; }
+.penny-contact-party .penny-contact-label strong { font-size: .95rem; letter-spacing: .04em; }
+.penny-contact-arrow { font-size: 1.5rem; color: #ff83d4; }
+.penny-contact-card a:focus-visible, .penny-contact-phone summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .penny-contact-card :is(a,summary):is(:hover,:focus-visible) .penny-contact-icon,
+  .penny-contact-card .penny-contact-control:hover .penny-contact-flame { animation: penny-contact-glimmer .65s ease-in-out 2; }
+  .penny-contact-phone summary:is(:hover,:focus-visible) .penny-contact-icon { animation: penny-contact-ring .35s ease-in-out 3; }
+  .penny-contact-card a:is(:hover,:focus-visible) .penny-contact-icon--web { animation: penny-contact-turn .8s ease-in-out 1; }
+  .penny-contact-party:is(:hover,:focus-visible) .penny-contact-arrow { animation: penny-contact-glimmer .65s ease-in-out 2; }
 }
-.penny-contact-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 160 / 203;
-  object-fit: contain;
-  border-radius: .75rem;
-}
+@keyframes penny-contact-glimmer { 50% { opacity: .6; transform: scale(.94); } }
+@keyframes penny-contact-ring { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+@keyframes penny-contact-turn { to { transform: rotateY(360deg); } }
+html:is([data-performance="balanced"],[data-performance="lightweight"]) .penny-contact-card * { animation: none !important; }
 @media (max-width: 340px) {
-  .penny-contact-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .penny-contact-video { width: min(100%, 9rem); justify-self: center; }
+  .penny-contact-layout { grid-template-columns: minmax(0,1fr); }
+  .penny-contact-video { width: min(100%, 12rem); justify-self: center; }
 }

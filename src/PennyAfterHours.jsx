@@ -13,6 +13,7 @@ import PennyClassicCards from './components/PennyClassicCards.jsx';
 import PennyMediaViewer from './components/PennyMediaViewer.jsx';
 import AskPenny from './components/AskPenny.jsx';
 import ViewportVideo from './components/ViewportVideo.jsx';
+import PennyContactCard from './components/PennyContactCard.jsx';
 import AfterHoursDesktop from './components/AfterHoursDesktop.jsx';
 import { FRIENDS, PennyFriendCard } from './components/PennyFriends.jsx';
 import { PennyAfterHoursBio, PennyAfterHoursMoreInfo } from './components/PennyAfterHoursIntro.jsx';
@@ -24,14 +25,6 @@ import PennySocialPills from './components/PennySocialPills.jsx';
 import NursePennyEasterEgg from './components/NursePennyEasterEgg.jsx';
 import SeatAnimationPair, { SEAT_COMPANION } from './components/SeatAnimationPair.jsx';
 
-function pennySmsHref() {
-  const appleMobile = typeof navigator !== 'undefined' && (
-    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  )
-  const body = encodeURIComponent('Hi Penny! I found you through Penny After Hours and wanted to say hello.')
-  return 'sms:+14029150789' + (appleMobile ? '&' : '?') + 'body=' + body
-}
 
 const POSTS = [
   {
@@ -546,39 +539,7 @@ export default function PennyAfterHours() {
               lovely troublemakers in my circle. The door is open and the
               night is yours. 🖤
             </p>
-            <section aria-label="Penny's contact information" style={{ borderTop: '1px solid rgba(250, 180, 237, .26)', paddingTop: '1.1rem', marginTop: '1.25rem', marginBottom: '1.25rem' }}>
-              <p className="penny-fans__eyebrow">CONTACT INFORMATION</p>
-              <div className="penny-contact-layout">
-                <dl style={{ display: 'grid', gap: '.85rem', margin: '.75rem 0', fontSize: '.95rem', overflowWrap: 'anywhere' }}>
-                  <div>
-                  <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Birthday</dt>
-                  <dd style={{ margin: '.15rem 0 0' }}><time dateTime="--10-31">10/31</time></dd>
-                  </div>
-                  <div>
-                  <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Phone</dt>
-                  <dd style={{ margin: '.15rem 0 0' }}>
-                    <details>
-                      <summary style={{ cursor: 'pointer', fontWeight: 800, color: '#ffb6e5', padding: '.25rem 0' }}>(402) 915-0789</summary>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem 1.25rem', padding: '.4rem 0' }}>
-                        <a href="tel:+14029150789">Call Penny</a>
-                        <a href={pennySmsHref()}>Text Penny</a>
-                      </div>
-                    </details>
-                  </dd>
-                  </div>
-                  <div>
-                  <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Email</dt>
-                  <dd style={{ margin: '.15rem 0 0' }}><a href={pennyWebsiteMailto("Hi Penny,\r\n\r\nI found you through Penny After Hours and wanted to get in touch.\r\n\r\n")}>Penny@WildCardDEV.com</a></dd>
-                  </div>
-                  <div>
-                  <dt style={{ color: 'var(--pf-muted)', fontSize: '.8rem' }}>Website</dt>
-                  <dd style={{ margin: '.15rem 0 0' }}><a href="https://www.wildcarddev.com/">www.wildcarddev.com</a></dd>
-                  </div>
-                </dl>
-                <ViewportVideo className="penny-contact-video" src="/static/Penny-Contact.mp4" poster="/static/Penny-Contact.webp" loop budgeted respectReducedMotion aria-hidden="true" />
-              </div>
-            </section>
-            <a href="https://party.wildcarddev.com/">Explore WildCard Party →</a>
+            <PennyContactCard emailHref={pennyWebsiteMailto("Hi Penny,\r\n\r\nI found you through Penny After Hours and wanted to get in touch.\r\n\r\n")} />
           </section>
         )}
 

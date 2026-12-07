@@ -6,6 +6,7 @@ import { pennyPrivateMedia } from './privateMediaUrl.js';
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PANEL_IMAGES } from './PennyAfterHoursSpinner.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
+import PennyContactCard from './PennyContactCard.jsx'
 import GalleryLoopVideo from './GalleryLoopVideo.jsx'
 import PennyAfterHoursSpinner from './PennyAfterHoursSpinner.jsx'
 import PennyThoughtBubble from './PennyThoughtBubble.jsx'
@@ -237,14 +238,9 @@ export default function AfterHoursDesktop() {
         <button className="ah-desktop__text-button" type="button" aria-expanded={showInfo}
           onClick={() => setShowInfo(v => !v)}>{showInfo ? 'Less info ↑' : 'More info ↓'}</button>
         {showInfo && <div className="ah-desktop__more-info">
-          <div className="penny-contact-layout">
-            <div>
-              <PennyAfterHoursMoreInfo />
-              <p>Contact: <a href={PENNY_CONTACT_HREF}>Penny@WildCardDEV.com</a></p>
-              <p><a href="https://party.wildcarddev.com/" target="_blank" rel="noopener noreferrer">WildCard Party</a> · <a href="https://pennytv.wildcarddev.com/" target="_blank" rel="noopener noreferrer">PennyTV</a></p>
-            </div>
-            <ViewportVideo className="penny-contact-video" src="/static/Penny-Contact.mp4" poster="/static/Penny-Contact.webp" loop budgeted respectReducedMotion aria-hidden="true" />
-          </div>
+          <PennyAfterHoursMoreInfo />
+          <PennyContactCard emailHref={PENNY_CONTACT_HREF} partyNewTab />
+          <p><a href="https://pennytv.wildcarddev.com/" target="_blank" rel="noopener noreferrer">PennyTV</a></p>
         </div>}
         <PennySocialPills />
       </section>
