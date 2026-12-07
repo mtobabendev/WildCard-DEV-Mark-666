@@ -60,3 +60,13 @@ test('settled net-positive payout alone gets the motion-aware WildCard glow',asy
  assert.ok(css.includes('[data-performance="balanced"],[data-performance="lightweight"]'));
  for(const color of ['#ff83d4','#bcff65','#bca1ff'])assert.ok(css.includes(color));
 })
+
+test('Spin and Stop share a decorative viewport video and native button state',async()=>{
+ const {readFileSync}=await import('node:fs')
+ const s=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8')
+ const css=readFileSync(new URL('../src/components/PennyVideoSlots.css',import.meta.url),'utf8')
+ assert.ok(s.includes('onClick={busy?stop:spin}'))
+ assert.ok(s.includes('src="/static/Penny-Slots-Button.mp4" poster="/static/Penny-Slots-Button.webp" loop budgeted respectReducedMotion active={!lowFx&&!busy&&!requesting}'))
+ assert.ok(s.includes('className="pvs__spin-label"'))
+ assert.ok(css.includes('aspect-ratio:3/1'))
+})
