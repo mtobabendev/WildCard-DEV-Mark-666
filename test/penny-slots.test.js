@@ -66,7 +66,24 @@ test('Spin and Stop share a decorative viewport video and native button state',a
  const s=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8')
  const css=readFileSync(new URL('../src/components/PennyVideoSlots.css',import.meta.url),'utf8')
  assert.ok(s.includes('onClick={busy?stop:spin}'))
- assert.ok(s.includes('src="/static/Penny-Slots-Button.mp4" poster="/static/Penny-Slots-Button.webp" loop budgeted respectReducedMotion active={!lowFx&&!busy&&!requesting}'))
+ assert.ok(s.includes('src="/static/Penny-Slots-Button.mp4" poster="/static/Penny-Slots-Button.webp" loop budgeted respectReducedMotion active={!lowFx&&!busy&&!requesting&&!celebration}'))
  assert.ok(s.includes('className="pvs__spin-label"'))
  assert.ok(css.includes('aspect-ratio:3/1'))
 })
+
+test('Win videos are selected exclusively by net gain at exact boundaries',async()=>{
+ const {winCelebration}=await import('../src/components/penny-slots-celebrations.js');
+ for(const [net,tier] of [[-100,null],[-1,null],[0,null],[99,null],[100,'Moneybags'],[199,'Moneybags'],[200,'Briefcase'],[299,'Briefcase'],[300,'Birthday'],[10000,'Birthday']]){
+  assert.equal(winCelebration({wager:100,payout:100+net}),tier?'/static/Penny-Win-'+tier+'.mp4':null);
+ }
+});
+test('Win celebration has bounded playback, clears on next spin, and suspends other slots videos',async()=>{
+ const {readFileSync,existsSync}=await import('node:fs');
+ const s=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8');
+ assert.ok(s.includes('const tier=winCelebration(r)'));
+ assert.ok(s.includes('setTimeout(()=>setCelebration(null),7500)'));
+ assert.ok(s.includes('loop={false} budgeted respectReducedMotion onEnded={clearCelebration}'));
+ assert.ok(s.includes('setCoinBurst(false);clearCelebration();'));
+ assert.ok(s.includes('active={!lowFx&&!celebration}'));
+ for(const tier of ['Moneybags','Briefcase','Birthday'])assert.ok(existsSync(new URL('../public/static/Penny-Win-'+tier+'.mp4',import.meta.url)));
+});

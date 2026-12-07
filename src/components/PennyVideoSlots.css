@@ -115,3 +115,8 @@ html:is([data-performance="balanced"],[data-performance="lightweight"]) .pvs__st
 .pvs__spin--stop .pvs__spin-label { color:#ffb2bf; text-shadow:0 1px 4px #000,0 0 10px #ff325e; }
 .pvs__spin:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 .pvs__spin:disabled .pvs__spin-label { opacity:.8; }
+
+/* The landscape celebration never crops the artwork or covers the reels. */
+.pvs__celebration{grid-column:1/-1;aspect-ratio:48/25;width:100%;max-width:32rem;margin:0 auto .35rem;overflow:hidden;border-radius:.5rem;background:#170d22;border:1px solid #79516f}
+.pvs__celebration video{display:block;width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.pvs__celebration{display:none}}

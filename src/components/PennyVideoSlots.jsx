@@ -1,6 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 import {SYMBOLS,TOTAL_WEIGHT,STARTING_BALANCE,WALLET_KEY,makeGrid,settleSpin,readWallet,applySpin,PAYLINES} from './penny-slots-engine.js';
 import ViewportVideo from './ViewportVideo.jsx';
+import {winCelebration} from './penny-slots-celebrations.js';
+import {usePerformance} from './use-performance.js';
 import {useAccountWallet} from './PennyAccountWallet.jsx';
 import './PennyVideoSlots.css';
 const byId=Object.fromEntries(SYMBOLS.map(s=>[s.id,s]));
@@ -23,6 +25,10 @@ function Slots({account=null,compact=false}={}){
  const [lowFx,setLowFx]=useState(()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  const [requesting,setRequesting]=useState(false);
  const [coinBurst,setCoinBurst]=useState(false),coinTimer=useRef(null);
+ const [celebration,setCelebration]=useState(null),celebrationTimer=useRef(null);
+ const profile=usePerformance();
+ const clearCelebration=()=>{clearTimeout(celebrationTimer.current);setCelebration(null);};
+ useEffect(()=>{if(lowFx||profile.name==='lightweight')clearCelebration();},[lowFx,profile.name]);
  const alive=useRef(true),frozen=useRef(null);
  const wallet=account?(busy||requesting?frozen.current:account.snapshot?.wallet)??{balance:0,history:[]}:localWallet;
  const lock=useRef(false),timer=useRef(null),pending=useRef(null),stoppingRef=useRef(false);
@@ -31,7 +37,7 @@ function Slots({account=null,compact=false}={}){
   alive.current=true;
   const update=e=>{if(e.key===WALLET_KEY||e.key===null)setWallet(readWallet());};
   window.addEventListener('storage',update);
-  return()=>{alive.current=false;window.removeEventListener('storage',update);clearTimeout(timer.current);clearTimeout(coinTimer.current);};
+  return()=>{alive.current=false;window.removeEventListener('storage',update);clearTimeout(timer.current);clearTimeout(coinTimer.current);clearTimeout(celebrationTimer.current);};
  },[]);
  const stop=()=>{
   if(!pending.current||stoppingRef.current)return;
@@ -44,6 +50,11 @@ function Slots({account=null,compact=false}={}){
    if(r.payout>r.wager&&!lowFx&&!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     clearTimeout(coinTimer.current);setCoinBurst(true);
     coinTimer.current=setTimeout(()=>setCoinBurst(false),500);
+    const tier=winCelebration(r);
+    if(tier&&profile.name!=='lightweight'&&!window.matchMedia('(max-width: 480px) and (max-height: 480px)').matches){
+     clearTimeout(celebrationTimer.current);setCelebration(tier);
+     celebrationTimer.current=setTimeout(()=>setCelebration(null),7500);
+    }
    }
    if(!wasPractice&&!account)setWallet(readWallet());
    pending.current=null;stoppingRef.current=false;lock.current=false;
@@ -58,7 +69,7 @@ function Slots({account=null,compact=false}={}){
  };
  const spin=async()=>{
   if(lock.current)return;
-  lock.current=true;setError('');clearTimeout(coinTimer.current);setCoinBurst(false);
+  lock.current=true;setError('');clearTimeout(coinTimer.current);setCoinBurst(false);clearCelebration();
   frozen.current=account?.snapshot?.wallet;
   let next,r;
   try {
@@ -91,8 +102,11 @@ function Slots({account=null,compact=false}={}){
    {coinBurst&&!lowFx&&<div className="pvs__coin-burst" aria-hidden="true">
     {Array.from({length:8},(_,i)=><span key={i}/>)}
    </div>}
+   {celebration&&!lowFx&&profile.name!=='lightweight'&&<div className="pvs__celebration" aria-hidden="true">
+    <ViewportVideo key={celebration} src={celebration} loop={false} budgeted respectReducedMotion onEnded={clearCelebration} />
+   </div>}
    {compact && <div className="pvs__host">
-    <ViewportVideo src="/static/dice/PennyCasinoHost.mp4" poster="/static/dice/PennyCasinoHost.webp" loop budgeted respectReducedMotion active={!lowFx} aria-hidden="true" />
+    <ViewportVideo src="/static/dice/PennyCasinoHost.mp4" poster="/static/dice/PennyCasinoHost.webp" loop budgeted respectReducedMotion active={!lowFx&&!celebration} aria-hidden="true" />
    </div>}
   <div className={'pvs__reels'+(busy?' pvs__reels--spinning':'')} aria-label="Five reels, three rows" aria-busy={busy}>
    {grid.map((col,c)=>{
@@ -112,9 +126,9 @@ function Slots({account=null,compact=false}={}){
    <label>PNY per line<select value={bet} onChange={e=>setBet(Number(e.target.value))} disabled={busy||requesting}>{[10,25,50,100].map(n=><option key={n}>{n}</option>)}</select></label>
    <label>Paylines<select value={lines} onChange={e=>setLines(Number(e.target.value))} disabled={busy||requesting}>{[1,5,10].map(n=><option key={n}>{n}</option>)}</select></label>
    <div className="pvs__total">Total wager<strong>{practice?'FREE':bet*lines+' PNY'}</strong></div>
-   <button type="button" className={'pvs__spin'+(busy?' pvs__spin--stop':'')} onClick={busy?stop:spin} disabled={requesting||stopping||(!busy&&!practice&&(wallet.balance<bet*lines||(account&&account.status!=="ready")))}><ViewportVideo className="pvs__spin-video" src="/static/Penny-Slots-Button.mp4" poster="/static/Penny-Slots-Button.webp" loop budgeted respectReducedMotion active={!lowFx&&!busy&&!requesting} aria-hidden="true" /><span className="pvs__spin-label">{requesting?'CONNECTING…':stopping?'STOPPING…':busy?'STOP':'SPIN'}</span></button>
+   <button type="button" className={'pvs__spin'+(busy?' pvs__spin--stop':'')} onClick={busy?stop:spin} disabled={requesting||stopping||(!busy&&!practice&&(wallet.balance<bet*lines||(account&&account.status!=="ready")))}><ViewportVideo className="pvs__spin-video" src="/static/Penny-Slots-Button.mp4" poster="/static/Penny-Slots-Button.webp" loop budgeted respectReducedMotion active={!lowFx&&!busy&&!requesting&&!celebration} aria-hidden="true" /><span className="pvs__spin-label">{requesting?'CONNECTING…':stopping?'STOPPING…':busy?'STOP':'SPIN'}</span></button>
   </div>
-  <div className="pvs__options"><label><input type="checkbox" checked={practice} onChange={e=>{setPractice(e.target.checked);setResult(null);}} disabled={busy||requesting}/> Free practice</label><label><input type="checkbox" checked={lowFx} onChange={e=>setLowFx(e.target.checked)} disabled={busy||requesting}/> Reduced motion</label></div>
+  <div className="pvs__options"><label><input type="checkbox" checked={practice} onChange={e=>{setPractice(e.target.checked);setResult(null);clearCelebration();}} disabled={busy||requesting}/> Free practice</label><label><input type="checkbox" checked={lowFx} onChange={e=>setLowFx(e.target.checked)} disabled={busy||requesting}/> Reduced motion</label></div>
   <p className={'pvs__status'+(profitable?' pvs__status--profit'+(lowFx?'':' pvs__status--glow'):'')} role="status">{requesting?"Waiting for account result…":error||(result?(result.payout?('Payout: '+result.payout+' PNY · '+(result.payout-result.wager>=0?'+':'')+(result.payout-result.wager)+' net'+(result.bonus?' · Tarot scatter bonus '+result.bonus:'')+(practice?' · practice only':'')):'No payout.'):busy?(stopping?'Reels stopping…':'Press STOP to reveal your result, or wait for automatic stop.'):wallet.balance<bet*lines&&!practice?'Free practice is available without PNY.':'Penny welcomes you to Lucky 666.')}</p>
   <details><summary>Rules, symbols and odds</summary><p>The mathematical average return, including the scatter payout, is approximately 148.47% of fictional credits wagered over many spins. Individual results vary. Each reel cell is independently drawn from the weights below. Two matching ordinary symbols (including Wild Penny) pay 2× the per-line stake; three or more matching symbols pay the best combination per active line. Hellfire requires at least three actual jackpot symbols. The single-line win frequency is approximately 33.4%, before scatter bonuses. STOP only reveals the preselected random outcome; it does not change the odds. Wild Penny substitutes except for jackpot or scatter. Three or more Tarot scatters anywhere pay twice the total wager in addition to line wins. No real money, redemption, or automatic spins.</p><div className="pvs__paytable"><table><thead><tr><th>Symbol</th><th>Weight</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>{SYMBOLS.map(s=><tr key={s.id}><td>{s.label}</td><td>{s.weight}/{TOTAL_WEIGHT}</td>{s.pays?<><td>{s.id === 'hellfire-jackpot' ? '—' : '2×'}</td>{s.pays.map((p,i)=><td key={i}>{p}×</td>)}</>:<td colSpan="4">Scatter</td>}</tr>)}</tbody></table></div><p>Line paths (top=1, middle=2, bottom=3): {PAYLINES.map((p,i)=>(i+1)+': '+p.map(n=>n+1).join('')).join(' · ')}</p></details>
   <details><summary>{account?"Account":"Local"} transactions ({wallet.history.length})</summary>{wallet.history.length?<ol>{wallet.history.map((h,i)=><li key={h.time+':'+i}>{h.game||'Lucky 666'} · {h.wager} wager / {h.payout} paid / {h.balance} PNY balance</li>)}</ol>:<p>No transactions yet.</p>}{!account&&<button onClick={()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(readWallet(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pennycoin-wallet.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>Export wallet history</button>}<p>{account?"Full account ledger export is above.":"Local to this browser; separate from account credits."}</p></details>
