@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DICE_COLORS, DEFAULT_DICE_COLOR, dicePalette, diceColorStyle} from '../src/components/dice-colors.js';
 const read=p=>readFileSync(new URL('../src/components/'+p,import.meta.url),'utf8');
-test('three selectable palettes share colors across both renderers',()=>{
- assert.deepEqual(Object.keys(DICE_COLORS),['white','obsidian','acid']);
+test('five selectable palettes share colors across both renderers',()=>{
+ assert.deepEqual(Object.keys(DICE_COLORS),['white','obsidian','acid','penny-pink','wildcard-purple']);
  assert.equal(DEFAULT_DICE_COLOR,'acid');
  assert.equal(dicePalette('invalid'),DICE_COLORS.acid);
  for(const id of Object.keys(DICE_COLORS)){
@@ -40,4 +40,20 @@ test('special effects are color-specific, decorative and acid only appears on a 
  assert.ok(css.includes('.dice-lab__acid-splash { display: none; }'));
  assert.ok(css.includes('animation: frostfire-flame'));
  assert.ok(css.includes('animation: frostfire-spark'));
+});
+
+test('Pink and purple share palettes and use bounded decorative roll effects',()=>{
+ const tray=read('DiceTray.jsx'),css=read('DiceTray.css'),craps=read('PennyCraps.jsx');
+ for(const [id,fx] of [['penny-pink','pink-glitter'],['wildcard-purple','blue-smoke']]){
+  assert.equal(dicePalette(id).marking,'#ffffff');
+  assert.ok(tray.includes("rolling && color === '"+id+"'"));
+  assert.ok(tray.includes('className="dice-lab__'+fx+'" aria-hidden="true"'));
+  assert.ok(css.includes('animation:dice-'+fx));
+  assert.ok(css.includes('[data-performance="lightweight"] .dice-lab__'+fx));
+  assert.ok(css.includes('.pcr__shoot[data-reduced="true"] .dice-lab__'+fx));
+ }
+ assert.ok(craps.includes('Object.entries(DICE_COLORS).map'));
+ assert.ok(craps.includes('style={diceColorStyle(color)}'));
+ assert.ok(craps.includes('color={color}'));
+ assert.ok(craps.includes('disabled={locked} onChange={e=>setColor(e.target.value)}'));
 });

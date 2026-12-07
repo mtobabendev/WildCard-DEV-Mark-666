@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {Die,ORIENT} from './DiceTray.jsx';
-import {diceColorStyle,DEFAULT_DICE_COLOR} from './dice-colors.js';
+import {DICE_COLORS,diceColorStyle,DEFAULT_DICE_COLOR} from './dice-colors.js';
 import {readWallet,WALLET_KEY,STARTING_BALANCE} from './penny-slots-engine.js';
 import {rollPair} from './penny-craps-engine.js';
 import {TABLE_POINTS,CHIPS,SPOT_GROUPS,spotLabel,betKey,removable,readTable,heldTotal,availableSpots,applyTableRoll} from './penny-table-engine.js';
@@ -13,6 +13,7 @@ export default function PennyCraps({account=null}){
  const [practice,setPractice]=useState(false),[practiceWallet,setPracticeWallet]=useState(practiceStart);
  const [draft,setDraft]=useState({}),[removals,setRemovals]=useState([]);
  const [dice,setDice]=useState(initialDice),[result,setResult]=useState(null),[rolling,setRolling]=useState(false),[requesting,setRequesting]=useState(false),[error,setError]=useState('');
+ const [color,setColor]=useState(DEFAULT_DICE_COLOR);
  const [lowFx,setLowFx]=useState(()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  const alive=useRef(true),frozen=useRef(null),busy=useRef(false),timer=useRef(null),turns=useRef(0);
  const wallet=practice?practiceWallet:account?((rolling||requesting?frozen.current:account.snapshot?.wallet)??{balance:0,history:[]}):localWallet;
@@ -67,9 +68,9 @@ export default function PennyCraps({account=null}){
   <header className="pcr__header"><div><p>PENNY'S CASINO</p><h2>CRAPS <span>TABLE</span></h2><p>Fictional PNY only. No cash value or redemption.</p></div><div className="pcr__wallet"><small>{practice?'PRACTICE BALANCE':account?'SHARED ACCOUNT WALLET':'SHARED LOCAL WALLET'}</small><strong>{!practice&&account&&!account.snapshot?'—':wallet.balance.toLocaleString()+' PNY'}</strong><small>{held.toLocaleString()} PNY held</small></div></header>
   <div className="pcr__felt">
    <div className="pcr__points" aria-label="Point numbers">{TABLE_POINTS.map(n=><div key={n} className={'pcr__number'+(table.point===n?' pcr__number--active':'')}><strong>{n}</strong>{table.point===n&&<span>ON</span>}</div>)}</div>
-   <div className="pcr__shoot" style={diceColorStyle(DEFAULT_DICE_COLOR)} data-reduced={lowFx}>
+   <div className="pcr__shoot" style={diceColorStyle(color)} data-reduced={lowFx}>
     <div className="pcr__puck" data-on={table.point!==null}>{table.point!==null?'POINT '+table.point:'OFF · COME OUT'}</div>
-    <div className="pcr__dice">{dice.map(d=><Die key={d.id} die={d} dieType="d6" rolling={rolling} hasRolled={!!result} color={DEFAULT_DICE_COLOR}/>)}</div>
+    <div className="pcr__dice">{dice.map(d=><Die key={d.id} die={d} dieType="d6" rolling={rolling} hasRolled={!!result} color={color}/>)}</div>
     <div className="pcr__roll-total">{rolling?'Rolling…':result?'TOTAL '+result.total:'ROLL TWO DICE'}</div>
    </div>
    <div className="pcr__chip-row" role="group" aria-label="Select fictional chip">{CHIPS.map(n=><button type="button" className="pcr__chip" key={n} aria-pressed={chip===n} disabled={locked} onClick={()=>setChip(n)}>{n}<small>PNY</small></button>)}</div>
@@ -82,6 +83,7 @@ export default function PennyCraps({account=null}){
   </div>
   <div className="pcr__controls">
    <div className="pcr__stake"><small>QUEUED / HELD</small><strong>{wager} / {held} PNY</strong>{refund>0&&<small>{refund} to return</small>}</div>
+   <label>Dice color<select value={color} disabled={locked} onChange={e=>setColor(e.target.value)}>{Object.entries(DICE_COLORS).map(([id,palette])=><option key={id} value={id}>{palette.label}</option>)}</select></label>
    <button type="button" className="pcr__roll" disabled={locked||wager>wallet.balance+refund} onClick={roll}>{requesting?'CONNECTING…':rolling?'ROLLING…':'ROLL DICE'}</button>
   </div>
   {(pending.length>0||removals.length>0)&&<section className="pcr__ledger"><h3>Queued for next roll</h3>{pending.map(b=><div key={b.spot}><span>{spotLabel(b.spot)} · {b.stake} PNY</span><button type="button" disabled={locked} onClick={()=>setDraft(v=>{const n={...v};delete n[b.spot];return n})}>Remove</button></div>)}<button type="button" disabled={locked} onClick={()=>{setDraft({});setRemovals([])}}>Clear queued changes</button></section>}

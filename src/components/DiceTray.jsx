@@ -54,6 +54,8 @@ export function Die({ die, dieType, rolling, hasRolled, color }) {
             <i /><i /><i />
           </span>
         )}
+        {rolling && color === 'penny-pink' && <span key={'glitter-'+die.rollKey} className="dice-lab__pink-glitter" aria-hidden="true" />}
+        {rolling && color === 'wildcard-purple' && <span key={'smoke-'+die.rollKey} className="dice-lab__blue-smoke" aria-hidden="true" />}
         {dieType === 'd6' ? (
         <div className="dice-lab__cube-scene" aria-hidden="true">
           <div className="dice-lab__cube" style={{
