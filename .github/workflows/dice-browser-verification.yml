@@ -1,4 +1,4 @@
-name: Isolated dice browser verification
+name: Live production dice browser verification
 on:
   push:
     branches: [review/dice-browser-verification-20261207]
@@ -47,7 +47,7 @@ jobs:
            await cdp('Page.enable');await cdp('Runtime.enable');
            for(const [width,height,mode,profile] of [[390,844,'compact','cinematic'],[1440,900,'full','cinematic'],[240,240,'dice','lightweight']]){
             await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
-            await cdp('Page.navigate',{url:'http://127.0.0.1:4241'+(mode==='compact'?'/?performance=':'/dice/index.html?performance=')+profile});
+            await cdp('Page.navigate',{url:'https://www.wildcarddev.com'+(mode==='compact'?'/?performance=':'/dice/?performance=')+profile});
             if(mode==='compact'){
              for(let n=0;n<80;n++){await sleep(100);await ev("document.querySelector('video[role=button]')?.click()");if(await ev("!!document.querySelector('.dice-lab__gamebar button')"))break;}
              await until("!!document.querySelector('.dice-lab__gamebar button')");
