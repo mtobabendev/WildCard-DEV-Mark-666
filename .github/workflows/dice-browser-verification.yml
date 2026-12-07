@@ -1,0 +1,88 @@
+name: Isolated purple default browser verification
+on:
+  push:
+    branches: [review/purple-default-browser-20261207]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 205e12c6853aca3e00f1df64433f2cdb51fea6cf
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - name: Verify exact candidate and build
+        run: |
+          test "$(git rev-parse HEAD)" = "205e12c6853aca3e00f1df64433f2cdb51fea6cf"
+          npm ci
+          npm run build
+      - name: Actual browser rolls
+        run: |
+          cat > dice-browser-smoke.mjs <<'NODE'
+          import {spawn} from 'node:child_process';
+          import {mkdtempSync,rmSync} from 'node:fs';
+          import {tmpdir} from 'node:os';
+          import {join} from 'node:path';
+          import assert from 'node:assert/strict';
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const profile=mkdtempSync(join(tmpdir(),'dice-smoke-'));
+          const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4241','--strictPort'],{stdio:'inherit'});
+          const browser=spawn(process.env.CHROME_BIN||'google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--autoplay-policy=no-user-gesture-required','--remote-debugging-port=9293','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+          let ws;let id=0;const pending=new Map();
+          async function ready(url){for(let i=0;i<80;i++){try{const r=await fetch(url);if(r.ok)return r}catch{}await sleep(200)}throw Error('Unavailable '+url)}
+          function cdp(method,params={}){return new Promise((resolve,reject)=>{const key=++id;pending.set(key,{resolve,reject});ws.send(JSON.stringify({id:key,method,params}));setTimeout(()=>{if(pending.delete(key))reject(Error('CDP timeout '+method))},8000).unref()})}
+          async function ev(expression){const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value}
+          async function until(expression){for(let i=0;i<100;i++){try{if(await ev(expression))return}catch{}await sleep(100)}throw Error('Timeout '+expression)}
+          try{
+           await ready('http://127.0.0.1:4241/dice/');
+           const tabs=await(await ready('http://127.0.0.1:9293/json/list')).json();
+           ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+           await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+           ws.addEventListener('message',e=>{const v=JSON.parse(e.data);const p=pending.get(v.id);if(p){pending.delete(v.id);v.error?p.reject(Error(JSON.stringify(v.error))):p.resolve(v.result)}});
+           await cdp('Page.enable');await cdp('Runtime.enable');
+           for(const [width,height,mode,profile] of [[390,844,'compact','cinematic'],[1440,900,'full','cinematic'],[240,240,'dice','lightweight']]){
+            await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+            await cdp('Page.navigate',{url:'http://127.0.0.1:4241'+(mode==='compact'?'/?performance=':'/dice/index.html?performance=')+profile});
+            if(mode==='compact'){
+             for(let n=0;n<80;n++){await sleep(100);await ev("document.querySelector('video[role=button]')?.click()");if(await ev("!!document.querySelector('.dice-lab__gamebar button')"))break;}
+             await until("!!document.querySelector('.dice-lab__gamebar button')");
+             await ev("document.querySelector('.dice-lab__gamebar button').click()");
+            }else{
+             await until("!!document.querySelector('.dice-lab__modes')");
+             if(mode==='full'){
+              await ev("Array.from(document.querySelectorAll('.dice-lab__modes button')).find(b=>b.textContent==='Craps Table').click()");
+              await until("!!document.querySelector('.pcr__roll')");
+              await ev("document.querySelector('.pcr__options input').click()");
+             }else await ev("document.querySelector('.dice-lab__gamebar button').click()");
+            }
+            const select=mode==='full'?'.pcr__controls select':'.dice-lab__color select';
+            const button=mode==='full'?'.pcr__roll':'.dice-lab__roll';
+            const root=mode==='full'?'.pcr__shoot':'.dice-lab__panel';
+            const query=sel=>'document.querySelector('+JSON.stringify(sel)+')';
+            await until('!!'+query(select));
+            assert.equal(await ev(query(select)+'.value'),'wildcard-purple');
+          console.log('PASS default WildCard Purple',width,mode);
+            assert.deepEqual(await ev('Array.from('+query(select)+'.options).map(o=>o.value)'),['white','obsidian','acid','penny-pink','wildcard-purple']);
+            for(const [color,fx,mid] of [['penny-pink','pink-glitter','200,37,130'],['wildcard-purple','blue-smoke','102,46,198']]){
+             await ev("(()=>{const s="+query(select)+";s.value='"+color+"';s.dispatchEvent(new Event('change',{bubbles:true}));})()");
+             await until("getComputedStyle("+query(root)+").getPropertyValue('--dice-face-mid').replaceAll(' ','')==='rgb("+mid+")'");
+             assert.equal(await ev("!!document.querySelector('.dice-lab__"+fx+"')"),false);
+             await ev(query(button)+".scrollIntoView({block:'center'});"+query(button)+".click()");
+             await until("!!document.querySelector('.dice-lab__"+fx+"')");
+             const state=await ev("(()=>{const e=document.querySelector('.dice-lab__"+fx+"'),s=getComputedStyle(e),p=document.querySelector('.dice-lab__pip');return {display:s.display,animation:s.animationName,pips:getComputedStyle(p).backgroundColor,disabled:"+query(select)+".disabled}})()");
+             assert.equal(state.pips,'rgb(255, 255, 255)');assert.equal(state.disabled,true);
+             if(profile==='lightweight')assert.equal(state.display,'none');else{assert.notEqual(state.display,'none');assert.equal(state.animation,'dice-'+fx)}
+             await until("!"+query(button)+".disabled");
+             assert.equal(await ev("!!document.querySelector('.dice-lab__"+fx+"')"),false);
+             console.log('PASS',width,mode,color,JSON.stringify(state));
+            }
+           }
+          }finally{ws?.close();browser.kill();server.kill();await sleep(300);try{rmSync(profile,{recursive:true,force:true})}catch{}}
+          
+          NODE
+          node dice-browser-smoke.mjs
