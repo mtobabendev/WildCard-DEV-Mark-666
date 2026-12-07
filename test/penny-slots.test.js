@@ -87,3 +87,14 @@ test('Win celebration has bounded playback, clears on next spin, and suspends ot
  assert.ok(s.includes('active={!lowFx&&!celebration}'));
  for(const tier of ['Moneybags','Briefcase','Birthday'])assert.ok(existsSync(new URL('../public/static/Penny-Win-'+tier+'.mp4',import.meta.url)));
 });
+
+test('Win artwork never inserts a row above the spin controls or payout status',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const s=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8');
+ const machine=s.indexOf('<div className="pvs__machine">');
+ const controls=s.indexOf('<div className="pvs__controls">');
+ const status=s.indexOf('role="status"');
+ const video=s.indexOf('<div className="pvs__celebration"');
+ const details=s.indexOf('<details><summary>Rules, symbols and odds');
+ assert.ok(machine>=0&&machine<controls&&controls<status&&status<video&&video<details);
+});
