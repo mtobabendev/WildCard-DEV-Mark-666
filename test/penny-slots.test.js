@@ -25,15 +25,18 @@ test('published single-line hit rate and average return match exact reel weights
  assert.ok(Math.abs(expected+2*scatter-1.484742966126382)<1e-9);
 });
 
-test('homepage reuses the slot component immediately above the unchanged compact dice tray',async()=>{
+test('homepage and dice route use one shared casino shell',async()=>{
  const {readFileSync}=await import('node:fs');
  const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
  const slots=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8');
  const lab=readFileSync(new URL('../src/DiceLab.jsx',import.meta.url),'utf8');
- assert.match(app,/<PennyVideoSlots compact \/>\s*<DiceTray compact \/>/);
+ assert.match(app,/<DiceCasino compact initialMode="slots" \/>/);
+ const hub=readFileSync(new URL('../src/components/DiceCasino.jsx',import.meta.url),'utf8');
+ assert.match(hub,/<PennyVideoSlots compact=\{compact\}/);
+ assert.match(hub,/<DiceTray compact=\{compact\}/);
  assert.match(slots,/ViewportVideo src="\/static\/dice\/PennyCasinoHost.mp4" poster="\/static\/dice\/PennyCasinoHost.webp" loop budgeted respectReducedMotion/);
  assert.match(slots,/href="\/dice\?mode=slots"/);
- assert.match(lab,/get\('mode'\) === 'slots' \? 'slots' : 'dice'/);
+ assert.match(lab,/casinoMode\(window.location.search\)/);
 });
 
 test('payout coin flourish is bounded and does not celebrate net losses',async()=>{

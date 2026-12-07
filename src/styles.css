@@ -6179,10 +6179,10 @@ body {
     border-bottom: 1px solid rgba(141,114,255,.25);
   }
 
-  .landing:not(.is-section) .home-primary-column > .home-dice-panel:has(> .pvs--compact) {
+  .landing:not(.is-section) .home-primary-column > .home-dice-panel:has(> .dice-casino) {
     width: min(42rem, 100%);
   }
-  .landing:not(.is-section) .home-dice-panel:has(> .pvs--compact) > .dice-lab__panel {
+  .landing:not(.is-section) .home-dice-panel > .dice-casino > .dice-lab__panel {
     width: 100%;
   }
 

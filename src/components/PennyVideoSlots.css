@@ -51,8 +51,8 @@
 .pvs__casino-link{display:block;text-align:center;font-size:.75rem;color:#e5b9ff;text-decoration:underline;margin-top:.4rem}
 
 @media (min-width:1100px) and (min-height:821px){
- .landing:not(.is-section) .home-primary-column > .home-dice-panel:has(> .pvs--compact){width:min(27rem,100%)}
- .home-dice-panel:has(> .pvs--compact) > .dice-lab__panel{width:min(17rem,100%);margin-inline:auto}
+ .landing:not(.is-section) .home-primary-column > .home-dice-panel:has(> .dice-casino){width:min(27rem,100%)}
+ .home-dice-panel > .dice-casino > .dice-lab__panel{width:min(17rem,100%);margin-inline:auto}
 }
 
 /* A bounded, one-shot payout flourish. Reuse the reel's existing PNY artwork. */

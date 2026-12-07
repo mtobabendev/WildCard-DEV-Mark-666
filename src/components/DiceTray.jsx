@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import './DiceTray.css';
 import PolyDie from './PolyDie.jsx';
 import CommanderLife from './CommanderLife.jsx';
-import { newCrapsGame, resolveCrapsRoll } from './craps-game.js';
 import ViewportVideo from './ViewportVideo.jsx';
 import { usePerformance } from './use-performance.js';
 import { DICE_COLORS, DEFAULT_DICE_COLOR, diceColorStyle } from './dice-colors.js';
@@ -98,7 +97,7 @@ export function Die({ die, dieType, rolling, hasRolled, color }) {
   );
 }
 
-export default function DiceTray({ compact = false, onRoll }) {
+export default function DiceTray({ compact = false, onRoll, onOpenCraps }) {
   const performance = usePerformance();
   const [dice, setDice] = useState(() => initialDice(2));
   const [count, setCount] = useState(2);
@@ -106,9 +105,6 @@ export default function DiceTray({ compact = false, onRoll }) {
   const [color, setColor] = useState(DEFAULT_DICE_COLOR);
   const [rolling, setRolling] = useState(false);
   const [last, setLast] = useState(null);
-  const [crapsMode, setCrapsMode] = useState(false);
-  const [craps, setCraps] = useState(newCrapsGame);
-  const regularDice = useRef(null);
   const turns = useRef(0);
   const busy = useRef(false);
   const timer = useRef(null);
@@ -116,35 +112,15 @@ export default function DiceTray({ compact = false, onRoll }) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const toggleCraps = () => {
-    if (busy.current) return;
-    if (crapsMode) {
-      const saved = regularDice.current;
-      if (saved) {
-        setCount(saved.count);
-        setDieType(saved.dieType);
-        setDice(saved.dice);
-        setLast(saved.last);
-      }
-    } else {
-      regularDice.current = { count, dieType, dice, last };
-      setCount(2);
-      setDieType('d6');
-      setDice(initialDice(2));
-      setLast(null);
-    }
-    setCrapsMode(!crapsMode);
-  };
-
   const changeCount = (next) => {
-    if (busy.current || crapsMode || next < 1 || next > 5) return;
+    if (busy.current || next < 1 || next > 5) return;
     setCount(next);
     setDice(initialDice(next));
     setLast(null);
   };
 
   const changeType = (next) => {
-    if (busy.current || crapsMode || dieType === next || !TYPES.includes(next)) return;
+    if (busy.current || dieType === next || !TYPES.includes(next)) return;
     setDieType(next);
     setDice(initialDice(count));
     setLast(null);
@@ -175,8 +151,7 @@ export default function DiceTray({ compact = false, onRoll }) {
     timer.current = setTimeout(() => {
       setRolling(false);
       setLast({ values: numbers, total });
-      if (crapsMode) setCraps(previous => resolveCrapsRoll(previous, total));
-      else onRoll?.({ values: numbers, total, dieType });
+      onRoll?.({ values: numbers, total, dieType });
       busy.current = false;
     }, reduced ? 0 : 1150);
   };
@@ -200,25 +175,12 @@ export default function DiceTray({ compact = false, onRoll }) {
               </div>
     
               <div className="dice-lab__gamebar">
-                <button type="button" aria-pressed={crapsMode} disabled={rolling} onClick={toggleCraps}>
-                  {crapsMode ? 'Back to dice roller' : "Play Kandy\'s Craps"}
-                </button>
+                <button type="button" disabled={rolling} onClick={onOpenCraps}>Play Kandy's Craps</button>
               </div>
-              {crapsMode && (
-                <section className="dice-lab__craps" aria-label="Craps game">
-                  <div className="dice-lab__craps-score">
-                    <strong>{craps.point === null ? 'Come-out roll' : 'Point: ' + craps.point}</strong>
-                    <span>Wins: {craps.wins} / Losses: {craps.losses}</span>
-                  </div>
-                  <p aria-live="polite" aria-atomic="true">{rolling ? 'Rolling...' : craps.message}</p>
-                  <details><summary>How to play</summary><p>Roll two six-sided dice. On the come-out, 7 or 11 wins; 2, 3 or 12 loses. Otherwise the total becomes your point. Roll the point again before a 7 to win. A new round starts on your next roll after a win or loss. Play only - no money, bets or prizes.</p></details>
-                  <button type="button" disabled={rolling} onClick={() => { setCraps(newCrapsGame()); setDice(initialDice(2)); setLast(null); }}>Reset game</button>
-                </section>
-              )}
-              <div className="dice-lab__typebar" role="group" aria-label="Select dice type" hidden={crapsMode}>
+              <div className="dice-lab__typebar" role="group" aria-label="Select dice type">
                 {TYPES.map(type => (
                   <button key={type} type="button" aria-pressed={dieType === type}
-                    disabled={rolling || crapsMode} onClick={() => changeType(type)}>
+                    disabled={rolling} onClick={() => changeType(type)}>
                     {type === 'd100' ? 'd%' : type.toUpperCase()}
                   </button>
                 ))}
@@ -262,12 +224,12 @@ export default function DiceTray({ compact = false, onRoll }) {
               </div>
     
               <div className="dice-lab__controls">
-                <div className="dice-lab__quantity" hidden={crapsMode}>
+                <div className="dice-lab__quantity">
                   <span>{dieType === 'd100' ? 'PERCENTILE PAIRS' : 'NUMBER OF DICE'}</span>
                   <div className="dice-lab__stepper">
-                    <button type="button" disabled={rolling || crapsMode || count === 1} onClick={() => changeCount(count - 1)} aria-label="Remove one die">−</button>
+                    <button type="button" disabled={rolling || count === 1} onClick={() => changeCount(count - 1)} aria-label="Remove one die">−</button>
                     <output aria-label="Dice count">{count}</output>
-                    <button type="button" disabled={rolling || crapsMode || count === 5} onClick={() => changeCount(count + 1)} aria-label="Add one die">+</button>
+                    <button type="button" disabled={rolling || count === 5} onClick={() => changeCount(count + 1)} aria-label="Add one die">+</button>
                   </div>
                 </div>
                 <label className="dice-lab__color">

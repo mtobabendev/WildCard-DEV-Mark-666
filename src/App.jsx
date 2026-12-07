@@ -18,8 +18,7 @@ import JennPanel from './components/JennPanel.jsx';
 import ViewportVideo from './components/ViewportVideo.jsx';
 import AshleyPanel from './components/AshleyPanel.jsx';
 const MarkThreeCarousel = lazy(() => import('./components/MarkThreeCarousel.jsx'));
-import DiceTray from './components/DiceTray.jsx';
-import PennyVideoSlots from './components/PennyVideoSlots.jsx';
+import DiceCasino from './components/DiceCasino.jsx';
 import PennyCoinHub from './components/PennyCoinHub.jsx';
 import VeilEffectsPlayground from './components/VeilEffectsPlayground.jsx';
 import mattAvatar from '../assets/matt-avatar-ui-v2.webp';
@@ -1543,8 +1542,7 @@ export default function App() {
 
       {isHome && !isWatch && pageVisible && (
         <section className="home-dice-panel" aria-label="Dice beneath the WildCard spinner">
-          <PennyVideoSlots compact />
-          <DiceTray compact />
+          <DiceCasino compact initialMode="slots" />
           <a className="home-dice-panel__link" href="/dice">Open the full Dice Chamber →</a>
         </section>
       )}

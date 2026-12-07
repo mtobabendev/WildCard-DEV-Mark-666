@@ -429,18 +429,9 @@
 .commander-life__icon { display: block; width: 48px; height: 48px; object-fit: contain; }
 .commander-life__scoreline output { min-width: 0; }
 
-/* Play-only craps reuses the existing tray and its dice controls. */
+/* Existing shortcut opens the shared casino table. */
 .dice-lab__gamebar { padding: .5rem .7rem; border-bottom: 1px solid #c58cea30; }
-.dice-lab__gamebar button, .dice-lab__craps button { min-height: 44px; padding: .4rem .7rem; border: 1px solid #967ab4; border-radius: .5rem; background: #30203f; color: #f4ecff; font-weight: 800; }
-.dice-lab__gamebar button { width: 100%; }
-.dice-lab__gamebar button[aria-pressed="true"] { background: #e3b3f8; color: #1c0b27; }
-.dice-lab__craps { padding: .65rem .7rem; border-bottom: 1px solid #c58cea30; background: #180f24; }
-.dice-lab__craps-score { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; align-items: center; }
-.dice-lab__craps-score strong { color: #f4d29d; }
-.dice-lab__craps-score span, .dice-lab__craps details { font-size: .8rem; color: #e4d4ee; }
-.dice-lab__craps p { margin: .5rem 0; overflow-wrap: anywhere; }
-.dice-lab__craps summary { cursor: pointer; min-height: 44px; padding: .65rem 0; }
-.dice-lab__typebar[hidden], .dice-lab__quantity[hidden] { display: none !important; }
+.dice-lab__gamebar button { width:100%; min-height:44px; padding:.4rem .7rem; border:1px solid #967ab4; border-radius:.5rem; background:#30203f; color:#f4ecff; font-weight:800; }
 
 /* Bounded, single-layer roll effects; no additional media or layout changes. */
 .dice-lab__pink-glitter,.dice-lab__blue-smoke {

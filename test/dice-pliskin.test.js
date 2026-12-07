@@ -8,8 +8,9 @@ test('shared tray uses local media and preserves reduced-motion, lightweight and
   assert.match(s,/active=\{!rolling\} loop budgeted respectReducedMotion/);
   assert.match(s,/onPointerDown=\{onPointerDown\} onPointerUp=\{onPointerUp\}/);
   assert.match(s,/randomDie\(sides\)/);
-  assert.match(read('src/App.jsx').toString(),/<DiceTray compact/);
-  assert.match(read('src/DiceLab.jsx').toString(),/<DiceTray onRoll=\{onRoll\}/);
+  assert.match(read('src/App.jsx').toString(),/<DiceCasino compact/);
+  assert.match(read('src/DiceLab.jsx').toString(),/<DiceCasino initialMode/);
+  assert.match(read('src/components/DiceCasino.jsx').toString(),/<DiceTray compact=\{compact\} onRoll=\{onRoll\}/);
   assert.match(read('src/components/DiceTray.css').toString(),/\.dice-lab__pliskin\s*\{[^}]*pointer-events:\s*none/);
 });
 test('local Penny Pliskin media is present and uses expected container formats', () => {
