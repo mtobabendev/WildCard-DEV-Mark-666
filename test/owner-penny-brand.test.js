@@ -39,3 +39,13 @@ test('Owner custom icon shortcuts preserve existing destinations',()=>{
 })
 
 test('Owner shortcuts use stacked native-ratio banners',()=>{const css=read('src/styles.css'); const block=css.slice(css.indexOf('/* Custom Owner shortcuts:')); assert.ok(block.includes('grid-template-columns: minmax(0, 1fr)')); assert.ok(block.includes('aspect-ratio: 960 / 203')); for(const file of ['Penny-Labs','Penny-Possibilities','Penny-Owner-Gate'])assert.ok(statSync(new URL('../public/static/'+file+'-Banner.webp',import.meta.url)).size<100000)})
+
+test('desktop Owner layout explicitly places all five rows without changing mobile',()=>{
+ const css=read('src/styles.css')
+ const block=css.slice(css.indexOf('/* Desktop Owner card:'))
+ assert.match(block,/@media \(min-width: 900px\)/)
+ assert.ok(block.includes('grid-template-rows: repeat(5, auto)'))
+ assert.ok(block.includes('grid-row: 1 / span 5'))
+ assert.ok(block.includes('aspect-ratio: 9 / 16'))
+ assert.ok(block.includes('grid-row: 5'))
+})

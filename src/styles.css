@@ -6327,3 +6327,82 @@ body {
     align-self: start;
   }
 }
+
+/* Desktop Owner card: one compact media rail, one readable shortcut column.
+   Explicit rows avoid the empty tracks in the old compact-landscape layout. */
+@media (min-width: 900px) {
+  .landing:not(.is-section) .identity-pair .identity-card--matt {
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+    grid-template-rows: repeat(5, auto);
+    gap: .35rem .65rem;
+    align-content: start;
+    align-self: start;
+  }
+  .landing:not(.is-section) .identity-card--matt .owner-media-stack {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    align-self: start;
+    align-items: center;
+    gap: .4rem;
+    width: 100%;
+    min-width: 0;
+  }
+  .landing:not(.is-section) .identity-card--matt .owner-media-stack > img {
+    width: min(100%, 5.5rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .landing:not(.is-section) .identity-card--matt .owner-feature-video-shell {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 9 / 16;
+  }
+  .landing:not(.is-section) .identity-card--matt .owner-feature-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .landing:not(.is-section) .identity-card--matt .owner-stripagram-tile {
+    width: min(100%, 7rem);
+    align-self: center;
+    margin: 0;
+  }
+  .landing:not(.is-section) .identity-card--matt > .owner-brand-heading {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr) min(40%, 6rem);
+    gap: .15rem .4rem;
+  }
+  .landing:not(.is-section) .identity-card--matt > a {
+    grid-column: 2;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .landing:not(.is-section) .identity-card--matt > a[href^="mailto:"] { grid-row: 2; }
+  .landing:not(.is-section) .identity-card--matt > a[href^="tel:"] { grid-row: 3; }
+  .landing:not(.is-section) .identity-card--matt .owner-project-pills {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    align-self: start;
+    gap: .3rem;
+  }
+  .landing:not(.is-section) .identity-card--matt .owner-link-deck {
+    grid-column: 2;
+    grid-row: 5;
+    align-self: start;
+    margin: 0;
+    justify-self: center;
+  }
+}
