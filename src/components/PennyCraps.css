@@ -52,3 +52,8 @@
 .pcr__ledger>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;flex-wrap:wrap}
 .pcr__ledger button{min-height:44px;border:1px solid #ad8ab2;border-radius:6px;background:#43224c;color:#fff;padding:5px 10px}
 .pcr__chip:focus-visible,.pcr__spot:focus-visible,.pcr__ledger button:focus-visible{outline:2px solid white;outline-offset:2px}
+
+.pcr__stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(88px,23vw,150px);gap:.5rem;align-items:center;margin:.5rem 0}
+.pcr__host{aspect-ratio:2/3;width:100%;overflow:hidden;border-radius:.5rem;background:#141020}
+.pcr__host video{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:380px){.pcr__stage{grid-template-columns:minmax(0,1fr)}.pcr__host{width:min(100%,100px);justify-self:center}}

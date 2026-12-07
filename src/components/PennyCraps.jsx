@@ -1,4 +1,6 @@
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
+import ViewportVideo from './ViewportVideo.jsx';
+import {kandyReaction} from './kandy-craps-media.js';
 import {Die,ORIENT} from './DiceTray.jsx';
 import {DICE_COLORS,diceColorStyle,DEFAULT_DICE_COLOR} from './dice-colors.js';
 import {readWallet,WALLET_KEY,STARTING_BALANCE} from './penny-slots-engine.js';
@@ -14,6 +16,9 @@ export default function PennyCraps({account=null}){
  const [draft,setDraft]=useState({}),[removals,setRemovals]=useState([]);
  const [dice,setDice]=useState(initialDice),[result,setResult]=useState(null),[rolling,setRolling]=useState(false),[requesting,setRequesting]=useState(false),[error,setError]=useState('');
  const [color,setColor]=useState(DEFAULT_DICE_COLOR);
+ const [host,setHost]=useState({clip:'idle',id:0});
+ const finishHost=useCallback(()=>setHost(h=>h.id===host.id&&h.clip!=='idle'?{clip:'idle',id:h.id+1}:h),[host.id]);
+ useEffect(()=>{if(host.clip==='idle')return;const timeout=setTimeout(finishHost,8500);return()=>clearTimeout(timeout)},[host.clip,finishHost]);
  const [lowFx,setLowFx]=useState(()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  const alive=useRef(true),frozen=useRef(null),busy=useRef(false),timer=useRef(null),turns=useRef(0);
  const wallet=practice?practiceWallet:account?((rolling||requesting?frozen.current:account.snapshot?.wallet)??{balance:0,history:[]}):localWallet;
@@ -33,6 +38,7 @@ export default function PennyCraps({account=null}){
   const amount=spot==='horn'?chip*4:chip;
   if(locked||!allowed.has(spot)||(draft[spot]||0)+amount>1000||wager+amount>wallet.balance+refund)return;
   setDraft(v=>({...v,[spot]:(v[spot]||0)+amount}));setError('');
+  if(!lowFx&&wager===0)setHost(h=>h.clip==='idle'?{clip:'roll',id:h.id+1}:h);
  }
  function takeDown(spot){
   if(locked)return;
@@ -61,6 +67,7 @@ export default function PennyCraps({account=null}){
   function finish(){
    if(practice)setPracticeWallet(next);else if(!account)setWallet(readWallet());
    setResult(settled);setRolling(false);busy.current=false;
+   setHost(h=>({clip:lowFx?'idle':kandyReaction(settled),id:h.id+1}));
   }
   if(lowFx)finish();else timer.current=setTimeout(finish,1150);
  }
@@ -68,10 +75,13 @@ export default function PennyCraps({account=null}){
   <header className="pcr__header"><div><p>PENNY'S CASINO</p><h2>CRAPS <span>TABLE</span></h2><p>Fictional PNY only. No cash value or redemption.</p></div><div className="pcr__wallet"><small>{practice?'PRACTICE BALANCE':account?'SHARED ACCOUNT WALLET':'SHARED LOCAL WALLET'}</small><strong>{!practice&&account&&!account.snapshot?'—':wallet.balance.toLocaleString()+' PNY'}</strong><small>{held.toLocaleString()} PNY held</small></div></header>
   <div className="pcr__felt">
    <div className="pcr__points" aria-label="Point numbers">{TABLE_POINTS.map(n=><div key={n} className={'pcr__number'+(table.point===n?' pcr__number--active':'')}><strong>{n}</strong>{table.point===n&&<span>ON</span>}</div>)}</div>
+   <div className="pcr__stage">
    <div className="pcr__shoot" style={diceColorStyle(color)} data-reduced={lowFx}>
     <div className="pcr__puck" data-on={table.point!==null}>{table.point!==null?'POINT '+table.point:'OFF · COME OUT'}</div>
     <div className="pcr__dice">{dice.map(d=><Die key={d.id} die={d} dieType="d6" rolling={rolling} hasRolled={!!result} color={color}/>)}</div>
     <div className="pcr__roll-total">{rolling?'Rolling…':result?'TOTAL '+result.total:'ROLL TWO DICE'}</div>
+   </div>
+   <div className="pcr__host" aria-hidden="true"><ViewportVideo key={host.id} src={'/static/dice/kandy-craps/kandy-'+host.clip+'.mp4'} poster="/static/dice/kandy-craps/kandy-poster.webp" loop={host.clip==='idle'} active={!lowFx} budgeted respectReducedMotion disablePictureInPicture onEnded={finishHost} onPlaybackFailure={finishHost}/></div>
    </div>
    <div className="pcr__chip-row" role="group" aria-label="Select fictional chip">{CHIPS.map(n=><button type="button" className="pcr__chip" key={n} aria-pressed={chip===n} disabled={locked} onClick={()=>setChip(n)}>{n}<small>PNY</small></button>)}</div>
    {SPOT_GROUPS.map(([label,spots])=><section className="pcr__bet-group" key={label} aria-label={label}>
@@ -88,7 +98,7 @@ export default function PennyCraps({account=null}){
   </div>
   {(pending.length>0||removals.length>0)&&<section className="pcr__ledger"><h3>Queued for next roll</h3>{pending.map(b=><div key={b.spot}><span>{spotLabel(b.spot)} · {b.stake} PNY</span><button type="button" disabled={locked} onClick={()=>setDraft(v=>{const n={...v};delete n[b.spot];return n})}>Remove</button></div>)}<button type="button" disabled={locked} onClick={()=>{setDraft({});setRemovals([])}}>Clear queued changes</button></section>}
   {table.bets.length>0&&<section className="pcr__ledger"><h3>On the table</h3>{table.bets.map(b=><div key={betKey(b)}><span>{spotLabel(b.spot)}{b.point?' · '+b.point:''} · {b.stake} PNY{removals.includes(b.spot)?' · return queued':''}</span>{removable(b)?<button type="button" disabled={locked} onClick={()=>takeDown(b.spot)}>{removals.includes(b.spot)?'Keep':'Take down'}</button>:<small>Contract</small>}</div>)}</section>}
-  <div className="pcr__options"><label><input type="checkbox" checked={practice} disabled={rolling||requesting} onChange={e=>{setPractice(e.target.checked);setPracticeWallet(practiceStart());setDraft({});setRemovals([]);setResult(null);setError('')}}/> Free practice</label><label><input type="checkbox" checked={lowFx} disabled={rolling||requesting} onChange={e=>setLowFx(e.target.checked)}/> Reduced motion</label></div>
+  <div className="pcr__options"><label><input type="checkbox" checked={practice} disabled={rolling||requesting} onChange={e=>{setPractice(e.target.checked);setPracticeWallet(practiceStart());setDraft({});setRemovals([]);setResult(null);setError('');setHost(h=>({clip:'idle',id:h.id+1}))}}/> Free practice</label><label><input type="checkbox" checked={lowFx} disabled={rolling||requesting} onChange={e=>{setLowFx(e.target.checked);setHost(h=>({clip:'idle',id:h.id+1}))}}/> Reduced motion</label></div>
   <p className="pcr__status" role="status">{error||(requesting?'Waiting for account result…':rolling?'Dice are rolling…':result?'Total '+result.total+' · '+result.payout+' returned/paid · '+result.held+' held'+(practice?' · practice only':''):'Select chips and table areas, then roll.')}</p>
   {result&&<details open><summary>Last roll settlement</summary><ul>{result.bets.map((b,i)=><li key={i}>{spotLabel(b.spot)}{b.point?' · '+b.point:''}: {b.outcome} · {b.payout} PNY paid</li>)}</ul></details>}
   <details><summary>Table rules and payout conventions</summary><p>Pass and Don't Pass open only on come-out. Come and Don't Come open when a point is on. Flat contracts stay until resolved. Odds can be added behind established contracts up to three times the flat stake. Place, Buy, Hardways and Come odds are off on come-out; other wagers work. Inactive Come odds return if their flat contract resolves. Winning wagers are paid and removed, not automatically repeated. Take-downs return on the next roll.</p><p>Place profits: 9:5 on 4/10, 7:5 on 5/9, 7:6 on 6/8. True odds: 2:1, 3:2, 6:5 respectively; lay/don't odds reverse these. Buy commission on wins is 5% of stake; Lay commission on wins is 5% of potential profit. Whole PNY profits round down and commissions round up. Field pays even money except 2/12 pay 2:1. Big 6/8 pay even money. Hard 4/10 pay 7:1, hard 6/8 pay 9:1. Any Seven pays 4:1, Any Craps 7:1. Horn splits the stake into four equal bets on 2, 3, 11, 12; 2/12 pay 30:1 and 3/11 pay 15:1 on the winning portion. Contract stakes and other held wagers persist across reloads and game switches. Practice is separate and resets on entering it.</p></details>
