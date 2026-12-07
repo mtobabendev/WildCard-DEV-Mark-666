@@ -730,7 +730,7 @@ function ContactPanels({
               rel="noreferrer"
               aria-label="See WildCard Labs live"
             >
-              <img src="/static/Penny-Labs.webp" alt="LABS" width="320" height="320" decoding="async" />
+              <img src="/static/Penny-Labs-Banner.webp" alt="LABS" width="960" height="203" decoding="async" />
             </a>
 
             <a
@@ -740,7 +740,7 @@ function ContactPanels({
               rel="noreferrer"
               aria-label="Explore the possibilities with Penny's Garage"
             >
-              <img src="/static/Penny-Possibilities.webp" alt="THE POSSIBILITIES" width="320" height="320" decoding="async" />
+              <img src="/static/Penny-Possibilities-Banner.webp" alt="THE POSSIBILITIES" width="960" height="203" decoding="async" />
             </a>
 
             <a
@@ -748,7 +748,7 @@ function ContactPanels({
               href="https://party.wildcarddev.com/?app=afterhours-admin"
               aria-label="Owner Gate — manage members and access"
             >
-              <img src="/static/Penny-Owner-Gate.webp" alt="OWNER GATE" width="320" height="320" decoding="async" />
+              <img src="/static/Penny-Owner-Gate-Banner.webp" alt="OWNER GATE" width="960" height="203" decoding="async" />
             </a>
           </div>
 
