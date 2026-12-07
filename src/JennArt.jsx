@@ -1,8 +1,5 @@
 import ViewportVideo from './components/ViewportVideo.jsx';
-import { useEffect } from 'react';
 import './jenn-art.css';
-import AskPenny from './components/AskPenny.jsx';
-import ShowcaseOrbit from './components/ShowcaseOrbit.jsx';
 import CreatorDisplayOrbit from './components/CreatorDisplayOrbit.jsx';
 
 const exhibits = [
@@ -15,20 +12,14 @@ const exhibits = [
 ];
 
 export default function JennArt() {
-  useEffect(() => { document.title = 'Jenn’s Art | WildCard DEV'; }, []);
   return (
-    <main className="jenn-art">
-      <header>
-        <a href="/">← WildCard DEV</a>
-        <a href="https://www.facebook.com/jennifer.mcbride.946517" target="_blank" rel="noopener noreferrer">Jenn on Facebook ↗</a>
-      </header>
+    <div className="jenn-art">
       <section>
         <p className="jenn-art__eyebrow">WILDCARD DEV · ART</p>
         <ViewportVideo className="jenn-art__intro" src="/static/JennArtGalleryOptimized.webm" poster="/static/JennArtGalleryIntroPoster.webp" loop budgeted respectReducedMotion aria-label="Jenn art gallery introduction" />
         <h1>Jenn’s Art</h1>
         <p><a href="mailto:Jenn@WildCardDEV.com">Jenn@WildCardDEV.com</a></p>
         <p>Explore Jenn’s original AI animations, HeroClix-inspired characters and creative artwork.</p>
-        <ShowcaseOrbit label="Jenn navigation" items={[{label:'Home',href:'/',icon:'♠'},{label:'Facebook',href:'https://www.facebook.com/jennifer.mcbride.946517',icon:'f'},{label:'Art',href:'#jenn-exhibits',icon:'✦'}]} />
         <div id="jenn-exhibits"><CreatorDisplayOrbit name="Jenn" symbol="✦" slideshow videoCards liveTiles items={exhibits} /></div>
         <div className="jenn-art__grid">
           {exhibits.map(exhibit => (
@@ -39,7 +30,6 @@ export default function JennArt() {
           ))}
         </div>
       </section>
-      <AskPenny />
-    </main>
+    </div>
   );
 }

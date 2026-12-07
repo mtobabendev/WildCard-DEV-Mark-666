@@ -1,4 +1,4 @@
-.jenn-art { box-sizing: border-box; min-height: 100dvh; padding: clamp(1rem,4vw,3rem); background: radial-gradient(ellipse at top,#26173b,#090611 70%); color:#f7edff; font: 1rem/1.5 Inter,system-ui,sans-serif; }
+.jenn-art { box-sizing: border-box; min-height: 0; padding: clamp(1rem,4vw,3rem); background: radial-gradient(ellipse at top,#26173b,#090611 70%); color:#f7edff; font: 1rem/1.5 Inter,system-ui,sans-serif; }
 .jenn-art * { box-sizing: border-box; }
 .jenn-art header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; max-width:65rem; margin:0 auto 2rem; }
 .jenn-art a { color:#ffb5e8; text-decoration:underline; }

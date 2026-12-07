@@ -24,7 +24,7 @@ test('all spreads deal unique cards without mutating deck',()=>{
 });
 test('same component mounted for Kandy and both Penny layouts',()=>{
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
- assert.match(read('src/CreatorShowcase.jsx'),/<TarotChamber host="kandy"/);
+ assert.match(read('src/components/CreatorPublicFeatures.jsx'),/<TarotChamber host="kandy"/);
  for(const p of ['src/PennyAfterHours.jsx','src/components/AfterHoursDesktop.jsx'])assert.match(read(p),/<TarotChamber host="penny"/);
  assert.doesNotMatch(read('src/components/tarotEngine.js'),/\bfetch\s*\(|localStorage|XMLHttpRequest/);
 });

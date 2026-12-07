@@ -1,3 +1,4 @@
+import {creatorRedirect} from './creator-profile-routes.js';
 import { initializePerformance, startAdaptivePerformance } from './components/performance-profile.js';
 import './performance.css';
 import './responsive-media.css';
@@ -8,6 +9,7 @@ import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import MessengerLauncher from './components/MessengerLauncher.jsx';
 import AfterHoursGate from './components/AfterHoursGate.jsx';
+import AfterHoursPublicProfile from './components/AfterHoursPublicProfile.jsx';
 import AskPenny from './components/AskPenny.jsx';
 import pennySaysHelloWebm from '../assets/PennyWildCardIntro-new-mobile-optimized.webm';
 import pennyMobileIntro from '../assets/PennyWildCardIntro-mobile-v3.webm';
@@ -217,26 +219,15 @@ function SiteEntry() {
 const root = createRoot(document.getElementById('root'));
 const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
-const showcaseRoutes = { '/creators': 'directory', '/kandy/showcase': 'kandy', '/lucy/showcase': 'lucy', '/erica/showcase': 'erica', '/ashley/memorial': 'ashley' };
-if (Object.hasOwn(showcaseRoutes, normalizedPath)) {
-  import('./CreatorShowcase.jsx')
-    .then(({ default: CreatorShowcase }) => {
-      root.render(<StrictMode><CreatorShowcase profileId={showcaseRoutes[normalizedPath]} /><MessengerLauncher /><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm" /></StrictMode>);
-    })
-    .catch(() => { window.location.replace('/'); });
-} else if (normalizedPath === '/jenn/art') {
-  import('./JennArt.jsx')
-    .then(({ default: JennArt }) => {
-      root.render(
-        <StrictMode>
-          <JennArt />
-          <MessengerLauncher />
-        <PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm" /></StrictMode>,
-      );
-    })
-    .catch(() => { window.location.replace('/'); });
-} else if (normalizedPath === '/ashley/what-if') {
-  window.location.replace('/ashley/after-hours' + window.location.search + window.location.hash);
+const legacyCreatorRoute = creatorRedirect(normalizedPath,window.location.search,window.location.hash);
+if (legacyCreatorRoute) {
+  window.location.replace(legacyCreatorRoute);
+} else if (normalizedPath === '/creators') {
+  import('./CreatorDirectory.jsx')
+    .then(({default: CreatorDirectory})=>root.render(<StrictMode><CreatorDirectory/><MessengerLauncher/><AskPenny/><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm"/></StrictMode>))
+    .catch(()=>window.location.replace('/'));
+} else if (normalizedPath === '/jenn/after-hours') {
+  root.render(<StrictMode><AfterHoursPublicProfile area="jenn"/><MessengerLauncher/><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm"/></StrictMode>);
 } else if (normalizedPath === '/penny/after-hours') {
   import('./PennyAfterHours.jsx')
     .then(({ default: PennyAfterHours }) => {
@@ -264,6 +255,7 @@ if (Object.hasOwn(showcaseRoutes, normalizedPath)) {
         <StrictMode>
           <AfterHoursGate area={area}><AfterHoursPrivateArea area={area} /></AfterHoursGate>
           <MessengerLauncher />
+          <PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm" />
         </StrictMode>,
       );
     })

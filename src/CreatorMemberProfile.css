@@ -26,3 +26,7 @@
 .creator-member__music-shortcut > span { font-size:1.25em; }
 #creator-member-tabs { scroll-margin-top:12px; }
 .creator-member .penny-fans__bottom-nav > * > span:first-child { font-size:1.4rem; line-height:1; }
+
+.creator-member .ah-desktop__tabs { flex-wrap:wrap; }
+.creator-member .ah-desktop__tabs button { min-width:max-content; }
+#creator-member-tabs { scroll-margin-top:70px; }

@@ -981,7 +981,7 @@ function ContactPanels({
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Music</span>
                 </a>
 
-                <a className="identity-link-card kandy-link-card--tarot" href="/kandy/showcase" aria-label="Kandy Art and Tarot creative portfolio">
+                <a className="identity-link-card kandy-link-card--tarot" href="/kandy/after-hours?tab=tarot" aria-label="Kandy Art and Tarot">
                   <picture className="director-stripagram-art" aria-hidden="true">
                     <PerformanceStillSource srcSet="/static/Kandy_16bit_Tarot.png" />
                     <img src="/static/Kandy_16bit_Tarot.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
@@ -2629,7 +2629,7 @@ export default function App() {
             )}
           </div>
         </article>
-        <JennPanel videoActive={pennyVideoActive} links={<TwoLinkSpinner person="Jenn" facebook="https://www.facebook.com/jennifer.mcbride.946517" destination="/jenn/art" label="ART" facebookArt="/static/Jenn_Facebook_Loop" destinationArt="/static/Jenn_Art_Loop" symbol="✦" />} />
+        <JennPanel videoActive={pennyVideoActive} links={<TwoLinkSpinner person="Jenn" facebook="https://www.facebook.com/jennifer.mcbride.946517" destination="/jenn/after-hours?tab=art" label="ART" facebookArt="/static/Jenn_Facebook_Loop" destinationArt="/static/Jenn_Art_Loop" symbol="✦" />} />
         </div>
       </section>
 

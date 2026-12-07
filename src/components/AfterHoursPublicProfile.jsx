@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import PennyProfileActions from './PennyProfileActions.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
+import CreatorPublicFeatures from './CreatorPublicFeatures.jsx'
+import AskPenny from './AskPenny.jsx'
 import kandyCover from '../../assets/KandyKandle-balanced.webp'
 import './AfterHoursPublicProfile.css'
 
@@ -19,10 +21,11 @@ export const LABEL = {
   kandy: {
     name: 'Kandy', short: 'Kandy',
     headline: 'Artist · Music · Tarot',
-    description: 'Meet Kandy through her WildCard creator showcase, music, original art and creative projects.',
+    description: "Explore Kandy's music, original art, stories and tarot.",
     image: kandyCover,
     links: [
-      { name: 'Kandy Art & Tarot', href: '/kandy/showcase' },
+      { name: 'Facebook', href: 'https://www.facebook.com/share/1EXJvJchHu/' },
+      { name: 'Suno', href: 'https://suno.com/s/8wuDm8yj3GZIab9M' },
       { name: 'Stripagram', href: PARTY + '/stripagram/?profile=kandy' },
     ],
   },
@@ -32,22 +35,28 @@ export const LABEL = {
     description: 'Remember Ashley through her memorial and member-only Time Capsule. Her story remains an important part of WildCard DEV.',
     image: '/static/AshleyPenthouseMemory.webp',
     links: [
-      { name: 'Ashley Memorial', href: '/ashley/memorial' },
+      { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100083462238607' },
     ],
   },
   lucy: {
     name: 'Lucy', short: 'Lucy', headline: 'Athletic Director',
     description: 'Meet Lucy, WildCard DEV’s Athletic Director. Explore her creative projects and member collections.',
     image: '/static/LucyAthleticDirector.webp', video: '/static/LucyAthleticDirector.webm',
-    links: [{ name: 'Lucy Creative Showcase', href: '/lucy/showcase' }, { name: 'Stripagram', href: PARTY + '/stripagram/?profile=lucy' }],
+    links: [{ name: 'Stripagram', href: PARTY + '/stripagram/?profile=lucy' }],
   },
   erica: {
     name: 'Erica', short: 'Erica', headline: 'Director of IT',
     description: 'Meet Erica, WildCard DEV’s Director of IT. Explore her creative projects and member collections.',
     image: '/static/EricaDirectorIT.webp', video: '/static/EricaDirectorIT.webm',
-    links: [{ name: 'Erica Creative Showcase', href: '/erica/showcase' }, { name: 'Stripagram', href: PARTY + '/stripagram/?profile=erica' }],
+    links: [{ name: 'Stripagram', href: PARTY + '/stripagram/?profile=erica' }],
   },
 
+  jenn: {
+    name: 'Jenn', short: 'Jenn', headline: 'Original art & animation',
+    description: 'Explore original AI animations, HeroClix-inspired characters and creative artwork.',
+    image: '/static/JennArtGalleryIntroPoster.webp',
+    links: [{ name: 'Facebook', href: 'https://www.facebook.com/jennifer.mcbride.946517' },{name:'Email',href:'mailto:Jenn@WildCardDEV.com'}],
+  },
 }
 
 const PUBLIC_ROLEPLAY = '/static/penny-roleplay-tile.mp4'
@@ -70,7 +79,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
   return <main className={'afterhours-public afterhours-public--' + area}>
     <header className="afterhours-public__top">
       <a href="/">♠ WildCard DEV</a>
-      <span>{profile.short.toUpperCase()} / AFTER HOURS · 18+</span>
+      <span>{profile.short.toUpperCase()} / AFTER HOURS{area==='jenn'?'':' \u00b7 18+'}</span>
       <a href="/creators">Creators</a>
     </header>
     <div className="afterhours-public__shell">
@@ -118,7 +127,9 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
         </div>
       </section>}
 
-      <section className="afterhours-public__access" aria-label={profile.short + ' member-only collections'}>
+      <CreatorPublicFeatures area={area} />
+
+      {area!=='jenn'&&<section className="afterhours-public__access" aria-label={profile.short + ' member-only collections'}>
         <p className="afterhours-public__eyebrow">PRIVATE COLLECTIONS · OWNER-APPROVED ACCESS</p>
         <h2>Inside {profile.short}'s private vault 🔐</h2>
         <p role="status">{accessMessage(accessStatus, profile.short)}</p>
@@ -127,7 +138,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
           <button type="button" onClick={onRetry}>Check membership</button>
         </div>
         <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
-      </section>
+      </section>}
 
       <nav className="afterhours-public__links" aria-label={profile.short + ' public links'}>
         {profile.links.map(link => <a key={link.href} href={link.href}
@@ -135,6 +146,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
           rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}>{link.name} ↗</a>)}
       </nav>
     </div>
-    <footer className="afterhours-public__footer">♠ WildCard DEV · Public preview · Member collections remain private</footer>
+    {area!=='penny'&&<AskPenny />}
+    <footer className="afterhours-public__footer">WildCard DEV - {area==='jenn'?'Public art collection':'Public preview - Member collections remain private'}</footer>
   </main>
 }

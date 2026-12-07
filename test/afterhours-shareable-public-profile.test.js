@@ -32,12 +32,12 @@ test('public guest page contains only explicitly public-safe preview media', () 
   assert.match(guest, /Sign in to WildCard Messenger/)
 })
 
-test('shareable Kandy and Ashley landing sections link to their existing WildCard pages', () => {
+test('shareable Kandy and Ashley profiles include their public creative features', () => {
   assert.match(guest, /kandy: \{/)
   assert.match(guest, /ashley: \{/)
-  assert.match(guest, /href: '\/kandy\/showcase'/)
+  assert.match(guest, /<CreatorPublicFeatures area=\{area\}/)
   assert.doesNotMatch(guest, /href: '\/ashley\/what-if'/)
-  assert.match(guest, /href: '\/ashley\/memorial'/)
+  assert.doesNotMatch(guest, /href: '\/ashley\/memorial'/)
   const actions = file('../src/components/PennyProfileActions.jsx')
   assert.match(guest, /<PennyProfileActions area=\{area\} name=\{profile.short\} \/>/)
   assert.match(actions, /https:\/\/www\.wildcarddev\.com\/' \+ area \+ '\/after-hours'/)

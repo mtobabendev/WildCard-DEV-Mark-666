@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ashleyArchivePosts } from './ashleyArchive.js'
+import { ashleyTimeCapsulePosts } from './ashleyArchive.js'
+import {creatorTabs,creatorTabLabel} from './creator-profile-routes.js'
+import {CreatorFeature} from './components/CreatorPublicFeatures.jsx'
 import { LABEL } from './components/AfterHoursPublicProfile.jsx'
 import PennyProfileActions from './components/PennyProfileActions.jsx'
 import PennyPrivateCollections from './components/PennyPrivateCollections.jsx'
@@ -47,10 +49,11 @@ function CreatorFriends({ area, desktop = false }) {
 
 export default function AfterHoursPrivateArea({ area }) {
   const profile = LABEL[area]
-  const TABS = area === 'kandy' ? ['posts', 'photos', 'videos', 'music', 'profile'] : ['posts', 'photos', 'videos', 'profile']
+  const TABS = creatorTabs(area)
   const managed = useManagedContent(area)
   const annieVideo = area === 'erica' ? managed.media.find(item => item.name === 'wc-vault__Annie__Annie-Administrative-Assistant.mp4' && item.type === 'video/mp4') : null
-  const archive = area === 'ashley' ? {...managed, content: {...managed.content, posts: ashleyArchivePosts(managed)}} : null
+  const archive = area === 'ashley' ? {...managed, content: {...managed.content, posts: ashleyTimeCapsulePosts(managed)}} : null
+  const feed = archive ? {...managed,content:{...managed.content,posts:managed.content.posts.filter(post=>!archive.content.posts.some(item=>item.mediaId===post.mediaId))}} : managed
   const [tab, setTab] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get('tab')
     return TABS.includes(requested) ? requested : 'posts'
@@ -73,7 +76,7 @@ export default function AfterHoursPrivateArea({ area }) {
     if (profile) document.title = profile.short + ' After Hours · WildCard DEV'
   }, [profile])
   useEffect(() => {
-    if (desktop || tab !== 'music' || new URLSearchParams(window.location.search).get('tab') !== 'music') return undefined
+    if (!new URLSearchParams(window.location.search).get('tab')) return undefined
     const frame = window.requestAnimationFrame(() => document.getElementById('creator-member-tabs')?.scrollIntoView({ block: 'start' }))
     return () => window.cancelAnimationFrame(frame)
   }, [desktop])
@@ -90,9 +93,9 @@ export default function AfterHoursPrivateArea({ area }) {
     else url.searchParams.set('tab', next)
     window.history.replaceState(null, '', url)
   }
-  const openMusic = () => {
-    choose('music')
-    window.requestAnimationFrame(() => document.getElementById('creator-member-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  const openFeature = next => {
+    choose(next)
+    window.requestAnimationFrame(() => document.getElementById('creator-member-tabs')?.scrollIntoView({ behavior: 'auto', block: 'start' }))
   }
   const pause=<button type="button" className={desktop?'ah-desktop__avatar-pause':'penny-fans__avatar-control'} aria-label={avatarPaused?'Resume avatar video':'Pause avatar video'} aria-pressed={avatarPaused} onClick={()=>setAvatarPaused(v=>!v)}>👀</button>
   const avatar = <button type="button"
@@ -108,9 +111,11 @@ export default function AfterHoursPrivateArea({ area }) {
       aria-expanded={more} onClick={() => setMore(v => !v)}>{more ? 'Less info ↑' : 'More info ↓'}</button>
     {more && <p className="creator-member__description">Explore {name}’s original WildCard DEV creator pages and approved member collections.</p>}
     <nav className="creator-member__links" aria-label={name + ' links'}>
+      {area==='kandy'&&<button type="button" onClick={()=>openFeature('tarot')}>Art & Tarot</button>}
+      {area==='ashley'&&<><button type="button" onClick={()=>openFeature('memorial')}>Memorial</button><button type="button" onClick={()=>openFeature('time-capsule')}>Time Capsule</button></>}
       {profile.links.map(link => <a key={link.href} href={link.href}>{link.name} ↗</a>)}
     </nav>
-    {area === 'kandy' && !desktop && <button type="button" className="creator-member__music-shortcut" onClick={openMusic}>
+    {area === 'kandy' && !desktop && <button type="button" className="creator-member__music-shortcut" onClick={()=>openFeature('music')}>
       ♫ Listen to Kandy's Music <span aria-hidden="true">→</span>
     </button>}
   </>
@@ -131,19 +136,19 @@ export default function AfterHoursPrivateArea({ area }) {
     </section>
     <PennyAfterHoursSpinner managed={managed} area={area} name={name} />
     <nav id="creator-member-tabs" className={desktop ? 'ah-desktop__tabs' : 'penny-fans__tabs'} aria-label="Content sections">
-      {TABS.map(id => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => choose(id)}>{id.toUpperCase()}</button>)}
+      {TABS.map(id => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => choose(id)}>{creatorTabLabel(id)}</button>)}
     </nav>
     {tab === 'posts' ? <section className={desktop ? 'ah-desktop__posts' : 'penny-fans__feed'} aria-label={name + ' posts'}>
       <label className="creator-member__search">Search posts <input type="search" value={query} onChange={e=>setQuery(e.target.value)} /></label>
-      <ManagedPosts data={managed} name={name} desktop={desktop} query={query} />
-      {archive && <ManagedPosts data={archive} name={name} desktop={desktop} query={query} />}
+      <ManagedPosts data={feed} name={name} desktop={desktop} query={query} />
+      {archive&&<button type="button" className="creator-member__music-shortcut" onClick={()=>openFeature('time-capsule')}>Explore Ashley's Time Capsule</button>}
       {builtinVisible(managed,'spotlight')&&(!query.trim()||(spotlight.title+' '+spotlight.copy).toLowerCase().includes(query.trim().toLowerCase()))&&<article className={desktop ? 'ah-desktop__post' : 'penny-fans__featured-post'}>
         <header className="creator-member__post-header"><img src={profile.image} alt="" /><div><strong>{name} ♠</strong><small>Creator spotlight</small></div></header>
         <div className="penny-fans__featured-copy"><h2>{spotlight.title}</h2><p style={{whiteSpace:'pre-wrap'}}>{spotlight.copy}</p></div>
         <BuiltinMedia data={managed} id="spotlight" title={spotlight.title}>
-        <a className="creator-member__post-art" href={profile.links[0].href}><img src={profile.image} alt={'Visit ' + name + '’s WildCard creator page'} /></a>
+        <a className="creator-member__post-art" href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':'profile')}><img src={profile.image} alt={'Visit ' + name + '’s WildCard creator page'} /></a>
         </BuiltinMedia><BuiltinLink data={managed} id="spotlight"/>
-        <footer className="creator-member__post-footer">♠ WILDCARD DEV ORIGINAL <a href={profile.links[0].href}>Explore ↗</a></footer>
+        <footer className="creator-member__post-footer">♠ WILDCARD DEV ORIGINAL <a href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':'profile')}>Explore ↗</a></footer>
       </article>}
       <div className="creator-member__links"><button onClick={() => choose('photos')}>Explore photo collections</button><button onClick={() => choose('videos')}>Explore video collections</button></div>
     </section> : tab==='profile' ? <section className="penny-fans__about" aria-label={'About '+name}>
@@ -152,13 +157,14 @@ export default function AfterHoursPrivateArea({ area }) {
       <ManagedProfileVideo data={managed} />
       {profile.video && !managed.content.profileVideoId && <ViewportVideo src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} />}
       <p>{profile.description}</p>
+      <CreatorFeature area={area} tab="profile" member />
       {annieVideo && <section aria-label="Annie - Administrative Assistant" style={{marginTop:16}}>
         <h3>Annie ♠</h3>
         <p>Administrative Assistant to Erica</p>
         <ManagedProfileVideo data={{...managed,content:{...managed.content,profileVideoId:annieVideo.id}}} />
       </section>}
       <nav className="creator-member__links">{profile.links.map(link=><a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
-    </section> : <PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />}
+    </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
   </>
 
   if (desktop) return <div className="ah-desktop creator-member">
@@ -166,7 +172,7 @@ export default function AfterHoursPrivateArea({ area }) {
       <a className="ah-desktop__logo" href="/">♠ <span>WILDCARD DEV</span></a>
       <nav className="ah-desktop__main-nav">
         <a href="/">⌂ <span>Home</span></a><a href="/creators">◉ <span>Discover</span></a><a href={PARTY + '/?app=messenger'}>✉ <span>Messages</span></a>
-        {TABS.map(id => <button type="button" key={id} className={tab === id ? 'is-current' : ''} onClick={() => choose(id)}>♧ <span>{id}</span></button>)}
+        {TABS.map(id => <button type="button" key={id} className={tab === id ? 'is-current' : ''} onClick={() => choose(id)}>♧ <span>{creatorTabLabel(id)}</span></button>)}
       </nav>
     </aside>
     <main className="ah-desktop__center">
@@ -188,7 +194,7 @@ export default function AfterHoursPrivateArea({ area }) {
         <button type="button" aria-current={tab==='posts'?'page':undefined} onClick={()=>{choose('posts');window.scrollTo({top:0})}}><span aria-hidden="true">⌂</span><span>Home</span></button>
         <a href="/creators"><span aria-hidden="true">◉</span><span>Explore</span></a>
         <a href={PARTY+'/?app=messenger'}><span aria-hidden="true">✉</span><span>Messages</span></a>
-        {area === 'kandy' && <button type="button" aria-current={tab === 'music' ? 'page' : undefined} onClick={openMusic}>
+        {area === 'kandy' && <button type="button" aria-current={tab === 'music' ? 'page' : undefined} onClick={()=>openFeature('music')}>
           <span aria-hidden="true">♫</span><span>Music</span>
         </button>}
         <button type="button" aria-current={tab==='profile'?'page':undefined} onClick={()=>{choose('profile');document.getElementById('creator-member-tabs')?.scrollIntoView({block:'start'})}}><span aria-hidden="true">♙</span><span>Profile</span></button>

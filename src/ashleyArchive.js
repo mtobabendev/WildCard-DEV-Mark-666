@@ -17,3 +17,17 @@ export function ashleyArchivePosts(data) {
       : []
   })
 }
+
+// The dedicated Time Capsule also includes additional catalog media in that collection.
+// Preserve any Owner-authored post and avoid listing the same media twice.
+export function ashleyTimeCapsulePosts(data) {
+  const items=data.media.filter(item=>item.name?.startsWith(prefix)&&/^(image|video)\//.test(item.type))
+  const ids=new Set(items.map(item=>item.id))
+  const assigned=data.content.posts.filter(post=>ids.has(post.mediaId))
+  const builtins=ashleyArchivePosts(data)
+  const listed=new Set([...assigned,...builtins].map(post=>post.mediaId))
+  return [...assigned,...builtins,...items.filter(item=>!listed.has(item.id)).map(item=>({
+    id:'time-capsule-'+item.id, mediaId:item.id,
+    title:item.name.slice(prefix.length).replace(/\.[^.]+$/,'').replace(/[-_]/g,' '),body:'',
+  }))]
+}
