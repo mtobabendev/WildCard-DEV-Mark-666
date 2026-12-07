@@ -48,3 +48,15 @@ test('payout coin flourish is bounded and does not celebrate net losses',async()
  assert.match(css,/\.pvs__coin-burst\{[^}]*pointer-events:none/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.pvs__coin-burst\{display:none\}/);
 });
+
+test('settled net-positive payout alone gets the motion-aware WildCard glow',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const slots=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/components/PennyVideoSlots.css',import.meta.url),'utf8');
+ assert.ok(slots.includes('const profitable=!busy&&!requesting&&!error&&result?.payout>result?.wager'));
+ assert.ok(slots.includes("profitable?' pvs__status--profit'+(lowFx?'':' pvs__status--glow')"));
+ assert.match(css,/prefers-reduced-motion:no-preference/);
+ assert.ok(css.includes('pvs-payout-glow 3s linear infinite'));
+ assert.ok(css.includes('[data-performance="balanced"],[data-performance="lightweight"]'));
+ for(const color of ['#ff83d4','#bcff65','#bca1ff'])assert.ok(css.includes(color));
+})

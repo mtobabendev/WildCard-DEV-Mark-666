@@ -78,3 +78,15 @@
  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--turn)) scale(.85)}
 }
 @media(prefers-reduced-motion:reduce){.pvs__coin-burst{display:none}}
+
+/* Highlight only a settled net-positive result; keep low-motion feedback static. */
+.pvs__status--profit { color:#b4ff56; font-weight:800; }
+@media (prefers-reduced-motion:no-preference) {
+ .pvs__status--glow { animation:pvs-payout-glow 3s linear infinite; }
+}
+@keyframes pvs-payout-glow {
+ 0%,100% { color:#ff83d4; text-shadow:0 0 8px #ff36b6,0 0 16px #ff36b680; }
+ 33% { color:#bcff65; text-shadow:0 0 8px #8dff22,0 0 16px #8dff2280; }
+ 66% { color:#bca1ff; text-shadow:0 0 8px #9056ff,0 0 16px #9056ff80; }
+}
+html:is([data-performance="balanced"],[data-performance="lightweight"]) .pvs__status--glow { animation:none; text-shadow:none; }
