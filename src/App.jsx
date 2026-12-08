@@ -2465,15 +2465,6 @@ export default function App() {
             )}
             <div className="penny-destination-pills">
               <a
-                className="penny-destination-pill penny-destination-pill--office"
-                href={WILDCARD_DISCORD_INVITE}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                JOIN PENNY’S DISCORD
-              </a>
-
-              <a
                 className="penny-destination-pill penny-destination-pill--garage"
                 href="https://pennysoffice.wildcarddev.com/"
                 target="_blank"
@@ -2585,6 +2576,13 @@ export default function App() {
                   <img src="/static/Penny_Facebook_Comeback.gif" alt="" width="128" height="128" />
                 </picture>
                 <span className="penny-link-card-label">Facebook</span>
+              </a>
+              <a className="penny-link-card penny-link-card--discord" href={WILDCARD_DISCORD_INVITE} target="_blank" rel="noopener noreferrer" aria-label="Join Penny's Discord" title="Join Penny's Discord">
+                <picture className="penny-link-card-art" aria-hidden="true">
+                  <PerformanceStillSource srcSet="/static/penny-discord-arcade.png" />
+                  <img src="/static/Penny_Discord_Loop.gif" alt="" width="160" height="160" loading="lazy" decoding="async" />
+                </picture>
+                <span className="penny-link-card-label">Discord</span>
               </a>
               </div>
               <div

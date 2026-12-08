@@ -8,7 +8,7 @@ test('all public WildCard DEV Discord entry points use the same community invite
  assert.equal(WILDCARD_DISCORD_INVITE, 'https://discord.gg/VSrg3XKceC');
  assert.equal(DISCORD_DOWNLOAD_URL, 'https://discord.com/download');
  assert.equal((app.match(/href=\{WILDCARD_DISCORD_INVITE\}/g) || []).length, 4);
- assert.match(app, /className="penny-destination-pill penny-destination-pill--office"\s+href=\{WILDCARD_DISCORD_INVITE\}/);
+ assert.match(app, /className="penny-link-card penny-link-card--discord"\s+href=\{WILDCARD_DISCORD_INVITE\}/);
  for (const source of [app, bunker]) {
   assert.match(source, /href=\{WILDCARD_DISCORD_INVITE\}\s+target="_blank"\s+rel="noopener noreferrer"/);
   assert.match(source, /href=\{DISCORD_DOWNLOAD_URL\}/);

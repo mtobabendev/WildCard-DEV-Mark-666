@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-test('Penny destination links sit immediately below her avatar, outside the watch media condition', () => {
+test('Penny Garage remains below her avatar; Discord moves into the seven-card spinner', () => {
  const app = read('src/App.jsx'), css = read('src/styles.css');
  const panel = app.slice(app.indexOf('<article className="identity-card identity-card--penny">'));
  const avatar = panel.indexOf('<div className="penny-video-static">');
@@ -13,7 +13,12 @@ test('Penny destination links sit immediately below her avatar, outside the watc
  assert.ok(avatar > 0 && media > avatar && pills > media && copy > pills && directors > copy);
  assert.match(panel.slice(media, pills), /<\/div>\s*<\/>\s*\)\}/);
  const links = panel.slice(pills, copy);
- assert.match(links, /href=\{WILDCARD_DISCORD_INVITE\}/);
+ assert.doesNotMatch(links, /href=\{WILDCARD_DISCORD_INVITE\}/);
+ const spinner = panel.slice(copy, directors);
+ assert.match(spinner, /className="penny-link-card penny-link-card--discord" href=\{WILDCARD_DISCORD_INVITE\}/);
+ assert.match(spinner, /src="\/static\/Penny_Discord_Loop\.gif"/);
+ assert.match(spinner, /srcSet="\/static\/penny-discord-arcade\.png"/);
+ assert.equal((spinner.match(/className="penny-link-card penny-link-card--/g) || []).length, 7);
  assert.match(links, /href="https:\/\/pennysoffice\.wildcarddev\.com\/"/);
  assert.equal((panel.match(/className="penny-destination-pills"/g) || []).length, 1);
  assert.match(css, /\.identity-card--penny > \.penny-video-static,\s*\.identity-card--penny > \.penny-copy\s*\{[^}]*align-self: start;[^}]*grid-row: auto;/s);
