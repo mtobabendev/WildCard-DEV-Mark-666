@@ -2465,12 +2465,19 @@ export default function App() {
             )}
             <div className="penny-destination-pills">
               <a
-                className="penny-destination-pill penny-destination-pill--garage"
+                className="penny-garage-banner"
                 href="https://pennysoffice.wildcarddev.com/"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Penny's Garage"
               >
-                PENNY’S GARAGE
+                <img src="/static/PennyGarage.webp" alt="" width="640" height="320" decoding="async" loading="lazy" />
+                <ViewportVideo budgeted respectReducedMotion
+                  active={pennyVideoActive}
+                  src="/static/PennyGarage.mp4"
+                  poster="/static/PennyGarage.webp"
+                  loop disablePictureInPicture aria-hidden="true"
+                />
               </a>
             </div>
             {!isWatch && (

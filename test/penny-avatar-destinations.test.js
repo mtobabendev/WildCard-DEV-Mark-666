@@ -22,7 +22,8 @@ test('Penny Garage remains below her avatar; Discord moves into the seven-card s
  assert.match(links, /href="https:\/\/pennysoffice\.wildcarddev\.com\/"/);
  assert.equal((panel.match(/className="penny-destination-pills"/g) || []).length, 1);
  assert.match(css, /\.identity-card--penny > \.penny-video-static,\s*\.identity-card--penny > \.penny-copy\s*\{[^}]*align-self: start;[^}]*grid-row: auto;/s);
- assert.match(css, /\.identity-card--penny \.penny-video-static \.penny-destination-pill\s*\{[^}]*grid-column: 1;[^}]*min-height: 44px;/s);
+ assert.match(css, /\.identity-card--penny \.penny-garage-banner\s*\{[^}]*min-height: 44px;[^}]*aspect-ratio: 2 \/ 1;/s);
+ assert.match(links, /className="penny-garage-banner"[\s\S]*?<ViewportVideo budgeted respectReducedMotion[\s\S]*?active=\{pennyVideoActive\}[\s\S]*?src="\/static\/PennyGarage\.mp4"[\s\S]*?poster="\/static\/PennyGarage\.webp"[\s\S]*?loop disablePictureInPicture/);
 });
 
 test('Penny portrait is a viewport-aware looping video below the destination links, with no active destination', () => {
