@@ -78,8 +78,8 @@ export default function PennyCraps({account=null}){
   <header className="pcr__header"><div><p>PENNY'S CASINO</p><h2>KANDY'S <span>CRAPS</span></h2><p>Fictional PNY only. No cash value or redemption.</p></div><div className="pcr__wallet"><small>{practice?'PRACTICE BALANCE':account?'SHARED ACCOUNT WALLET':'SHARED LOCAL WALLET'}</small><strong>{!practice&&account&&!account.snapshot?'—':wallet.balance.toLocaleString()+' PNY'}</strong><small>{held.toLocaleString()} PNY held</small></div></header>
   <div className="pcr__felt">
    <div className="pcr__wallpaper" aria-hidden="true"><ViewportVideo key={host.id} src={'/static/dice/kandy-craps/kandy-'+host.clip+'.mp4'} poster="/static/dice/kandy-craps/kandy-poster.webp" loop={host.clip==='idle'} active={!lowFx} budgeted respectReducedMotion disablePictureInPicture onEnded={finishHost} onPlaybackFailure={finishHost}/></div>
-   <div className="pcr__table-content">
    <div className="pcr__points" aria-label="Point numbers">{TABLE_POINTS.map(n=><div key={n} className={'pcr__number'+(table.point===n?' pcr__number--active':'')}><strong>{n}</strong>{table.point===n&&<span>ON</span>}</div>)}</div>
+   <div className="pcr__table-content">
    <div className="pcr__shoot" style={diceColorStyle(color)} data-reduced={lowFx} {...swipe}>
     <div className="pcr__puck" data-on={table.point!==null}>{table.point!==null?'POINT '+table.point:'OFF · COME OUT'}</div>
     <div className="pcr__dice">{dice.map(d=><Die key={d.id} die={d} dieType="d6" rolling={rolling} hasRolled={!!result} color={color}/>)}</div>

@@ -65,3 +65,11 @@ test('Kandy action skins preserve native action handlers and use local silent vi
  assert.match(css,/aspect-ratio:3\/1/);
  for(const kind of ['play','roll'])for(const ext of ['mp4','webp'])assert.ok(existsSync(new URL('../public/static/dice/kandy-buttons/kandy-'+kind+'-button.'+ext,import.meta.url)));
 });
+
+test('desktop point rail is outside the wallpaper; phone retains the overlay',()=>{
+ const jsx=read('PennyCraps.jsx'),css=read('PennyCraps.css');
+ assert.equal((jsx.match(/className="pcr__points"/g)||[]).length,1);
+ assert.ok(jsx.indexOf('className="pcr__points"')<jsx.indexOf('className="pcr__table-content"'));
+ assert.ok(css.includes('.pcr__wallpaper{grid-area:1/1/3/2'));
+ assert.match(css,/@media \(min-width:601px\) and \(pointer:fine\)\{[\s\S]*?\.pcr__wallpaper\{grid-area:2\/1;background-position:center top\}/);
+});
