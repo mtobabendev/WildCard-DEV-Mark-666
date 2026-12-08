@@ -100,3 +100,16 @@ test('constrained Messenger defers the bridge until opening and does not restart
  h.receive('close');h.launcher.dispatchEvent({type:'click'});
  assert.equal(h.dialog.open,true);
 });
+
+test('both messenger launchers use the shared concierge position without changing the inbox bridge',()=>{
+ const css=readFileSync(new URL('../src/components/AskPenny.css',import.meta.url),'utf8');
+ const fallback=readFileSync(new URL('../src/components/MessengerLauncher.css',import.meta.url),'utf8');
+ for(const name of ['left','right','top','bottom','transform','visibility']){
+  assert.ok(source.includes('--wcd-messenger-'+name));
+  assert.ok(fallback.includes('--wcd-messenger-'+name));
+ }
+ assert.match(css,/body:has\(#root \.landing:not\(\.is-section\)\):has\(\.after-ask__dock\)/);
+ assert.match(css,/body:has\(\.penny-fans \.after-ask__dock\)/);
+ assert.ok(css.includes('var(--wcd-ask-dock-height, 80px) + 10px'));
+ assert.ok(css.includes('--wcd-messenger-visibility: hidden'));
+});

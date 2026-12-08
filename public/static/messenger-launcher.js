@@ -36,16 +36,17 @@
   const shadow = host.attachShadow({ mode: 'open' })
   const style = document.createElement('style')
   style.textContent = `
-    :host { position:fixed; z-index:2147482999; left:max(6px,env(safe-area-inset-left)); top:65%; transform:translateY(-50%); font:14px/1.4 system-ui,sans-serif; color:#f9effc; }
+    :host { position:fixed; z-index:2147482999; left:var(--wcd-messenger-left,max(6px,env(safe-area-inset-left,0px))); right:var(--wcd-messenger-right,auto); top:var(--wcd-messenger-top,65%); bottom:var(--wcd-messenger-bottom,auto); transform:var(--wcd-messenger-transform,translateY(-50%)); font:14px/1.4 system-ui,sans-serif; color:#f9effc; }
     *,*::before,*::after { box-sizing:border-box; }
     button,a { font:inherit; color:inherit; cursor:pointer; }
     button:focus-visible,a:focus-visible { outline:2px solid #e6d6ef; outline-offset:3px; }
     .launcher { position:relative; width:46px; height:46px; display:grid; place-items:center; border:1px solid #c9d2df; border-radius:14px; background:#100b20; color:#ff9fe5; box-shadow:0 0 18px #ff5bd638; text-decoration:none; }
+    .launcher,.toast { visibility:var(--wcd-messenger-visibility,visible); }
     .launcher.unread { color:#baff00; border-color:#baff00; box-shadow:0 0 18px #baff0070; animation:pulse 2.4s ease-in-out infinite; }
     @keyframes pulse { 50% { box-shadow:0 0 26px 4px #baff0090; } }
     .count { position:absolute; top:-7px; right:-8px; min-width:20px; height:20px; padding:0 4px; border-radius:20px; background:#baff00; color:#152000; font-size:11px; font-weight:800; display:grid; place-items:center; }
     .count[hidden],.toast[hidden],.status[hidden] { display:none; }
-    .toast { position:absolute; left:54px; top:0; width:min(270px,calc(100vw - 70px)); padding:12px; background:#21132f; border:1px solid #baff00; border-radius:12px; box-shadow:0 8px 24px #0008; }
+    .toast { position:absolute; left:var(--wcd-messenger-toast-left,54px); right:var(--wcd-messenger-toast-right,auto); top:var(--wcd-messenger-toast-top,0); bottom:var(--wcd-messenger-toast-bottom,auto); width:min(270px,calc(100vw - 70px)); padding:12px; background:#21132f; border:1px solid #baff00; border-radius:12px; box-shadow:0 8px 24px #0008; }
     .toast p { margin:0 0 8px; } .toast button,.bar button { background:#251733; border:1px solid #87668f; border-radius:8px; padding:7px 10px; min-height:40px; }
     .toast-actions { display:flex; gap:8px; align-items:center; }
     dialog { position:fixed; inset:auto 16px 16px auto; margin:0; padding:0; width:min(850px,calc(100vw - 32px)); height:min(760px,calc(100dvh - 32px)); max-width:none; max-height:none; color:#f9effc; background:#100b20; border:1px solid #e89ad5; border-radius:18px; overflow:hidden; }

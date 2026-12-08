@@ -52,6 +52,23 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
   const transcriptRef = useRef(null);
   const triggerRef = useRef(null);
 
+  // Publish only the actual launcher height; placement remains in the existing CSS.
+  useEffect(() => {
+    const dock = triggerRef.current;
+    if (embedded || !dock) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty('--wcd-ask-dock-height', dock.offsetHeight + 'px');
+    measure();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+    observer?.observe(dock);
+    if (!observer) window.addEventListener('resize', measure);
+    return () => {
+      observer?.disconnect();
+      if (!observer) window.removeEventListener('resize', measure);
+      root.style.removeProperty('--wcd-ask-dock-height');
+    };
+  }, [embedded]);
+
   useEffect(() => {
     if (busy) return;
     try {

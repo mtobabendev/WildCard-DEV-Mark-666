@@ -251,3 +251,39 @@
     display: none;
   }
 }
+
+/* Concierge stack: Messenger inherits the existing Ask Penny corner and clearance. */
+body:has(.after-ask__dock) {
+  --wcd-messenger-left: auto;
+  --wcd-messenger-right: max(14px, env(safe-area-inset-right, 0px));
+  --wcd-messenger-top: auto;
+  --wcd-messenger-bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--wcd-ask-dock-height, 80px) + 10px);
+  --wcd-messenger-transform: none;
+  --wcd-messenger-toast-left: auto;
+  --wcd-messenger-toast-right: 54px;
+  --wcd-messenger-toast-top: auto;
+  --wcd-messenger-toast-bottom: 0;
+}
+@media (max-width: 520px) {
+  body:has(.after-ask__dock) {
+    --wcd-messenger-right: 10px;
+    --wcd-messenger-bottom: calc(10px + env(safe-area-inset-bottom, 0px) + var(--wcd-ask-dock-height, 72px) + 10px);
+  }
+}
+/* Keep the mobile home's right-side links clear, just as before. */
+@media (max-width: 600px) {
+  body:has(#root .landing:not(.is-section)):has(.after-ask__dock) {
+    --wcd-messenger-left: max(10px, env(safe-area-inset-left, 0px));
+    --wcd-messenger-right: auto;
+    --wcd-messenger-toast-left: 54px;
+    --wcd-messenger-toast-right: auto;
+  }
+}
+/* Penny After Hours already reserves space for its bottom navigation. */
+body:has(.penny-fans .after-ask__dock) {
+  --wcd-messenger-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + var(--wcd-ask-dock-height, 80px) + 10px);
+}
+/* Never overlay Ask Penny's open conversation with the second launcher or toast. */
+body:has(.after-ask__dock[aria-expanded="true"]) {
+  --wcd-messenger-visibility: hidden;
+}

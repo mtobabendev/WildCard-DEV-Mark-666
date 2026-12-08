@@ -1,9 +1,12 @@
 .wildcard-messenger-launcher {
   position: fixed;
   z-index: 70;
-  top: 65%;
-  left: max(6px, env(safe-area-inset-left, 0px));
-  transform: translateY(-50%);
+  top: var(--wcd-messenger-top, 65%);
+  left: var(--wcd-messenger-left, max(6px, env(safe-area-inset-left, 0px)));
+  right: var(--wcd-messenger-right, auto);
+  bottom: var(--wcd-messenger-bottom, auto);
+  transform: var(--wcd-messenger-transform, translateY(-50%));
+  visibility: var(--wcd-messenger-visibility, visible);
   display: grid;
   place-items: center;
   box-sizing: border-box;
