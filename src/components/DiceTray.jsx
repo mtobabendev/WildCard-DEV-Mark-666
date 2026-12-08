@@ -4,6 +4,7 @@ import {useDiceSwipe} from './dice-swipe.js';
 import PolyDie from './PolyDie.jsx';
 import CommanderLife from './CommanderLife.jsx';
 import ViewportVideo from './ViewportVideo.jsx';
+import KandyButtonMedia from './KandyButtonMedia.jsx';
 import { usePerformance } from './use-performance.js';
 import { DICE_COLORS, DEFAULT_DICE_COLOR, diceColorStyle } from './dice-colors.js';
 
@@ -166,7 +167,7 @@ export default function DiceTray({ compact = false, onRoll, onOpenCraps }) {
               </div>
     
               <div className="dice-lab__gamebar">
-                <button type="button" disabled={rolling} onClick={onOpenCraps}>Play Kandy's Craps</button>
+                <button type="button" className="kandy-play-button" disabled={rolling} onClick={onOpenCraps}><KandyButtonMedia kind="play" label="Play Kandy's Craps" active={!rolling}/></button>
               </div>
               <div className="dice-lab__typebar" role="group" aria-label="Select dice type">
                 {TYPES.map(type => (

@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import ViewportVideo from './ViewportVideo.jsx';
+import KandyButtonMedia from './KandyButtonMedia.jsx';
 import {useDiceSwipe} from './dice-swipe.js';
 import {kandyReaction} from './kandy-craps-media.js';
 import {Die,ORIENT} from './DiceTray.jsx';
@@ -90,7 +91,7 @@ export default function PennyCraps({account=null}){
    <label>Dice color<select value={color} disabled={locked} onChange={e=>setColor(e.target.value)}>{Object.entries(DICE_COLORS).map(([id,palette])=><option key={id} value={id}>{palette.label}</option>)}</select></label>
   </div>
    <div className="pcr__rollbar">
-   <button type="button" className="pcr__roll" disabled={locked||wager>wallet.balance+refund} onClick={roll}>{requesting?'CONNECTING…':rolling?'ROLLING…':'ROLL DICE'}</button>
+   <button type="button" className="pcr__roll" disabled={locked||wager>wallet.balance+refund} onClick={roll}><KandyButtonMedia kind="roll" label="ROLL DICE" busyLabel={requesting?'CONNECTING…':rolling?'ROLLING…':undefined} active={!lowFx&&!locked&&wager<=wallet.balance+refund}/></button>
    </div>
   <div className="pcr__options"><label><input type="checkbox" checked={practice} disabled={rolling||requesting} onChange={e=>{setPractice(e.target.checked);setPracticeWallet(practiceStart());setDraft({});setRemovals([]);setResult(null);setError('');setHost(h=>({clip:'idle',id:h.id+1}))}}/> Free practice</label><label><input type="checkbox" checked={lowFx} disabled={rolling||requesting} onChange={e=>{setLowFx(e.target.checked);setHost(h=>({clip:'idle',id:h.id+1}))}}/> Reduced motion</label></div>
   <p className="pcr__status" role="status">{error||(requesting?'Waiting for account result…':rolling?'Dice are rolling…':result?'Total '+result.total+' · '+result.payout+' returned/paid · '+result.held+' held'+(practice?' · practice only':''):'Select chips and table areas, then roll.')}</p>

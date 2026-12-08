@@ -53,3 +53,15 @@ test('casino selectors use all three local WebP assets and accessible pressed st
  assert.ok(css.includes('repeat(3,minmax(0,1fr))'));
  assert.ok(css.includes('object-fit:contain'));
 });
+
+test('Kandy action skins preserve native action handlers and use local silent video with static fallbacks',()=>{
+ const tray=read('DiceTray.jsx'),craps=read('PennyCraps.jsx'),media=read('KandyButtonMedia.jsx'),css=read('KandyButtonMedia.css');
+ assert.ok(tray.includes('onClick={onOpenCraps}><KandyButtonMedia kind="play"'));
+ assert.ok(craps.includes('onClick={roll}><KandyButtonMedia kind="roll"'));
+ assert.ok(craps.includes('useDiceSwipe(roll,locked)'));
+ assert.ok(media.includes("profile.name!=='lightweight'"));
+ assert.ok(media.includes('loop budgeted respectReducedMotion'));
+ assert.ok(media.includes('onPlaybackFailure={fail}'));
+ assert.match(css,/aspect-ratio:3\/1/);
+ for(const kind of ['play','roll'])for(const ext of ['mp4','webp'])assert.ok(existsSync(new URL('../public/static/dice/kandy-buttons/kandy-'+kind+'-button.'+ext,import.meta.url)));
+});
