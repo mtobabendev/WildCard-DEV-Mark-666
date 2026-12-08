@@ -6439,7 +6439,7 @@ body {
 /* Penny Garage: the native link owns the action; its decorative media never intercepts it. */
 .identity-card--penny .penny-garage-banner {
   display: block; position: relative; overflow: hidden;
-  width: 100%; min-height: 44px; aspect-ratio: 2 / 1;
+  grid-column: 1 / -1; width: 100%; min-height: 44px; aspect-ratio: 2 / 1;
   border-radius: .7rem; background: #180b28;
 }
 .identity-card--penny .penny-garage-banner > img,
