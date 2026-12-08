@@ -41,13 +41,13 @@ function ManagedCoverVideo({video,className,poster,onFailure}) {
     {problem&&<span role="status" style={{position:'absolute',bottom:8,left:8,zIndex:3,background:'#22152c',color:'white',padding:4,fontSize:12}}>{problem}</span>}
   </>
 }
-export function ManagedCover({data,className,children,fallbackPoster}) {
+export function ManagedCover({data,className,children,fallbackPoster,ignoredVideoId}) {
   const item=lookup(data,data.content.bannerId)
   const [failed,setFailed]=useState(null)
   const [failedVideo,setFailedVideo]=useState(null)
   const video=managedAsset(data,'coverVideoId')
   const markVideoFailed=useCallback(()=>setFailedVideo(video?.id),[video?.id])
-  if (video && video.id!==failedVideo && ['video/mp4','video/webm'].includes(video.type)) {
+  if (video && video.id!==failedVideo && video.id!==ignoredVideoId && ['video/mp4','video/webm'].includes(video.type)) {
     return <ManagedCoverVideo key={video.id} video={video} className={className} poster={fallbackPoster}
       onFailure={fallbackPoster ? markVideoFailed : undefined}/>
   }

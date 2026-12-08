@@ -4,15 +4,20 @@ import { readFileSync, statSync, existsSync } from 'node:fs'
 
 const source = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
 
-test('Penny cover uses the new protected wallpaper on both layouts with safe guest fallback', () => {
+test('Penny cover reuses the public first-post video on both layouts', () => {
   for (const file of ['../src/PennyAfterHours.jsx', '../src/components/AfterHoursDesktop.jsx']) {
     const contents = source(file)
-    assert.match(contents, /pennyPrivateMedia\('wc-vault__Penny Cover Art__5066\.mp4'\)/)
-    assert.match(contents, /fallbackSrc=['"]\/static\/penny-wallpaper-teaser\.mp4['"]/)
-    assert.match(contents, /poster="\/static\/penny-wallpaper-poster\.webp"/)
-    assert.match(contents, /width=\{720\}\s+height=\{1080\}/)
-    assert.doesNotMatch(contents, /PennyNewFansBanner\.webm/)
+    assert.ok(contents.includes('src="/static/PennyOFFun.mp4"'))
+    assert.ok(contents.includes('poster="/static/PennyOFFun-poster.webp"'))
+    assert.ok(contents.includes('width={512} height={576}'))
+    assert.ok(contents.includes('ignoredVideoId="b478f834-2cd2-4a8c-a544-f19445acce65"'))
+    assert.ok(!contents.includes('wc-vault__Penny Cover Art__5066.mp4'))
   }
+  const managed=source('../src/components/ManagedCreatorContent.jsx')
+  assert.ok(managed.includes('video.id!==ignoredVideoId'))
+  assert.ok(managed.includes('video.id!==failedVideo'))
+  assert.ok(existsSync(new URL('../public/static/PennyOFFun.mp4', import.meta.url)))
+  assert.ok(existsSync(new URL('../public/static/PennyOFFun-poster.webp', import.meta.url)))
 })
 
 test('existing viewport playback is used for video error fallback without changing privacy checks', () => {

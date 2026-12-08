@@ -194,11 +194,11 @@ export default function PennyAfterHours() {
 
       <div className="penny-fans__shell">
         <div className="penny-fans__cover">
-          <ManagedCover data={managed} className="penny-fans__cover-image"><><ViewportVideo
+          <ManagedCover data={managed} className="penny-fans__cover-image" ignoredVideoId="b478f834-2cd2-4a8c-a544-f19445acce65" fallbackPoster="/static/PennyOFFun-poster.webp"><><ViewportVideo
             className="penny-fans__cover-image"
-            src={pennyPrivateMedia('wc-vault__Penny Cover Art__5066.mp4')} fallbackSrc='/static/penny-wallpaper-teaser.mp4'
-            poster="/static/penny-wallpaper-poster.webp"
-            width={720} height={1080}
+            src="/static/PennyOFFun.mp4"
+            poster="/static/PennyOFFun-poster.webp"
+            width={512} height={576}
             active={!bannerPaused}
             respectReducedMotion
             loop
