@@ -37,3 +37,19 @@ test('shared swipe handler restores touch rolls without intercepting table scrol
  assert.match(css,/\.pcr__shoot\{touch-action:pan-y/);
  assert.match(css,/@container \(min-width:480px\)\{[^}]*background-position:center top/);
 });
+
+test('casino selectors use all three local WebP assets and accessible pressed states',()=>{
+ const jsx=read('DiceCasino.jsx'),css=read('DiceCasino.css');
+ for(const name of ['dice-tray.webp','penny-slots.webp','kandy-craps.webp']){
+  assert.ok(jsx.includes(name));
+  const data=readFileSync(new URL('../public/static/dice/casino-icons/'+name,import.meta.url));
+  assert.equal(data.toString('ascii',0,4),'RIFF');
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.ok(data.length<100000);
+ }
+ assert.ok(jsx.includes('aria-pressed={mode===game.id}'));
+ assert.ok(jsx.includes('onClick={()=>setMode(game.id)}'));
+ assert.ok(jsx.includes('{game.label}'));
+ assert.ok(css.includes('repeat(3,minmax(0,1fr))'));
+ assert.ok(css.includes('object-fit:contain'));
+});
