@@ -57,7 +57,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .identity-card--penny .penny-link-deck.mini-spinner {
-    --mini-radius: 3rem;
+    --mini-radius: 4rem;
   }
   .identity-card--penny .mini-spinner--penny .mini-spinner-track > a:nth-child(2) {
     --mini-angle: 51.4286deg;
@@ -82,7 +82,7 @@
 @supports (width: 1cqw) {
   .identity-card--penny .penny-link-deck.mini-spinner {
     width: 100%;
-    max-width: 22rem;
+    max-width: 24rem;
     margin-inline: auto;
   }
   .identity-card--penny .penny-link-deck.mini-spinner .penny-link-card {
@@ -95,8 +95,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .identity-card--penny .penny-link-deck.mini-spinner {
       container-type: inline-size;
-      --mini-radius: min(42cqw, 8rem);
-      --mini-card-width: min(44cqw, 8.4rem);
+      --mini-radius: min(38cqw, 9rem);
+      --mini-card-width: min(32cqw, 7.5rem);
       height: auto;
       min-height: 0;
       aspect-ratio: 5 / 4;
