@@ -38,9 +38,9 @@ function EditorialLink({href,children}){
  const safe=magazineHref(href);
  return safe?<a href={safe} {...(safe.startsWith('https:')?{target:'_blank',rel:'noopener noreferrer'}:{})}>{children}</a>:null;
 }
-export default function OctoberMagazine({data}){
+export default function OctoberMagazine({data,member=false}){
  const dialog=useRef(null),trigger=useRef(null),touchStart=useRef(null),foldButton=useRef(null);
- const [page,setPage]=useState(0),[foldout,setFoldout]=useState(false),[opened,setOpened]=useState(false);
+ const [page,setPage]=useState(0),[foldout,setFoldout]=useState(false),[opened,setOpened]=useState(false),[dataSide,setDataSide]=useState(false);
  const mobile=useSyncExternalStore(subscribeNarrow,narrow,()=>false);
  const step=mobile?1:2;
  const start=mobile?page:Math.floor(page/2)*2;
@@ -51,10 +51,10 @@ export default function OctoberMagazine({data}){
   if(target===page)return;
   setFoldout(false);setPage(target);if(dialog.current)dialog.current.scrollTop=0;
  }
- function open(){setPage(0);setFoldout(false);setOpened(true);dialog.current?.showModal();}
+ function open(){setPage(0);setDataSide(false);setFoldout(!member);setOpened(true);dialog.current?.showModal();}
  function close(){dialog.current?.close();}
- function unfold(){setFoldout(true);if(dialog.current)dialog.current.scrollTop=0;}
- function fold(){setFoldout(false);requestAnimationFrame(()=>foldButton.current?.focus());}
+ function unfold(){setDataSide(false);setFoldout(true);if(dialog.current)dialog.current.scrollTop=0;}
+ function fold(){if(!member){close();return;}setDataSide(false);setFoldout(false);requestAnimationFrame(()=>foldButton.current?.focus());}
  function onKey(event){
   if(foldout)return;
   if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(start+(event.key==='ArrowRight'?step:-step));}
@@ -64,10 +64,23 @@ export default function OctoberMagazine({data}){
    <img className="oct-mag__cover-art" src="/static/October-After-Hours-Cover.webp" alt="WildCard DEV After Hours, October issue featuring Penny" width={959} height={1240} decoding="async" loading="lazy"/>
   </button>
   <dialog ref={dialog} className={'oct-mag__dialog'+(foldout?' oct-mag__dialog--unfolded':'')} aria-label="After Hours October magazine" onKeyDown={onKey}
-   onClose={()=>{setOpened(false);setFoldout(false);trigger.current?.focus()}} onClick={event=>{if(event.target===event.currentTarget)close()}}>
+   onClose={()=>{setOpened(false);setFoldout(false);setDataSide(false);trigger.current?.focus()}} onClick={event=>{if(event.target===event.currentTarget)close()}}>
    {opened&&(foldout?<div className="oct-mag__full-feature">
-    <header className="oct-mag__fold-toolbar"><button type="button" autoFocus onClick={fold}>↑ Fold back</button><button type="button" onClick={close} aria-label="Close magazine">✕</button></header>
-    {pageData(data,8).image?<img className="oct-mag__full-image" src={pageData(data,8).image} alt={pageData(data,8).title} decoding="async"/>:<div className="oct-mag__full-placeholder">Fold-out feature</div>}
+    <header className="oct-mag__fold-toolbar">
+     <button type="button" autoFocus onClick={fold}>{member?'Fold back':'Back'}</button>
+     <button type="button" aria-pressed={dataSide} onClick={()=>{setDataSide(side=>!side);if(dialog.current)dialog.current.scrollTop=0;}}>{dataSide?'Centerfold':'Data sheet'}</button>
+     <button type="button" onClick={close} aria-label="Close magazine">Close</button>
+    </header>
+    {dataSide?<img className="oct-mag__sheet" src="/static/PennyCenterfoldDataSheet.webp" alt="Penny Bella Morningstar data sheet. Birthplace Salem, Massachusetts. Birthday October 31 to November 1. Height 5 feet 7 inches. Weight 125 pounds. Measurements 36DD-24-36. Blonde hair with flame-red streak. Glowing purple eyes. Scorpio." decoding="async"/>:
+     member?(pageData(data,8).image?<img className="oct-mag__full-image" src={pageData(data,8).image} alt={pageData(data,8).title} decoding="async"/>:<div className="oct-mag__full-placeholder">Fold-out feature</div>):
+     <div className="oct-mag__guest">
+      <img className="oct-mag__guest-image" src="/static/PennyCenterfoldGuestPreview.webp" alt="" decoding="async"/>
+      <div className="oct-mag__guest-access">
+       <p>Sign in to view the complete centerfold.</p>
+       <a href="https://party.wildcarddev.com/?app=messenger" target="_blank" rel="noopener noreferrer">Sign in / register</a>
+       <button type="button" onClick={()=>setDataSide(true)}>Read Penny's data sheet</button>
+      </div>
+     </div>}
    </div>:<div className="oct-mag__reader">
     <header className="oct-mag__toolbar"><h2>After Hours · October</h2><button type="button" onClick={close} aria-label="Close magazine">✕</button></header>
     <div className="oct-mag__spread" key={start+":"+step}

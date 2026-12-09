@@ -68,3 +68,18 @@ test('all magazine pages use the dark print palette regardless of viewport',()=>
  assert.match(css,/\.oct-mag__dialog \.oct-mag__page p\{[^}]*color:#f2e8f3/);
  assert.match(css,/\.oct-mag__dialog \.oct-mag__page a\{color:#ffc6e8/);
 });
+
+test('centerfold guests get a separate blurred preview and the shared reverse without requesting private media',()=>{
+ const source=readFileSync(new URL('../src/components/OctoberMagazine.jsx',import.meta.url),'utf8');
+ assert.match(source,/function OctoberMagazine\(\{data,member=false\}\)/);
+ assert.match(source,/setFoldout\(!member\)/);
+ assert.match(source,/if\(!member\)\{close\(\);return;\}/);
+ assert.match(source,/dataSide\?<img[^>]*PennyCenterfoldDataSheet\.webp/);
+ assert.match(source,/member\?\(pageData\(data,8\)\.image/);
+ assert.match(source,/PennyCenterfoldGuestPreview\.webp/);
+ const guest=readFileSync(new URL('../src/components/AfterHoursPublicProfile.jsx',import.meta.url),'utf8');
+ assert.match(guest,/area === 'penny' && <OctoberMagazine \/>/);
+ for(const path of ['../src/PennyAfterHours.jsx','../src/components/AfterHoursDesktop.jsx']){
+  assert.match(readFileSync(new URL(path,import.meta.url),'utf8'),/<OctoberMagazine data=\{managed\} member \/>/);
+ }
+});

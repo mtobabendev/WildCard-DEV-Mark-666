@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import PennyProfileActions from './PennyProfileActions.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
 import CreatorPublicFeatures from './CreatorPublicFeatures.jsx'
-import AskPenny from './AskPenny.jsx'
+import AskPenny from './AskPenny.jsx';
+import OctoberMagazine from './OctoberMagazine.jsx'
 import kandyCover from '../../assets/KandyKandle-balanced.webp'
 import './AfterHoursPublicProfile.css'
 
@@ -127,6 +128,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
         </div>
       </section>}
 
+      {area === 'penny' && <OctoberMagazine />}
       <CreatorPublicFeatures area={area} />
 
       {area!=='jenn'&&<section className="afterhours-public__access" aria-label={profile.short + ' member-only collections'}>
