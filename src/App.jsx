@@ -16,6 +16,7 @@ import './penny-fan-link.css';
 import Spinner from './components/Spinner.jsx';
 import JennPanel from './components/JennPanel.jsx';
 import ViewportVideo from './components/ViewportVideo.jsx';
+import { usePerformance } from './components/use-performance.js';
 import AshleyPanel from './components/AshleyPanel.jsx';
 const MarkThreeCarousel = lazy(() => import('./components/MarkThreeCarousel.jsx'));
 import DiceCasino from './components/DiceCasino.jsx';
@@ -52,6 +53,17 @@ const CHANNELS = [
   { id: 'pennycoin', number: '07', title: 'PennyCoin', copy: 'Currency without captivity. Explore the Bank of Penny and WildCard financial technology.', video: '/static/PennyCoinBanker.mp4' },
 ];
 
+const PENNY_ROUTING_VIDEO = '/static/PennyRouting-1.webm';
+const PENNY_ROUTING_POSTER = '/static/PennyRouting-1.webp';
+
+function PennyRoutingVideo({ active = true, className }) {
+  const profile = usePerformance();
+  return <ViewportVideo className={className}
+    src={PENNY_ROUTING_VIDEO} poster={PENNY_ROUTING_POSTER}
+    active={active && profile.name !== 'lightweight'}
+    loop budgeted respectReducedMotion disablePictureInPicture aria-hidden="true" />;
+}
+
 const GRIMOIRE_PROJECTS = [
   {
     name: "Penny's Garage",
@@ -65,7 +77,8 @@ const GRIMOIRE_PROJECTS = [
   },
   {
     name: 'WildCard Party',
-    video: '/static/PennyRouting-1.webm',
+    video: PENNY_ROUTING_VIDEO,
+    videoHref: '/penny/after-hours',
     status: 'Doors open · Calls coming later',
     description: 'The party is on. Send messages, share files, see who is around, and keep track of what you have read. Calling is not available yet.',
     capabilities: ['Community', 'Messaging', 'Attachments'],
@@ -2021,13 +2034,20 @@ export default function App() {
                         <div className="grimoire-accordion-content">
                           <div className="grimoire-accordion-body">
                             {isExpanded && project.video && (
-                              <ViewportVideo
-                                className="grimoire-accordion-video"
-                                src={project.video}
-                                poster={project.poster}
-                                loop budgeted respectReducedMotion
-                                aria-label={`${project.name} project video`}
-                              />
+                              project.videoHref ? (
+                                <a className="grimoire-routing-link" href={project.videoHref}
+                                  aria-label="Open Penny's After Hours">
+                                  <PennyRoutingVideo className="grimoire-routing-video" />
+                                </a>
+                              ) : (
+                                <ViewportVideo
+                                  className="grimoire-accordion-video"
+                                  src={project.video}
+                                  poster={project.poster}
+                                  loop budgeted respectReducedMotion
+                                  aria-label={`${project.name} project video`}
+                                />
+                              )
                             )}
                             <p className="grimoire-card-description">{project.description}</p>
                             <ul className="grimoire-capabilities" aria-label="Demonstrated capabilities">
@@ -2592,14 +2612,8 @@ export default function App() {
                 <span className="penny-link-card-label">Discord</span>
               </a>
               </div>
-              <div
-                className="penny-link-hub"
-                aria-hidden="true"
-              >
-                <img
-                  src={pennySpadeLogo}
-                  alt=""
-                />
+              <div className="penny-link-hub penny-link-hub--routing" aria-hidden="true">
+                <PennyRoutingVideo active={pennyVideoActive} />
               </div>
 
             </div>

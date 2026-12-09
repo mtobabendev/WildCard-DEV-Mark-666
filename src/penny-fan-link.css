@@ -192,3 +192,31 @@
     width: 40%;
   }
 }
+
+/* A stationary portrait inside Penny's seven-card orbit, behind the rotating links. */
+.identity-card--penny .penny-link-deck.mini-spinner .penny-link-hub--routing {
+  width: min(20%, 4.5rem);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: .5rem;
+  background: #180b28;
+  pointer-events: none;
+}
+.identity-card--penny .penny-link-hub--routing > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-card--penny .penny-link-deck.mini-spinner .penny-link-hub--routing {
+    width: 100%;
+    max-width: 4.5rem;
+    justify-self: center;
+    align-self: center;
+  }
+}

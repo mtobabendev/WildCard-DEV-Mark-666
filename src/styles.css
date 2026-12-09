@@ -6451,3 +6451,26 @@ body {
   outline: 2px solid #fff; outline-offset: 2px;
 }
 html[data-performance="lightweight"] .penny-garage-banner > video { display: none; }
+
+/* Match the source's portrait geometry instead of letterboxing a wide frame. */
+.grimoire-routing-link {
+  display: block;
+  width: min(100%, 14.6667rem);
+  aspect-ratio: 2 / 3;
+  justify-self: center;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid rgba(192, 152, 220, .34);
+  border-radius: .6rem;
+}
+.grimoire-routing-link > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.grimoire-routing-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
