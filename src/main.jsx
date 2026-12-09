@@ -3,6 +3,7 @@ import { initializePerformance, startAdaptivePerformance } from './components/pe
 import './performance.css';
 import './responsive-media.css';
 import './little-black-book.css';
+import './midnight-royalty.css';
 import { shouldSkipIntro, rememberIntro, deferAnalytics } from './components/startup-policy.js';
 import PennyContactRouter from './components/PennyContactRouter.jsx';
 import { StrictMode, useEffect, useRef, useState } from 'react';

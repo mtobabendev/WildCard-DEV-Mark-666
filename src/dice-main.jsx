@@ -5,6 +5,7 @@ import MessengerLauncher from './components/MessengerLauncher.jsx';
 import DiceLab from './DiceLab.jsx';
 import AskPenny from './components/AskPenny.jsx';
 import './dice-lab.css';
+import './midnight-royalty.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

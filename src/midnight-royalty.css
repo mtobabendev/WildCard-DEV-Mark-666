@@ -1,0 +1,64 @@
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/static/fonts/cinzel.woff2') format('woff2'); }
+@font-face { font-family: 'Rajdhani'; font-style: normal; font-weight: 600; font-display: swap; src: url('/static/fonts/rajdhani.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 600; font-display: swap; src: url('/static/fonts/orbitron.woff2') format('woff2'); }
+/* Midnight Royalty: decorative titles, interface labels, and numeric readouts.
+   Keep ordinary copy, forms and contact information on system fonts. */
+:root {
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-console: 'Rajdhani', system-ui, sans-serif;
+  --font-numeric: 'Orbitron', ui-monospace, monospace;
+}
+.landing .identity-card h2,
+.landing .context-window > h2,
+.landing .grimoire-card h4,
+.dice-lab .dice-lab__intro h1,
+.dice-casino :is(.pcr__header,.pvs__header) h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+}
+.landing .site-header .brand,
+.landing .site-header .donate,
+.landing .identity-card .eyebrow,
+.landing .context-window > .eyebrow,
+.landing .section-home-button,
+.landing .performance-control,
+.landing .performance-control select,
+.dice-lab :is(.dice-lab__brand,.dice-lab__eyebrow,.dice-lab__history-summary),
+.dice-casino :is(.dice-casino__label,.dice-casino__selected,.dice-lab__panel-top,.dice-lab__typebar button,.dice-lab__roll,.dice-lab__quantity > span,.dice-lab__color > span,.commander-life summary,.pcr__chip,.pcr__spot,.pvs__spin-label) {
+  font-family: var(--font-console);
+  font-weight: 600;
+}
+.landing .site-header .brand { letter-spacing: .14em; }
+.landing .doomsday-trigger,
+.landing .doomsday-digits,
+.dice-casino :is(.dice-lab__total strong,.commander-life__total,.pcr__wallet strong,.pvs__wallet strong,.pcr__stake strong,.pvs__total strong,.pcr__roll-total) {
+  font-family: var(--font-numeric);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.landing .doomsday-trigger { letter-spacing: 0; }
+@media (max-width: 480px) {
+  .landing .site-header .brand { letter-spacing: .08em; }
+  .landing .identity-card h2 { letter-spacing: 0; }
+  .landing .doomsday-trigger { font-size: .52rem; }
+}
+@media (max-width: 300px) {
+  .landing .site-header .brand { letter-spacing: 0; }
+  .landing .doomsday-trigger { font-family: ui-monospace, monospace; }
+  .dice-casino :is(.pcr__wallet strong,.pvs__wallet strong,.pcr__stake strong,.pvs__total strong) { font-family: ui-monospace, monospace; }
+}
+
+.landing .identity-link-card-label,
+.landing .penny-throne-destinations a,
+.landing .grimoire-hero-actions a {
+  font-family: var(--font-console);
+  font-weight: 600;
+}
+@media (max-width: 300px) {
+  .dice-casino .dice-lab__controls { padding-inline: .5rem; gap: .5rem; }
+  .dice-casino .dice-lab__roll { min-width: 0; flex-basis: 100%; padding-inline: .4rem; }
+  .dice-casino .dice-lab__color { max-width: 100%; }
+}
