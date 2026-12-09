@@ -69,7 +69,7 @@ test('Spin and Stop share a decorative viewport video and native button state',a
  const s=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8')
  const css=readFileSync(new URL('../src/components/PennyVideoSlots.css',import.meta.url),'utf8')
  assert.ok(s.includes('onClick={busy?stop:spin}'))
- assert.ok(s.includes('src="/static/Penny-Slots-Button.mp4" poster="/static/Penny-Slots-Button.webp" loop budgeted respectReducedMotion active={!lowFx&&!busy&&!requesting&&!celebration}'))
+ assert.ok(s.includes('src={celebration?.src||"/static/Penny-Slots-Button.mp4"} poster="/static/Penny-Slots-Button.webp" loop={!celebration} budgeted respectReducedMotion active={spinVideoActive}'))
  assert.ok(s.includes('className="pvs__spin-label"'))
  assert.ok(css.includes('aspect-ratio:3/1'))
 })
@@ -80,24 +80,28 @@ test('Win videos are selected exclusively by net gain at exact boundaries',async
   assert.equal(winCelebration({wager:100,payout:100+net}),tier?'/static/Penny-Win-'+tier+'.mp4':null);
  }
 });
-test('Win celebration has bounded playback, clears on next spin, and suspends other slots videos',async()=>{
+test('Win celebration lasts six seconds, survives next spin, and suspends the host video',async()=>{
  const {readFileSync,existsSync}=await import('node:fs');
  const s=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8');
  assert.ok(s.includes('const tier=winCelebration(r)'));
- assert.ok(s.includes('setTimeout(()=>setCelebration(null),7500)'));
- assert.ok(s.includes('loop={false} budgeted respectReducedMotion onEnded={clearCelebration}'));
- assert.ok(s.includes('setCoinBurst(false);clearCelebration();'));
+ assert.ok(s.includes('setTimeout(()=>setCelebration(null),6000)'));
+ assert.ok(s.includes('setCelebration({src:tier})'));
+ assert.ok(s.includes('video.currentTime=0'));
+ assert.ok(s.includes('Boolean(celebration)||(!busy&&!requesting)'));
+ assert.doesNotMatch(s.slice(s.indexOf('const spin=async'),s.indexOf('const spinVideoActive')), /clearCelebration/);
  assert.ok(s.includes('active={!lowFx&&!celebration}'));
  for(const tier of ['Moneybags','Briefcase','Birthday'])assert.ok(existsSync(new URL('../public/static/Penny-Win-'+tier+'.mp4',import.meta.url)));
 });
 
-test('Win artwork never inserts a row above the spin controls or payout status',async()=>{
+test('Win artwork uses the persistent spin button and inserts no separate row',async()=>{
  const {readFileSync}=await import('node:fs');
  const s=readFileSync(new URL('../src/components/PennyVideoSlots.jsx',import.meta.url),'utf8');
  const machine=s.indexOf('<div className="pvs__machine">');
  const controls=s.indexOf('<div className="pvs__controls">');
  const status=s.indexOf('role="status"');
- const video=s.indexOf('<div className="pvs__celebration"');
+ const video=s.indexOf('src={celebration?.src');
  const details=s.indexOf('<details><summary>Rules, symbols and odds');
- assert.ok(machine>=0&&machine<controls&&controls<status&&status<video&&video<details);
+ assert.ok(machine>=0&&machine<controls&&controls<video&&video<status&&status<details);
+ assert.doesNotMatch(s,/className="pvs__celebration"/);
+ assert.ok(s.includes('ref={spinButton}'));
 });
