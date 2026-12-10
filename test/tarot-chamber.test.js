@@ -42,10 +42,12 @@ test('Celtic Cross maps all ten cards to traditional positions and retains indep
  assert.ok(css.includes('[data-position="2"]>.wc-tarot__card{grid-row:4;width:min(100%,max(44px,66%));rotate:90deg;z-index:1}'));
 });
 
-test('Penny retains her existing static card back in the chamber introduction',()=>{
+test('Penny swaps existing idle and active animations in the same introduction box',()=>{
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  const jsx=read('src/components/TarotChamber.jsx'),css=read('src/components/TarotChamber.css');
- assert.ok(jsx.includes('{penny&&<img className="wc-tarot__intro-art" src="/static/penny-back.webp"'));
+ assert.ok(jsx.includes("key={open?'active':'idle'}"));
+ for(const ext of ['mp4','webm','webp']) assert.ok(jsx.includes("penny-tarot-'+(open?'active':'idle')+'."+ext+"'"));
+ assert.ok(css.includes('aspect-ratio:2/3'));
  assert.ok(css.includes('.wc-tarot--penny .wc-tarot__intro{display:grid;grid-template-columns:minmax(0,1fr)'));
  assert.ok(css.includes('.wc-tarot--penny .wc-tarot__intro-art{'));
  assert.equal(readFileSync(new URL('../public/static/penny-back.webp',import.meta.url)).toString('ascii',0,4),'RIFF');

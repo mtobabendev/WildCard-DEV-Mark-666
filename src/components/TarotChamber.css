@@ -35,7 +35,7 @@
 /* Penny's existing deck artwork doubles as the chamber's visual invitation. */
 .wc-tarot--penny .wc-tarot__intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(64px,24%,124px);gap:clamp(8px,2vw,16px);align-items:center}
 .wc-tarot--penny .wc-tarot__intro-copy{min-width:0}
-.wc-tarot--penny .wc-tarot__intro-art{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;justify-self:end;border-radius:8px}
+.wc-tarot--penny .wc-tarot__intro-art{display:block;width:100%;height:auto;aspect-ratio:2/3;max-height:220px;object-fit:cover;justify-self:end;border-radius:8px;pointer-events:none}
 .wc-tarot--penny .wc-tarot__intro-copy .wc-tarot__primary{max-width:100%;white-space:normal}
 
 /* Kandy's invitation mirrors Penny's two-column arrangement. */
