@@ -34,7 +34,10 @@ test('homepage and dice route use one shared casino shell',async()=>{
  const hub=readFileSync(new URL('../src/components/DiceCasino.jsx',import.meta.url),'utf8');
  assert.match(hub,/<PennyVideoSlots compact=\{compact\}/);
  assert.match(hub,/<DiceTray compact=\{compact\}/);
- assert.match(slots,/ViewportVideo src="\/static\/dice\/PennyCasinoHost.mp4" poster="\/static\/dice\/PennyCasinoHost.webp" loop budgeted respectReducedMotion/);
+ assert.match(slots,/ViewportVideo src="\/static\/dice\/penny-bunny-wallpaper.mp4" poster="\/static\/dice\/penny-bunny-poster.webp" loop budgeted respectReducedMotion/);
+ assert.match(slots,/className="pvs__wallpaper"/);
+ assert.doesNotMatch(slots,/className="pvs__host"/);
+ assert.match(slots,/lucky-666-transparent/);
  assert.match(slots,/href="\/dice\?mode=slots"/);
  assert.match(lab,/casinoMode\(window.location.search\)/);
 });

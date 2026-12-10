@@ -36,13 +36,6 @@
 .pvs--compact .pvs__header{margin-bottom:.55rem}
 .pvs--compact .pvs__header h2{font-size:1.35rem}
 .pvs--compact .pvs__wallet strong{font-size:1rem}
-.pvs--compact .pvs__machine{display:grid;gap:.35rem;grid-template-columns:minmax(0,1fr);align-items:stretch}
-.pvs__host{min-width:0;overflow:hidden;border-radius:.5rem;border:1px solid #79516f;width:min(100%,9rem);justify-self:center;aspect-ratio:8/9;background:#170d22}
-.pvs__host video{display:block;width:100%;height:100%;object-fit:cover}
-@container (min-width:290px){
- .pvs--compact .pvs__machine{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
- .pvs--compact .pvs__host{width:100%;aspect-ratio:auto}
-}
 .pvs--compact .pvs__controls{margin-top:.55rem}
 .pvs--compact .pvs__status{margin:.6rem 0;min-height:0}
 .pvs--compact details{padding:.45rem 0}
@@ -118,3 +111,16 @@ html:is([data-performance="balanced"],[data-performance="lightweight"]) .pvs__st
 .pvs .pvs__spin { background-image:url('/static/Penny-Slots-Button.webp')!important; background-size:contain!important; background-position:center!important; background-repeat:no-repeat!important; }
 .pvs__spin-video--win { object-fit:cover; object-position:center 35%; }
 .pvs__spin-video--inactive { visibility:hidden; }
+
+/* Bunny Penny wallpaper: keep the slot symbols and interaction layer opaque. */
+.pvs__machine{isolation:isolate;overflow:hidden;border-radius:.7rem;padding:clamp(.25rem,1vw,.65rem);background:#170d22}
+.pvs__wallpaper{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#170d22 url('/static/dice/penny-bunny-poster.webp') center 18%/cover no-repeat}
+.pvs__wallpaper video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.pvs__reels,.pvs__controls{position:relative;z-index:1}
+.pvs__reels{background:rgba(23,13,34,.12);gap:clamp(3px,.85vw,8px)}
+.pvs__reel{background:transparent}
+.pvs__cell{background:rgba(0,0,0,.20);border-color:rgba(210,78,171,.60)}
+.pvs__cell img{width:86%;height:86%;opacity:1}
+.pvs__cell--win{border-color:#d5ff99}
+.pvs__controls label,.pvs__total{text-shadow:0 1px 3px #000,0 0 5px #000}
+.pvs__coin-burst{z-index:2}

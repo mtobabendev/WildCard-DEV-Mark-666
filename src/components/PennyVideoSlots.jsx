@@ -9,7 +9,7 @@ const initial=[['heart','black-cat','dice'],['kiss','lucky-seven','trident'],['t
 function SymbolArt({id}){
  const [failed,setFailed]=useState(false);
  const s=byId[id];
- return failed?<span className="pvs__mark" aria-label={s.label}>{s.mark}</span>:<img src={'/static/dice/lucky-666/'+id+'.webp'} alt={s.label} width="256" height="256" onError={()=>setFailed(true)} draggable="false"/>;
+ return failed?<span className="pvs__mark" aria-label={s.label}>{s.mark}</span>:<img src={'/static/dice/lucky-666-transparent/'+id+'.webp'} alt={s.label} width="256" height="256" onError={()=>setFailed(true)} draggable="false"/>;
 }
 export default function PennyVideoSlots({account=null,compact=false}={}){
  const [localWallet,setWallet]=useState(readWallet),[bet,setBet]=useState(10),[lines,setLines]=useState(1);
@@ -97,9 +97,7 @@ export default function PennyVideoSlots({account=null,compact=false}={}){
    {coinBurst&&!lowFx&&<div className="pvs__coin-burst" aria-hidden="true">
     {Array.from({length:8},(_,i)=><span key={i}/>)}
    </div>}
-   {compact && <div className="pvs__host">
-    <ViewportVideo src="/static/dice/PennyCasinoHost.mp4" poster="/static/dice/PennyCasinoHost.webp" loop budgeted respectReducedMotion active={!lowFx&&!celebration} aria-hidden="true" />
-   </div>}
+   <div className="pvs__wallpaper" aria-hidden="true"><ViewportVideo src="/static/dice/penny-bunny-wallpaper.mp4" poster="/static/dice/penny-bunny-poster.webp" loop budgeted respectReducedMotion disablePictureInPicture fallbackSrc="/static/dice/penny-bunny-wallpaper.webm" active={!lowFx&&!celebration} /></div>
   <div className={'pvs__reels'+(busy?' pvs__reels--spinning':'')} aria-label="Five reels, three rows" aria-busy={busy}>
    {grid.map((col,c)=>{
     const moving=busy&&c>=stopped&&!lowFx;
@@ -113,12 +111,12 @@ export default function PennyVideoSlots({account=null,compact=false}={}){
     </div>;
    })}
   </div>
-  </div>
   <div className="pvs__controls">
    <label>PNY per line<select value={bet} onChange={e=>setBet(Number(e.target.value))} disabled={busy||requesting}>{[10,25,50,100].map(n=><option key={n}>{n}</option>)}</select></label>
    <label>Paylines<select value={lines} onChange={e=>setLines(Number(e.target.value))} disabled={busy||requesting}>{[1,5,10].map(n=><option key={n}>{n}</option>)}</select></label>
    <div className="pvs__total">Total wager<strong>{practice?'FREE':bet*lines+' PNY'}</strong></div>
    <button type="button" ref={spinButton} className={'pvs__spin'+(busy?' pvs__spin--stop':'')} onClick={busy?stop:spin} disabled={requesting||stopping||(!busy&&!practice&&(wallet.balance<bet*lines||(account&&account.status!=="ready")))}><ViewportVideo className={'pvs__spin-video'+(celebration?' pvs__spin-video--win':'')+(!spinVideoActive?' pvs__spin-video--inactive':'')} src={celebration?.src||"/static/Penny-Slots-Button.mp4"} poster="/static/Penny-Slots-Button.webp" loop={!celebration} budgeted respectReducedMotion active={spinVideoActive} aria-hidden="true" /><span className="pvs__spin-label">{requesting?'CONNECTING…':stopping?'STOPPING…':busy?'STOP':'SPIN'}</span></button>
+  </div>
   </div>
   <div className="pvs__options"><label><input type="checkbox" checked={practice} onChange={e=>{setPractice(e.target.checked);setResult(null);clearCelebration();}} disabled={busy||requesting}/> Free practice</label><label><input type="checkbox" checked={lowFx} onChange={e=>setLowFx(e.target.checked)} disabled={busy||requesting}/> Reduced motion</label></div>
   <p className={'pvs__status'+(profitable?' pvs__status--profit'+(lowFx?'':' pvs__status--glow'):'')} role="status">{requesting?"Waiting for account result…":error||(result?(result.payout?('Payout: '+result.payout+' PNY · '+(result.payout-result.wager>=0?'+':'')+(result.payout-result.wager)+' net'+(result.bonus?' · Tarot scatter bonus '+result.bonus:'')+(practice?' · practice only':'')):'No payout.'):busy?(stopping?'Reels stopping…':'Press STOP to reveal your result, or wait for automatic stop.'):wallet.balance<bet*lines&&!practice?'Free practice is available without PNY.':'Penny welcomes you to Lucky 666.')}</p>
