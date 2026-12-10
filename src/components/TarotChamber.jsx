@@ -16,9 +16,9 @@ function CardFace({entry,index,revealed,onReveal,animatedBack=false,budgetedBack
   </button>
  </div>
 }
-export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=false}){
+export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=false,casino=false}){
  const penny=host==='penny',name=penny?'Penny':'Kandy';
- const [open,setOpen]=useState(false),[spread,setSpread]=useState('three'),[reversals,setReversals]=useState(true),[question,setQuestion]=useState(''),[reading,setReading]=useState([]),[revealed,setRevealed]=useState([]);
+ const [open,setOpen]=useState(casino),[spread,setSpread]=useState('three'),[reversals,setReversals]=useState(true),[question,setQuestion]=useState(''),[reading,setReading]=useState([]),[revealed,setRevealed]=useState([]);
  const chamberRef=useRef(null);
  const lastOpenRequest=useRef(0);
  useEffect(()=>{
@@ -27,6 +27,7 @@ export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=f
   setOpen(true);
   chamberRef.current?.scrollIntoView({block:'start',behavior:'auto'});
  },[openRequest]);
+ useEffect(()=>()=>{if(casino&&typeof window!=='undefined'&&'speechSynthesis' in window)window.speechSynthesis.cancel()},[casino]);
  const complete=reading.length>0&&revealed.length===reading.length;
  const reset=()=>{setReading([]);setRevealed([])};
  const deal=()=>{setReading(drawReading(spread,reversals));setRevealed([])};
@@ -34,11 +35,11 @@ export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=f
  const renderCard=i=><CardFace key={reading[i].card.id} entry={reading[i]} index={i} revealed={revealed.includes(i)} onReveal={()=>reveal(i)} animatedBack={penny} budgetedBacks={budgetedBacks} kandyBack={host==='kandy'}/>;
  const spoken=reading.filter((_,i)=>revealed.includes(i)).map(x=>x.position.label+'. '+x.card.name+', '+(x.reversed?'reversed':'upright')+'. '+interpret(x)).join(' ') +(complete?' '+synthesize(reading):'');
  const canSpeak=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
- return <section ref={chamberRef} className={'wc-tarot wc-tarot--'+host} id={host+'-tarot-chamber'} aria-label={name+"'s Tarot Chamber"}>
+ return <section ref={chamberRef} className={'wc-tarot wc-tarot--'+host+(casino?' wc-tarot--casino':'')} id={casino?'casino-tarot-chamber':host+'-tarot-chamber'} aria-label={name+"'s Tarot Chamber"}>
   <div className="wc-tarot__intro"><div className="wc-tarot__intro-copy">
-  <header><span className="wc-tarot__eyebrow">{penny?'♠':'♦'} WILDCARD DEV / THE CARDS</span><h2>{name}'s Tarot Chamber</h2><p>{penny?'Behind the velvet curtain, the cards await.':'A little intuition, a little mystery, and a moment for yourself.'}</p></header>
-  <button type="button" className="wc-tarot__primary" aria-expanded={open} onClick={()=>{setOpen(!open);if(open&&canSpeak)window.speechSynthesis.cancel()}}>{open?'Close tarot chamber':'Enter the tarot chamber ✦'}</button>
-  </div>{penny&&<img className="wc-tarot__intro-art" src="/static/penny-back.webp" alt="" width="880" height="1536" loading="lazy" decoding="async"/>}{host==='kandy'&&<ViewportVideo className="wc-tarot__intro-art" src="/static/Kandy_Tarot_Back_Loop.mp4" poster="/static/Kandy_Tarot_Back_Poster.webp" width={224} height={320} loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1}/>}</div>
+  <header><span className="wc-tarot__eyebrow">{penny?'♠':'♦'} WILDCARD DEV / THE CARDS</span><h2>{name}'s Tarot {casino?'Table':'Chamber'}</h2><p>{penny?'Behind the velvet curtain, the cards await.':'A little intuition, a little mystery, and a moment for yourself.'}</p></header>
+  {!casino&&<button type="button" className="wc-tarot__primary" aria-expanded={open} onClick={()=>{setOpen(!open);if(open&&canSpeak)window.speechSynthesis.cancel()}}>{open?'Close tarot chamber':'Enter the tarot chamber ✦'}</button>}
+  </div>{casino?<ViewportVideo className="wc-tarot__intro-art" src="/static/dice/casino-icons/penny-tarot-active.mp4" fallbackSrc="/static/dice/casino-icons/penny-tarot-active.webm" poster="/static/dice/casino-icons/penny-tarot-active.webp" width={320} height={480} loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1}/>:<>{penny&&<img className="wc-tarot__intro-art" src="/static/penny-back.webp" alt="" width="880" height="1536" loading="lazy" decoding="async"/>}{host==='kandy'&&<ViewportVideo className="wc-tarot__intro-art" src="/static/Kandy_Tarot_Back_Loop.mp4" poster="/static/Kandy_Tarot_Back_Poster.webp" width={224} height={320} loop budgeted respectReducedMotion aria-hidden="true" tabIndex={-1}/>}</>}</div>
   {open&&<div className="wc-tarot__body">
    <label>Choose your spread<select value={spread} onChange={e=>{setSpread(e.target.value);reset()}}>{Object.entries(SPREADS).map(([key,value])=><option key={key} value={key}>{value.label}</option>)}</select></label>
    <label>Question or intention (optional)<textarea value={question} maxLength={300} onChange={e=>setQuestion(e.target.value)} placeholder="What would you like to reflect on?"/></label>

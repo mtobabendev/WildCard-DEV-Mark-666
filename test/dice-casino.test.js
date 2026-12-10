@@ -6,6 +6,7 @@ const read=name=>readFileSync(new URL('../src/components/'+name,import.meta.url)
 test('casino deep links resolve to one game',()=>{
  assert.equal(casinoMode('?mode=craps'),'craps');
  assert.equal(casinoMode('?mode=slots'),'slots');
+ assert.equal(casinoMode('?mode=tarot'),'tarot');
  assert.equal(casinoMode('?mode=other'),'dice');
  assert.equal(casinoMode(''),'dice');
 });
@@ -50,7 +51,7 @@ test('casino selectors use all three local WebP assets and accessible pressed st
  assert.ok(jsx.includes('aria-pressed={mode===game.id}'));
  assert.ok(jsx.includes('onClick={()=>setMode(game.id)}'));
  assert.ok(jsx.includes('{game.label}'));
- assert.ok(css.includes('repeat(3,minmax(0,1fr))'));
+ assert.ok(css.includes('repeat(4,minmax(0,1fr))'));
  assert.ok(css.includes('object-fit:contain'));
 });
 
@@ -65,3 +66,5 @@ test('Kandy action skins preserve native action handlers and use local silent vi
  assert.match(css,/aspect-ratio:3\/1/);
  for(const kind of ['play','roll'])for(const ext of ['mp4','webp'])assert.ok(existsSync(new URL('../public/static/dice/kandy-buttons/kandy-'+kind+'-button.'+ext,import.meta.url)));
 });
+
+test('Tarot is the fourth selection using the shared chamber and no wallet',()=>{const hub=read('DiceCasino.jsx'),chamber=read('TarotChamber.jsx');assert.ok(hub.includes("mode==='tarot'?<Suspense"));assert.ok(hub.includes('<TarotChamber host="penny" casino budgetedBacks />'));assert.ok(hub.includes("(mode==='slots'||mode==='craps')&&!compact"));assert.ok(chamber.includes('[open,setOpen]=useState(casino)'));for(const kind of ['idle','active'])for(const ext of ['mp4','webm','webp'])assert.ok(existsSync(new URL('../public/static/dice/casino-icons/penny-tarot-'+kind+'.'+ext,import.meta.url)));});
