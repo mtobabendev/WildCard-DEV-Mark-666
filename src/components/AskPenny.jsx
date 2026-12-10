@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './AskPenny.css';
+import { usePennyProvider } from './use-penny-provider.js';
+import { pennyProviderName, preparePennyMessages } from './penny-provider-client.js';
 import PennyActiveAvatar from './PennyActiveAvatar.jsx';
 import PennyPixelAvatar from './PennyPixelAvatar.jsx';
 import { presentationForPath } from './penny-presentation.js';
@@ -35,6 +37,7 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
   const sessionKey = cabaret ? SESSION_KEY + ':cabaret' : SESSION_KEY;
   const continuityKey = sessionKey + ':continuity-v1';
   const [open, setOpen] = useState(embedded);
+  const {provider,providerError}=usePennyProvider(open);
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState(() => {
     const session = loadMessages(sessionKey);
@@ -167,13 +170,16 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
       setMessages((current) => [...current, incoming, {id:'penny-'+stamp,role:'assistant',text:responseText}].slice(-20));
       return;
     }
+    if (!provider) { setError(providerError || 'Penny provider is still connecting.'); return; }
+    if (provider === 'local-pi' && text.length > 500) { setError('PennyzLair accepts up to 500 characters.'); return; }
     const responseId = 'penny-' + stamp;
     const outgoing = [...messages, incoming].slice(-10)
       .filter((item) => item.text.trim())
       .map((item) => ({ role: item.role, content: item.text }));
     if (outgoing.length) {
       const last = outgoing[outgoing.length - 1];
-      last.content = withLocalMemory(last.content, getBrowserNotes());
+      const enriched = withLocalMemory(last.content, getBrowserNotes());
+      if (provider !== 'local-pi' || enriched.length <= 500) last.content = enriched;
     }
 
     setDraft('');
@@ -182,7 +188,7 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
     setMessages((current) => [
       ...current,
       incoming,
-      { id: responseId, role: 'assistant', text: '', pending: true },
+      { id: responseId, role: 'assistant', text: '', pending: true, provider },
     ].slice(-20));
 
     const controller = new AbortController();
@@ -193,7 +199,7 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
       const response = await fetch('/api/penny', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: outgoing, presentation, provider: 'gemini' }),
+        body: JSON.stringify({ messages: preparePennyMessages(outgoing,provider), presentation, provider }),
         signal: controller.signal,
       });
 
@@ -205,6 +211,7 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
         } catch { /* retain fallback */ }
         throw new Error(message);
       }
+      if (response.headers.get('X-Penny-Provider') !== provider) throw new Error('Penny provider mismatch.');
       if (!response.body) throw new Error('The reply stream did not open.');
 
       const reader = response.body.getReader();
@@ -300,11 +307,11 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
                   message.role === 'user' ? 'after-ask__message--user' : 'after-ask__message--penny'
                 )}
               >
-                <span>{message.role === 'user' ? 'YOU' : 'PENNY'}</span>
+                <span>{message.role === 'user' ? 'YOU' : message.provider === 'local-pi' ? 'PENNY / PENNYZLAIR' : 'PENNY'}</span>
                 <p>{message.text}{message.pending && <i className="after-ask__typing" aria-hidden="true" />}</p>
               </div>
             ))}
-            {error && <p className="after-ask__error" role="alert">{error}</p>}
+            {(error || providerError) && <p className="after-ask__error" role="alert">{error || providerError}</p>}
           </div>
           <form className="after-ask__input" onSubmit={sendMessage}>
             <textarea
@@ -320,13 +327,13 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
               aria-label="Message Penny"
               placeholder={busy ? 'Penny is answering…' : (cabaret ? 'Tell Penny what’s on your mind…' : 'Ask Penny anything…')}
               rows={2}
-              maxLength={2000}
+              maxLength={provider === 'local-pi' ? 500 : 2000}
             />
             <button type="submit" disabled={busy || !draft.trim()}>
               {busy ? 'LIVE' : 'SEND'}
             </button>
           </form>
-          <p className="after-ask__disclaimer">I answer through WildCard Party. This chat is kept in your current browser session.</p>
+          <p className="after-ask__disclaimer">{provider ? pennyProviderName(provider) : "Connecting to Penny…"} · {provider === "local-pi" ? "Local inference; short conversation context. No cloud fallback." : "This chat is kept in your current browser session."}</p>
         </section>
       )}
       {!embedded && <button

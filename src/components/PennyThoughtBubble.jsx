@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import './PennyThoughtBubble.css'
+import {usePennyProvider} from './use-penny-provider.js'
+import {pennyProviderName,preparePennyMessages} from './penny-provider-client.js'
 import PennyActiveAvatar from './PennyActiveAvatar.jsx'
 import { usePennyAwareness } from './penny-awareness-client.js'
 import { CITIES, SIGNS } from './penny-awareness-data.js'
@@ -22,8 +24,9 @@ const quips = [
 function getPeriod(hour) {
   return hour >= 5 && hour < 12 ? 0 : hour >= 12 && hour < 17 ? 1 : hour >= 17 && hour < 22 ? 2 : 3
 }
-export default function PennyThoughtBubble({ provider = 'gemini', placement = 'main' }) {
+export default function PennyThoughtBubble({ placement = 'main' }) {
   const [dialogOpen, setDialogOpen] = useState(false)
+  const {provider,providerError}=usePennyProvider(dialogOpen)
   const [pageHidden, setPageHidden] = useState(() => document.hidden)
   const [clock, setClock] = useState(() => new Date())
   const [quipIndex, setQuipIndex] = useState(0)
@@ -37,7 +40,7 @@ export default function PennyThoughtBubble({ provider = 'gemini', placement = 'm
   const titleId = useId()
   const period = getPeriod(clock.getHours())
   const afterHours = placement === 'after-hours'
-  const name = provider === 'grok' ? 'Grok' : 'Gemini'
+  const name = pennyProviderName(provider)
   const greeting = afterHours ? CABARET_GREETINGS[period][0] : greetings[period][0]
   const quip = afterHours ? (quipIndex % 3 === 0 ? CABARET_GREETINGS[period][1] : CABARET_QUIPS[quipIndex % CABARET_QUIPS.length]) : (quipIndex % 3 === 0 ? greetings[period][1] : quips[period][(quipIndex - 1) % 2])
   const awareness = usePennyAwareness(AWARENESS_ENDPOINT, clock)
@@ -65,6 +68,8 @@ export default function PennyThoughtBubble({ provider = 'gemini', placement = 'm
     event.preventDefault()
     const text = draft.trim()
     if (!text || busy || request.current) return
+    if (!provider) { setError(providerError || 'Penny provider is still connecting.'); return }
+    if (provider === 'local-pi' && text.length > 500) { setError('PennyzLair accepts up to 500 characters.'); return }
     const user = { role: 'user', content: text }
     let history = messages.slice(-8)
     while (history.length && history.reduce((sum, m) => sum + m.content.length, text.length) > 12000) history = history.slice(2)
@@ -76,13 +81,14 @@ export default function PennyThoughtBubble({ provider = 'gemini', placement = 'm
       const response = await fetch('/api/penny', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ provider, messages: [...history, user], presentation: afterHours ? 'cabaret' : 'standard' }),
+        body: JSON.stringify({ provider, messages: preparePennyMessages([...history, user],provider), presentation: afterHours ? 'cabaret' : 'standard' }),
         signal: controller.signal,
       })
       if (!response.ok) {
         const payload = await response.json().catch(() => ({}))
         throw new Error(typeof payload.error === 'string' ? payload.error : 'The selected connection is unavailable.')
       }
+      if (response.headers.get('X-Penny-Provider') !== provider) throw new Error('Penny provider mismatch.')
       const reply = (await response.text()).trim()
       if (!reply) throw new Error('No text reply received.')
       if (!controller.signal.aborted) {
@@ -142,9 +148,9 @@ export default function PennyThoughtBubble({ provider = 'gemini', placement = 'm
           ))}
           {busy && <p role="status">Connecting to {name}…</p>}
         </div>
-        {error && <p className="penny-thought__status" role="alert">{error}</p>}
+        {(error || providerError) && <p className="penny-thought__status" role="alert">{error || providerError}</p>}
         <form className="penny-thought__form" onSubmit={send}>
-          <textarea aria-label="Message Penny" placeholder={'Talk to Penny via ' + name} rows={2} maxLength={2000} value={draft} disabled={busy} onChange={event => setDraft(event.target.value)} />
+          <textarea aria-label="Message Penny" placeholder={'Talk to Penny via ' + name} rows={2} maxLength={provider === 'local-pi' ? 500 : 2000} value={draft} disabled={busy} onChange={event => setDraft(event.target.value)} />
           <div className="penny-thought__form-actions">
             <button type="button" disabled={busy} onClick={() => { setMessages([]); setDraft(''); setError('') }}>Clear</button>
             <button type="submit" disabled={busy || !draft.trim()}>Send</button>
