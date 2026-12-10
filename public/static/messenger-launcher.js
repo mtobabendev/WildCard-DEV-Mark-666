@@ -94,6 +94,7 @@
   const frame = document.createElement('iframe')
   frame.className = 'frame'; frame.title = 'WildCard Messenger inbox'; frame.referrerPolicy = 'origin'
   frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox')
+  frame.setAttribute('allow', 'camera https://party.wildcarddev.com; microphone https://party.wildcarddev.com')
   const bridgeUrl = PARTY + '/messenger-embed.html?parent=' + encodeURIComponent(location.origin)
   let started = false
   function startBridge() { if (!started) { started = true; frame.src = bridgeUrl } }

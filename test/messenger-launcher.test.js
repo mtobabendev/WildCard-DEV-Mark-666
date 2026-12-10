@@ -113,3 +113,9 @@ test('both messenger launchers use the shared concierge position without changin
  assert.ok(css.includes('var(--wcd-ask-dock-height, 80px) + 10px'));
  assert.ok(css.includes('--wcd-messenger-visibility: hidden'));
 });
+
+test('only the trusted Party iframe receives camera and microphone delegation',()=>{
+ const h=harness();
+ assert.equal(h.frame.getAttribute('allow'),'camera https://party.wildcarddev.com; microphone https://party.wildcarddev.com');
+ assert.equal(h.frame.getAttribute('sandbox'),'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+});
