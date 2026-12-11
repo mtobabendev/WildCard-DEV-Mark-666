@@ -36,7 +36,8 @@ test('homepage and dice route use one shared casino shell',async()=>{
  assert.match(hub,/<DiceTray compact=\{compact\}/);
  assert.match(slots,/ViewportVideo src="\/static\/dice\/penny-bunny-wallpaper.mp4" poster="\/static\/dice\/penny-bunny-poster.webp" loop budgeted respectReducedMotion/);
  assert.match(slots,/className="pvs__wallpaper"/);
- assert.doesNotMatch(slots,/className="pvs__host"/);
+ assert.match(slots,/\{compact && <div className="pvs__host" aria-hidden="true"><ViewportVideo src="\/static\/dice\/PennyCasinoHost.mp4" poster="\/static\/dice\/PennyCasinoHost.webp" loop budgeted respectReducedMotion/);
+ assert.ok(slots.indexOf('className="pvs__host"')<slots.indexOf('</header>'));
  assert.match(slots,/lucky-666-transparent/);
  assert.match(slots,/href="\/dice\?mode=slots"/);
  assert.match(lab,/casinoMode\(window.location.search\)/);

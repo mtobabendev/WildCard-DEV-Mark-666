@@ -92,7 +92,7 @@ export default function PennyVideoSlots({account=null,compact=false}={}){
  const profitable=!busy&&!requesting&&!error&&result?.payout>result?.wager;
  const winning=new Set(result?.wins.flatMap(w=>PAYLINES[w.line-1].slice(0,w.count).map((r,c)=>c+':'+r))??[]);
  return <section className={compact?"pvs pvs--compact":"pvs"} aria-label="Penny Video Slots">
-  <header className="pvs__header"><div><p>PENNY VIDEO SLOTS</p><h2>LUCKY <span>666</span></h2><p>Fictional credits. No cash value.</p></div><div className="pvs__wallet"><small>{account?"ACCOUNT WALLET":"LOCAL WALLET"}</small><strong>{account&&!account.snapshot?"—":wallet.balance.toLocaleString()+" PNY"}</strong><small>Starting grant: {STARTING_BALANCE.toLocaleString()} PNY</small></div></header>
+  <header className="pvs__header"><div><p>PENNY VIDEO SLOTS</p><h2>LUCKY <span>666</span></h2><p>Fictional credits. No cash value.</p></div><div className="pvs__wallet"><small>{account?"ACCOUNT WALLET":"LOCAL WALLET"}</small><strong>{account&&!account.snapshot?"—":wallet.balance.toLocaleString()+" PNY"}</strong><small>Starting grant: {STARTING_BALANCE.toLocaleString()} PNY</small></div>{compact && <div className="pvs__host" aria-hidden="true"><ViewportVideo src="/static/dice/PennyCasinoHost.mp4" poster="/static/dice/PennyCasinoHost.webp" loop budgeted respectReducedMotion active={!lowFx&&!celebration} /></div>}</header>
   <div className="pvs__machine">
    {coinBurst&&!lowFx&&<div className="pvs__coin-burst" aria-hidden="true">
     {Array.from({length:8},(_,i)=><span key={i}/>)}
