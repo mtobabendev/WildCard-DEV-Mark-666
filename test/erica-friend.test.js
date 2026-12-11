@@ -15,7 +15,7 @@ test('Erica uses her existing managed cover and avatar without exposing private 
 });
 test('other creator profiles include Erica without adding a self link',()=>{
  const page=read('src/AfterHoursPrivateArea.jsx');
- assert.match(page,/const CREATORS = \['penny', 'kandy', 'ashley', 'erica'\]/);
+ assert.match(page,/const CREATORS = \['penny', 'kandy', 'ashley', 'erica', 'lucy'\]/);
  assert.match(page,/CREATORS\.filter\(id => id !== area\)/);
  assert.match(page,/if \(id === 'erica'\) return <PennyFriendCard key=\{id\} friend=\{ERICA_CREATOR_FRIEND\}/);
  for(const path of ['src/PennyAfterHours.jsx','src/components/AfterHoursDesktop.jsx'])assert.match(read(path),/FRIENDS\.map\(/);

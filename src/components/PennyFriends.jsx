@@ -12,10 +12,17 @@ export const ERICA_CREATOR_FRIEND = {
   image: '/static/EricaDirectorIT.webp', managedArea: 'erica',
 };
 
+export const LUCY_CREATOR_FRIEND = {
+  name: 'Lucy', initial: 'L', url: '/lucy/after-hours', platform: 'WildCard DEV',
+  image: '/static/LucyAthleticDirector.webp',
+  videos: { cover: '/static/friends/lucy-friend-cover.mp4', avatar: '/static/friends/lucy-friend-avatar.mp4' },
+};
+
 export const FRIENDS = [
   { name: 'Kandy', initial: 'K', url: '/kandy/after-hours', platform: 'WildCard DEV', image: '/static/KandyOnlyFans2.jpg', videos: { cover: KANDY_FRIEND_COVER, avatar: KANDY_FRIEND_AVATAR } },
   { name: 'Ashley', initial: 'A', url: '/ashley/after-hours', platform: 'WildCard DEV', image: '/static/AshleyPenthouseMemory.webp', videos: { cover: ASHLEY_FRIEND_VIDEO, avatar: ASHLEY_FRIEND_VIDEO, avatarOffset: 10 } },
   ERICA_CREATOR_FRIEND,
+  LUCY_CREATOR_FRIEND,
   { name: 'Mia Brookes', initial: 'M', handle: '@miabrookestv', videos: { cover: '/static/friends/mia-cover.mp4', avatar: '/static/friends/mia-avatar.mp4' }, slideshow: { src: '/static/friends/mia-slides.webp', frames: 6 }, url: 'https://onlyfans.com/itsmiabrookes?rec=603551670' },
   { name: 'Brooke', initial: 'B', handle: '@brookeshowsxx', slideshow: { src: '/static/friends/brooke-slides.webp', frames: 5 }, url: 'https://onlyfans.com/brookeshowsxx?rec=603551670' },
   { name: 'Aisha Moon', initial: 'A', handle: '@aaaisha_moon', slideshow: { src: '/static/friends/aisha-moon-slides.webp', frames: 8 }, url: 'https://onlyfans.com/aaaisha_moon?rec=603551670' },
