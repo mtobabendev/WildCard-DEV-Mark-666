@@ -2,8 +2,8 @@ import ViewportVideo from './ViewportVideo.jsx';
 
 const TOON = '/static/JennToon.webm';
 const TOON_POSTER = '/static/JennToon.webp';
-const TIGER = '/static/Jenn_White_Tiger_Loop.mp4';
-const TIGER_POSTER = '/static/Jenn_White_Tiger_Poster.webp';
+const WEDNESDAY = '/static/JennWednesday.mp4';
+const WEDNESDAY_POSTER = '/static/JennWednesday.webp';
 
 // The intro's final scene fills the full 2:3 source. Allow a small
 // lead-in so the transition never clips that scene.
@@ -148,9 +148,9 @@ export default function JennPanel({ videoActive, links }) {
       <div className="jenn-intro-column">
         <div className="jenn-tiger-frame">
           {videoActive ? (
-            <ViewportVideo budgeted src={TIGER} poster={TIGER_POSTER} loop respectReducedMotion aria-label="Jenn's white tiger animation" />
+            <ViewportVideo budgeted src={WEDNESDAY} poster={WEDNESDAY_POSTER} loop respectReducedMotion aria-label="Jenn's Wednesday animation" />
           ) : (
-            <img src={TIGER_POSTER} alt="Jenn's white tiger" loading="lazy" decoding="async" />
+            <img src={WEDNESDAY_POSTER} alt="Jenn's Wednesday artwork" loading="lazy" decoding="async" />
           )}
         </div>
       <div className="jenn-video-shell">

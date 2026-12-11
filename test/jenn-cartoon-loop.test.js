@@ -18,9 +18,9 @@ test('Jenn frames follow the actual artwork and preserve the intro full-height e
  assert.match(css,/\.jenn-video-shell video\[data-full-frame\]\s*\{[^}]*aspect-ratio: 2 \/ 3;[^}]*object-fit: contain;/s);
 });
 
-test('Jenn tiger fills the mobile intro column with budgeted motion and a static fallback',()=>{
+test('Jenn Wednesday artwork fills the mobile intro column with budgeted motion and a static fallback',()=>{
  const source=readFileSync(new URL('../src/components/JennPanel.jsx',import.meta.url),'utf8');
- assert.match(source,/<ViewportVideo budgeted src=\{TIGER\} poster=\{TIGER_POSTER\} loop respectReducedMotion/);
+ assert.match(source,/<ViewportVideo budgeted src=\{WEDNESDAY\} poster=\{WEDNESDAY_POSTER\} loop respectReducedMotion/);
  assert.match(source,/min-width: 241px\) and \(max-width: 600px\)/);
- for(const file of ['Jenn_White_Tiger_Loop.mp4','Jenn_White_Tiger_Poster.webp']) assert.ok(readFileSync(new URL('../public/static/'+file,import.meta.url)).length>0);
+ for(const file of ['JennWednesday.mp4','JennWednesday.webp']) assert.ok(readFileSync(new URL('../public/static/'+file,import.meta.url)).length>0);
 });
