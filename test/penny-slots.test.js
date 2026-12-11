@@ -93,7 +93,8 @@ test('Win celebration lasts six seconds, survives next spin, and suspends the ho
  assert.ok(s.includes('video.currentTime=0'));
  assert.ok(s.includes('Boolean(celebration)||(!busy&&!requesting)'));
  assert.doesNotMatch(s.slice(s.indexOf('const spin=async'),s.indexOf('const spinVideoActive')), /clearCelebration/);
- assert.ok(s.includes('active={!lowFx&&!celebration}'));
+ assert.match(s,/pvs__host[^\r\n]*active=\{!lowFx&&!celebration\}/);
+ assert.match(s,/pvs__wallpaper[^\r\n]*active=\{!lowFx\}/);
  for(const tier of ['Moneybags','Briefcase','Birthday'])assert.ok(existsSync(new URL('../public/static/Penny-Win-'+tier+'.mp4',import.meta.url)));
 });
 

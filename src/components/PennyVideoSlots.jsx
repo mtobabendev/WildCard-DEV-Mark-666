@@ -97,7 +97,7 @@ export default function PennyVideoSlots({account=null,compact=false}={}){
    {coinBurst&&!lowFx&&<div className="pvs__coin-burst" aria-hidden="true">
     {Array.from({length:8},(_,i)=><span key={i}/>)}
    </div>}
-   <div className="pvs__wallpaper" aria-hidden="true"><ViewportVideo src="/static/dice/penny-bunny-wallpaper.mp4" poster="/static/dice/penny-bunny-poster.webp" loop budgeted respectReducedMotion disablePictureInPicture fallbackSrc="/static/dice/penny-bunny-wallpaper.webm" active={!lowFx&&!celebration} /></div>
+   <div className="pvs__wallpaper" aria-hidden="true"><ViewportVideo src="/static/dice/penny-bunny-wallpaper.mp4" poster="/static/dice/penny-bunny-poster.webp" loop budgeted respectReducedMotion disablePictureInPicture fallbackSrc="/static/dice/penny-bunny-wallpaper.webm" active={!lowFx} /></div>
   <div className={'pvs__reels'+(busy?' pvs__reels--spinning':'')} aria-label="Five reels, three rows" aria-busy={busy}>
    {grid.map((col,c)=>{
     const moving=busy&&c>=stopped&&!lowFx;
