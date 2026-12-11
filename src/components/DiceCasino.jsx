@@ -23,7 +23,7 @@ export default function DiceCasino({compact=false,initialMode='dice',onRoll}){
  const wallet=account.selected?account:null;
  return <div className="dice-casino">
   <nav className="dice-lab__modes" aria-label="Penny Casino games">
-   {GAMES.map(game=><button key={game.id} type="button" className="dice-casino__selector" aria-pressed={mode===game.id} onClick={()=>setMode(game.id)}>
+   {GAMES.map(game=><button key={game.id} type="button" className={'dice-casino__selector'+(game.id==='tarot'?' dice-casino__selector--tarot':'')} aria-pressed={mode===game.id} onClick={()=>setMode(game.id)}>
     <span className="dice-casino__art">{game.id==='tarot'?<ViewportVideo className="dice-casino__tarot-tile" src={TAROT_MEDIA+'idle.mp4'} fallbackSrc={TAROT_MEDIA+'idle.webm'} poster={TAROT_MEDIA+'idle.webp'} width={240} height={360} loop budgeted respectReducedMotion active={mode!=='tarot'} aria-hidden="true" tabIndex={-1}/>:<img src={'/static/dice/casino-icons/'+game.image} alt="" width={game.width} height={game.height} decoding="async" loading="lazy" />}</span>
     <span className="dice-casino__label">{game.label}</span>
     {mode===game.id&&<span className="dice-casino__selected" aria-hidden="true">◆ SELECTED</span>}

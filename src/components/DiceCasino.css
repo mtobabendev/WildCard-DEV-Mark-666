@@ -12,3 +12,17 @@
 
 .dice-casino__art .dice-casino__tarot-tile{display:block;width:100%;height:100%;max-height:100%;min-width:0;object-fit:cover;aspect-ratio:1;border-radius:.4rem;pointer-events:none}
 @media(max-width:480px){.dice-casino .dice-lab__modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Tarot alone receives a slow enchanted frame; gold still identifies selection. */
+.dice-casino .dice-casino__selector--tarot{--tarot-border:#ff80cf;position:relative;border-color:var(--tarot-border);box-shadow:0 0 8px #ff80cf50,inset 0 0 4px #bca1ff30;animation:wc-tarot-border 8s ease-in-out infinite}
+@keyframes wc-tarot-border{
+ 0%,100%{border-color:#ff80cf;box-shadow:0 0 8px #ff80cf55,inset 0 0 4px #ff80cf30}
+ 25%{border-color:#67bfff;box-shadow:0 0 12px #67bfff70,inset 0 0 5px #67bfff40}
+ 50%{border-color:#b18aff;box-shadow:0 0 9px #b18aff55,inset 0 0 4px #b18aff30}
+ 75%{border-color:#dce4f0;box-shadow:0 0 13px #dce4f075,inset 0 0 5px #dce4f040}
+}
+.dice-casino .dice-casino__selector--tarot[aria-pressed="true"]{outline:1px solid #f6d28b;outline-offset:2px}
+@media(hover:hover){.dice-casino .dice-casino__selector--tarot:hover{filter:brightness(1.06)}}
+.dice-casino .dice-casino__selector--tarot:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dice-casino .dice-casino__selector--tarot{animation:none}}
+[data-performance="lightweight"] .dice-casino .dice-casino__selector--tarot{animation:none}
