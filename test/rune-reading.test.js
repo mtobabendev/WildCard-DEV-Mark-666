@@ -1,0 +1,7 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {RUNES,RUNE_SPREADS,castRunes,interpretRune,synthesizeRunes} from '../src/components/runeEngine.js'
+test('24 distinct Elder Futhark runes with local meanings and portable SVG artwork',()=>{assert.equal(RUNES.length,24);for(const k of ['id','glyph','path'])assert.equal(new Set(RUNES.map(x=>x[k])).size,24);assert.ok(RUNES.every(x=>x.meaning&&x.path.startsWith('M')))})
+test('each rune spread casts without replacement and preserves the deck',()=>{const before=RUNES.map(x=>x.id);for(const [key,count] of [['daily',1],['three',3],['five',5]]){assert.equal(RUNE_SPREADS[key].positions.length,count);for(let i=0;i<20;i++){const r=castRunes(key);assert.equal(r.length,count);assert.equal(new Set(r.map(x=>x.rune.id)).size,count);assert.ok(r.every(x=>interpretRune(x).includes(x.rune.meaning)));assert.ok(synthesizeRunes(r).includes('practical step'))}}assert.deepEqual(RUNES.map(x=>x.id),before);assert.throws(()=>castRunes('unknown'),RangeError)})
+test('casino-only toggle and one wallpaper source preserve other chambers',()=>{const s=readFileSync(new URL('../src/components/TarotChamber.jsx',import.meta.url),'utf8');assert.ok(s.includes("const divination=casino&&penny"));assert.ok(s.includes('divination&&mode===\'runes\''));assert.ok(s.includes('<RuneReading/>'));for(const stem of ['tarot','runes'])for(const ext of ['mp4','webm','webp'])assert.ok(readFileSync(new URL('../public/static/dice/penny-divination-'+stem+'.'+ext,import.meta.url)).length>1000)})
