@@ -20,9 +20,9 @@ export function KandyMusicLinks({member=false}){
 export function AshleyMemorial(){
  return <section className="creator-features" aria-label="Ashley memorial"><h2>In loving memory</h2><p>Forever part of our story. A quiet space to celebrate Ashley's life and the memories worth keeping.</p><div className="creator-features__links"><a href="https://oilcity.news/general/2023/02/13/obituary-ashley-stilwell/" target="_blank" rel="noopener noreferrer">Read Ashley's obituary</a><a href="https://www.facebook.com/profile.php?id=100083462238607" target="_blank" rel="noopener noreferrer">Remember Ashley on Facebook</a></div></section>
 }
-export function CreatorFeature({area,tab,member=false}){
+export function CreatorFeature({area,tab,member=false,tarotOpenRequest=1}){
  if(area==='kandy'&&tab==='music')return <KandyMusicLinks member={member}/>
- if(area==='kandy'&&tab==='tarot')return <section className="creator-features" aria-label="Kandy tarot"><Suspense fallback={<p>Loading the cards...</p>}><TarotChamber host="kandy" /></Suspense></section>
+ if(area==='kandy'&&tab==='tarot')return <section className="creator-features" aria-label="Kandy tarot"><Suspense fallback={<p>Loading the cards...</p>}><TarotChamber host="kandy" openRequest={tarotOpenRequest} budgetedBacks /></Suspense></section>
  if(area==='kandy'&&tab==='art')return <section className="creator-features" aria-label="Kandy art"><h2>Art & creative projects</h2><ViewportVideo className="creator-features__video" src="/static/KandyRealTarotHot.webm" poster="/static/KandyTarotIntroPoster.webp" loop budgeted respectReducedMotion aria-label="Kandy tarot showcase" /><p>Original art, music, stories and tarot.</p></section>
  if(area==='ashley'&&tab==='memorial')return <AshleyMemorial/>
  if(area==='ashley'&&tab==='time-capsule'&&!member)return <section className="creator-features"><h2>Ashley's Time Capsule</h2><p>Sign in below to access her protected collection. The memorial remains open to everyone.</p></section>

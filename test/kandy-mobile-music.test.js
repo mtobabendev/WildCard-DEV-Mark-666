@@ -17,7 +17,7 @@ test('Kandy mobile exposes the same private Music tab as desktop', () => {
   assert.match(view, /const openFeature = next => \{/)
   assert.match(view, /openFeature\('music'\)/)
   assert.match(view, /scrollIntoView\(\{ behavior: 'auto', block: 'start' \}\)/)
-  assert.match(css, /\.creator-member--kandy \.penny-fans__bottom-nav \{ grid-template-columns:repeat\(5,minmax\(0,1fr\)\); \}/)
+  assert.match(css, /\.creator-member--kandy \.penny-fans__bottom-nav \{ grid-template-columns:repeat\(6,minmax\(0,1fr\)\); \}/)
   assert.match(css, /\.creator-member \.penny-fans__bottom-nav \{ grid-template-columns:repeat\(4,minmax\(0,1fr\)\); \}/)
 })
 

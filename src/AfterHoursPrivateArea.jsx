@@ -59,6 +59,7 @@ export default function AfterHoursPrivateArea({ area }) {
     const requested = new URLSearchParams(window.location.search).get('tab')
     return TABS.includes(requested) ? requested : 'posts'
   })
+  const [tarotOpenRequest,setTarotOpenRequest] = useState(1)
   const [expanded, setExpanded] = useState(false)
   const [more, setMore] = useState(false)
   const [avatarPaused,setAvatarPaused]=useState(false)
@@ -88,6 +89,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const choose = next => {
     if (!TABS.includes(next)) return
     setTab(next)
+    if (next === 'tarot') setTarotOpenRequest(value => value + 1)
     setQuery('')
     const url = new URL(window.location.href)
     if (next === 'posts') url.searchParams.delete('tab')
@@ -165,7 +167,7 @@ export default function AfterHoursPrivateArea({ area }) {
         <ManagedProfileVideo data={{...managed,content:{...managed.content,profileVideoId:annieVideo.id}}} />
       </section>}
       <nav className="creator-member__links">{profile.links.map(link=><a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
-    </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
+    </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member tarotOpenRequest={tarotOpenRequest} /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
   </>
 
   if (desktop) return <div className="ah-desktop creator-member">
@@ -195,6 +197,9 @@ export default function AfterHoursPrivateArea({ area }) {
         <button type="button" aria-current={tab==='posts'?'page':undefined} onClick={()=>{choose('posts');window.scrollTo({top:0})}}><span aria-hidden="true">⌂</span><span>Home</span></button>
         <a href="/creators"><span aria-hidden="true">◉</span><span>Explore</span></a>
         <a href={PARTY+'/?app=messenger'}><span aria-hidden="true">✉</span><span>Messages</span></a>
+        {area === 'kandy' && <button type="button" aria-current={tab === 'tarot' ? 'page' : undefined} onClick={()=>openFeature('tarot')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17V5m10.5 2 1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5Z" /></svg><span>Tarot</span>
+        </button>}
         {area === 'kandy' && <button type="button" aria-current={tab === 'music' ? 'page' : undefined} onClick={()=>openFeature('music')}>
           <span aria-hidden="true">♫</span><span>Music</span>
         </button>}
