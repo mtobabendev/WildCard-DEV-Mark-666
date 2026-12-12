@@ -64,6 +64,20 @@ function PennyRoutingVideo({ active = true, className }) {
     loop budgeted respectReducedMotion disablePictureInPicture aria-hidden="true" />;
 }
 
+// Shared destination artwork; the parent native link owns navigation.
+function ProjectButtonArt({ destination, active = true }) {
+  if (destination === 'labs') return (
+    <img className="project-button-labs" src="/static/Penny-Labs-Banner.webp"
+      alt="" width="960" height="203" loading="lazy" decoding="async" />
+  );
+  return <span className="project-button-garage">
+    <img src="/static/PennyGarage.webp" alt="" width="640" height="320" loading="lazy" decoding="async" />
+    <ViewportVideo budgeted respectReducedMotion active={active}
+      src="/static/PennyGarage.mp4" poster="/static/PennyGarage.webp"
+      loop disablePictureInPicture aria-hidden="true" />
+  </span>;
+}
+
 const GRIMOIRE_PROJECTS = [
   {
     name: "Penny's Garage",
@@ -72,7 +86,7 @@ const GRIMOIRE_PROJECTS = [
     description: 'Step into Penny’s Garage. Browse services, meet independent sellers, and turn featured merchandise to see it from every angle. Some display pieces are just for show.',
     capabilities: ['Shop', 'Services', '360° previews'],
     links: [
-      { label: 'Explore Penny’s Garage →', href: 'https://pennysoffice.wildcarddev.com/' },
+      { label: 'Explore Penny’s Garage →', href: 'https://pennysoffice.wildcarddev.com/', destination: 'garage' },
     ],
   },
   {
@@ -93,7 +107,7 @@ const GRIMOIRE_PROJECTS = [
     description: 'Behind the lab doors, strange ideas are taking shape. Peek inside for a first look at what we have planned; the full exhibit is still to come.',
     capabilities: ['Research', 'Experiments'],
     links: [
-      { label: 'Peek inside the Labs →', href: 'https://labs.wildcarddev.com/' },
+      { label: 'Peek inside the Labs →', href: 'https://labs.wildcarddev.com/', destination: 'labs' },
     ],
   },
   {
@@ -746,13 +760,13 @@ function ContactPanels({
             </a>
 
             <a
-              className="owner-project-icon"
+              className="owner-project-icon owner-garage-project"
               href="https://pennysoffice.wildcarddev.com/"
               target="_blank"
               rel="noreferrer"
               aria-label="Explore the possibilities with Penny's Garage"
             >
-              <img src="/static/Penny-Possibilities-Banner.webp" alt="THE POSSIBILITIES" width="960" height="203" decoding="async" />
+              <ProjectButtonArt destination="garage" active={open && pageVisible} />
             </a>
 
             <a
@@ -1773,15 +1787,17 @@ export default function App() {
                 href="https://pennysoffice.wildcarddev.com/"
                 target="_blank"
                 rel="noreferrer"
+                className="project-art-link" aria-label="Penny’s Garage"
               >
-                PENNY’S GARAGE
+                <ProjectButtonArt destination="garage" />
               </a>
               <a
                 href="https://labs.wildcarddev.com/"
                 target="_blank"
                 rel="noreferrer"
+                className="project-art-link" aria-label="WildCard Labs"
               >
-                WILDCARD LABS
+                <ProjectButtonArt destination="labs" />
               </a>
             </div>
           </div>
@@ -1843,13 +1859,13 @@ export default function App() {
               <h3 id="arcane-forge-portals">Explore the builds</h3>
               <div className="arcane-forge-links">
                 <a href="https://pennysoffice.wildcarddev.com/" target="_blank" rel="noopener noreferrer">
-                  <span className="arcane-forge-symbol" aria-hidden="true">♠</span>
+                  <ProjectButtonArt destination="garage" />
                   <strong>Penny’s Garage</strong>
                   <span>Shop, find services, and take the merchandise for a spin.</span>
                   <span className="arcane-forge-link-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a href="https://labs.wildcarddev.com/" target="_blank" rel="noopener noreferrer">
-                  <span className="arcane-forge-symbol" aria-hidden="true">◇</span>
+                  <ProjectButtonArt destination="labs" />
                   <strong>WildCard Labs</strong>
                   <span>A sneak peek at the strange things brewing in our lab.</span>
                   <span className="arcane-forge-link-arrow" aria-hidden="true">↗</span>
@@ -1929,7 +1945,7 @@ export default function App() {
                 <span className="penny-throne-link-arrow" aria-hidden="true">→</span>
               </a>
               <a className="penny-throne-link" href="https://pennysoffice.wildcarddev.com/" target="_blank" rel="noopener noreferrer">
-                <span className="penny-throne-link-symbol" aria-hidden="true">⚒</span>
+                <ProjectButtonArt destination="garage" />
                 <strong>Penny’s Garage</strong>
                 <span>Services and merchandise</span>
                 <span className="penny-throne-link-arrow" aria-hidden="true">↗</span>
@@ -2057,8 +2073,9 @@ export default function App() {
                             </ul>
                             <div className="grimoire-links">
                               {project.links.map((link) => (
-                                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                                  {link.label}
+                                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+                                  className={link.destination ? 'project-art-link' : undefined} aria-label={link.destination ? link.label : undefined}>
+                                  {link.destination ? <ProjectButtonArt destination={link.destination} /> : link.label}
                                 </a>
                               ))}
                             </div>

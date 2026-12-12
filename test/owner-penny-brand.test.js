@@ -32,10 +32,12 @@ test('Owner lower-left tile preserves existing links and viewport playback',()=>
 test('Owner custom icon shortcuts preserve existing destinations',()=>{
  const app=read('src/App.jsx')
  const panel=app.slice(app.indexOf('<div className="owner-project-pills">'),app.indexOf('className="identity-link-deck owner-link-deck'))
- for(const [url,file] of [['https://labs.wildcarddev.com/','Penny-Labs'],['https://pennysoffice.wildcarddev.com/','Penny-Possibilities'],['https://party.wildcarddev.com/?app=afterhours-admin','Penny-Owner-Gate']]){
+ for(const [url,file] of [['https://labs.wildcarddev.com/','Penny-Labs'],['https://party.wildcarddev.com/?app=afterhours-admin','Penny-Owner-Gate']]){
   assert.ok(panel.includes('href="'+url+'"'))
   assert.ok(panel.includes('/static/'+file+'-Banner.webp'))
  }
+ assert.ok(panel.includes('href="https://pennysoffice.wildcarddev.com/"'))
+ assert.ok(panel.includes('<ProjectButtonArt destination="garage" active={open && pageVisible} />'))
 })
 
 test('Owner shortcuts use stacked native-ratio banners',()=>{const css=read('src/styles.css'); const block=css.slice(css.indexOf('/* Custom Owner shortcuts:')); assert.ok(block.includes('grid-template-columns: minmax(0, 1fr)')); assert.ok(block.includes('aspect-ratio: 960 / 203')); for(const file of ['Penny-Labs','Penny-Possibilities','Penny-Owner-Gate'])assert.ok(statSync(new URL('../public/static/'+file+'-Banner.webp',import.meta.url)).size<100000)})
