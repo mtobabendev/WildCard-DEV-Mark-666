@@ -97,7 +97,7 @@ test('mobile navigation opens reading links and requests the existing tarot cham
  assert.ok(page.includes("id: 'tarot', label: 'Tarot'"));
  assert.ok(page.includes('className="penny-fans__reading-list"'));
  assert.ok(page.includes('setTarotOpenRequest(previous => previous + 1)'));
- assert.ok(page.includes('<TarotChamber host="penny" openRequest={tarotOpenRequest} />'));
+ assert.ok(page.includes('<TarotChamber host="penny" openRequest={tarotOpenRequest} divinationTable budgetedBacks />'));
  assert.ok(chamber.includes('setOpen(true)'));
  assert.ok(chamber.includes("scrollIntoView({block:'start',behavior:'auto'})"));
 });

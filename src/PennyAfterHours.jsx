@@ -295,7 +295,7 @@ export default function PennyAfterHours() {
         </section>
 
         <PennyAfterHoursSpinner managed={managed} />
-         <TarotChamber host="penny" openRequest={tarotOpenRequest} />
+         <TarotChamber host="penny" openRequest={tarotOpenRequest} divinationTable budgetedBacks />
 
         <nav id="penny-after-sections" className="penny-fans__tabs" aria-label="Penny fan page sections">
           <button type="button" aria-current={tab === 'posts' ? 'page' : undefined} onClick={() => openTab('posts')}>Posts</button>
