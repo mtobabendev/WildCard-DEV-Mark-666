@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {drawReading,interpret,SPREADS,synthesize} from './tarotEngine.js';
 import ViewportVideo from './ViewportVideo.jsx';
 import RuneReading from './RuneReading.jsx';
+import {usePerformance} from './use-performance.js';
 import './TarotChamber.css';
 
 function CardFace({entry,index,revealed,onReveal,animatedBack=false,budgetedBacks=false,kandyBack=false}){
@@ -17,7 +18,17 @@ function CardFace({entry,index,revealed,onReveal,animatedBack=false,budgetedBack
   </button>
  </div>
 }
-export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=false,casino=false,divinationTable=false}){
+const KANDY_IDLE='/static/KandyTarotIdle';
+const KANDY_ACTIVE='https://party.wildcarddev.com/api/afterhours/media?area=kandy&name=KandyTarotActive-silent.mp4';
+
+function KandyWallpaper({active}){
+ const profile=usePerformance();
+ return <div className="wc-tarot__wallpaper wc-tarot__wallpaper--kandy" aria-hidden="true" data-wallpaper-state={active?'active':'idle'} style={{backgroundImage:'url('+KANDY_IDLE+'.webp)'}}>
+  <ViewportVideo key={active?'active':'idle'} className="wc-tarot__wallpaper-video" src={active?KANDY_ACTIVE:KANDY_IDLE+'.mp4'} fallbackSrc={active?KANDY_IDLE+'.mp4':KANDY_IDLE+'.webm'} lightweightSrc={active?undefined:KANDY_IDLE+'.webm'} poster={KANDY_IDLE+'.webp'} active={profile.name!=='lightweight'} loop budgeted respectReducedMotion disablePictureInPicture />
+ </div>
+}
+
+export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=false,casino=false,divinationTable=false,member=false}){
  const penny=host==='penny',name=penny?'Penny':'Kandy';
  const [open,setOpen]=useState(casino),[spread,setSpread]=useState('three'),[reversals,setReversals]=useState(true),[question,setQuestion]=useState(''),[reading,setReading]=useState([]),[revealed,setRevealed]=useState([]);
  const divination=(casino||divinationTable)&&penny;
@@ -42,6 +53,7 @@ export default function TarotChamber({host='kandy',openRequest=0,budgetedBacks=f
  const canSpeak=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
  return <section ref={chamberRef} className={'wc-tarot wc-tarot--'+host+(divination?' wc-tarot--casino':'')} id={casino?'casino-tarot-chamber':host+'-tarot-chamber'} aria-label={name+"'s Tarot Chamber"}>
   {divination&&open&&<div className="wc-tarot__wallpaper" aria-hidden="true" style={{backgroundImage:'url('+wallpaper+'.webp)'}}><ViewportVideo key={wallpaper} src={wallpaper+'.mp4'} fallbackSrc={wallpaper+'.webm'} poster={wallpaper+'.webp'} loop budgeted respectReducedMotion disablePictureInPicture /></div>}
+  {host==='kandy'&&open&&<KandyWallpaper active={member&&reading.length>0}/>}
   <div className="wc-tarot__intro"><div className="wc-tarot__intro-copy">
   <header><span className="wc-tarot__eyebrow">{penny?'♠':'♦'} WILDCARD DEV / THE CARDS</span><h2>{runeMode?name+"'s Runestone Table":name+"'s Tarot "+(casino?'Table':'Chamber')}</h2><p>{runeMode?'The runes await your question.':penny?'Behind the velvet curtain, the cards await.':'A little intuition, a little mystery, and a moment for yourself.'}</p></header>
   {!casino&&<button type="button" className="wc-tarot__primary" aria-expanded={open} onClick={()=>{setOpen(!open);if(open&&canSpeak)window.speechSynthesis.cancel()}}>{open?'Close tarot chamber':'Enter the tarot chamber ✦'}</button>}

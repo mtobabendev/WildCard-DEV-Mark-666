@@ -22,7 +22,7 @@ export function AshleyMemorial(){
 }
 export function CreatorFeature({area,tab,member=false,tarotOpenRequest=1}){
  if(area==='kandy'&&tab==='music')return <KandyMusicLinks member={member}/>
- if(area==='kandy'&&tab==='tarot')return <section className="creator-features" aria-label="Kandy tarot"><Suspense fallback={<p>Loading the cards...</p>}><TarotChamber host="kandy" openRequest={tarotOpenRequest} budgetedBacks /></Suspense></section>
+ if(area==='kandy'&&tab==='tarot')return <section className="creator-features" aria-label="Kandy tarot"><Suspense fallback={<p>Loading the cards...</p>}><TarotChamber host="kandy" openRequest={tarotOpenRequest} budgetedBacks member={member} /></Suspense></section>
  if(area==='kandy'&&tab==='art')return <section className="creator-features" aria-label="Kandy art"><h2>Art & creative projects</h2><ViewportVideo className="creator-features__video" src="/static/KandyRealTarotHot.webm" poster="/static/KandyTarotIntroPoster.webp" loop budgeted respectReducedMotion aria-label="Kandy tarot showcase" /><p>Original art, music, stories and tarot.</p></section>
  if(area==='ashley'&&tab==='memorial')return <AshleyMemorial/>
  if(area==='ashley'&&tab==='time-capsule'&&!member)return <section className="creator-features"><h2>Ashley's Time Capsule</h2><p>Sign in below to access her protected collection. The memorial remains open to everyone.</p></section>

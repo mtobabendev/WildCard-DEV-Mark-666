@@ -16,5 +16,5 @@ test('Kandy mobile Tarot opens the existing creator deck and preserves Music and
  for(const label of ['Home','Explore','Messages','Tarot','Music','Profile'])assert.ok(nav.includes('<span>'+label+'</span>'))
  assert.ok(nav.includes("openFeature('tarot')"))
  assert.ok(member.includes('setTarotOpenRequest(value => value + 1)'))
- assert.ok(features.includes('<TarotChamber host="kandy" openRequest={tarotOpenRequest} budgetedBacks />'))
+ assert.ok(features.includes('<TarotChamber host="kandy" openRequest={tarotOpenRequest} budgetedBacks member={member} />'))
 })

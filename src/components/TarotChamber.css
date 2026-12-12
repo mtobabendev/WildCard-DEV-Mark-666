@@ -59,6 +59,14 @@
 .wc-tarot__wallpaper::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,9,27,.35),rgba(18,9,27,.50) 70%,#160f20)}
 .wc-tarot--casino .wc-tarot__intro,.wc-tarot--casino .wc-tarot__body,.wc-tarot__mode{position:relative}
 .wc-tarot--casino .wc-tarot__intro-copy,.wc-tarot--casino .wc-tarot__body label,.wc-tarot--casino .wc-tarot__note{text-shadow:0 1px 4px #09050e,0 0 8px #09050e}
+/* Kandy shares the bounded, noninteractive divination backdrop; no second video decoder during transitions. */
+.wc-tarot--kandy{position:relative;isolation:isolate;overflow:hidden}
+.wc-tarot--kandy .wc-tarot__intro,.wc-tarot--kandy .wc-tarot__body{position:relative}
+.wc-tarot--kandy .wc-tarot__intro-copy,.wc-tarot--kandy .wc-tarot__body label,.wc-tarot--kandy .wc-tarot__note{text-shadow:0 1px 4px #09050e,0 0 8px #09050e}
+.wc-tarot__wallpaper--kandy{background-position:center 35%}
+.wc-tarot__wallpaper--kandy video{object-position:center 35%;animation:wc-kandy-wallpaper-in .35s ease-out}
+@keyframes wc-kandy-wallpaper-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wc-tarot__wallpaper--kandy video{animation:none}}
 .wc-tarot__mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .wc-tarot__mode button[aria-pressed=true]{background:var(--tarot-glow);border-color:var(--tarot-accent);font-weight:650}
 /* Penny's runestones: compact d20-inspired resin facets, not oversized cards. */
