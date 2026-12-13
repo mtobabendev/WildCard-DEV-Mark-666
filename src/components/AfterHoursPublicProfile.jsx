@@ -15,7 +15,7 @@ export const LABEL = {
     description: 'Pink-lit glamour, original videos, mischievous conversation and friends who know how to make an entrance.',
     image: '/static/penny-wallpaper-poster.webp',
     links: [
-      { name: 'PennyTV', href: 'https://pennytv.wildcarddev.com/' },
+      { name: 'PennyVideos', href: 'https://pennytv.wildcarddev.com/' },
       { name: 'WildCard Party', href: PARTY },
     ],
   },
@@ -28,6 +28,7 @@ export const LABEL = {
       { name: 'Facebook', href: 'https://www.facebook.com/share/1EXJvJchHu/' },
       { name: 'Suno', href: 'https://suno.com/s/8wuDm8yj3GZIab9M' },
       { name: 'Stripagram', href: PARTY + '/stripagram/?profile=kandy' },
+      { name: 'PennyVideos', href: 'https://pennytv.wildcarddev.com/?channel=kandy' },
     ],
   },
   ashley: {

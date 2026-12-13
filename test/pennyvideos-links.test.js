@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('Kandy has a direct PennyVideos channel link in the shared public and member profile configuration',()=>{const src=read('src/components/AfterHoursPublicProfile.jsx');const kandy=src.slice(src.indexOf('  kandy: {'),src.indexOf('  ashley: {'));assert.ok(kandy.includes("{ name: 'PennyVideos', href: 'https://pennytv.wildcarddev.com/?channel=kandy' }"));assert.ok(read('src/AfterHoursPrivateArea.jsx').includes('profile.links.map'));assert.ok(src.includes('profile.links.map'));});

@@ -3,7 +3,7 @@ const LINKS = [
   { label: 'Party', glyph: 'f', href: 'https://party.wildcarddev.com/', style: 'party' },
   { label: 'X', glyph: '𝕏', href: 'https://x.com/Dev_WildCard', style: 'x' },
   { label: 'Stripagram', glyph: '◎', href: 'https://party.wildcarddev.com/stripagram/', style: 'stripagram' },
-  { label: 'PennyTV', glyph: '▶', href: 'https://pennytv.wildcarddev.com/', style: 'tv' }
+  { label: 'PennyVideos', glyph: '▶', href: 'https://pennytv.wildcarddev.com/', style: 'tv' }
 ]
 export default function PennySocialPills() {
   return <nav className="penny-social-pills" aria-label="Penny's social links; swipe left or right" tabIndex={0}>

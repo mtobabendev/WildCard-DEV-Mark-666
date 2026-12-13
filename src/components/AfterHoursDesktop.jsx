@@ -240,7 +240,7 @@ export default function AfterHoursDesktop() {
         {showInfo && <div className="ah-desktop__more-info">
           <PennyAfterHoursMoreInfo />
           <PennyContactCard emailHref={PENNY_CONTACT_HREF} partyNewTab />
-          <p><a href="https://pennytv.wildcarddev.com/" target="_blank" rel="noopener noreferrer">PennyTV</a></p>
+          <p><a href="https://pennytv.wildcarddev.com/" target="_blank" rel="noopener noreferrer">PennyVideos</a></p>
         </div>}
         <PennySocialPills />
       </section>
