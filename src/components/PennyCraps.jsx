@@ -50,6 +50,7 @@ export default function PennyCraps({account=null}){
   if(busy.current||locked||wager>wallet.balance+refund)return;
   busy.current=true;setError('');frozen.current=wallet;
   const action={game:'craps-table',add:pending,remove:removals};
+  const priorPoint=table.point;
   let next,settled,values;
   try{
    if(!practice&&account){
@@ -64,12 +65,14 @@ export default function PennyCraps({account=null}){
   }catch(e){if(alive.current){setError(e.message||'Wallet unavailable');setRequesting(false)}busy.current=false;return}
   if(!alive.current)return;
   setDraft({});setRemovals([]);setResult(null);setRolling(true);setRequesting(false);
+  if(!lowFx)setHost(h=>({clip:'roll',id:h.id+1}));
   const spin=++turns.current;
   setDice(values.map((value,id)=>{const [x,y]=ORIENT[value];return {id,value,rx:spin*1080+id*360+x,ry:spin*720+id*360+y,rollKey:spin}}));
   function finish(){
    if(practice)setPracticeWallet(next);else if(!account)setWallet(readWallet());
    setResult(settled);setRolling(false);busy.current=false;
-   setHost(h=>({clip:lowFx?'idle':kandyReaction(settled),id:h.id+1}));
+   const reaction=lowFx?'idle':kandyReaction(settled,priorPoint);
+   if(lowFx||reaction!=='idle')setHost(h=>({clip:reaction,id:h.id+1}));
   }
   if(lowFx)finish();else timer.current=setTimeout(finish,1150);
  }
