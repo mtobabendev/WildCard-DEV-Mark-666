@@ -20,6 +20,7 @@ import { usePerformance } from './components/use-performance.js';
 import AshleyPanel from './components/AshleyPanel.jsx';
 const MarkThreeCarousel = lazy(() => import('./components/MarkThreeCarousel.jsx'));
 import DiceCasino from './components/DiceCasino.jsx';
+import DeferredHomeCasino from './components/DeferredHomeCasino.jsx';
 import PennyCoinHub from './components/PennyCoinHub.jsx';
 import VeilEffectsPlayground from './components/VeilEffectsPlayground.jsx';
 import mattAvatar from '../assets/matt-avatar-ui-v2.webp';
@@ -1569,7 +1570,7 @@ export default function App() {
 
       {isHome && !isWatch && pageVisible && (
         <section className="home-dice-panel" aria-label="Dice beneath the WildCard spinner">
-          <DiceCasino compact initialMode="slots" />
+          <DeferredHomeCasino><DiceCasino compact initialMode="slots" /></DeferredHomeCasino>
           <a className="home-dice-panel__link" href="/dice">Open the full Dice Chamber →</a>
         </section>
       )}
@@ -2566,7 +2567,7 @@ export default function App() {
               >
                 <picture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-farcebook-arcade.png" />
-                  <img src="/static/penny-farcebook-arcade.gif" alt="" width="128" height="128" />
+                  <img src="/static/penny-farcebook-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                 </picture>
                 <span className="penny-link-card-label">
                   FarceBook
@@ -2582,7 +2583,7 @@ export default function App() {
               >
                 <picture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-x-arcade.png" />
-                  <img src="/static/penny-x-arcade.gif" alt="" width="128" height="128" />
+                  <img src="/static/penny-x-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                 </picture>
                 <span className="penny-link-card-label">
                   X
@@ -2596,28 +2597,28 @@ export default function App() {
               >
                 <picture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-fans-arcade.png" />
-                  <img src="/static/penny-fans-arcade.gif" alt="" width="128" height="128" />
+                  <img src="/static/penny-fans-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                 </picture>
                 <span className="penny-link-card-label">Only Fans</span>
               </a>
               <a className="penny-link-card penny-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=penny" target="_blank" rel="noopener noreferrer" aria-label="Penny on Stripagram" title="Penny on Stripagram">
                 <picture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-stripagram-arcade.png" />
-                  <img src="/static/penny-stripagram-arcade.gif" alt="" width="128" height="128" />
+                  <img src="/static/penny-stripagram-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                 </picture>
                 <span className="penny-link-card-label">Strip-a-Gram</span>
               </a>
               <a className="penny-link-card penny-link-card--linkedout" href="/penny/linkedout/" aria-label="Penny Sanchez on LinkedOut">
                 <picture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-sanchez-arcade.png" />
-                  <img src="/static/Penny_Sanchez_Loop.gif" alt="" width="128" height="128" />
+                  <img src="/static/Penny_Sanchez_Loop.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                 </picture>
                 <span className="penny-link-card-label">LinkedOut</span>
               </a>
               <a className="penny-link-card penny-link-card--facebook" href="https://www.facebook.com/profile.php?id=61597359471255" target="_blank" rel="noopener noreferrer" aria-label="Penny on Facebook">
                 <picture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-facebook-comeback.png" />
-                  <img src="/static/Penny_Facebook_Comeback.gif" alt="" width="128" height="128" />
+                  <img src="/static/Penny_Facebook_Comeback.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
                 </picture>
                 <span className="penny-link-card-label">Facebook</span>
               </a>

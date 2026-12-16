@@ -9,7 +9,7 @@ const initial=[['heart','black-cat','dice'],['kiss','lucky-seven','trident'],['t
 function SymbolArt({id}){
  const [failed,setFailed]=useState(false);
  const s=byId[id];
- return failed?<span className="pvs__mark" aria-label={s.label}>{s.mark}</span>:<img src={'/static/dice/lucky-666-transparent/'+id+'.webp'} alt={s.label} width="256" height="256" onError={()=>setFailed(true)} draggable="false"/>;
+ return failed?<span className="pvs__mark" aria-label={s.label}>{s.mark}</span>:<img src={'/static/dice/lucky-666-transparent/'+id+'.webp'} alt={s.label} width="256" height="256" loading="lazy" decoding="async" onError={()=>setFailed(true)} draggable="false"/>;
 }
 export default function PennyVideoSlots({account=null,compact=false}={}){
  const [localWallet,setWallet]=useState(readWallet),[bet,setBet]=useState(10),[lines,setLines]=useState(1);
