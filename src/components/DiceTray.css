@@ -474,3 +474,91 @@
 @media(prefers-reduced-motion:reduce) {
   .dice-lab__pink-glitter,.dice-lab__blue-smoke {display:none}
 }
+
+/* WildCard casino console: shared, static faceted controls; no new media. */
+.dice-lab__panel {
+  --console-gem: linear-gradient(145deg,#7146a5 0%,#38204f 25%,#21122f 55%,#472566 100%);
+  --console-edge: #b78bdd;
+  --console-ink: #fff2ff;
+  --console-bevel: inset 0 1px 0 #f3caff70,inset 0 -3px 0 #130b22aa,0 2px 4px #0008;
+}
+.dice-lab__panel .dice-lab__typebar button,
+.dice-lab__panel .dice-lab__stepper button,
+.dice-lab__panel .commander-life button,
+.dice-lab__panel .commander-life summary {
+  border: 1px solid var(--console-edge);
+  border-radius: 0;
+  background: var(--console-gem);
+  color: var(--console-ink);
+  box-shadow: var(--console-bevel);
+  clip-path: polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+  font-weight: 800;
+}
+.dice-lab__panel .dice-lab__typebar button {
+  position: relative;
+  min-height: 44px;
+}
+.dice-lab__panel .dice-lab__typebar button[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(145deg,#dc9bff,#7134b9 36%,#452080 70%,#a156d4);
+  border-color: #fff0cc;
+  box-shadow: inset 0 0 0 2px #fff0cc,inset 0 -4px 0 #32134b;
+  text-shadow: 0 1px 2px #120820;
+}
+.dice-lab__panel .dice-lab__typebar button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 32%; right: 32%; bottom: 3px;
+  height: 2px; background: #fff0cc;
+}
+.dice-lab__panel .dice-lab__roll {
+  color: #fff4dc;
+  background: linear-gradient(140deg,#e3a8ff,#7136af 22%,#3a176b 49%,#201139 72%,#70439d);
+  border: 2px solid #f2cc8c;
+  border-radius: 0;
+  clip-path: polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  box-shadow: inset 0 0 0 2px #9f5cd8,inset 0 -4px 0 #10091e;
+  text-shadow: 0 1px 3px #090511;
+  font-weight: 900;
+}
+.dice-lab__panel .dice-lab__color select,
+.dice-lab__panel .commander-life select {
+  color: #fff2ff;
+  color-scheme: dark;
+  background: #281639;
+  border: 1px solid #b78bdd;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 #efcaff44;
+}
+.dice-lab__panel .commander-life summary {
+  padding: .65rem .75rem;
+  min-height: 44px;
+}
+.dice-lab__panel .commander-life[open] summary {
+  margin-bottom: .65rem;
+  border-color: #f2cc8c;
+}
+.dice-lab__panel :is(.dice-lab__typebar button,.dice-lab__stepper button,.dice-lab__roll,.commander-life button,.commander-life summary):focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 3px #fff0cc;
+}
+.dice-lab__panel :is(.dice-lab__typebar button,.dice-lab__stepper button,.dice-lab__roll,.commander-life button):active:not(:disabled) {
+  box-shadow: inset 0 3px 7px #090511;
+}
+@media (hover:hover) {
+  .dice-lab__panel :is(.dice-lab__typebar button,.dice-lab__stepper button,.dice-lab__roll,.commander-life button):hover:not(:disabled) {filter: brightness(1.15)}
+}
+.dice-lab__panel--compact .dice-lab__typebar button {min-height: 38px}
+.dice-lab__panel--compact .dice-lab__roll {min-height: 44px}
+.dice-lab__panel--compact .dice-lab__stepper button {min-height: 36px}
+.dice-lab__panel--compact .dice-lab__color select {min-height: 36px}
+@media(max-width:300px){
+  .dice-lab__panel--compact .dice-lab__typebar {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dice-lab__panel--compact .dice-lab__roll {flex-basis:100%;min-width:0}
+}
+
+@media(max-width:300px){
+  .dice-lab__panel .dice-lab__controls {padding-inline:.5rem;gap:.5rem}
+  .dice-lab__panel .dice-lab__roll {min-width:0;flex-basis:100%;padding-inline:.4rem}
+  .dice-lab__panel .dice-lab__color {max-width:100%}
+}
