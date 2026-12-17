@@ -42,3 +42,21 @@ test('activated spinner pictures do not wait on a second native lazy-loading gat
   assert.ok(!block.includes('loading="lazy"'));
  }
 });
+
+test('offscreen spinner suspends its frame loop and decorative CSS without changing media gates',()=>{
+ const spinner=readFileSync(new URL('src/components/Spinner.jsx',root),'utf8');
+ const css=readFileSync(new URL('src/performance.css',root),'utf8');
+ assert.match(spinner,/const \[inViewport, setInViewport\] = useState\(true\)/);
+ assert.ok(spinner.includes("typeof IntersectionObserver === 'undefined'"));
+ assert.ok(spinner.includes('if (entry.target === stage) setInViewport(entry.isIntersecting)'));
+ assert.ok(spinner.includes('return () => observer.disconnect()'));
+ assert.match(spinner,/!open\s*\|\| !inViewport\s*\|\| !pageVisible/);
+ assert.match(spinner,/constrained,\s*inViewport,\s*isWatch,/);
+ assert.ok(spinner.includes('cancelAnimationFrame(frameRef.current)'));
+ assert.ok(spinner.includes("inViewport ? '' : ' is-offscreen'"));
+ assert.ok(css.includes('.mini-spinner.is-offscreen:not(:focus-within):not(.is-dragging) .mini-spinner-track,'));
+ assert.ok(css.includes('.mini-spinner.is-offscreen:not(:focus-within):not(.is-dragging) .mini-spinner-track > a::after,'));
+ assert.ok(css.includes('.spinner-stage.is-offscreen .spinner-center-panel img,'));
+ assert.ok(css.includes('animation-play-state: paused !important;'));
+ assert.ok(!css.includes('content-visibility: hidden'));
+});
