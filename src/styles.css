@@ -6487,3 +6487,71 @@ html[data-performance="lightweight"] .project-button-banner > video { display: n
 .arcane-project-links > .project-art-link { flex: 1 1 100%; }
 .identity-card--matt .owner-project-pills > .owner-garage-project { aspect-ratio: 2 / 1; }
 html[data-performance="lightweight"] .project-button-garage > video { display: none; }
+
+
+/* Owner-only pilot: the shared Gothic style is not applied elsewhere yet. */
+.identity-card--matt .wildcard-gothic-label,
+.landing .identity-card--matt .owner-link-deck .identity-link-card-label {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 700;
+  color: #fff0fb;
+  text-shadow: 0 0 .35rem rgba(255, 91, 214, .65);
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+}
+.identity-card--matt .owner-feature-caption {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  padding: .25rem .12rem;
+  font-size: clamp(.72rem, 2.3vw, .88rem);
+}
+.owner-caption-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.owner-caption-word { white-space: nowrap; }
+.owner-feature-caption.is-typing .owner-caption-letter {
+  animation: owner-caption-type 1ms steps(1, end) var(--letter-delay) both;
+}
+@keyframes owner-caption-type {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-feature-caption.is-typing .owner-caption-letter { animation: none; }
+}
+html[data-performance="lightweight"] .owner-feature-caption.is-typing .owner-caption-letter { animation: none; }
+.identity-card--matt :is(.owner-brand-tile, .owner-stripagram-tile) { position: relative; }
+.identity-card--matt .owner-tile-label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: .2rem .15rem;
+  font-size: .65rem;
+  background: rgba(12, 5, 24, .88);
+  pointer-events: none;
+}
+.identity-card--matt .owner-project-pills > .owner-project-icon { aspect-ratio: auto; }
+.identity-card--matt .owner-project-label {
+  display: block;
+  padding: .18rem .25rem;
+  font-size: .72rem;
+  background: rgba(12, 5, 24, .8);
+  pointer-events: none;
+}
+@media (min-width: 900px) and (max-width: 1099px),
+       (min-width: 1100px) and (max-height: 820px) {
+  .identity-card--matt .owner-feature-caption { grid-column: 2; grid-row: 9; }
+  .landing:not(.is-section) .identity-card--matt .owner-feature-caption { grid-column: auto; grid-row: auto; }
+}
+@media (min-width: 1100px) and (min-height: 821px) {
+  .identity-card--matt .owner-feature-caption { grid-column: 3; grid-row: 8; }
+  .landing:not(.is-section) .identity-card--matt .owner-feature-caption { grid-column: auto; grid-row: auto; }
+}

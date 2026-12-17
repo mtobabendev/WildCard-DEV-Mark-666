@@ -661,6 +661,39 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
   );
 }
 
+const OWNER_MUSES_CAPTION = 'Meet Penny and Kandy — WildCard DEV’s mystical advisors, creative muses, and mischief makers.';
+
+function OwnerMusesCaption({ active }) {
+  const ref = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+  const profile = usePerformance();
+  useEffect(() => {
+    if (!active || revealed || profile.name === 'lightweight' ||
+        typeof IntersectionObserver === 'undefined' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [active, revealed, profile.name]);
+  let offset = 0;
+  return <div ref={ref} className={'owner-feature-caption wildcard-gothic-label' + (revealed ? ' is-typing' : '')}>
+    <span className="owner-caption-sr">{OWNER_MUSES_CAPTION}</span>
+    <span aria-hidden="true">{OWNER_MUSES_CAPTION.split(/(\s+)/).map((word, index) =>
+      /^\s+$/.test(word) ? word : <span className="owner-caption-word" key={index}>
+        {Array.from(word).map((letter, letterIndex) => <span className="owner-caption-letter" key={letterIndex}
+          style={{ '--letter-delay': (offset++ * 37) + 'ms' }}>{letter}</span>)}
+      </span>
+    )}</span>
+  </div>;
+}
+
 function ContactPanels({
   open,
   showKandy,
@@ -700,6 +733,7 @@ function ContactPanels({
                 />
               </div>
             )}
+            {ownerFeatureVideoSupported && <OwnerMusesCaption active={open && pageVisible} />}
             {ownerFeatureVideoSupported && (
               <a className="owner-stripagram-tile" href="https://party.wildcarddev.com/stripagram/?profile=penny" aria-label="Penny's Strip-A-Gram">
                 <ViewportVideo budgeted respectReducedMotion
@@ -708,6 +742,7 @@ function ContactPanels({
                   active={open && pageVisible}
                   loop aria-hidden="true"
                 />
+                <span className="wildcard-gothic-label owner-tile-label" aria-hidden="true">Penny’s Strip-A-Gram</span>
               </a>
             )}
           </div>
@@ -723,6 +758,7 @@ function ContactPanels({
                 active={open && pageVisible}
                 loop aria-hidden="true"
               />
+              <span className="wildcard-gothic-label owner-tile-label" aria-hidden="true">Penny’s After Hours</span>
             </a>
           </div>
 
@@ -763,6 +799,7 @@ function ContactPanels({
               aria-label="See WildCard Labs live"
             >
               <ProjectButtonArt destination="labs" active={open && pageVisible} />
+              <span className="wildcard-gothic-label owner-project-label" aria-hidden="true">Penny’s Labs</span>
             </a>
 
             <a
@@ -773,6 +810,7 @@ function ContactPanels({
               aria-label="Explore the possibilities with Penny's Garage"
             >
               <ProjectButtonArt destination="garage" active={open && pageVisible} />
+              <span className="wildcard-gothic-label owner-project-label" aria-hidden="true">Penny’s Garage</span>
             </a>
 
             <a
@@ -781,6 +819,7 @@ function ContactPanels({
               aria-label="Owner Gate — manage members and access"
             >
               <ProjectButtonArt destination="owner-gate" active={open && pageVisible} />
+              <span className="wildcard-gothic-label owner-project-label" aria-hidden="true">Penny’s Owner Gate</span>
             </a>
           </div>
 
