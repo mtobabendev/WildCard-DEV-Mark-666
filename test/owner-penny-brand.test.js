@@ -32,10 +32,11 @@ test('Owner lower-left tile preserves existing links and viewport playback',()=>
 test('Owner custom icon shortcuts preserve existing destinations',()=>{
  const app=read('src/App.jsx')
  const panel=app.slice(app.indexOf('<div className="owner-project-pills">'),app.indexOf('className="identity-link-deck owner-link-deck'))
- for(const [url,file] of [['https://labs.wildcarddev.com/','Penny-Labs'],['https://party.wildcarddev.com/?app=afterhours-admin','Penny-Owner-Gate']]){
+ for(const [url,destination] of [['https://labs.wildcarddev.com/','labs'],['https://party.wildcarddev.com/?app=afterhours-admin','owner-gate']]){
   assert.ok(panel.includes('href="'+url+'"'))
-  assert.ok(panel.includes('/static/'+file+'-Banner.webp'))
+  assert.ok(panel.includes('<ProjectButtonArt destination="'+destination+'" active={open && pageVisible} />'))
  }
+ for(const [file,maxSize] of [['pennys-labs.webm',500000],['pennys-owner-gate.webm',1000000]])assert.ok(statSync(new URL('../public/static/'+file,import.meta.url)).size<maxSize)
  assert.ok(panel.includes('href="https://pennysoffice.wildcarddev.com/"'))
  assert.ok(panel.includes('<ProjectButtonArt destination="garage" active={open && pageVisible} />'))
 })

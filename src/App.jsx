@@ -67,10 +67,15 @@ function PennyRoutingVideo({ active = true, className, spinnerProtected = false 
 
 // Shared destination artwork; the parent native link owns navigation.
 function ProjectButtonArt({ destination, active = true }) {
-  if (destination === 'labs') return (
-    <img className="project-button-labs" src="/static/Penny-Labs-Banner.webp"
-      alt="" width="960" height="203" loading="lazy" decoding="async" />
-  );
+  if (destination === 'labs' || destination === 'owner-gate') {
+    const poster = destination === 'labs' ? '/static/Penny-Labs-Banner.webp' : '/static/Penny-Owner-Gate-Banner.webp';
+    const src = destination === 'labs' ? '/static/pennys-labs.webm' : '/static/pennys-owner-gate.webm';
+    return <span className="project-button-banner">
+      <img src={poster} alt="" width="960" height="203" loading="lazy" decoding="async" />
+      <ViewportVideo budgeted respectReducedMotion active={active}
+        src={src} poster={poster} loop disablePictureInPicture aria-hidden="true" />
+    </span>;
+  }
   return <span className="project-button-garage">
     <img src="/static/PennyGarage.webp" alt="" width="640" height="320" loading="lazy" decoding="async" />
     <ViewportVideo budgeted respectReducedMotion active={active}
@@ -757,7 +762,7 @@ function ContactPanels({
               rel="noreferrer"
               aria-label="See WildCard Labs live"
             >
-              <img src="/static/Penny-Labs-Banner.webp" alt="LABS" width="960" height="203" decoding="async" />
+              <ProjectButtonArt destination="labs" active={open && pageVisible} />
             </a>
 
             <a
@@ -775,7 +780,7 @@ function ContactPanels({
               href="https://party.wildcarddev.com/?app=afterhours-admin"
               aria-label="Owner Gate — manage members and access"
             >
-              <img src="/static/Penny-Owner-Gate-Banner.webp" alt="OWNER GATE" width="960" height="203" decoding="async" />
+              <ProjectButtonArt destination="owner-gate" active={open && pageVisible} />
             </a>
           </div>
 
