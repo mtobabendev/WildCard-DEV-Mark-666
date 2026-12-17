@@ -57,12 +57,12 @@ const CHANNELS = [
 const PENNY_ROUTING_VIDEO = '/static/PennyRouting-1.webm';
 const PENNY_ROUTING_POSTER = '/static/PennyRouting-1.webp';
 
-function PennyRoutingVideo({ active = true, className }) {
+function PennyRoutingVideo({ active = true, className, spinnerProtected = false }) {
   const profile = usePerformance();
   return <ViewportVideo className={className}
     src={PENNY_ROUTING_VIDEO} poster={PENNY_ROUTING_POSTER}
-    active={active && profile.name !== 'lightweight'}
-    loop budgeted respectReducedMotion disablePictureInPicture aria-hidden="true" />;
+    active={active && (spinnerProtected || profile.name !== 'lightweight')}
+    spinnerProtected={spinnerProtected} loop budgeted respectReducedMotion disablePictureInPicture aria-hidden="true" />;
 }
 
 // Shared destination artwork; the parent native link owns navigation.
@@ -2637,7 +2637,7 @@ export default function App() {
               </a>
               </div>
               <div className="penny-link-hub penny-link-hub--routing" aria-hidden="true">
-                <PennyRoutingVideo active={pennyVideoActive} />
+                <PennyRoutingVideo spinnerProtected active={pennyVideoActive} />
               </div>
 
             </div>
