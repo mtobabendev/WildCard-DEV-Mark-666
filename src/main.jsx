@@ -9,8 +9,6 @@ import PennyContactRouter from './components/PennyContactRouter.jsx';
 import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import MessengerLauncher from './components/MessengerLauncher.jsx';
-import AfterHoursGate from './components/AfterHoursGate.jsx';
-import AfterHoursPublicProfile from './components/AfterHoursPublicProfile.jsx';
 import AskPenny from './components/AskPenny.jsx';
 import pennySaysHelloWebm from '../assets/PennyWildCardIntro-new-mobile-optimized.webm';
 import pennyMobileIntro from '../assets/PennyWildCardIntro-mobile-v3.webm';
@@ -228,10 +226,14 @@ if (legacyCreatorRoute) {
     .then(({default: CreatorDirectory})=>root.render(<StrictMode><CreatorDirectory/><MessengerLauncher/><AskPenny/><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm"/></StrictMode>))
     .catch(()=>window.location.replace('/'));
 } else if (normalizedPath === '/jenn/after-hours') {
-  root.render(<StrictMode><AfterHoursPublicProfile area="jenn"/><MessengerLauncher/><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm"/></StrictMode>);
+  import('./components/AfterHoursPublicProfile.jsx')
+    .then(({ default: AfterHoursPublicProfile }) => {
+      root.render(<StrictMode><AfterHoursPublicProfile area="jenn"/><MessengerLauncher/><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm"/></StrictMode>);
+    })
+    .catch(() => window.location.replace('/'));
 } else if (normalizedPath === '/penny/after-hours') {
-  import('./PennyAfterHours.jsx')
-    .then(({ default: PennyAfterHours }) => {
+  Promise.all([import('./PennyAfterHours.jsx'), import('./components/AfterHoursGate.jsx')])
+    .then(([{ default: PennyAfterHours }, { default: AfterHoursGate }]) => {
       root.render(
         <StrictMode>
           <AfterHoursGate area="penny"><PennyAfterHours /></AfterHoursGate>
@@ -244,8 +246,8 @@ if (legacyCreatorRoute) {
     });
 } else if (['/kandy/after-hours', '/ashley/after-hours', '/lucy/after-hours', '/erica/after-hours'].includes(normalizedPath)) {
   const area = normalizedPath.split('/')[1];
-  import('./AfterHoursPrivateArea.jsx')
-    .then(async ({ default: AfterHoursPrivateArea }) => {
+  Promise.all([import('./AfterHoursPrivateArea.jsx'), import('./components/AfterHoursGate.jsx')])
+    .then(async ([{ default: AfterHoursPrivateArea }, { default: AfterHoursGate }]) => {
       if (area === 'erica' || area === 'lucy') {
         try {
           const { playCreatorEntrance } = await import('./components/creator-entrance.js');
