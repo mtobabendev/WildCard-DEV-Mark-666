@@ -4,6 +4,40 @@ import { CITIES, SIGNS, horoscope } from './penny-awareness-data.js'
 const PREF = 'wildcard:awareness:v1'
 const REFRESH = {weather:900000,alerts:300000,news:900000}
 const memory = new Map()
+
+// Share only identical in-flight public requests. Each consumer retains its
+// own cancellation; the underlying request stops when the last consumer leaves.
+export function createAwarenessRequestPool() {
+  const pending=new Map()
+  return function request(key,load,signal) {
+    if(signal?.aborted)return Promise.reject(signal.reason)
+    let entry=pending.get(key)
+    if(!entry){
+      const controller=new AbortController()
+      entry={controller,users:0}
+      const current=entry
+      pending.set(key,current)
+      current.promise=Promise.resolve().then(()=>load(controller.signal)).finally(()=>{
+        if(pending.get(key)===current)pending.delete(key)
+      })
+    }
+    const current=entry
+    current.users++
+    let released=false
+    const release=()=>{
+      if(released)return
+      released=true
+      signal?.removeEventListener('abort',release)
+      if(--current.users===0&&pending.get(key)===current){
+        pending.delete(key)
+        current.controller.abort()
+      }
+    }
+    signal?.addEventListener('abort',release,{once:true})
+    return current.promise.finally(release)
+  }
+}
+const requestAwareness=createAwarenessRequestPool()
 function loadPrefs() {
   try {
     const p=JSON.parse(localStorage.getItem(PREF)||'{}')
@@ -57,12 +91,16 @@ export function usePennyAwareness(endpoint,clock) {
       if(cached&&Date.now()-cached.at<REFRESH[kind]){update(kind,cached.cards);return}
       const controller=new AbortController();controllers.set(kind,controller)
       try {
-        const res=await fetch(key,{credentials:'omit',signal:controller.signal})
-        if(!res.ok)throw Error('unavailable')
-        const result=await res.json()
-        if(result.kind!==kind||!Array.isArray(result.cards))throw Error('invalid response')
-        const cards=result.cards.filter(c=>fresh(c,Date.now())).slice(0,5)
-        if(!disposed&&!controller.signal.aborted){memory.set(key,{at:Date.now(),cards});update(kind,cards)}
+        const cards=await requestAwareness(key,async signal=>{
+          const res=await fetch(key,{credentials:'omit',signal})
+          if(!res.ok)throw Error('unavailable')
+          const result=await res.json()
+          if(result.kind!==kind||!Array.isArray(result.cards))throw Error('invalid response')
+          const cards=result.cards.filter(c=>fresh(c,Date.now())).slice(0,5)
+          if(!signal.aborted)memory.set(key,{at:Date.now(),cards})
+          return cards
+        },controller.signal)
+        if(!disposed&&!controller.signal.aborted)update(kind,cards)
       }catch{if(!controller.signal.aborted)update(kind,[])}
       finally{if(controllers.get(kind)===controller)controllers.delete(kind)}
     }
