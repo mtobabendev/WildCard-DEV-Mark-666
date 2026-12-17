@@ -24,6 +24,6 @@ test('PennyCoin and Veil modules are lazy with local loading states', () => {
   }
   assert.ok(app.includes('<Suspense fallback={<p role="status">Opening the Bank of Penny...</p>}>'));
   assert.ok(app.includes('<Suspense fallback={<p role="status">Opening the Veil...</p>}>'));
-  assert.ok(app.includes('<PennyCoinHub active={open && pageVisible && !isWatch} />'));
+  assert.ok(app.includes('<PennyCoinHub active={open && pageVisible && !isWatch} captionActive={hubCaptionActive} />'));
   assert.ok(app.includes('<VeilEffectsPlayground />'));
 });
