@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ashleyTimeCapsulePosts } from './ashleyArchive.js'
 import {creatorTabs,creatorTabLabel} from './creator-profile-routes.js'
 import {CreatorFeature} from './components/CreatorPublicFeatures.jsx'
@@ -48,11 +48,37 @@ function CreatorFriends({ area, desktop = false }) {
   </section>
 }
 
+// Both clips use the existing authenticated Erica media route. The switch
+// never depends on the catalog being loaded or on a collection tag for the new clip.
+function AnnieVideoSwitcher() {
+  const [selected, setSelected] = useState(0)
+  const [failed, setFailed] = useState(false)
+  const markFailed = useCallback(() => setFailed(true), [])
+  const names = ['wc-vault__Annie__Annie-Administrative-Assistant.mp4', 'Annie-After-Hours.mp4']
+  const src = PARTY + '/api/afterhours/media?area=erica&name=' + encodeURIComponent(names[selected])
+  return <section aria-label="Annie - Administrative Assistant" style={{marginTop:16}}>
+    <h3>Annie ♠</h3>
+    <p>Administrative Assistant to Erica</p>
+    <button type="button" title="Tap to switch videos"
+      aria-label={selected === 0 ? 'Switch to Annie After Hours video' : 'Return to Annie introduction'}
+      onClick={() => { setFailed(false); setSelected(value => 1 - value) }}
+      style={{display:'block',width:'100%',minHeight:44,padding:0,border:0,background:'transparent',color:'inherit'}}>
+      {failed ? <span role="status" style={{display:'block',padding:'1rem'}}>Video unavailable · Tap to switch</span> :
+        <ViewportVideo key={src} src={src} loop budgeted={selected === 0} respectReducedMotion={selected === 0}
+          disablePictureInPicture onPlaybackFailure={markFailed}
+          aria-label={selected === 0 ? 'Annie introduction' : 'Annie After Hours video'}
+          className="wcd-fluid-media" style={{borderRadius:12,width:'100%',height:'auto',pointerEvents:'none'}} />}
+    </button>
+    <p className="wildcard-gothic-label" aria-live="polite" style={{textAlign:'center',fontSize:'.8rem',margin:'.4rem 0'}}>
+      {selected === 0 ? 'Introduction · Tap to switch' : 'After Hours · Tap to return to introduction'}
+    </p>
+  </section>
+}
+
 export default function AfterHoursPrivateArea({ area }) {
   const profile = LABEL[area]
   const TABS = creatorTabs(area)
   const managed = useManagedContent(area)
-  const annieVideo = area === 'erica' ? managed.media.find(item => item.name === 'wc-vault__Annie__Annie-Administrative-Assistant.mp4' && item.type === 'video/mp4') : null
   const archive = area === 'ashley' ? {...managed, content: {...managed.content, posts: ashleyTimeCapsulePosts(managed)}} : null
   const feed = archive ? {...managed,content:{...managed.content,posts:managed.content.posts.filter(post=>!archive.content.posts.some(item=>item.mediaId===post.mediaId))}} : managed
   const [tab, setTab] = useState(() => {
@@ -161,11 +187,7 @@ export default function AfterHoursPrivateArea({ area }) {
       {profile.video && !managed.content.profileVideoId && <ViewportVideo src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} />}
       <p>{profile.description}</p>
       <CreatorFeature area={area} tab="profile" member />
-      {annieVideo && <section aria-label="Annie - Administrative Assistant" style={{marginTop:16}}>
-        <h3>Annie ♠</h3>
-        <p>Administrative Assistant to Erica</p>
-        <ManagedProfileVideo data={{...managed,content:{...managed.content,profileVideoId:annieVideo.id}}} />
-      </section>}
+      {area === 'erica' && <AnnieVideoSwitcher />}
       <nav className="creator-member__links">{profile.links.map(link=><a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
     </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member tarotOpenRequest={tarotOpenRequest} /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
   </>
