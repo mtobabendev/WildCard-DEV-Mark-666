@@ -59,6 +59,11 @@ html[data-performance="lightweight"] .spinner-card::after,
 html[data-performance="lightweight"] .mark3-carousel__center { animation: none !important; }
 
 /* Keep the interactive orbits, but don't animate them outside the viewport. */
-html:is([data-performance="balanced"],[data-performance="lightweight"]) .mini-spinner.is-offscreen:not(:focus-within):not(.is-dragging) .mini-spinner-track {
+.mini-spinner.is-offscreen:not(:focus-within):not(.is-dragging) .mini-spinner-track,
+.mini-spinner.is-offscreen:not(:focus-within):not(.is-dragging) .mini-spinner-track > a::after,
+.spinner-stage.is-offscreen .spinner-center-panel img,
+.spinner-stage.is-offscreen .spinner-center-panel strong,
+.landing.is-page-hidden .spinner-center-panel img,
+.landing.is-page-hidden .spinner-center-panel strong {
   animation-play-state: paused !important;
 }
