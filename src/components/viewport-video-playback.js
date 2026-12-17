@@ -3,7 +3,7 @@
 export function bindViewportPlayback(
   video, src, {
     target = video, page = globalThis.document,
-    Observer = globalThis.IntersectionObserver, motion, releaseOffscreen = false, fallbackSrc, budget, onPlaybackFailure,
+    Observer = globalThis.IntersectionObserver, motion, releaseOffscreen = false, fallbackSrc, budget, priority = 0, onPlaybackFailure,
   } = {},
 ) {
   let visible = !Observer;
@@ -61,7 +61,7 @@ export function bindViewportPlayback(
 
   function update() {
     if (disposed) return;
-    if (lease) lease.update(visible && !page.hidden && !motion?.matches ? (engaged ? 10 : 0) + Math.max(.15, Math.round(ratio*4)/4) : 0);
+    if (lease) lease.update(visible && !page.hidden && !motion?.matches ? priority + (engaged ? 10 : 0) + Math.max(.15, Math.round(ratio*4)/4) : 0);
     sync();
   }
   if (budget) lease = budget.register(value => { granted=value; sync(); });
