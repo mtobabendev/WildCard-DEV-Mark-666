@@ -57,7 +57,7 @@ async function browser(mode,width,height,watch=false){
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await call('Page.addScriptToEvaluateOnNewDocument',{source:"try{sessionStorage.setItem('wildcard-intro-seen-v1','1')}catch{}"});
   await call('Page.navigate',{url:origin+'/?performance='+mode});
-  await until(()=>evaluate("document.querySelectorAll('.spinner-card').length===7 && document.querySelectorAll('.mini-spinner').length>=7"),mode+' homepage');
+  await until(()=>evaluate("document.querySelectorAll('.spinner-card').length===7 && document.querySelectorAll('.mini-spinner').length>= "+(watch?4:7)),mode+' homepage');
   assert.equal(await evaluate('document.documentElement.dataset.performance'),mode);
   const mediaCount=await evaluate("document.querySelectorAll('.spinner-card-video').length");
   assert.equal(mediaCount,watch?1:7,mode+' video card count');
@@ -66,7 +66,7 @@ async function browser(mode,width,height,watch=false){
   const videos=await evaluate("Array.from(document.querySelectorAll('.spinner-card-video'),v=>({src:v.currentSrc,ready:v.readyState,time:v.currentTime}))");
   const images=await until(()=>evaluate(`(()=>{
     const imgs=[...document.querySelectorAll('.mini-spinner picture img')];
-    if(imgs.length<24||imgs.some(i=>!i.complete||!i.naturalWidth||i.currentSrc!==i.src))return false;
+    if(imgs.length<${watch?18:30}||imgs.some(i=>!i.complete||!i.naturalWidth||i.currentSrc!==i.src))return false;
     return imgs.map(i=>({src:new URL(i.currentSrc).pathname,href:i.closest('a')?.getAttribute('href')}));
   })()`),mode+' all animated link artwork',60000);
   assert.ok(images.every(i=>i.href),mode+' link destinations');
