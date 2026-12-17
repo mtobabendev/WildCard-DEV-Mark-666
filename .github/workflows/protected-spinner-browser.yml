@@ -1,0 +1,45 @@
+name: Protected spinner browser checks
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/App.jsx'
+      - 'src/components/Spinner.jsx'
+      - 'src/components/ViewportVideo.jsx'
+      - 'src/components/PerformanceStillSource.jsx'
+      - 'src/components/CreatorDisplayOrbit.jsx'
+      - 'src/components/MarkThreeCarousel.jsx'
+      - 'src/performance.css'
+      - 'src/components/performance-profile.js'
+      - 'scripts/verify-protected-spinners.mjs'
+      - '.github/workflows/protected-spinner-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - name: Verify exact commit
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - run: npm ci
+      - run: npm run build
+      - name: Run local Chromium acceptance checks
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/wc-spinner-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node scripts/verify-protected-spinners.mjs
