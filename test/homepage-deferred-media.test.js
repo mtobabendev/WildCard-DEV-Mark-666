@@ -12,10 +12,13 @@ test('homepage casino defers heavy game until near screen, keeps the existing ga
  assert.ok(!app.includes("import DiceCasino from './components/DiceCasino.jsx'"));
  assert.ok(defer.includes("typeof IntersectionObserver==='undefined'"));
 });
-test('budgeted decorative poster defers loading; native video controls are unchanged',()=>{
+test('decorative posters remain available without starting playback; native controls are unchanged',()=>{
  const src=read('src/components/ViewportVideo.jsx');
- assert.ok(src.includes('(!budgeted||posterReady)?posterSource:undefined'));
- assert.ok(src.includes('setPosterReady(true);observer.disconnect()'));
+ assert.ok(src.includes('const posterSource = props.poster || poster;'));
+ assert.ok(src.includes('poster={posterSource}'));
+ assert.ok(!src.includes('posterReady'));
+ assert.ok(src.includes('autoPlay={false}'));
+ assert.ok(src.includes('preload="none"'));
  assert.ok(src.includes('waitingForInteraction'));
  assert.ok(src.includes('return <video {...props} ref={ref} preload="none" />;'));
 });
