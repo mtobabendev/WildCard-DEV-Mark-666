@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react'
 import { managedAsset } from './ManagedCreatorContent.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
-import { staffVideos, officeTeamVideo } from './office-staff-media.js'
+import { staffVideos } from './office-staff-media.js'
 
 const PHONE = 'tel:+14029150789'
 const staff = [
@@ -14,9 +14,9 @@ export default function PennyOfficeStaff({ data }) {
   const teamPhoto = managedAsset({ ...data, content: { teamMediaId: teamItem?.id } }, 'teamMediaId')
   return <section aria-label="Penny's office team" style={{ borderTop: '1px solid rgba(250, 180, 237, .26)', paddingTop: '1rem', marginTop: '1.25rem' }}>
     <h2>Meet Penny's Office Team</h2>
-    {teamPhoto && <figure style={{ margin: '0 auto 1.25rem', maxWidth: 560 }}>
-      <TeamMediaSwitcher data={data} teamPhoto={teamPhoto} />
-    </figure>}
+    <figure style={{ margin: '0 auto 1.25rem', maxWidth: 560 }}>
+      <TeamMediaSwitcher teamPhoto={teamPhoto} />
+    </figure>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
       {staff.map(member => <article key={member.name} aria-label={member.name + ' - ' + member.role} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
           <h3>{member.name} ♠</h3>
@@ -29,31 +29,28 @@ export default function PennyOfficeStaff({ data }) {
   </section>
 }
 
-function TeamMediaSwitcher({ data, teamPhoto }) {
-  const item = officeTeamVideo(data.media)
-  const teamVideo = managedAsset({ ...data, content: { teamVideoId: item?.id } }, 'teamVideoId')
-  const [selected, setSelected] = useState(null)
+function TeamMediaSwitcher({ teamPhoto }) {
+  const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
-  const playing = Boolean(teamVideo && selected === teamVideo.id && !failed)
-  const markFailed = useCallback(() => { setSelected(null); setFailed(true) }, [])
-  const photo = <img src={teamPhoto.src} alt="Penny, Beth and Jenna together in the WildCard DEV office" width={960} height={1200} loading="lazy" decoding="async" className="wcd-fluid-media" style={{ width: '100%', height: 'auto', borderRadius: 12 }} />
+  const markFailed = useCallback(() => { setPlaying(false); setFailed(true) }, [])
+  const photo = teamPhoto ? <img src={teamPhoto.src} alt="Penny, Beth and Jenna together in the WildCard DEV office" width={960} height={1200} loading="lazy" decoding="async" className="wcd-fluid-media" style={{ width: '100%', height: 'auto', borderRadius: 12 }} /> : <span style={{display:'block',padding:'1rem'}}>Play office team video</span>
   return <>
-    {teamVideo ? <button type="button"
+    <button type="button"
       aria-label={playing ? 'Switch to Penny, Beth and Jenna photo' : 'Switch to Penny, Beth and Jenna video'}
       title="Tap to switch" onClick={() => {
         setFailed(false)
-        setSelected(playing ? null : teamVideo.id)
+        setPlaying(value => !value)
       }} style={{display:'block',width:'100%',minHeight:44,padding:0,border:0,background:'transparent',color:'inherit'}}>
-      {playing ? <ViewportVideo key={teamVideo.id} src={teamVideo.src} poster={teamPhoto.src}
-        loop budgeted respectReducedMotion disablePictureInPicture
+      {playing ? <ViewportVideo src="/static/PennyTeam-video.mp4" poster={teamPhoto?.src}
+        loop disablePictureInPicture
         onPlaybackFailure={markFailed} className="wcd-fluid-media" aria-label="Penny, Beth and Jenna office team video"
         style={{borderRadius:12,width:'100%',height:'auto',pointerEvents:'none'}} /> : photo}
-    </button> : photo}
+    </button>
     <figcaption style={{ textAlign: 'center', marginTop: '.5rem' }}>
       Penny, Beth and Jenna
-      {teamVideo && <span aria-live="polite" style={{display:'block',fontSize:'.8rem',marginTop:'.4rem'}}>
-        {failed ? 'Video unavailable · Tap to retry' : (playing ? 'Video' : 'Photo') + ' · Tap to switch'}
-      </span>}
+      <span aria-live="polite" style={{display:'block',fontSize:'.8rem',marginTop:'.4rem'}}>
+        {failed ? 'Video unavailable · Tap to retry' : (playing ? 'Video' : teamPhoto ? 'Photo' : 'Video ready') + ' · Tap to switch'}
+      </span>
     </figcaption>
   </>
 }

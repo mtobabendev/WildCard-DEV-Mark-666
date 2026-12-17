@@ -23,13 +23,3 @@ export function staffVideos(media, member) {
   return [intro || null, ...extras]
 }
 
-// The vault's collection field is optional; accept either exact team filename.
-// Never select a different staff clip or a non-video asset by accident.
-export function officeTeamVideo(media) {
-  const items = Array.isArray(media) ? media : []
-  for (const name of ['PennyTeam-video.mp4', 'wc-vault__Office Team__PennyTeam-video.mp4']) {
-    const match = items.find(item => item && UUID.test(item.id || '') && item.name === name && item.type === 'video/mp4')
-    if (match) return match
-  }
-  return null
-}
