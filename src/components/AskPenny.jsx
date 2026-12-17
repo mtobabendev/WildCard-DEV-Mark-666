@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './AskPenny.css';
 import { usePennyProvider } from './use-penny-provider.js';
-import { pennyProviderName, preparePennyMessages } from './penny-provider-client.js';
+import { pennyProviderName, preparePennyMessages, consumePennyReply } from './penny-provider-client.js';
 import PennyActiveAvatar from './PennyActiveAvatar.jsx';
 import PennyPixelAvatar from './PennyPixelAvatar.jsx';
 import { presentationForPath } from './penny-presentation.js';
@@ -193,7 +193,6 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
 
     const controller = new AbortController();
     abortRef.current = controller;
-    let received = '';
 
     try {
       const response = await fetch('/api/penny', {
@@ -212,32 +211,14 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
         throw new Error(message);
       }
       if (response.headers.get('X-Penny-Provider') !== provider) throw new Error('Penny provider mismatch.');
-      if (!response.body) throw new Error('The reply stream did not open.');
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        const chunk = decoder.decode(value, { stream: true });
-        if (!chunk) continue;
-        received += chunk;
+      const hasText = await consumePennyReply(response.body, chunk => {
         setMessages((current) => current.map((message) => (
           message.id === responseId
             ? { ...message, text: message.text + chunk }
             : message
         )));
-      }
-      const trailing = decoder.decode();
-      if (trailing) {
-        received += trailing;
-        setMessages((current) => current.map((message) => (
-          message.id === responseId
-            ? { ...message, text: message.text + trailing }
-            : message
-        )));
-      }
-      if (!received.trim()) throw new Error('Penny answered with radio silence. Try again.');
+      });
+      if (!hasText) throw new Error('Penny answered with radio silence. Try again.');
       setMessages((current) => current.map((message) => (
         message.id === responseId ? { ...message, pending: false } : message
       )));
@@ -259,6 +240,7 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
         setError(cause?.message || "Penny's line is unavailable right now.");
       }
     } finally {
+      controller.abort();
       if (abortRef.current === controller) abortRef.current = null;
       setBusy(false);
     }
