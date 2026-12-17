@@ -1,0 +1,113 @@
+// Browser acceptance check for the protected homepage spinners. No browser package required.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const origin='http://127.0.0.1:4173';
+async function until(fn,label,timeout=45000){
+ const deadline=Date.now()+timeout;let last;
+ while(Date.now()<deadline){last=await fn();if(last)return last;await pause(150);}
+ throw Error('Timed out: '+label+'; last='+JSON.stringify(last));
+}
+async function browser(mode,width,height,watch=false){
+ const dir=await mkdtemp(join(tmpdir(),'wc-spinner-'));
+ const child=spawn(process.env.CHROME_BIN||'google-chrome',[
+  '--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking',
+  '--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'
+ ],{stdio:['ignore','ignore','ignore']});
+ let spawnError;child.on('error',e=>spawnError=e);
+ let socket;
+ try{
+  const port=await until(async()=>{
+   if(spawnError)throw spawnError;
+   if(child.exitCode!==null)throw Error('Chromium exited '+child.exitCode);
+   try{return (await readFile(join(dir,'DevToolsActivePort'),'utf8')).split('\n')[0]}catch{return false}
+  },'DevTools port',15000);
+  const target=await until(async()=>{
+   try{return (await (await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(t=>t.type==='page')}catch{return false}
+  },'DevTools page',15000);
+  socket=new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
+  let serial=0;const pending=new Map();
+  socket.addEventListener('message',e=>{
+   const m=JSON.parse(e.data);const p=pending.get(m.id);if(!p)return;
+   pending.delete(m.id);clearTimeout(p.timer);
+   if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);
+  });
+  function call(method,params={}){
+   return new Promise((resolve,reject)=>{
+    const id=++serial;
+    const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method))},15000);
+    pending.set(id,{resolve,reject,timer});
+    socket.send(JSON.stringify({id,method,params}));
+   });
+  }
+  async function evaluate(expression){
+   const result=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+   if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);
+   return result.result.value;
+  }
+  await call('Page.enable');await call('Network.enable');
+  // Exercise the built local assets without sending real API or analytics traffic.
+  await call('Network.setBlockedURLs',{urls:['https://*','http://127.0.0.1:4173/api/*']});
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true,screenWidth:width,screenHeight:height});
+  await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:"try{sessionStorage.setItem('wildcard-intro-seen-v1','1')}catch{}"});
+  await call('Page.navigate',{url:origin+'/?performance='+mode});
+  await until(()=>evaluate("document.querySelectorAll('.spinner-card').length===7 && document.querySelectorAll('.mini-spinner').length>=7"),mode+' homepage');
+  assert.equal(await evaluate('document.documentElement.dataset.performance'),mode);
+  const mediaCount=await evaluate("document.querySelectorAll('.spinner-card-video').length");
+  assert.equal(mediaCount,watch?1:7,mode+' video card count');
+  await evaluate("document.querySelector('.spinner-stage').scrollIntoView({block:'center',behavior:'instant'})");
+  await until(()=>evaluate("Array.from(document.querySelectorAll('.spinner-card-video')).every(v=>v.readyState>=2&&!v.paused&&v.currentTime>0&&!v.error)"),mode+' playing spinner media',60000);
+  const videos=await evaluate("Array.from(document.querySelectorAll('.spinner-card-video'),v=>({src:v.currentSrc,ready:v.readyState,time:v.currentTime}))");
+  const images=await until(()=>evaluate(`(()=>{
+    const imgs=[...document.querySelectorAll('.mini-spinner picture img')];
+    if(imgs.length<24||imgs.some(i=>!i.complete||!i.naturalWidth||i.currentSrc!==i.src))return false;
+    return imgs.map(i=>({src:new URL(i.currentSrc).pathname,href:i.closest('a')?.getAttribute('href')}));
+  })()`),mode+' all animated link artwork',60000);
+  assert.ok(images.every(i=>i.href),mode+' link destinations');
+  const rotation=()=>evaluate("parseFloat(document.querySelector('.spinner-deck').style.getPropertyValue('--rotation'))");
+  if(!watch){
+   const before=await rotation();await pause(600);
+   assert.notEqual(await rotation(),before,mode+' automatic rotation');
+   // Real touch drag on the main spinner; no synthetic React event.
+   const point=await evaluate(`(()=>{
+    const s=document.querySelector('.spinner-stage'),r=s.getBoundingClientRect();
+    for(let y=Math.max(20,r.top+12);y<Math.min(innerHeight-20,r.bottom-12);y+=12){
+      for(let x=Math.max(90,r.left+80);x<Math.min(innerWidth-20,r.right-12);x+=12){
+        if(document.elementFromPoint(x,y)?.closest('.spinner-stage')===s)return {x,y};
+      }
+    }
+    return null;
+   })()`);
+   assert.ok(point,mode+' reachable spinner surface');
+   const prior=await rotation();
+   await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+   await pause(80);
+   for(const dx of [20,40,65]){await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:point.x-dx,y:point.y}]});await pause(45)}
+   await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   assert.ok(Math.abs((await rotation())-prior)>10,mode+' drag rotates deck');
+  }
+  const selected=await evaluate("Number(document.querySelector('.spinner-card[aria-pressed=true]').dataset.index)");
+  await evaluate("document.querySelector('.spinner-card[aria-pressed=true]').focus()");
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+  await until(()=>evaluate("Number(document.querySelector('.spinner-card[aria-pressed=true]').dataset.index)=== "+((selected+1)%7)),mode+' keyboard navigation');
+  if(watch)await until(()=>evaluate("document.querySelector('.spinner-card-video')?.currentTime>0"),mode+' next watch card plays',60000);
+  console.log(JSON.stringify({mode,width,height,watch,videoCount:videos.length,videos,animatedLinks:images.length,drag:!watch,keyboard:true}));
+  return images;
+ }finally{
+  socket?.close();child.kill('SIGTERM');
+  await Promise.race([new Promise(r=>child.once('exit',r)),pause(2000)]);
+  await rm(dir,{recursive:true,force:true,maxRetries:3,retryDelay:200});
+ }
+}
+await until(async()=>{try{return (await fetch(origin)).ok}catch{return false}},'Vite preview',30000);
+const baseline=await browser('cinematic',390,844);
+for(const mode of ['balanced','lightweight'])assert.deepEqual(await browser(mode,390,844),baseline,mode+' same artwork and link destinations');
+await browser('lightweight',240,320,true);
+console.log('Protected spinner browser smoke checks passed.');
