@@ -452,7 +452,7 @@ function Spinner({
               onClick={() => selectCard(index)}
             >
               {shouldMountVideo && (
-                <ViewportVideo budgeted spinnerProtected={!isWatch} respectReducedMotion
+                <ViewportVideo budgeted spinnerProtected respectReducedMotion
                   className="spinner-card-video"
                   src={channel.video}
                   active={open && pageVisible && ((!isWatch && !compact) || index === activeIndex)}
