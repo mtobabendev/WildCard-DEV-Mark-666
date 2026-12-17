@@ -51,9 +51,7 @@
   .dice-casino :is(.pcr__wallet strong,.pvs__wallet strong,.pcr__stake strong,.pvs__total strong) { font-family: ui-monospace, monospace; }
 }
 
-.landing .identity-link-card-label,
-.landing .penny-throne-destinations a,
-.landing .grimoire-hero-actions a {
+.landing .penny-throne-destinations a {
   font-family: var(--font-console);
   font-weight: 600;
 }
@@ -62,3 +60,80 @@
   .dice-casino .dice-lab__roll { min-width: 0; flex-basis: 100%; padding-inline: .4rem; }
   .dice-casino .dice-lab__color { max-width: 100%; }
 }
+
+/* WildCard Gothic: branded titles and destination labels only.
+   Keep inherited sizes, layout, hit targets and spinner geometry unchanged. */
+.wildcard-gothic-label,
+.landing .identity-link-card-label,
+.landing .spinner-card > strong,
+.landing .identity-card h2,
+.landing .context-window > h2,
+.landing .grimoire-card h4,
+.landing .grimoire-accordion-title,
+.landing .kandy-suno-video-label,
+.landing .ashley-video-portal-label,
+.landing .penny-throne-link > strong,
+.landing .arcane-forge-links > a > strong,
+.landing .grimoire-hero-actions a,
+.landing .grimoire-links > a:not(.project-art-link),
+.penny-fans :is(h1,h2,.penny-fans__cover-label,.penny-fans__friend-name,.penny-fans__featured-label,.penny-fans__post-label),
+.afterhours-public :is(h1,h2,h3),
+.creator-features :is(h2,.creator-features__links strong),
+.penny-after-orbit :is(.penny-after-orbit__tile-tag,.penny-after-orbit__tile-label),
+.creator-display__face strong,
+.bunker :is(h1,.bunker-actions strong),
+.pennycoin-hub :is(h2,h3,h4),
+.wc-tarot :is(h2,.wc-tarot__position,.wc-tarot__card strong),
+.dice-lab .dice-lab__intro h1,
+.dice-casino :is(.pcr__header,.pvs__header) h2,
+.jenn-art h1,
+.oct-mag :is(h2,h3,h4) {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 700;
+  text-shadow: 0 0 .35rem rgba(255, 91, 214, .65);
+  overflow-wrap: anywhere;
+}
+.wildcard-gothic-label {
+  color: #fff0fb;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: .015em;
+}
+.wildcard-panel-caption {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wildcard-panel-caption__text {
+  display: block;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  /* The complete sentence is always rendered and readable. */
+}
+.wildcard-panel-caption__ink {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  display: block;
+  font: inherit;
+  text-align: inherit;
+  pointer-events: none;
+  color: transparent;
+  text-shadow: none;
+}
+.wildcard-panel-caption__ink > span {
+  animation: wildcard-caption-ink 1ms steps(1, end) var(--ink-delay) both;
+}
+@keyframes wildcard-caption-ink {
+  from { color: transparent; text-shadow: none; }
+  to { color: #fff0fb; text-shadow: 0 0 .45rem rgba(255,91,214,.72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wildcard-panel-caption__ink { display: none; }
+}
+html[data-performance="lightweight"] .wildcard-panel-caption__ink { display: none; }

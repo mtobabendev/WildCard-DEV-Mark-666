@@ -16,6 +16,7 @@ import './penny-fan-link.css';
 import Spinner from './components/Spinner.jsx';
 import JennPanel from './components/JennPanel.jsx';
 import ViewportVideo from './components/ViewportVideo.jsx';
+import PanelCaption from './components/PanelCaption.jsx';
 import { usePerformance } from './components/use-performance.js';
 import AshleyPanel from './components/AshleyPanel.jsx';
 const MarkThreeCarousel = lazy(() => import('./components/MarkThreeCarousel.jsx'));
@@ -664,53 +665,7 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
 const OWNER_MUSES_CAPTION = 'Meet Penny and Kandy — WildCard DEV’s mystical advisors, creative muses, and mischief makers.';
 
 function OwnerMusesCaption({ active }) {
-  const ref = useRef(null);
-  const played = useRef(false);
-  const [visibleCount, setVisibleCount] = useState(OWNER_MUSES_CAPTION.length);
-  const profile = usePerformance();
-  useEffect(() => {
-    if (!active || played.current || profile.name === 'lightweight' ||
-        typeof IntersectionObserver === 'undefined' ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const node = ref.current;
-    if (!node) return;
-    let interval, deadline;
-    const finish = () => {
-      window.clearInterval(interval);
-      window.clearTimeout(deadline);
-      setVisibleCount(OWNER_MUSES_CAPTION.length);
-    };
-    const observer = new IntersectionObserver(entries => {
-      if (played.current || !entries.some(entry => entry.isIntersecting)) return;
-      played.current = true;
-      observer.disconnect();
-      const started = Date.now();
-      setVisibleCount(0);
-      interval = window.setInterval(() => {
-        const count = Math.min(OWNER_MUSES_CAPTION.length, Math.floor((Date.now() - started) / 16));
-        if (count >= OWNER_MUSES_CAPTION.length) finish();
-        else setVisibleCount(count);
-      }, 48);
-      deadline = window.setTimeout(finish, 1600);
-    }, { threshold: 0.2 });
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      window.clearInterval(interval);
-      window.clearTimeout(deadline);
-      if (played.current) setVisibleCount(OWNER_MUSES_CAPTION.length);
-    };
-  }, [active, profile.name]);
-  let offset = 0;
-  return <div ref={ref} className="owner-feature-caption wildcard-gothic-label">
-    <span className="owner-caption-sr">{OWNER_MUSES_CAPTION}</span>
-    <span aria-hidden="true">{OWNER_MUSES_CAPTION.split(/(\s+)/).map((word, index) => {
-      if (/^\s+$/.test(word)) { offset += word.length; return word; }
-      return <span className="owner-caption-word" key={index}>
-        {Array.from(word).map((letter, letterIndex) => <span className={offset++ < visibleCount ? 'owner-caption-letter' : 'owner-caption-letter is-unrevealed'} key={letterIndex}>{letter}</span>)}
-      </span>;
-    })}</span>
-  </div>;
+  return <PanelCaption active={active} className="owner-feature-caption" text={OWNER_MUSES_CAPTION} />;
 }
 
 function ContactPanels({
@@ -966,7 +921,7 @@ function ContactPanels({
               </a>
 
               <div className="kandy-suno-feature">
-                <p>Original music and cover art by Kopacetic Kandle.</p>
+                <PanelCaption active={open && pageVisible} text="Original music and cover art by Kopacetic Kandle." />
                 <a
                   className="kandy-suno-video-link"
                   href={KANDY_SUNO_URL}
@@ -1726,7 +1681,7 @@ export default function App() {
             <div className="contact-reception-intro">
               <p className="contact-reception-overline">♠ WildCard DEV // Chamber One</p>
               <h2>Penny's Reception</h2>
-              <p className="contact-reception-subtitle">Let's Talk</p>
+              <PanelCaption className="contact-reception-subtitle" active={open && pageVisible} text="Let's Talk" />
               <p>
                 Every good collaboration starts with a conversation. Reach Matt,
                 Penny, or Kandy directly, or tell us about the unusual problem
@@ -1880,7 +1835,7 @@ export default function App() {
             <div className="arcane-forge-intro">
               <p className="arcane-forge-overline">♠ WildCard DEV // Chamber Two</p>
               <h2>Arcane Engineering</h2>
-              <p className="arcane-forge-subtitle">The Forge of Creation</p>
+              <PanelCaption className="arcane-forge-subtitle" active={open && pageVisible} text="The Forge of Creation" />
               <p>
                 Behind every extraordinary experience is a system that actually works.
                 We build practical technology for good people with unusual problems,
@@ -2342,7 +2297,7 @@ export default function App() {
             <div className="veil-intro">
               <p className="veil-overline">♠ WildCard DEV // Chamber Six</p>
               <h2>The Veil</h2>
-              <p className="veil-subtitle">Through the Looking Glass</p>
+              <PanelCaption className="veil-subtitle" active={open && pageVisible} text="Through the Looking Glass" />
               <p>
                 Every screen is a doorway. Penny invites you into worlds that feel alive, look unmistakably yours, and never forget the person on the other side.
               </p>
@@ -2442,7 +2397,7 @@ export default function App() {
             <header className="imp-workshop-intro">
               <p className="imp-workshop-overline">♠ WildCard DEV // Chamber Five</p>
               <h2>Hell’s Little Helpers</h2>
-              <p className="imp-workshop-subtitle">The Imp Workshop</p>
+              <PanelCaption className="imp-workshop-subtitle" active={open && pageVisible} text="The Imp Workshop" />
               <p>
                 The imps are on the clock so you do not have to be. Penny runs the workshop where unusual ideas become tools that make life easier.
               </p>
