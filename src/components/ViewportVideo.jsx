@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { decorativeActivation } from './decorative-activation.js';
 import { bindViewportPlayback, bindViewportMetadata } from './viewport-video-playback.js';
 import { usePerformance } from './use-performance.js';
@@ -18,19 +18,9 @@ export default function ViewportVideo({
   const lightSource = lightweightSrc || variants.lightweightSrc;
   const poster = compatibilityPoster || variants.compatibilityPoster;
   const softwareSrc = variants.softwareSrc;
-  const posterSource = props.poster || (profile.releaseOffscreen ? poster : undefined);
-  const [posterReady,setPosterReady] = useState(!budgeted);
-  useEffect(()=>{
-    if(posterReady||!posterSource)return;
-    const target=viewportRef?.current||ref.current;
-    if(!target)return;
-    if(typeof IntersectionObserver==='undefined'){setPosterReady(true);return;}
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(entry=>entry.isIntersecting)){setPosterReady(true);observer.disconnect();}
-    },{rootMargin:'160px'});
-    observer.observe(target);
-    return ()=>observer.disconnect();
-  },[posterReady,posterSource,viewportRef]);
+  // Posters must remain available even if autoplay is blocked or the decoder
+  // is released. Only the video source/playback is viewport-budgeted.
+  const posterSource = props.poster || poster;
   const interacted = useSyncExternalStore(decorativeActivation.subscribe,decorativeActivation.snapshot,()=>false);
   const waitingForInteraction = profile.name === 'lightweight' && budgeted && Boolean(props.poster || poster) && !interacted;
   useEffect(() => {
@@ -54,7 +44,7 @@ export default function ViewportVideo({
     });
   }, [active, src, compatibilitySrc, lightSource, softwareSrc, fallbackSrc, viewportRef, respectReducedMotion, budgeted, budgetExempt, profile, onPlaybackFailure, waitingForInteraction]);
 
-  return <video {...props} poster={(!budgeted||posterReady)?posterSource:undefined}
+  return <video {...props} poster={posterSource}
     ref={ref} muted playsInline controls={false} autoPlay={false} loop={props.loop ?? true} preload="none" />;
 }
 
