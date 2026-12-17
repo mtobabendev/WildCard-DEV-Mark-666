@@ -21,3 +21,28 @@ export function preparePennyMessages(messages,provider){
  }
  return result;
 }
+
+ // Release the stream reader on every exit, including a failed read or callback.
+export async function consumePennyReply(body,onChunk){
+ if(!body)throw Error('The reply stream did not open.');
+ const reader=body.getReader();
+ const decoder=new TextDecoder();
+ let complete=false,hasText=false;
+ const emit=chunk=>{
+  if(!chunk)return;
+  if(!hasText&&chunk.trim())hasText=true;
+  onChunk(chunk);
+ };
+ try{
+  while(true){
+   const {value,done}=await reader.read();
+   if(done){complete=true;break;}
+   emit(decoder.decode(value,{stream:true}));
+  }
+  emit(decoder.decode());
+  return hasText;
+ }finally{
+  try{if(!complete)await reader.cancel();}catch{/* Keep the original stream error. */}
+  finally{reader.releaseLock();}
+ }
+}
