@@ -137,3 +137,27 @@
   .wildcard-panel-caption__ink { display: none; }
 }
 html[data-performance="lightweight"] .wildcard-panel-caption__ink { display: none; }
+
+/* Main navigation orbit: fit whole words within the existing card footprint.
+   Do not alter card geometry, media, rotation or interaction. */
+.landing .spinner-card > strong {
+  min-width: 0;
+  margin-inline: -.4rem;
+  font-size: .72rem;
+  line-height: 1.2;
+  letter-spacing: .015em;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.landing .spinner-card[data-channel="systems"] > strong,
+.landing .spinner-card[data-channel="automation"] > strong {
+  font-size: .62rem;
+  letter-spacing: 0;
+}
+@media (min-width: 900px) {
+  .landing .spinner-card > strong { font-size: .82rem; }
+  .landing .spinner-card[data-channel="systems"] > strong,
+  .landing .spinner-card[data-channel="automation"] > strong { font-size: .72rem; }
+}

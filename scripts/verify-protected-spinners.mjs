@@ -59,6 +59,23 @@ async function browser(mode,width,height,watch=false){
   await call('Page.navigate',{url:origin+'/?performance='+mode});
   await until(()=>evaluate("document.querySelectorAll('.spinner-card').length===7 && document.querySelectorAll('.mini-spinner').length>= "+(watch?4:7)),mode+' homepage');
   assert.equal(await evaluate('document.documentElement.dataset.performance'),mode);
+  // Measure real rendered title boxes after local fonts load. Never accept
+  // mid-word breaks or horizontal clipping as a way to fit the text.
+  const titles=await evaluate(`(async()=>{
+    await document.fonts.ready;
+    return [...document.querySelectorAll('.spinner-card > strong')].map(el=>{
+      const style=getComputedStyle(el);
+      return {title:el.textContent,width:el.clientWidth,scrollWidth:el.scrollWidth,wrap:style.overflowWrap,break:style.wordBreak,hyphens:style.hyphens};
+    });
+  })()`);
+  assert.equal(titles.length,6,mode+' six text-bearing navigation cards');
+  for(const title of titles){
+   assert.ok(title.width>0 && title.scrollWidth<=title.width+1,mode+' unclipped title '+JSON.stringify(title));
+   assert.equal(title.wrap,'normal',mode+' whole-word wrap '+title.title);
+   assert.equal(title.break,'normal',mode+' no broken words '+title.title);
+   assert.equal(title.hyphens,'none',mode+' no hyphenation '+title.title);
+  }
+  console.log(JSON.stringify({mode,width,height,titles}));
   const mediaCount=await evaluate("document.querySelectorAll('.spinner-card-video').length");
   assert.equal(mediaCount,watch?1:7,mode+' video card count');
   await evaluate("document.querySelector('.spinner-stage').scrollIntoView({block:'center',behavior:'instant'})");
