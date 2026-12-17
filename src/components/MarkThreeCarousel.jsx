@@ -121,7 +121,7 @@ export default function MarkThreeCarousel() {
                 onClick={event => {
                   if (performance.now() < ignoreClickUntil.current) event.preventDefault();
                 }}>
-                <ViewportVideo src={'/static/mark3-carousel/' + file}
+                <ViewportVideo spinnerProtected src={'/static/mark3-carousel/' + file}
                   viewportRef={area} respectReducedMotion loop aria-hidden="true" />
                 <span>{title}</span>
               </a>
