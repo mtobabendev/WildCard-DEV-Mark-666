@@ -15,6 +15,30 @@ function read(key) {
   const entry=memory.get(key)
   return entry?.cards||[]
 }
+// Preserve the state identity when a cached or empty result adds nothing.
+export function mergeAwarenessCards(old,kind,cards) {
+  return old[kind]===cards||(!old[kind].length&&!cards.length)?old:{...old,[kind]:cards}
+}
+
+// Stop the actual timers while hidden, rather than waking up just to return.
+export function bindAwarenessPolling(refresh,abort,{page=document,schedule=(fn,ms)=>window.setInterval(fn,ms),cancel=id=>window.clearInterval(id)}={}) {
+  const timers=[]
+  let disposed=false
+  const stop=()=>{for(const timer of timers.splice(0))cancel(timer)}
+  const sync=()=>{
+    stop()
+    if(disposed)return
+    if(page.hidden){abort();return}
+    for(const [kind,interval] of Object.entries(REFRESH)){
+      refresh(kind)
+      timers.push(schedule(()=>{if(!disposed&&!page.hidden)refresh(kind)},interval))
+    }
+  }
+  page.addEventListener('visibilitychange',sync)
+  sync()
+  return ()=>{disposed=true;stop();page.removeEventListener('visibilitychange',sync);abort()}
+}
+
 export function usePennyAwareness(endpoint,clock) {
   const [prefs,setPrefs]=useState(loadPrefs)
   const [data,setData]=useState({weather:[],alerts:[],news:[]})
@@ -23,15 +47,15 @@ export function usePennyAwareness(endpoint,clock) {
   }
   useEffect(()=>{
     let disposed=false
-    const controllers=new Set(),busy=new Set(),timers=[]
+    const controllers=new Map()
     const keys=Object.fromEntries(Object.keys(REFRESH).map(kind=>[kind,endpoint+'?kind='+kind+(kind==='news'?'':'&city='+encodeURIComponent(prefs.city))]))
-    const update=(kind,cards)=>{if(!disposed)setData(old=>({...old,[kind]:cards}))}
+    const update=(kind,cards)=>{if(!disposed)setData(old=>mergeAwarenessCards(old,kind,cards))}
     setData(Object.fromEntries(Object.keys(REFRESH).map(kind=>[kind,read(keys[kind])])))
     async function refresh(kind) {
-      if(disposed||document.hidden||busy.has(kind))return
+      if(disposed||document.hidden||controllers.has(kind))return
       const key=keys[kind],cached=memory.get(key)
       if(cached&&Date.now()-cached.at<REFRESH[kind]){update(kind,cached.cards);return}
-      const controller=new AbortController();controllers.add(controller);busy.add(kind)
+      const controller=new AbortController();controllers.set(kind,controller)
       try {
         const res=await fetch(key,{credentials:'omit',signal:controller.signal})
         if(!res.ok)throw Error('unavailable')
@@ -40,15 +64,11 @@ export function usePennyAwareness(endpoint,clock) {
         const cards=result.cards.filter(c=>fresh(c,Date.now())).slice(0,5)
         if(!disposed&&!controller.signal.aborted){memory.set(key,{at:Date.now(),cards});update(kind,cards)}
       }catch{if(!controller.signal.aborted)update(kind,[])}
-      finally{controllers.delete(controller);busy.delete(kind)}
+      finally{if(controllers.get(kind)===controller)controllers.delete(kind)}
     }
-    function visible() {
-      if(document.hidden){for(const c of controllers)c.abort()}
-      else for(const kind of Object.keys(REFRESH))refresh(kind)
-    }
-    for(const kind of Object.keys(REFRESH)){refresh(kind);timers.push(window.setInterval(()=>refresh(kind),REFRESH[kind]))}
-    document.addEventListener('visibilitychange',visible)
-    return ()=>{disposed=true;for(const c of controllers)c.abort();for(const timer of timers)clearInterval(timer);document.removeEventListener('visibilitychange',visible)}
+    const abort=()=>{for(const c of controllers.values())c.abort();controllers.clear()}
+    const stop=bindAwarenessPolling(refresh,abort)
+    return ()=>{disposed=true;stop()}
   },[endpoint,prefs.city])
   const now=clock.getTime()
   const matching=c=>c.label.endsWith(CITIES[prefs.city].label)
