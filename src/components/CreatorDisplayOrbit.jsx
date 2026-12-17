@@ -53,7 +53,7 @@ export default function CreatorDisplayOrbit({ name, symbol, items, slideshow = f
           ? <img src={item.poster} alt="" loading="lazy" decoding="async" />
           : <span className="creator-display__face" aria-hidden="true">{item.icon || symbol}</span>}
         {(moving || tile) && previewActive && <ViewportVideo
-          budgeted respectReducedMotion loop
+          budgeted spinnerProtected respectReducedMotion loop
           src={item.video} poster={item.poster}
           className="creator-display__card-video"
           style={{ position: 'absolute', inset: 0, background: 'transparent' }}
