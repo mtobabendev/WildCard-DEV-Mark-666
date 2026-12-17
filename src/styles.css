@@ -6517,18 +6517,12 @@ html[data-performance="lightweight"] .project-button-garage > video { display: n
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.owner-caption-word { white-space: nowrap; }
-.owner-feature-caption.is-typing .owner-caption-letter {
-  animation: owner-caption-type 1ms steps(1, end) var(--letter-delay) both;
-}
-@keyframes owner-caption-type {
-  from { visibility: hidden; }
-  to { visibility: visible; }
-}
+.owner-caption-word { white-space: normal; }
+.owner-feature-caption .owner-caption-letter.is-unrevealed { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .owner-feature-caption.is-typing .owner-caption-letter { animation: none; }
+  .owner-feature-caption .owner-caption-letter.is-unrevealed { visibility: visible; }
 }
-html[data-performance="lightweight"] .owner-feature-caption.is-typing .owner-caption-letter { animation: none; }
+html[data-performance="lightweight"] .owner-feature-caption .owner-caption-letter.is-unrevealed { visibility: visible; }
 .identity-card--matt :is(.owner-brand-tile, .owner-stripagram-tile) { position: relative; }
 .identity-card--matt .owner-tile-label {
   position: absolute;

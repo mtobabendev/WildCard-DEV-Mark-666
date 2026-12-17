@@ -665,32 +665,51 @@ const OWNER_MUSES_CAPTION = 'Meet Penny and Kandy — WildCard DEV’s mystical 
 
 function OwnerMusesCaption({ active }) {
   const ref = useRef(null);
-  const [revealed, setRevealed] = useState(false);
+  const played = useRef(false);
+  const [visibleCount, setVisibleCount] = useState(OWNER_MUSES_CAPTION.length);
   const profile = usePerformance();
   useEffect(() => {
-    if (!active || revealed || profile.name === 'lightweight' ||
+    if (!active || played.current || profile.name === 'lightweight' ||
         typeof IntersectionObserver === 'undefined' ||
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const node = ref.current;
     if (!node) return;
+    let interval, deadline;
+    const finish = () => {
+      window.clearInterval(interval);
+      window.clearTimeout(deadline);
+      setVisibleCount(OWNER_MUSES_CAPTION.length);
+    };
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setRevealed(true);
-        observer.disconnect();
-      }
+      if (played.current || !entries.some(entry => entry.isIntersecting)) return;
+      played.current = true;
+      observer.disconnect();
+      const started = Date.now();
+      setVisibleCount(0);
+      interval = window.setInterval(() => {
+        const count = Math.min(OWNER_MUSES_CAPTION.length, Math.floor((Date.now() - started) / 16));
+        if (count >= OWNER_MUSES_CAPTION.length) finish();
+        else setVisibleCount(count);
+      }, 48);
+      deadline = window.setTimeout(finish, 1600);
     }, { threshold: 0.2 });
     observer.observe(node);
-    return () => observer.disconnect();
-  }, [active, revealed, profile.name]);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+      window.clearTimeout(deadline);
+      if (played.current) setVisibleCount(OWNER_MUSES_CAPTION.length);
+    };
+  }, [active, profile.name]);
   let offset = 0;
-  return <div ref={ref} className={'owner-feature-caption wildcard-gothic-label' + (revealed ? ' is-typing' : '')}>
+  return <div ref={ref} className="owner-feature-caption wildcard-gothic-label">
     <span className="owner-caption-sr">{OWNER_MUSES_CAPTION}</span>
-    <span aria-hidden="true">{OWNER_MUSES_CAPTION.split(/(\s+)/).map((word, index) =>
-      /^\s+$/.test(word) ? word : <span className="owner-caption-word" key={index}>
-        {Array.from(word).map((letter, letterIndex) => <span className="owner-caption-letter" key={letterIndex}
-          style={{ '--letter-delay': (offset++ * 37) + 'ms' }}>{letter}</span>)}
-      </span>
-    )}</span>
+    <span aria-hidden="true">{OWNER_MUSES_CAPTION.split(/(\s+)/).map((word, index) => {
+      if (/^\s+$/.test(word)) { offset += word.length; return word; }
+      return <span className="owner-caption-word" key={index}>
+        {Array.from(word).map((letter, letterIndex) => <span className={offset++ < visibleCount ? 'owner-caption-letter' : 'owner-caption-letter is-unrevealed'} key={letterIndex}>{letter}</span>)}
+      </span>;
+    })}</span>
   </div>;
 }
 
