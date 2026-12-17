@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePerformance } from './use-performance.js';
 
 // The real text never participates in the reveal. Only the decorative ink does.
-export default function PanelCaption({ text, active = true, className = '' }) {
+export default function PanelCaption({ text, active = false, className = '' }) {
   const ref = useRef(null);
   const played = useRef(false);
   const [inking, setInking] = useState(false);
@@ -30,7 +30,7 @@ export default function PanelCaption({ text, active = true, className = '' }) {
   }, [active, profile.name, text]);
   return <p ref={ref} className={'wildcard-gothic-label wildcard-panel-caption ' + className}>
     <span className="wildcard-panel-caption__text">{text}</span>
-    {inking && <span className="wildcard-panel-caption__ink" aria-hidden="true">
+    {active && profile.name !== 'lightweight' && inking && <span className="wildcard-panel-caption__ink" aria-hidden="true">
       {Array.from(text).map((letter, index) => <span key={index} style={{ '--ink-delay': Math.min(index * 24, 1500) + 'ms' }}>{letter}</span>)}
     </span>}
   </p>;

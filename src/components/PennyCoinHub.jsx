@@ -1,17 +1,18 @@
 import PerformanceStillSource from './PerformanceStillSource.jsx';
 import ViewportVideo from './ViewportVideo.jsx';
+import PanelCaption from './PanelCaption.jsx';
 import { pennyWebsiteMailto } from './penny-contact-email.js';
 import './PennyCoinHub.css';
 import PennyAccountWallet from './PennyAccountWallet.jsx';
 
-export default function PennyCoinHub({ active }) {
+export default function PennyCoinHub({ active, captionActive = false }) {
   return (
     <div className="pennycoin-hub">
       <header className="pennycoin-hub__hero">
         <div>
           <p className="pennycoin-hub__overline">WILDCARD DEV // CHAMBER SEVEN</p>
           <h2>The Bank of Penny</h2>
-          <p className="pennycoin-hub__tagline">Currency without captivity.</p>
+          <PanelCaption className="pennycoin-hub__tagline" active={captionActive} text="Currency without captivity." />
           <p>Meet PennyCoin (PNY): our parody of the financial system, built for fun, not profit.</p>
           <strong className="pennycoin-hub__grant">6,666 PNY</strong>
           <p>Complimentary starting balance when you open your account wallet. Guest play remains browser-local.</p>

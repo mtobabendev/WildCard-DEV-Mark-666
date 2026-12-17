@@ -161,3 +161,23 @@ html[data-performance="lightweight"] .wildcard-panel-caption__ink { display: non
   .landing .spinner-card[data-channel="systems"] > strong,
   .landing .spinner-card[data-channel="automation"] > strong { font-size: .72rem; }
 }
+
+/* The seven main navigation hubs share the Gothic title language. Only
+   selected captions animate; ordinary paragraphs and functional UI stay put. */
+.landing.is-section #channel-content :is(h2,h3,h4),
+.landing.is-section #channel-content :is(.contact-reception-overline,.contact-reception-kicker,.arcane-forge-overline,.arcane-forge-kicker,.grimoire-overline,.penny-throne-overline,.imp-workshop-overline,.veil-overline,.veil-kicker,.pennycoin-hub__overline,.grimoire-accordion-status),
+.landing.is-section #channel-content :is(.arcane-forge-links,.veil-links,.imp-workshop-links,.penny-throne-destinations) > :is(a,div) > strong {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 700;
+  text-shadow: 0 0 .35rem rgba(255,91,214,.65);
+  overflow-wrap: break-word;
+}
+.landing #channel-content .wildcard-panel-caption {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 700;
+  text-align: inherit;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}

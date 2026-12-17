@@ -1513,6 +1513,9 @@ export default function App() {
     && contactPanelClosed
   );
 
+  // Home previews are not opened hubs. Captions wait for the actual section.
+  const hubCaptionActive = open && !isHome && !contactPanelDismissed && pageVisible && !isWatch;
+
   const handleChannelSelect = (index) => {
     const next = { siteMode: 'section', activeIndex: index };
     if (isHome || activeIndex !== index) {
@@ -1689,7 +1692,7 @@ export default function App() {
             <div className="contact-reception-intro">
               <p className="contact-reception-overline">♠ WildCard DEV // Chamber One</p>
               <h2>Penny's Reception</h2>
-              <PanelCaption className="contact-reception-subtitle" active={open && pageVisible} text="Let's Talk" />
+              <PanelCaption className="contact-reception-subtitle" active={hubCaptionActive} text="Let's Talk" />
               <p>
                 Every good collaboration starts with a conversation. Reach Matt,
                 Penny, or Kandy directly, or tell us about the unusual problem
@@ -1843,7 +1846,7 @@ export default function App() {
             <div className="arcane-forge-intro">
               <p className="arcane-forge-overline">♠ WildCard DEV // Chamber Two</p>
               <h2>Arcane Engineering</h2>
-              <PanelCaption className="arcane-forge-subtitle" active={open && pageVisible} text="The Forge of Creation" />
+              <PanelCaption className="arcane-forge-subtitle" active={hubCaptionActive} text="The Forge of Creation" />
               <p>
                 Behind every extraordinary experience is a system that actually works.
                 We build practical technology for good people with unusual problems,
@@ -1943,9 +1946,7 @@ export default function App() {
             <div className="penny-throne-intro">
               <p className="penny-throne-overline">♠ WildCard DEV // Chamber Four</p>
               <h2>Penny Bella Morningstar</h2>
-              <p>
-                Welcome to my throne room. Ideas get loud here, ordinary rules get questioned, and the WildCard worlds come together.
-              </p>
+              <PanelCaption className="penny-throne-caption" active={hubCaptionActive} text="Welcome to my throne room. Ideas get loud here, ordinary rules get questioned, and the WildCard worlds come together." />
             </div>
             <article className="penny-character-spotlight" aria-labelledby="nurse-penny-spotlight-title">
               <div className="penny-character-spotlight__copy">
@@ -1999,7 +2000,7 @@ export default function App() {
 
         {activeChannel.id === 'pennycoin' && (
           <Suspense fallback={<p role="status">Opening the Bank of Penny...</p>}>
-            <PennyCoinHub active={open && pageVisible && !isWatch} />
+            <PennyCoinHub active={open && pageVisible && !isWatch} captionActive={hubCaptionActive} />
           </Suspense>
         )}
 
@@ -2010,9 +2011,7 @@ export default function App() {
                 <div className="grimoire-hero-copy">
                   <p className="grimoire-overline">♠ WildCard DEV // The Living Archive</p>
                   <h2>The Grimoire</h2>
-                  <p className="grimoire-hero-lead">
-                    Every WildCard has a story. This is our book.
-                  </p>
+                  <PanelCaption className="grimoire-hero-lead" active={hubCaptionActive} text="Every WildCard has a story. This is our book." />
                   <p className="grimoire-hero-description">
                     Explore our living worlds, rediscover the originals, and lose yourself in a little creativity.
                   </p>
@@ -2036,9 +2035,7 @@ export default function App() {
             )}
             <section className="grimoire-collection" aria-labelledby="grimoire-living-works">
               <h3 id="grimoire-living-works">I. The Living Works</h3>
-              <p className="grimoire-collection-intro">
-                Open the doors to our working worlds and try examples of what we can create for you.
-              </p>
+              <PanelCaption className="grimoire-collection-intro" active={hubCaptionActive} text="Open the doors to our working worlds and try examples of what we can create for you." />
               <div className="grimoire-accordion-list">
                 {GRIMOIRE_PROJECTS.map((project, index) => {
                   const entryKey = `living:${project.name}`;
@@ -2096,7 +2093,7 @@ export default function App() {
                                 />
                               )
                             )}
-                            <p className="grimoire-card-description">{project.description}</p>
+                            <PanelCaption className="grimoire-card-description" active={hubCaptionActive && isExpanded} text={project.description} />
                             <ul className="grimoire-capabilities" aria-label="Demonstrated capabilities">
                               {project.capabilities.map((capability) => (
                                 <li key={capability}>{capability}</li>
@@ -2121,9 +2118,7 @@ export default function App() {
 
             <section className="grimoire-collection" aria-labelledby="grimoire-resurrection">
               <h3 id="grimoire-resurrection">II. The Resurrection Chamber</h3>
-              <p className="grimoire-collection-intro">
-                The original Mark III and the experiments that started it all. Preserved as they were, not dressed up as new creations.
-              </p>
+              <PanelCaption className="grimoire-collection-intro" active={hubCaptionActive} text="The original Mark III and the experiments that started it all. Preserved as they were, not dressed up as new creations." />
               <div className="grimoire-accordion-list">
                 <GrimoireAccordionEntry
                   id="grimoire-mark3"
@@ -2144,9 +2139,7 @@ export default function App() {
                   )}
                   <div className="grimoire-mark3 grimoire-accordion-mark3">
                     <div className="grimoire-mark3-copy">
-                      <p>
-                        WildCard DEV began behind bars. Here is the original Mark III, preserved with its original code and files. Not a remake. A piece of our history.
-                      </p>
+                      <PanelCaption active={hubCaptionActive && expandedGrimoireEntry === 'archive:mark3'} text="WildCard DEV began behind bars. Here is the original Mark III, preserved with its original code and files. Not a remake. A piece of our history." />
                       <p className="grimoire-mark3-note">
                         Read the original code and explore its history. This edition is not available to play online.
                       </p>
@@ -2199,7 +2192,7 @@ export default function App() {
                           aria-label={`${experiment.name} archive video`}
                         />
                       )}
-                      <p className="grimoire-card-description">{experiment.description}</p>
+                      <PanelCaption className="grimoire-card-description" active={hubCaptionActive && isExpanded} text={experiment.description} />
                       {experiment.name === 'Dice Prototypes' && (
                         <div className="grimoire-links">
                           <a href="/dice">Launch interactive 3D Dice Lab →</a>
@@ -2231,9 +2224,7 @@ export default function App() {
                       aria-label="Kandy’s Soundtrack video"
                     />
                   )}
-                  <p className="grimoire-card-description">
-                    Original songs and cover art by Kopacetic Kandle.
-                  </p>
+                  <PanelCaption className="grimoire-card-description" active={hubCaptionActive && expandedGrimoireEntry === 'creative:kandy'} text="Original songs and cover art by Kopacetic Kandle." />
                   <div className="grimoire-links">
                     <a
                       href={KANDY_SUNO_URL}
@@ -2305,7 +2296,7 @@ export default function App() {
             <div className="veil-intro">
               <p className="veil-overline">♠ WildCard DEV // Chamber Six</p>
               <h2>The Veil</h2>
-              <PanelCaption className="veil-subtitle" active={open && pageVisible} text="Through the Looking Glass" />
+              <PanelCaption className="veil-subtitle" active={hubCaptionActive} text="Through the Looking Glass" />
               <p>
                 Every screen is a doorway. Penny invites you into worlds that feel alive, look unmistakably yours, and never forget the person on the other side.
               </p>
@@ -2405,7 +2396,7 @@ export default function App() {
             <header className="imp-workshop-intro">
               <p className="imp-workshop-overline">♠ WildCard DEV // Chamber Five</p>
               <h2>Hell’s Little Helpers</h2>
-              <PanelCaption className="imp-workshop-subtitle" active={open && pageVisible} text="The Imp Workshop" />
+              <PanelCaption className="imp-workshop-subtitle" active={hubCaptionActive} text="The Imp Workshop" />
               <p>
                 The imps are on the clock so you do not have to be. Penny runs the workshop where unusual ideas become tools that make life easier.
               </p>

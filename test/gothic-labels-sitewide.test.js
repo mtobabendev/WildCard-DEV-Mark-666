@@ -25,3 +25,17 @@ test('caption has permanently visible real text and a separate optional decorati
   assert.ok(app.includes('Original music and cover art by Kopacetic Kandle.'));
   assert.ok(app.includes('<PanelCaption className="arcane-forge-subtitle"'));
 });
+
+test('hub caption effects require an opened hub and each Grimoire accordion to be expanded', () => {
+  const app = read('src/App.jsx'), source = read('src/components/PanelCaption.jsx'), bank = read('src/components/PennyCoinHub.jsx');
+  assert.ok(app.includes('const hubCaptionActive = open && !isHome && !contactPanelDismissed && pageVisible && !isWatch;'));
+  for (const name of ['contact-reception-subtitle','arcane-forge-subtitle','grimoire-hero-lead','penny-throne-caption','imp-workshop-subtitle','veil-subtitle']) assert.ok(app.includes('<PanelCaption className="' + name + '" active={hubCaptionActive}'));
+  for (const value of ['project.description','experiment.description']) assert.ok(app.includes('active={hubCaptionActive && isExpanded} text={' + value + '}'));
+  assert.ok(app.includes("active={hubCaptionActive && expandedGrimoireEntry === 'archive:mark3'}"));
+  assert.ok(app.includes("active={hubCaptionActive && expandedGrimoireEntry === 'creative:kandy'}"));
+  assert.ok(app.includes('captionActive={hubCaptionActive}'));
+  assert.ok(bank.includes('active={captionActive} text="Currency without captivity."'));
+  assert.ok(source.includes('active = false'));
+  assert.ok(source.includes('if (!active || played.current'));
+  assert.ok(source.includes("active && profile.name !== 'lightweight' && inking &&"));
+});

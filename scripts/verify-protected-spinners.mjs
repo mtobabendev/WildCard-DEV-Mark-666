@@ -121,6 +121,32 @@ async function browser(mode,width,height,watch=false){
    await until(()=>evaluate("document.querySelector('.spinner-card-video')?.currentTime>0"),mode+' next watch card plays',60000);
   }
   console.log(JSON.stringify({mode,width,height,watch,videoCount:videos.length,videos,animatedLinks:images.length,drag:!watch,keyboard:true}));
+  if(!watch && (mode==='cinematic' || mode==='lightweight')){
+   await call('Page.navigate',{url:origin+'/grimoire?performance='+mode});
+   await until(()=>evaluate("!!document.querySelector('#grimoire-work-trigger-0')"),mode+' Grimoire hub');
+   const closed=await evaluate(`(()=>{
+    const trigger=document.querySelector('#grimoire-work-trigger-0');
+    const panel=document.getElementById(trigger.getAttribute('aria-controls'));
+    trigger.scrollIntoView({block:'center',behavior:'instant'});
+    window.__captionInkSeen=false;
+    new MutationObserver(()=>{if(panel.querySelector('.wildcard-panel-caption__ink'))window.__captionInkSeen=true}).observe(panel,{childList:true,subtree:true});
+    return {expanded:trigger.getAttribute('aria-expanded'),ink:!!panel.querySelector('.wildcard-panel-caption__ink'),text:panel.querySelector('.wildcard-panel-caption__text')?.textContent};
+   })()`);
+   assert.equal(closed.expanded,'false');assert.equal(closed.ink,false);assert.ok(closed.text);
+   await pause(350);
+   assert.equal(await evaluate('window.__captionInkSeen'),false,mode+' no ink while closed');
+   await evaluate(`(()=>{
+    const trigger=document.querySelector('#grimoire-work-trigger-0');trigger.click();
+    document.querySelector('#grimoire-work-panel-0 .wildcard-panel-caption').scrollIntoView({block:'center',behavior:'instant'});
+   })()`);
+   await until(()=>evaluate("document.querySelector('#grimoire-work-trigger-0').getAttribute('aria-expanded')==='true'"),mode+' panel opened');
+   await evaluate("document.querySelector('#grimoire-work-panel-0 .wildcard-panel-caption').scrollIntoView({block:'center',behavior:'instant'})");
+   if(mode==='cinematic')await until(()=>evaluate('window.__captionInkSeen'),mode+' opened caption ink',10000);
+   else{await pause(1800);assert.equal(await evaluate('window.__captionInkSeen'),false,mode+' static caption');}
+   assert.equal(await evaluate("document.querySelector('#grimoire-work-panel-0 .wildcard-panel-caption__text').textContent"),closed.text,mode+' full caption retained');
+   await evaluate("document.querySelector('#grimoire-work-trigger-0').click()");
+   await until(()=>evaluate("document.querySelector('#grimoire-work-trigger-0').getAttribute('aria-expanded')==='false' && !document.querySelector('#grimoire-work-panel-0 .wildcard-panel-caption__ink')"),mode+' closed caption stops');
+  }
   return images;
  }finally{
   socket?.close();child.kill('SIGTERM');
