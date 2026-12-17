@@ -48,8 +48,8 @@ function TeamMediaSwitcher({ teamPhoto }) {
     </button>
     <figcaption style={{ textAlign: 'center', marginTop: '.5rem' }}>
       Penny, Beth and Jenna
-      <span aria-live="polite" style={{display:'block',fontSize:'.8rem',marginTop:'.4rem'}}>
-        {failed ? 'Video unavailable · Tap to retry' : (playing ? 'Video' : teamPhoto ? 'Photo' : 'Video ready') + ' · Tap to switch'}
+      <span className="wildcard-gothic-label" aria-live="polite" style={{display:'block',fontSize:'.8rem',marginTop:'.4rem'}}>
+        {failed ? 'Video unavailable · Tap to retry' : playing ? 'Tap to return to the photo' : 'Tap to see the girls hard at work'}
       </span>
     </figcaption>
   </>

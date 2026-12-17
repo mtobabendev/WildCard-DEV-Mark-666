@@ -55,6 +55,8 @@ test('team switcher uses a direct production video, not the private catalog or d
   assert.match(team,/loop disablePictureInPicture/)
   assert.match(team,/onPlaybackFailure=\{markFailed\}/)
   assert.ok(team.includes('Video unavailable · Tap to retry'))
+  assert.ok(team.includes('Tap to see the girls hard at work'))
+  assert.ok(team.includes('Tap to return to the photo'))
   assert.doesNotMatch(team,/data\.media|managedAsset|officeTeamVideo|budgeted|respectReducedMotion/)
   const bytes=readFileSync(new URL('../public/static/PennyTeam-video.mp4',import.meta.url))
   assert.equal(bytes.length,7491356)
