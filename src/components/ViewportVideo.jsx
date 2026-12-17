@@ -36,7 +36,9 @@ export default function ViewportVideo({
     const [source, ...fallbacks] = [...new Set(sources)];
     return bindViewportPlayback(video, source, {
       target: viewportRef?.current || video,
-      budget: budgeted && (!budgetExempt || profile.name === 'lightweight') && profile.releaseOffscreen ? decorativeVideoBudget : undefined,
+      // Featured panels keep priority in Balanced without allocating an extra decoder.
+      budget: budgeted && profile.releaseOffscreen ? decorativeVideoBudget : undefined,
+      priority: budgetExempt && profile.name === 'balanced' ? 2 : 0,
       motion: budgeted && profile.releaseOffscreen ? window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 480px) and (max-height: 480px)') : respectReducedMotion ? window.matchMedia('(prefers-reduced-motion: reduce)') : undefined,
       releaseOffscreen: profile.releaseOffscreen,
       fallbackSrc: fallbacks,
