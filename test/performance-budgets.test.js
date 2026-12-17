@@ -42,7 +42,7 @@ test('main, creator and archive orbit media opt out of global decoder throttling
  assert.ok(!spinner.includes('constrained'));
  assert.ok(!spinner.includes('usePerformance'));
  assert.match(spinner,/channel.video\s*&& open\s*&& \(!isWatch \|\| index === activeIndex\)/);
- assert.ok(spinner.includes('spinnerProtected={!isWatch} respectReducedMotion'));
+ assert.ok(spinner.includes('spinnerProtected respectReducedMotion'));
  assert.ok(spinner.includes('active={open && pageVisible && ((!isWatch && !compact) || index === activeIndex)}'));
  assert.ok(spinner.includes('!compact && time > resumeAtRef.current'));
  assert.ok(viewport.includes('spinnerProtected = false'));
