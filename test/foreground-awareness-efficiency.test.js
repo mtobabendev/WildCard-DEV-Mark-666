@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bindAwarenessPolling, mergeAwarenessCards } from '../src/components/penny-awareness-client.js';
+import { bindAwarenessPolling, mergeAwarenessCards, createAwarenessRequestPool } from '../src/components/penny-awareness-client.js';
 
 function fixture(hidden=false) {
  const page=Object.assign(new EventTarget(),{hidden});
@@ -51,4 +51,35 @@ test('thought clock stops while hidden and restores time on return',()=>{
  assert.ok(src.includes('else { setClock(new Date()); start() }'));
  assert.ok(src.includes('if (document.hidden) return'));
  assert.ok(src.includes("return () => { stop(); document.removeEventListener('visibilitychange', onVisible) }"));
+});
+
+test('concurrent identical awareness reads share one fetch; keys remain separate',async()=>{
+ const request=createAwarenessRequestPool();let calls=0;
+ const load=async()=>{calls++;return ['cards']};
+ const [a,b,c]=await Promise.all([request('weather:omaha',load),request('weather:omaha',load),request('weather:other',load)]);
+ assert.equal(calls,2);assert.equal(a,b);assert.notEqual(a,c);
+});
+test('one cancelled consumer cannot abort a shared request',async()=>{
+ const request=createAwarenessRequestPool(),a=new AbortController(),b=new AbortController();
+ let resolve,sharedSignal,calls=0;
+ const load=signal=>{calls++;sharedSignal=signal;return new Promise(r=>resolve=r)};
+ const first=request('news',load,a.signal),second=request('news',load,b.signal);
+ await Promise.resolve();a.abort();assert.equal(sharedSignal.aborted,false);
+ resolve(['news']);assert.deepEqual(await second,['news']);await first;assert.equal(calls,1);
+});
+test('last cancellation aborts shared work and old completion cannot remove replacement',async()=>{
+ const request=createAwarenessRequestPool(),a=new AbortController();
+ let resolveOld,resolveNew,oldSignal,calls=0;
+ const old=request('alerts',signal=>{calls++;oldSignal=signal;return new Promise(r=>resolveOld=r)},a.signal);
+ await Promise.resolve();a.abort();assert.equal(oldSignal.aborted,true);
+ const replacement=request('alerts',()=>{calls++;return new Promise(r=>resolveNew=r)});
+ await Promise.resolve();resolveOld([]);await old;
+ const joined=request('alerts',()=>{throw Error('unexpected duplicate')});
+ resolveNew(['fresh']);assert.deepEqual(await replacement,['fresh']);assert.deepEqual(await joined,['fresh']);assert.equal(calls,2);
+});
+test('failed shared requests can retry; already cancelled consumer starts nothing',async()=>{
+ const request=createAwarenessRequestPool(),a=new AbortController();a.abort();let calls=0;
+ await assert.rejects(request('news',()=>{calls++},a.signal));assert.equal(calls,0);
+ await assert.rejects(request('news',async()=>{calls++;throw Error('offline')}),/offline/);
+ assert.deepEqual(await request('news',async()=>{calls++;return []}),[]);assert.equal(calls,2);
 });
