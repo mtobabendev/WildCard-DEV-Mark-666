@@ -48,15 +48,23 @@ export default function PennyThoughtBubble({ placement = 'main' }) {
   const heading = thought?.label || greeting
   const line = thought ? (afterHours ? cabaretAwarenessLine(thought) : thought.text) : quip
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      if (!document.hidden) { setClock(new Date()); if (!dialog.current?.open) setQuipIndex(value => value + 1) }
-    }, 60000)
+    let timer
+    const stop = () => { window.clearInterval(timer); timer = undefined }
+    const start = () => {
+      stop()
+      if (document.hidden) return
+      timer = window.setInterval(() => {
+        if (!document.hidden) { setClock(new Date()); if (!dialog.current?.open) setQuipIndex(value => value + 1) }
+      }, 60000)
+    }
     const onVisible = () => {
       setPageHidden(document.hidden)
-      if (!document.hidden) setClock(new Date())
+      if (document.hidden) stop()
+      else { setClock(new Date()); start() }
     }
     document.addEventListener('visibilitychange', onVisible)
-    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisible) }
+    start()
+    return () => { stop(); document.removeEventListener('visibilitychange', onVisible) }
   }, [])
   useEffect(() => () => request.current?.abort(), [])
   function close() {
