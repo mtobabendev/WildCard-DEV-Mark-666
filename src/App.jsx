@@ -645,38 +645,38 @@ function TwoLinkSpinner({ person, facebook, destination, label, symbol, stripagr
         {facebook && <a className="identity-link-card" href={facebook} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Facebook'}>
           {facebookArt ? <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
             <PerformanceStillSource srcSet={facebookArt + '.webp'} />
-            <img src={facebookArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <img src={facebookArt + '.gif'} alt="" width="128" height="128" loading="eager" decoding="async" />
           </DeferredSpinnerPicture> : <span className="identity-link-card-icon"><FacebookIcon /></span>}
           <span className="identity-link-card-label">{facebookLabel}</span>
         </a>}
         <a className="identity-link-card" href={destination} aria-label={person + ' ' + label}>
           {destinationArt ? <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
             <PerformanceStillSource srcSet={destinationArt + '.webp'} />
-            <img src={destinationArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <img src={destinationArt + '.gif'} alt="" width="128" height="128" loading="eager" decoding="async" />
           </DeferredSpinnerPicture> : fansArt ? <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
             <PerformanceStillSource srcSet={fansArt + '.webp'} />
-            <img src={fansArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <img src={fansArt + '.gif'} alt="" width="128" height="128" loading="eager" decoding="async" />
           </DeferredSpinnerPicture> : <span className="identity-link-card-icon" aria-hidden="true">{symbol}</span>}
           <span className="identity-link-card-label">{fansArt ? 'Only Fans' : label}</span>
         </a>
         {stripagram && <a className="identity-link-card ashley-link-card--stripagram" href={stripagram} target="_blank" rel="noopener noreferrer" aria-label={person + ' on Stripagram'} title={person + ' on Stripagram'}>
           {stripagramArt ? <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
             <PerformanceStillSource srcSet={stripagramArt + '.webp'} />
-            <img src={stripagramArt + stripagramAnimation} alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <img src={stripagramArt + stripagramAnimation} alt="" width="128" height="128" loading="eager" decoding="async" />
           </DeferredSpinnerPicture> : <span className="identity-link-card-icon" aria-hidden="true"><StripagramIcon /></span>}
           <span className="identity-link-card-label">{stripagramArt ? 'Strip-a-Gram' : 'STRIPA'}</span>
         </a>}
         {linkedOut && <a className="identity-link-card" href={linkedOut} aria-label={person + ' on LinkedOut'}>
           {linkedOutArt ? <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
             <PerformanceStillSource srcSet={linkedOutArt + '.webp'} />
-            <img src={linkedOutArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <img src={linkedOutArt + '.gif'} alt="" width="128" height="128" loading="eager" decoding="async" />
           </DeferredSpinnerPicture> : <span className="identity-link-card-icon" aria-hidden="true">&#8599;</span>}
           <span className="identity-link-card-label">LinkedOut</span>
         </a>}
         {memorial && <a className="identity-link-card ashley-link-card--memorial" href={memorial} target="_blank" rel="noopener noreferrer" aria-label="In Loving Memory — Remembering Ashley Stilwell" title="In Loving Memory — Remembering Ashley Stilwell">
           {memorialArt ? <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
             <PerformanceStillSource srcSet={memorialArt + '.webp'} />
-            <img src={memorialArt + '.gif'} alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <img src={memorialArt + '.gif'} alt="" width="128" height="128" loading="eager" decoding="async" />
           </DeferredSpinnerPicture> : <span className="identity-link-card-icon" aria-hidden="true">🕯️</span>}
           <span className="identity-link-card-label">IN LOVING MEMORY</span>
         </a>}
@@ -832,7 +832,7 @@ function ContactPanels({
             >
               <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                 <PerformanceStillSource srcSet="/static/Matt_16bit_X.webp" />
-                <img src="/static/Matt_16bit_X.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                <img src="/static/Matt_16bit_X.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
               </DeferredSpinnerPicture>
               <span className="identity-link-card-label">X</span>
             </a>
@@ -846,7 +846,7 @@ function ContactPanels({
             >
               <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                 <PerformanceStillSource srcSet="/static/Matt_16bit_LinkedIn.webp" />
-                <img src="/static/Matt_16bit_LinkedIn.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                <img src="/static/Matt_16bit_LinkedIn.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
               </DeferredSpinnerPicture>
               <span className="identity-link-card-label">LinkedIn</span>
             </a>
@@ -860,7 +860,7 @@ function ContactPanels({
             >
               <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                 <PerformanceStillSource srcSet="/static/Matt_16bit_GitHub.webp" />
-                <img src="/static/Matt_16bit_GitHub.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                <img src="/static/Matt_16bit_GitHub.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
               </DeferredSpinnerPicture>
               <span className="identity-link-card-label">GitHub</span>
             </a>
@@ -875,7 +875,7 @@ function ContactPanels({
             >
               <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                 <PerformanceStillSource srcSet="/static/Matt_16bit_Discord.webp" />
-                <img src="/static/Matt_16bit_Discord.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                <img src="/static/Matt_16bit_Discord.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
               </DeferredSpinnerPicture>
               <span className="identity-link-card-label">Discord</span>
             </a>
@@ -889,7 +889,7 @@ function ContactPanels({
             >
               <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                 <PerformanceStillSource srcSet="/static/Matt_16bit_Facebook.webp" />
-                <img src="/static/Matt_16bit_Facebook.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                <img src="/static/Matt_16bit_Facebook.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
               </DeferredSpinnerPicture>
               <span className="identity-link-card-label">Facebook</span>
             </a>
@@ -1002,7 +1002,7 @@ function ContactPanels({
                 >
                   <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                     <PerformanceStillSource srcSet="/static/Kandy_16bit_Facebook.png" />
-                    <img src="/static/Kandy_16bit_Facebook.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                    <img src="/static/Kandy_16bit_Facebook.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                   </DeferredSpinnerPicture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>FaceBook</span>
                 </a>
@@ -1025,7 +1025,7 @@ function ContactPanels({
                 >
                   <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                     <PerformanceStillSource srcSet="/static/Kandy_16bit_Suno.png" />
-                    <img src="/static/Kandy_16bit_Suno.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                    <img src="/static/Kandy_16bit_Suno.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                   </DeferredSpinnerPicture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Suno</span>
                 </a>
@@ -1033,7 +1033,7 @@ function ContactPanels({
                 <a className="identity-link-card kandy-link-card--music" href="/kandy/after-hours?tab=music" aria-label="Listen to Kandy's music on WildCard DEV">
                   <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                     <PerformanceStillSource srcSet="/static/Kandy_16bit_Music.png" />
-                    <img src="/static/Kandy_16bit_Music.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                    <img src="/static/Kandy_16bit_Music.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                   </DeferredSpinnerPicture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Music</span>
                 </a>
@@ -1041,21 +1041,21 @@ function ContactPanels({
                 <a className="identity-link-card kandy-link-card--tarot" href="/kandy/after-hours?tab=tarot" aria-label="Kandy Art and Tarot">
                   <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                     <PerformanceStillSource srcSet="/static/Kandy_16bit_Tarot.png" />
-                    <img src="/static/Kandy_16bit_Tarot.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                    <img src="/static/Kandy_16bit_Tarot.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                   </DeferredSpinnerPicture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Tarot</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--fans" href="/kandy/after-hours" aria-label="Kandy Only Fans: After Hours music, posts and galleries">
                   <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                     <PerformanceStillSource srcSet="/static/KandyOnlyFans2.jpg" />
-                    <img src="/static/Kandy_16bit_OnlyFans.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                    <img src="/static/Kandy_16bit_OnlyFans.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                   </DeferredSpinnerPicture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Only Fans</span>
                 </a>
                 <a className="identity-link-card kandy-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=kandy" target="_blank" rel="noopener noreferrer" aria-label="Kandy on Stripagram" title="Kandy on Stripagram">
                   <DeferredSpinnerPicture className="director-stripagram-art" aria-hidden="true">
                     <PerformanceStillSource srcSet="/static/Kandy_16bit_Stripagram.png" />
-                    <img src="/static/Kandy_16bit_Stripagram.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                    <img src="/static/Kandy_16bit_Stripagram.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                   </DeferredSpinnerPicture>
                   <span className="identity-link-card-label" style={{ position: 'relative', gridRow: 2, zIndex: 1, background: 'rgba(10,8,29,.85)', borderRadius: '.2rem', padding: '.12rem', letterSpacing: 0 }}>Strip-a-Gram</span>
                 </a>
@@ -2603,7 +2603,7 @@ export default function App() {
               >
                 <DeferredSpinnerPicture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-farcebook-arcade.png" />
-                  <img src="/static/penny-farcebook-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  <img src="/static/penny-farcebook-arcade.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                 </DeferredSpinnerPicture>
                 <span className="penny-link-card-label">
                   FarceBook
@@ -2619,7 +2619,7 @@ export default function App() {
               >
                 <DeferredSpinnerPicture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-x-arcade.png" />
-                  <img src="/static/penny-x-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  <img src="/static/penny-x-arcade.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                 </DeferredSpinnerPicture>
                 <span className="penny-link-card-label">
                   X
@@ -2633,35 +2633,35 @@ export default function App() {
               >
                 <DeferredSpinnerPicture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-fans-arcade.png" />
-                  <img src="/static/penny-fans-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  <img src="/static/penny-fans-arcade.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                 </DeferredSpinnerPicture>
                 <span className="penny-link-card-label">Only Fans</span>
               </a>
               <a className="penny-link-card penny-link-card--stripagram" href="https://party.wildcarddev.com/stripagram/?profile=penny" target="_blank" rel="noopener noreferrer" aria-label="Penny on Stripagram" title="Penny on Stripagram">
                 <DeferredSpinnerPicture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-stripagram-arcade.png" />
-                  <img src="/static/penny-stripagram-arcade.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  <img src="/static/penny-stripagram-arcade.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                 </DeferredSpinnerPicture>
                 <span className="penny-link-card-label">Strip-a-Gram</span>
               </a>
               <a className="penny-link-card penny-link-card--linkedout" href="/penny/linkedout/" aria-label="Penny Sanchez on LinkedOut">
                 <DeferredSpinnerPicture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-sanchez-arcade.png" />
-                  <img src="/static/Penny_Sanchez_Loop.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  <img src="/static/Penny_Sanchez_Loop.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                 </DeferredSpinnerPicture>
                 <span className="penny-link-card-label">LinkedOut</span>
               </a>
               <a className="penny-link-card penny-link-card--facebook" href="https://www.facebook.com/profile.php?id=61597359471255" target="_blank" rel="noopener noreferrer" aria-label="Penny on Facebook">
                 <DeferredSpinnerPicture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-facebook-comeback.png" />
-                  <img src="/static/Penny_Facebook_Comeback.gif" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                  <img src="/static/Penny_Facebook_Comeback.gif" alt="" width="128" height="128" loading="eager" decoding="async" />
                 </DeferredSpinnerPicture>
                 <span className="penny-link-card-label">Facebook</span>
               </a>
               <a className="penny-link-card penny-link-card--discord" href={WILDCARD_DISCORD_INVITE} target="_blank" rel="noopener noreferrer" aria-label="Join Penny's Discord" title="Join Penny's Discord">
                 <DeferredSpinnerPicture className="penny-link-card-art" aria-hidden="true">
                   <PerformanceStillSource srcSet="/static/penny-discord-arcade.png" />
-                  <img src="/static/Penny_Discord_Loop.gif" alt="" width="160" height="160" loading="lazy" decoding="async" />
+                  <img src="/static/Penny_Discord_Loop.gif" alt="" width="160" height="160" loading="eager" decoding="async" />
                 </DeferredSpinnerPicture>
                 <span className="penny-link-card-label">Discord</span>
               </a>
