@@ -113,30 +113,32 @@
   font: inherit;
   color: inherit;
   text-align: inherit;
-  /* The complete sentence is always rendered and readable. */
+  min-width: 0;
 }
-.wildcard-panel-caption__ink {
-  position: absolute;
-  inset: 0;
-  padding: inherit;
-  display: block;
+.wildcard-panel-caption--typing {
+  display: grid;
+}
+.wildcard-panel-caption--typing > :is(.wildcard-panel-caption__measure,.wildcard-panel-caption__text) {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
   font: inherit;
   text-align: inherit;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  word-break: inherit;
+}
+.wildcard-panel-caption__measure {
+  opacity: 0;
   pointer-events: none;
-  color: transparent;
-  text-shadow: none;
-}
-.wildcard-panel-caption__ink > span {
-  animation: wildcard-caption-ink 1ms steps(1, end) var(--ink-delay) both;
-}
-@keyframes wildcard-caption-ink {
-  from { color: transparent; text-shadow: none; }
-  to { color: #fff0fb; text-shadow: 0 0 .45rem rgba(255,91,214,.72); }
+  user-select: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .wildcard-panel-caption__ink { display: none; }
+  .wildcard-panel-caption--typing .wildcard-panel-caption__measure { opacity: 1; }
+  .wildcard-panel-caption--typing .wildcard-panel-caption__text { visibility: hidden; }
 }
-html[data-performance="lightweight"] .wildcard-panel-caption__ink { display: none; }
+html[data-performance="lightweight"] .wildcard-panel-caption--typing .wildcard-panel-caption__measure { opacity: 1; }
+html[data-performance="lightweight"] .wildcard-panel-caption--typing .wildcard-panel-caption__text { visibility: hidden; }
 
 /* Main navigation orbit: fit whole words within the existing card footprint.
    Do not alter card geometry, media, rotation or interaction. */

@@ -11,16 +11,19 @@ test('shared Gothic style covers branded destinations without changing functiona
   assert.ok(!rule.includes('grid-template'));
   assert.ok(!rule.includes('animation:') || rule.includes('.wildcard-panel-caption__ink > span'));
 });
-test('caption has permanently visible real text and a separate optional decorative ink layer', () => {
+test('caption types only the visible prefix while full text reserves space and remains accessible', () => {
   const source = read('src/components/PanelCaption.jsx'), css = read('src/midnight-royalty.css');
-  assert.ok(source.includes('<span className="wildcard-panel-caption__text">{text}</span>'));
-  assert.ok(source.includes('inking && <span className="wildcard-panel-caption__ink" aria-hidden="true">'));
-  assert.ok(source.includes('played.current = true'));
-  assert.ok(source.includes('profile.name === \'lightweight\''));
-  assert.ok(source.includes('window.setTimeout(() => setInking(false)'));
-  assert.ok(css.includes('html[data-performance="lightweight"] .wildcard-panel-caption__ink { display: none; }'));
-  const base = css.slice(css.indexOf('.wildcard-panel-caption__text {')).split('}')[0];
-  assert.ok(!/visibility:\s*hidden|opacity:\s*0|display:\s*none|animation:/.test(base));
+  assert.ok(source.includes('useState(0)'));
+  assert.ok(source.includes('letters.slice(0, count).join(\'\')'));
+  assert.ok(source.includes('<span className="wildcard-panel-caption__measure">{text}</span>'));
+  assert.ok(source.includes('<span className="wildcard-panel-caption__text" aria-hidden="true">'));
+  assert.ok(source.includes("profile.name !== 'lightweight'"));
+  assert.ok(source.includes('deadline = window.setTimeout(finish, duration + 80)'));
+  assert.ok(source.includes('window.clearInterval(timer)'));
+  assert.match(css, /\.wildcard-panel-caption__measure \{\s*opacity: 0/);
+  assert.ok(css.includes('grid-area: 1 / 1'));
+  assert.ok(!source.includes('wildcard-panel-caption__ink'));
+  assert.ok(!css.includes('wildcard-caption-ink'));
   const app = read('src/App.jsx');
   assert.ok(app.includes('Original music and cover art by Kopacetic Kandle.'));
   assert.ok(app.includes('<PanelCaption className="arcane-forge-subtitle"'));
@@ -36,6 +39,6 @@ test('hub caption effects require an opened hub and each Grimoire accordion to b
   assert.ok(app.includes('captionActive={hubCaptionActive}'));
   assert.ok(bank.includes('active={captionActive} text="Currency without captivity."'));
   assert.ok(source.includes('active = false'));
-  assert.ok(source.includes('if (!active || played.current'));
-  assert.ok(source.includes("active && profile.name !== 'lightweight' && inking &&"));
+  assert.ok(source.includes('if (active && profile.name'));
+  assert.ok(source.includes("active && profile.name !== 'lightweight' && motionAllowed"));
 });
