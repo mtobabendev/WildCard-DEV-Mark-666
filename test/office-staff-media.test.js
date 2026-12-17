@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {staffVideos} from '../src/components/office-staff-media.js'
+import {staffVideos, officeTeamVideo} from '../src/components/office-staff-media.js'
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0')
 const video=(n,name,collection=null,type='video/mp4')=>({id:id(n),name,collection,type})
 const beth={name:'Beth',filename:'wc-vault__Beth__Beth-Intern-profile.mp4'}
@@ -11,4 +11,13 @@ test('staff collections stay isolated, intro first, only supported videos, stabl
  assert.deepEqual(staffVideos(items,jenna).map(x=>x?.id),[id(2),id(6)])
  assert.deepEqual(staffVideos([],beth),[null])
  assert.deepEqual(staffVideos([items[2],items[2]],beth).map(x=>x?.id),[undefined,id(3)])
+})
+
+test('office team video resolves the exact plain upload name or its tagged equivalent',()=>{
+ const plain=video(20,'PennyTeam-video.mp4'), tagged=video(21,'wc-vault__Office Team__PennyTeam-video.mp4')
+ assert.equal(officeTeamVideo([plain]),plain)
+ assert.equal(officeTeamVideo([tagged]),tagged)
+ assert.equal(officeTeamVideo([tagged,plain]),plain)
+ assert.equal(officeTeamVideo([video(22,'wc-vault__Beth__PennyTeam-video.mp4'),video(23,plain.name,null,'image/webp'),{...plain,id:'invalid'}]),null)
+ assert.equal(officeTeamVideo([]),null)
 })

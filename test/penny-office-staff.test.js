@@ -48,7 +48,7 @@ test('team photo switches to the exact private team video and back without mount
   const source=read('src/components/PennyOfficeStaff.jsx')
   const team=source.slice(source.indexOf('function TeamMediaSwitcher'), source.indexOf('function StaffVideoSwitcher'))
   assert.ok(source.includes('<TeamMediaSwitcher data={data} teamPhoto={teamPhoto} />'))
-  assert.match(team,/wc-vault__Office Team__PennyTeam-video\.mp4/)
+  assert.match(team,/officeTeamVideo\(data.media\)/)
   assert.match(team,/teamVideo = managedAsset\(/)
   assert.match(team,/useState\(null\)/)
   assert.match(team,/setSelected\(playing \? null : teamVideo.id\)/)

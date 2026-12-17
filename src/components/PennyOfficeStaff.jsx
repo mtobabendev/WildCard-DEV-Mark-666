@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react'
 import { managedAsset } from './ManagedCreatorContent.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
-import { staffVideos } from './office-staff-media.js'
+import { staffVideos, officeTeamVideo } from './office-staff-media.js'
 
 const PHONE = 'tel:+14029150789'
 const staff = [
@@ -30,7 +30,7 @@ export default function PennyOfficeStaff({ data }) {
 }
 
 function TeamMediaSwitcher({ data, teamPhoto }) {
-  const item = data.media.find(asset => asset.name === 'wc-vault__Office Team__PennyTeam-video.mp4' && asset.type === 'video/mp4')
+  const item = officeTeamVideo(data.media)
   const teamVideo = managedAsset({ ...data, content: { teamVideoId: item?.id } }, 'teamVideoId')
   const [selected, setSelected] = useState(null)
   const [failed, setFailed] = useState(false)
