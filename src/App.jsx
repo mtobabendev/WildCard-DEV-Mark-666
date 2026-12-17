@@ -68,6 +68,14 @@ function PennyRoutingVideo({ active = true, className, spinnerProtected = false 
 
 // Shared destination artwork; the parent native link owns navigation.
 function ProjectButtonArt({ destination, active = true }) {
+  if (destination === 'discord') return (
+    <span className="project-button-banner project-button-discord">
+      <img src="/static/pennys-discord-bunker.webp" alt="" width="960" height="320" loading="lazy" decoding="async" />
+      <ViewportVideo budgeted respectReducedMotion active={active}
+        src="/static/pennys-discord-bunker.webm" poster="/static/pennys-discord-bunker.webp"
+        loop disablePictureInPicture aria-hidden="true" />
+    </span>
+  );
   if (destination === 'labs' || destination === 'owner-gate') {
     const poster = destination === 'labs' ? '/static/Penny-Labs-Banner.webp' : '/static/Penny-Owner-Gate-Banner.webp';
     const src = destination === 'labs' ? '/static/pennys-labs.webm' : '/static/pennys-owner-gate.webm';
@@ -1915,8 +1923,8 @@ export default function App() {
           <div className="penny-bunker-feature">
             <p className="eyebrow">Penny // Discord</p>
             <p>Come hang out with Penny and the WildCard DEV crew. Talk tech, gaming, AI, art, and whatever delightful madness we’re cooking up next.</p>
-            <a href={WILDCARD_DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
-              JOIN THE DISCORD BUNKER →
+            <a href={WILDCARD_DISCORD_INVITE} target="_blank" rel="noopener noreferrer" className="penny-bunker-art-link" aria-label="Join the Discord Bunker">
+              <ProjectButtonArt destination="discord" active={open && pageVisible} />
             </a>
             <p>Free to join · New to Discord? <a href={DISCORD_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download Discord</a>.</p>
           </div>

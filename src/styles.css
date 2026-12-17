@@ -6523,3 +6523,16 @@ html[data-performance="lightweight"] .project-button-garage > video { display: n
   .identity-card--matt .owner-feature-caption { grid-column: 3; grid-row: 8; }
   .landing:not(.is-section) .identity-card--matt .owner-feature-caption { grid-column: auto; grid-row: auto; }
 }
+
+/* Animated Discord invitation: keep the supplied 3:1 artwork and native link. */
+.project-button-banner.project-button-discord { aspect-ratio: 3 / 1; }
+.project-button-discord > video { object-fit: contain; }
+.penny-bunker-feature > a.penny-bunker-art-link {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: .65rem;
+  background: transparent;
+}
