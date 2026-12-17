@@ -17,3 +17,18 @@ test('existing still artwork is selected through the performance profile',()=>{
  assert.match(source,/profile.reduceEffects\?'all':media/);
  assert.ok((app.match(/<PerformanceStillSource /g)||[]).length>=20);
 });
+
+test('constrained spinner artwork is deferred without removing native links or picture sources',()=>{
+ const app=readFileSync(new URL('src/App.jsx',root),'utf8');
+ const wrappers=app.match(/<DeferredSpinnerPicture className="(?:director-stripagram-art|penny-link-card-art)" aria-hidden="true">/g)||[];
+ assert.equal(wrappers.length,24);
+ assert.equal((app.match(/<\/DeferredSpinnerPicture>/g)||[]).length,wrappers.length);
+ assert.ok(app.includes("ref.current?.closest('.mini-spinner')"));
+ assert.ok(app.includes("{ rootMargin: '64px' }"));
+ assert.ok(app.includes("if (ready || !releaseOffscreen) return undefined"));
+ assert.ok(app.includes("typeof IntersectionObserver === 'undefined'"));
+ assert.ok(app.includes("target.addEventListener('focusin', activate)"));
+ assert.ok(app.includes("target.addEventListener('pointerdown', activate)"));
+ assert.ok(app.includes("observer.disconnect()"));
+ assert.ok(app.includes("return <picture {...props} ref={ref}>{(!releaseOffscreen || ready) && children}</picture>"));
+});
