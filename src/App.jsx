@@ -21,8 +21,8 @@ import AshleyPanel from './components/AshleyPanel.jsx';
 const MarkThreeCarousel = lazy(() => import('./components/MarkThreeCarousel.jsx'));
 const DiceCasino = lazy(() => import('./components/DiceCasino.jsx'));
 import DeferredHomeCasino from './components/DeferredHomeCasino.jsx';
-import PennyCoinHub from './components/PennyCoinHub.jsx';
-import VeilEffectsPlayground from './components/VeilEffectsPlayground.jsx';
+const PennyCoinHub = lazy(() => import('./components/PennyCoinHub.jsx'));
+const VeilEffectsPlayground = lazy(() => import('./components/VeilEffectsPlayground.jsx'));
 import mattAvatar from '../assets/matt-avatar-ui-v2.webp';
 import wildCardDevIcon from '../assets/wildcard-logo-main-ui.webp';
 import pennySpadeLogo from '../assets/wildcard-logo-penny-ui.webp';
@@ -1971,7 +1971,11 @@ export default function App() {
           )
         )}
 
-        {activeChannel.id === 'pennycoin' && <PennyCoinHub active={open && pageVisible && !isWatch} />}
+        {activeChannel.id === 'pennycoin' && (
+          <Suspense fallback={<p role="status">Opening the Bank of Penny...</p>}>
+            <PennyCoinHub active={open && pageVisible && !isWatch} />
+          </Suspense>
+        )}
 
         {activeChannel.id === 'portfolio' && (
           <div className="grimoire-collections">
@@ -2330,7 +2334,9 @@ export default function App() {
                 </a>
               </div>
             </section>
-            <VeilEffectsPlayground />
+            <Suspense fallback={<p role="status">Opening the Veil...</p>}>
+              <VeilEffectsPlayground />
+            </Suspense>
             <p className="veil-footer">The magic belongs in the experience, not in the maintenance. <span aria-hidden="true">♠</span></p>
           </div>
         )}
