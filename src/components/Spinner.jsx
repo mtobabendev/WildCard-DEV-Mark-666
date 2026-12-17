@@ -42,6 +42,7 @@ function Spinner({
 
   const inertiaRef = useRef(0);
   const suppressClickUntilRef = useRef(0);
+  const [inViewport, setInViewport] = useState(true);
   const [engaged, setEngaged] = useState(false);
   const [settled, setSettled] = useState(false);
 
@@ -59,8 +60,21 @@ function Spinner({
   }, []);
 
   useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === stage) setInViewport(entry.isIntersecting);
+      }
+    });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (
       !open
+      || !inViewport
       || !pageVisible
       || isWatch
       || reducedMotion
@@ -134,6 +148,7 @@ function Spinner({
     changeRotation,
     compact,
     constrained,
+    inViewport,
     isWatch,
     open,
     pageVisible,
@@ -369,7 +384,7 @@ function Spinner({
   return (
     <section
       ref={stageRef}
-      className={`spinner-stage${open ? ' is-active' : ''}${compact ? ' is-compact' : ''}${settled ? ' is-settled' : ''}${engaged ? ' is-engaged' : ''}`}
+      className={`spinner-stage${open ? ' is-active' : ''}${compact ? ' is-compact' : ''}${settled ? ' is-settled' : ''}${engaged ? ' is-engaged' : ''}${inViewport ? '' : ' is-offscreen'}`}
       aria-label="WildCard navigation"
       aria-hidden={!open}
       onPointerDown={handlePointerDown}
