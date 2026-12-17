@@ -32,3 +32,13 @@ test('constrained spinner artwork is deferred without removing native links or p
  assert.ok(app.includes("observer.disconnect()"));
  assert.ok(app.includes("return <picture {...props} ref={ref}>{(!releaseOffscreen || ready) && children}</picture>"));
 });
+
+test('activated spinner pictures do not wait on a second native lazy-loading gate',()=>{
+ const app=readFileSync(new URL('src/App.jsx',root),'utf8');
+ const blocks=app.match(/<DeferredSpinnerPicture\b[\s\S]*?<\/DeferredSpinnerPicture>/g)||[];
+ assert.equal(blocks.length,24);
+ for(const block of blocks){
+  assert.ok(block.includes('loading="eager"'));
+  assert.ok(!block.includes('loading="lazy"'));
+ }
+});
