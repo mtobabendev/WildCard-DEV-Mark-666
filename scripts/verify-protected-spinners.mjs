@@ -92,12 +92,17 @@ async function browser(mode,width,height,watch=false){
    await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
    assert.ok(Math.abs((await rotation())-prior)>10,mode+' drag rotates deck');
   }
+  // Respect the existing 250ms post-drag click suppression window.
+  await pause(400);
   const selected=await evaluate("Number(document.querySelector('.spinner-card[aria-pressed=true]').dataset.index)");
   await evaluate("document.querySelector('.spinner-card[aria-pressed=true]').focus()");
   await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
   await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
   await until(()=>evaluate("Number(document.querySelector('.spinner-card[aria-pressed=true]').dataset.index)=== "+((selected+1)%7)),mode+' keyboard navigation');
-  if(watch)await until(()=>evaluate("document.querySelector('.spinner-card-video')?.currentTime>0"),mode+' next watch card plays',60000);
+  if(watch){
+   await evaluate("document.querySelector('.spinner-stage').scrollIntoView({block:'center',behavior:'instant'})");
+   await until(()=>evaluate("document.querySelector('.spinner-card-video')?.currentTime>0"),mode+' next watch card plays',60000);
+  }
   console.log(JSON.stringify({mode,width,height,watch,videoCount:videos.length,videos,animatedLinks:images.length,drag:!watch,keyboard:true}));
   return images;
  }finally{
