@@ -2,6 +2,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { decorativeActivation } from './decorative-activation.js';
 import { bindViewportPlayback, bindViewportMetadata } from './viewport-video-playback.js';
 import { usePerformance } from './use-performance.js';
+import { PROFILES } from './performance-profile.js';
 import { decorativeVideoBudget } from './decorative-video-budget.js';
 import { getHomeMedia } from './home-performance-media.js';
 
@@ -10,10 +11,12 @@ const MAIN_H264 = 'video/mp4; codecs="avc1.4D401F"';
 // Decorative video only. Deliberate user-controlled playback remains independent.
 export default function ViewportVideo({
   src, compatibilitySrc, lightweightSrc, compatibilityPoster, fallbackSrc, active = true,
-  viewportRef, respectReducedMotion = false, budgeted = false, budgetExempt = false, onPlaybackFailure, ...props
+  viewportRef, respectReducedMotion = false, budgeted = false, budgetExempt = false, spinnerProtected = false, onPlaybackFailure, ...props
 }) {
   const ref = useRef(null);
-  const profile = usePerformance();
+  const deviceProfile = usePerformance();
+  // A protected orbit retains the same playback policy across adaptive changes.
+  const profile = spinnerProtected ? PROFILES.cinematic : deviceProfile;
   const variants = budgeted ? getHomeMedia(src) : {};
   const lightSource = lightweightSrc || variants.lightweightSrc;
   const poster = compatibilityPoster || variants.compatibilityPoster;
