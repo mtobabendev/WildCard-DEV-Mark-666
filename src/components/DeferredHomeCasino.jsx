@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {Suspense,useEffect,useRef,useState} from 'react';
 
 // Mount the real casino once it approaches the screen, never unmount it on scroll.
 export default function DeferredHomeCasino({children}){
@@ -14,7 +14,7 @@ export default function DeferredHomeCasino({children}){
   observer.observe(target);
   return ()=>observer.disconnect();
  },[ready]);
- if(ready)return children;
+ if(ready)return <Suspense fallback={<div className="dice-casino" style={{minHeight:320,display:'grid',placeItems:'center'}} role="status">Opening Penny's Casino...</div>}>{children}</Suspense>;
  return <div ref={ref} className="dice-casino" style={{minHeight:320,display:'grid',placeItems:'center'}} aria-label="Penny Casino">
   <button type="button" className="dice-casino__selector" onClick={()=>setReady(true)}>Open Penny's Casino</button>
  </div>;

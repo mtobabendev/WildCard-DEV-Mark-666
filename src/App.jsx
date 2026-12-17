@@ -19,7 +19,7 @@ import ViewportVideo from './components/ViewportVideo.jsx';
 import { usePerformance } from './components/use-performance.js';
 import AshleyPanel from './components/AshleyPanel.jsx';
 const MarkThreeCarousel = lazy(() => import('./components/MarkThreeCarousel.jsx'));
-import DiceCasino from './components/DiceCasino.jsx';
+const DiceCasino = lazy(() => import('./components/DiceCasino.jsx'));
 import DeferredHomeCasino from './components/DeferredHomeCasino.jsx';
 import PennyCoinHub from './components/PennyCoinHub.jsx';
 import VeilEffectsPlayground from './components/VeilEffectsPlayground.jsx';

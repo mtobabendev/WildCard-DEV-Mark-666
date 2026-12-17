@@ -6,7 +6,10 @@ test('homepage casino defers heavy game until near screen, keeps the existing ga
  const app=read('src/App.jsx'),defer=read('src/components/DeferredHomeCasino.jsx');
  assert.ok(app.includes('<DeferredHomeCasino><DiceCasino compact initialMode="slots" /></DeferredHomeCasino>'));
  assert.ok(defer.includes("rootMargin:'160px'"));
- assert.ok(defer.includes('if(ready)return children'));
+ assert.ok(defer.includes('if(ready)return <Suspense'));
+ assert.ok(defer.includes('{children}</Suspense>'));
+ assert.ok(app.includes("const DiceCasino = lazy(() => import('./components/DiceCasino.jsx'))"));
+ assert.ok(!app.includes("import DiceCasino from './components/DiceCasino.jsx'"));
  assert.ok(defer.includes("typeof IntersectionObserver==='undefined'"));
 });
 test('budgeted decorative poster defers loading; native video controls are unchanged',()=>{
