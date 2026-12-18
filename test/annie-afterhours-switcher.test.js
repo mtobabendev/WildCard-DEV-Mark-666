@@ -15,3 +15,10 @@ test('Annie profile switches between the two exact protected Erica videos',()=>{
  assert.doesNotMatch(section,/managedAsset|data\.media|\/static\//)
  assert.equal(existsSync(new URL('../public/static/Annie-After-Hours.mp4',import.meta.url)),false)
 })
+test('Annie retains fluid-media intrinsic portrait sizing instead of forcing full-width cropping',()=>{
+ const section=source.slice(source.indexOf('function AnnieVideoSwitcher'),source.indexOf('export default function AfterHoursPrivateArea'))
+ const video=section.match(/<ViewportVideo\b[\s\S]*?\/>/)?.[0]
+ assert.ok(video)
+ assert.match(video,/className="wcd-fluid-media"/)
+ assert.doesNotMatch(video,/\b(?:width|height)\s*[:=]/)
+})

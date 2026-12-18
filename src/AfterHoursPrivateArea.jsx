@@ -67,7 +67,7 @@ function AnnieVideoSwitcher() {
         <ViewportVideo key={src} src={src} loop budgeted={selected === 0} respectReducedMotion={selected === 0}
           disablePictureInPicture onPlaybackFailure={markFailed}
           aria-label={selected === 0 ? 'Annie introduction' : 'Annie After Hours video'}
-          className="wcd-fluid-media" style={{borderRadius:12,width:'100%',height:'auto',pointerEvents:'none'}} />}
+          className="wcd-fluid-media" style={{borderRadius:12,pointerEvents:'none'}} />}
     </button>
     <p className="wildcard-gothic-label" aria-live="polite" style={{textAlign:'center',fontSize:'.8rem',margin:'.4rem 0'}}>
       {selected === 0 ? 'Introduction · Tap to switch' : 'After Hours · Tap to return to introduction'}
