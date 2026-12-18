@@ -3,6 +3,7 @@ import { ashleyTimeCapsulePosts } from './ashleyArchive.js'
 import {creatorTabs,creatorTabLabel} from './creator-profile-routes.js'
 import {CreatorFeature} from './components/CreatorPublicFeatures.jsx'
 import { LABEL } from './components/AfterHoursPublicProfile.jsx'
+import {EricaMagazine} from './components/OctoberMagazine.jsx'
 import PennyProfileActions from './components/PennyProfileActions.jsx'
 import PennyPrivateCollections from './components/PennyPrivateCollections.jsx'
 import './PennyAfterHours.css'
@@ -181,6 +182,7 @@ export default function AfterHoursPrivateArea({ area }) {
       </article>}
       <div className="creator-member__links"><button onClick={() => choose('photos')}>Explore photo collections</button><button onClick={() => choose('videos')}>Explore video collections</button></div>
     </section> : tab==='profile' ? <section className="penny-fans__about" aria-label={'About '+name}>
+      {area === 'erica' && <EricaMagazine data={managed} member />}
       <p className="penny-fans__eyebrow">BEHIND THE VELVET CURTAIN</p>
       <h2>{name} ♠</h2>
       <ManagedProfileVideo data={managed} />
