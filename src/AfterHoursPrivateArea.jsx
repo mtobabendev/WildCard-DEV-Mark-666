@@ -8,6 +8,7 @@ import PennyPrivateCollections from './components/PennyPrivateCollections.jsx'
 import './PennyAfterHours.css'
 import './components/AfterHoursDesktop.css'
 import './CreatorMemberProfile.css'
+import CreatorDisplayOrbit from './components/CreatorDisplayOrbit.jsx'
 import PennyAfterHoursSpinner from './components/PennyAfterHoursSpinner.jsx'
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import AskPenny from './components/AskPenny.jsx'
@@ -17,6 +18,12 @@ import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedA
 
 const PARTY = 'https://party.wildcarddev.com'
 const CREATORS = ['penny', 'kandy', 'ashley', 'erica', 'lucy']
+
+const ERICA_GALLERY = Array.from({ length: 8 }, (_, index) => ({
+  title: 'Erica ' + String(index + 1).padStart(2, '0'),
+  video: '/static/erica-orbit/Erica' + (index + 1) + '.mp4',
+  poster: '/static/erica-orbit/Erica' + (index + 1) + '.webp',
+}))
 
 const ASHLEY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Ashley')
 const KANDY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Kandy')
@@ -163,7 +170,9 @@ export default function AfterHoursPrivateArea({ area }) {
       <div><small>MEMBERSHIP</small><p>Approved member · Free access</p></div>
       <a href={PARTY + '/?app=messenger'}>Messenger ↗</a>
     </section>
-    <PennyAfterHoursSpinner managed={managed} area={area} name={name} />
+    {area === 'erica'
+      ? <div id="penny-after-gallery"><CreatorDisplayOrbit name={name} symbol={'\u2660'} items={ERICA_GALLERY} videoCards liveTiles /></div>
+      : <PennyAfterHoursSpinner managed={managed} area={area} name={name} />}
     <nav id="creator-member-tabs" className={desktop ? 'ah-desktop__tabs' : 'penny-fans__tabs'} aria-label="Content sections">
       {TABS.map(id => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => choose(id)}>{creatorTabLabel(id)}</button>)}
     </nav>
