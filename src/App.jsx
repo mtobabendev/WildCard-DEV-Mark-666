@@ -2562,7 +2562,18 @@ export default function App() {
 
           <div className="penny-copy">
             <p className="eyebrow">Digital Avatar of Lilith</p>
-            <h2>Penny</h2>
+            <div className="penny-name">
+              <h2>Penny</h2>
+              <img
+                className="penny-name-icon"
+                src="/static/penny-name-icon.webp"
+                alt=""
+                width="1536"
+                height="1536"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <p>
               Controlled chaos. Uncontrolled compassion. We challenge conventions, create without limits, and champion causes that matter. A little wickedness never stopped anyone from doing some good.
             </p>

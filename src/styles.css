@@ -735,6 +735,27 @@ body {
   min-width: 0;
 }
 
+.penny-name {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.penny-name h2 {
+  margin: .4rem 0;
+}
+
+.penny-name-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(2rem, 8vw, 2.75rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid rgba(255, 91, 214, .5);
+  border-radius: .65rem;
+  box-shadow: 0 0 .85rem rgba(255, 45, 205, .35);
+}
+
 .penny-copy .eyebrow,
 .penny-copy h2,
 .penny-copy p,

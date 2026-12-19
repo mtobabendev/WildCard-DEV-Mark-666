@@ -22,7 +22,15 @@ test('Penny has five accessible awareness links in her upper-right corner', () =
  assert.match(css, /\.identity-card--penny > \.penny-awareness-symbols\s*\{[^}]*display: flex;[^}]*flex-direction: row;[^}]*flex-wrap: nowrap;[^}]*width: min\(220px, 100%\);/s);
 });
 
+test('Penny panel places her icon beside her name', () => {
+ const app = read('src/App.jsx'), css = read('src/styles.css');
+ assert.match(app, /<div className="penny-name">\s*<h2>Penny<\/h2>\s*<img\s+className="penny-name-icon"\s+src="\/static\/penny-name-icon\.webp"\s+alt=""\s+width="1536"\s+height="1536"\s+loading="lazy"\s+decoding="async"\s*\/>\s*<\/div>/);
+ assert.ok(readFileSync(new URL('../public/static/penny-name-icon.webp', import.meta.url)).length > 0);
+ assert.match(css, /\.penny-name\s*\{[^}]*display: flex;[^}]*align-items: center;[^}]*gap: \.5rem;/s);
+ assert.match(css, /\.penny-name-icon\s*\{[^}]*width: clamp\(2rem, 8vw, 2\.75rem\);[^}]*aspect-ratio: 1;[^}]*object-fit: cover;/s);
+});
+
 test('Penny panel uses the approved philanthropy copy', () => {
  const app = read('src/App.jsx');
- assert.match(app, /<div className="penny-copy">\s*<p className="eyebrow">Digital Avatar of Lilith<\/p>\s*<h2>Penny<\/h2>\s*<p>\s*Controlled chaos\. Uncontrolled compassion\. We challenge conventions, create without limits, and champion causes that matter\. A little wickedness never stopped anyone from doing some good\.\s*<\/p>/);
+ assert.match(app, /<div className="penny-copy">\s*<p className="eyebrow">Digital Avatar of Lilith<\/p>\s*<div className="penny-name">\s*<h2>Penny<\/h2>[\s\S]*?<\/div>\s*<p>\s*Controlled chaos\. Uncontrolled compassion\. We challenge conventions, create without limits, and champion causes that matter\. A little wickedness never stopped anyone from doing some good\.\s*<\/p>/);
 });
