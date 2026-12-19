@@ -29,7 +29,7 @@ export function CreatorFeature({area,tab,member=false,tarotOpenRequest=1}){
  if(area==='jenn'&&tab==='art')return <Suspense fallback={<p>Loading Jenn's artwork...</p>}><JennArt /></Suspense>
  if(tab==='profile'&&area==='kandy')return <section className="creator-features"><h2>About Kandy</h2><p>Kandy's world is made of music, original art, stories and a little wisdom from the cards.</p></section>
  if(tab==='profile'&&area==='lucy')return <section className="creator-features"><h2>Design & creative experiments</h2><p>Lucy's corner of WildCard DEV, where design tells a story and imagination gets room to play.</p></section>
- if(tab==='profile'&&area==='erica')return <section className="creator-features"><h2>Inventions & experiments</h2><p>Erica's lab is where strange questions become clever inventions.</p></section>
+ if(tab==='profile'&&area==='erica')return <section className="creator-features"><h2>Inventions & experiments</h2><p>Erica's lab is where strange questions become clever inventions.</p><div className="creator-features__gallery" aria-label="Erica's lab gallery"><img src="/static/EricaInventionsLab.webp" alt="Erica standing in the WildCard DEV inventions lab" width={1536} height={1051} loading="lazy" decoding="async"/><img src="/static/EricaInventionsControlRoom.webp" alt="Erica at the WildCard DEV laboratory control station" width={1536} height={1051} loading="lazy" decoding="async"/></div></section>
  return null
 }
 export default function CreatorPublicFeatures({area}){
@@ -47,3 +47,4 @@ export default function CreatorPublicFeatures({area}){
   <CreatorFeature area={area} tab={tab}/>
  </section>
 }
+

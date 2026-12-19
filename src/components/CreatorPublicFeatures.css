@@ -8,5 +8,8 @@
 .creator-features__tabs button[aria-current="page"] { border-color:#ffd1ef; background:#623057; }
 .creator-features__links a small { font-size:.78rem; color:#e1c9e4; }
 .creator-features__video { display:block; width:auto; max-width:100%; height:auto; max-height:60vh; margin:0 auto; border-radius:12px; }
+.creator-features__gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.creator-features__gallery img { display:block; width:100%; height:auto; aspect-ratio:1536/1051; object-fit:cover; border:1px solid #764368; border-radius:12px; background:#160a1d; }
 .creator-features__tabs button:focus-visible,.creator-features__links a:focus-visible { outline:2px solid #fff; outline-offset:2px; }
-@media(max-width:700px){.creator-features__panel{margin:0 11px 13px}.creator-features{padding:12px}}
+@media(max-width:700px){.creator-features__panel{margin:0 11px 13px}.creator-features{padding:12px}.creator-features__gallery{grid-template-columns:1fr}}
+
