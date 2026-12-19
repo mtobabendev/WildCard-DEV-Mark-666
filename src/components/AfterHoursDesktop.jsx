@@ -1,4 +1,5 @@
 import PennyFirstPost from './PennyFirstPost.jsx'
+import PennySharedReelPost from './PennySharedReelPost.jsx'
 import OctoberMagazine from './OctoberMagazine.jsx';
 import TarotChamber from './TarotChamber.jsx';
 import { PENNY_CONTACT_HREF } from './penny-contact-email.js';
@@ -269,7 +270,7 @@ export default function AfterHoursDesktop() {
       </div>}
 
       {(tab === 'posts' || tab === 'saved') && <section className="ah-desktop__posts" aria-label="Penny posts">
-        {tab === 'posts' && <><PennyFirstPost desktop query={query} /><ManagedPosts data={managed} name="Penny" desktop query={query} /></>}
+        {tab === 'posts' && <><PennyFirstPost desktop query={query} /><PennySharedReelPost desktop query={query} /><ManagedPosts data={managed} name="Penny" desktop query={query} /></>}
         {posts.map(post => <article className="ah-desktop__post" key={post.id}>
           <header><img src="/static/Penny.gif" alt="" loading="lazy" />
             <div><strong>Penny Bella Morningstar ♠</strong><small>{post.date}</small></div>

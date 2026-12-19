@@ -21,3 +21,13 @@ test('Both optimized clips ship as static media', () => {
     assert.equal(readFileSync(path).subarray(4,8).toString(), 'ftyp')
   }
 })
+
+test('Penny shares the requested Instagram reel as its own post on both layouts', () => {
+  const component = read('../src/components/PennySharedReelPost.jsx')
+  assert.match(component, /THIS girl has the WildCard DEV attitude! 💋😈/)
+  assert.match(component, /https:\/\/www\.instagram\.com\/reel\/DfstZOICYMz\//)
+  assert.match(component, /loading="lazy"/)
+  assert.match(component, /href=\{ORIGINAL\} target="_blank" rel="noopener noreferrer"/)
+  assert.match(read('../src/PennyAfterHours.jsx'), /<PennySharedReelPost \/>/)
+  assert.match(read('../src/components/AfterHoursDesktop.jsx'), /<PennySharedReelPost desktop query=\{query\} \/>/)
+})
