@@ -17,7 +17,10 @@ const KANDY_PANEL_IMAGES = [
   "08_Classic_Tarot.webp"
 ].map(name => '/static/kandy-orbit/' + name);
 
+const LUCY_PANEL_IMAGES = Array.from({length:8}, (_, index) => '/static/lucy-orbit/Lucy' + (index + 1) + '.webp');
+
 export function resolveOrbitCards(data, area='penny') {
+  if(area==='lucy')return PANEL_IMAGES.map((original,index)=>({...original,src:LUCY_PANEL_IMAGES[index]}))
   const slots=data?.content?.orbitCards
   const media=Array.isArray(data?.media)?data.media:[]
   return PANEL_IMAGES.map((original,index)=>{

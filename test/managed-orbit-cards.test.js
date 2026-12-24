@@ -26,7 +26,7 @@ test('spinner and matching tiles and viewer share the managed image array',()=>{
   assert.equal(bytes.toString('ascii',8,12),'WEBP')
  }
  const resolve=runInNewContext(model+';resolveOrbitCards')
- for(const area of ['ashley','lucy','erica']) assert.ok(resolve(null,area).every(p=>p.src==='/static/orbit-card-placeholder.svg'))
+ for(const area of ['ashley','erica']) assert.ok(resolve(null,area).every(p=>p.src==='/static/orbit-card-placeholder.svg'))
  assert.equal(resolve({content:{orbitCards:['custom']},media:[{id:'custom',type:'image/webp'}]},'kandy')[0].src,'https://party.wildcarddev.com/api/afterhours/media?id=custom')
  assert.equal(resolve({content:{orbitCards:['blank']}},'kandy')[0].src,'/static/orbit-card-placeholder.svg')
  assert.equal(resolve({content:{orbitCards:['missing']}},'kandy')[0].src,kandy[0].src)
@@ -36,6 +36,23 @@ test('spinner and matching tiles and viewer share the managed image array',()=>{
  for(const [index,sha] of expected.entries()){
   const bytes=readFileSync(new URL('../public/static/'+(index+1)+'.jpg',import.meta.url))
   assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha)
+ }
+ })
+
+ test('Lucy uses the eight updated local portraits in the same tiles, spinner and viewer, independent of stale managed slots',()=>{
+ const source=read('src/components/PennyAfterHoursSpinner.jsx')
+ const model=source.slice(source.indexOf('export const PANEL_IMAGES'),source.indexOf('export default function')).replaceAll('export ','')
+ const resolve=runInNewContext(model+';resolveOrbitCards')
+ const expected=Array.from({length:8},(_,i)=>'/static/lucy-orbit/Lucy'+(i+1)+'.webp')
+ for(const data of [null,{content:{orbitCards:['old','blank','missing']},media:[{id:'old',type:'image/jpeg'}]}]){
+  const cards=resolve(data,'lucy')
+  assert.deepEqual(Array.from(cards,c=>c.src),expected)
+  assert.deepEqual(Array.from(cards,c=>c.number),[1,2,3,4,5,6,7,8])
+ }
+ for(const path of expected){
+  const bytes=readFileSync(new URL('../public'+path,import.meta.url))
+  assert.equal(bytes.toString('ascii',0,4),'RIFF')
+  assert.equal(bytes.toString('ascii',8,12),'WEBP')
  }
  })
 
