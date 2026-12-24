@@ -53,6 +53,7 @@ export const LABEL = {
     image: '/static/EricaDirectorIT.webp', video: '/static/EricaDirectorIT.webm',
     links: [
       { name: 'Strip-A-Gram', href: PARTY + '/stripagram/?profile=erica', icon: 'stripagram' },
+      { name: 'X', href: 'https://x.com/Dev_WildCard', icon: 'x' },
       { name: 'PennyVideos', href: 'https://pennytv.wildcarddev.com/?channel=erica', icon: 'pennyvideos' },
     ],
   },

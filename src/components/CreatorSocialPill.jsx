@@ -1,6 +1,7 @@
 import './CreatorSocialPill.css'
 
 function SocialMark({ kind }) {
+  if (kind === 'x') return <span className="creator-social-pill__glyph" aria-hidden="true">𝕏</span>
   return kind === 'stripagram'
     ? <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
         <path d="M3.5 7.5 6.6 5h10.8l3.1 2.5v10a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/>

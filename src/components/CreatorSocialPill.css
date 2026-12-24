@@ -20,3 +20,5 @@
 .creator-social-pill--stripagram .creator-social-pill__icon { background: linear-gradient(135deg,#b5269a,#64258e); }
 .creator-social-pill--pennyvideos .creator-social-pill__icon { background: linear-gradient(135deg,#7646b8,#3c266b); }
 .creator-social-pill__icon svg { display: block; width: 21px; height: 21px; }
+.creator-social-pill--x .creator-social-pill__icon { background: #111; color: #fff; }
+.creator-social-pill__glyph { display: grid; place-items: center; width: 21px; height: 21px; font-size: 1.12rem; font-weight: 900; line-height: 1; }

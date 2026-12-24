@@ -164,20 +164,23 @@ async function browser(mode,width,height,watch=false){
 
   async function verifyEricaSocialLinks(label,testWidth) {
    const selector=JSON.stringify('nav[aria-label="'+label+'"]');
-   await until(()=>evaluate("document.querySelector("+selector+")?.querySelectorAll('.creator-social-pill').length===2"),label+' social pills');
+   await until(()=>evaluate("document.querySelector("+selector+")?.querySelectorAll('.creator-social-pill').length===3"),label+' social pills');
    const actual=await evaluate(`(()=>{
      const nav=document.querySelector(${selector}),box=nav.getBoundingClientRect();
      return [...nav.querySelectorAll('.creator-social-pill')].map(a=>{
-       const r=a.getBoundingClientRect(),svg=a.querySelector('svg'),icon=svg?.getBoundingClientRect();
-       return {name:a.textContent.trim(),href:a.getAttribute('href'),target:a.target,rel:a.rel,
-         icon:!!svg&&icon.width>=20&&icon.height>=20&&svg.getAttribute('aria-hidden')==='true',
+       const r=a.getBoundingClientRect(),mark=a.querySelector('svg, .creator-social-pill__glyph'),icon=mark?.getBoundingClientRect();
+       return {name:a.lastElementChild.textContent.trim(),href:a.getAttribute('href'),target:a.target,rel:a.rel,
+         icon:!!mark&&icon.width>=20&&icon.height>=20&&mark.getAttribute('aria-hidden')==='true',
+         xMark:a.classList.contains('creator-social-pill--x')?{glyph:mark?.textContent,bg:getComputedStyle(a.querySelector('.creator-social-pill__icon')).backgroundColor}:null,
          height:r.height,inside:r.left>=box.left-1&&r.right<=box.right+1&&a.scrollWidth<=a.clientWidth+1};
      });
    })()`);
    assert.deepEqual(actual.map(a=>[a.name,a.href]),[
      ['Strip-A-Gram','https://party.wildcarddev.com/stripagram/?profile=erica'],
+     ['X','https://x.com/Dev_WildCard'],
      ['PennyVideos','https://pennytv.wildcarddev.com/?channel=erica']
    ],label+' exact Erica destinations');
+   assert.deepEqual(actual.find(a=>a.name==='X').xMark,{glyph:'𝕏',bg:'rgb(17, 17, 17)'},label+' matches Penny X mark');
    for(const a of actual)assert.ok(a.icon&&a.height>=44&&a.inside&&a.target==='_blank'&&a.rel.includes('noopener'),label+' visible icon and usable link '+JSON.stringify(a));
    console.log(JSON.stringify({ericaSocialLinks:true,label,testWidth,actual}));
   }
