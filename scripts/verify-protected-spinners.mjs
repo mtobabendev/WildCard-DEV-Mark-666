@@ -218,6 +218,25 @@ async function browser(mode,width,height,watch=false){
    console.log(JSON.stringify({ericaMagazine:true,testWidth,member,cover:true,reader:true,dataSheet:true}));
   }
 
+  async function verifyKandyCraps(testWidth,testHeight,desktop=false){
+   await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
+   await call('Emulation.setTouchEmulationEnabled',{enabled:!desktop,maxTouchPoints:1});
+   await call('Page.navigate',{url:origin+'/dice?performance='+mode});
+   await until(()=>evaluate("Array.from(document.querySelectorAll('.dice-casino__selector')).some(b=>b.textContent.includes('Craps'))"),'dice chamber');
+   await evaluate("Array.from(document.querySelectorAll('.dice-casino__selector')).find(b=>b.textContent.includes('Craps')).click()");
+   await until(()=>evaluate("!!document.querySelector('.pcr__points') && !!document.querySelector('.pcr__wallpaper')"),'Kandy craps real table');
+   const r=await evaluate(`(()=>{
+     const rail=document.querySelector('.pcr__points'),wallpaper=document.querySelector('.pcr__wallpaper'),content=document.querySelector('.pcr__table-content');
+     const row=getComputedStyle(wallpaper),points=rail.getBoundingClientRect(),art=wallpaper.getBoundingClientRect(),table=content.getBoundingClientRect();
+     return {outside:rail.parentElement===content.parentElement,rowStart:row.gridRowStart,rowEnd:row.gridRowEnd,pointsBottom:points.bottom,artTop:art.top,tableTop:table.top,railWidth:points.width,artWidth:art.width,desktopQuery:matchMedia('(min-width:601px) and (pointer:fine)').matches};
+   })()`);
+   assert.ok(r.outside&&r.railWidth>0&&r.artWidth>0,'Kandy actual rail and wallpaper rendered');
+   if(desktop){assert.ok(r.desktopQuery&&r.rowStart==='2'&&r.artTop>=r.pointsBottom-1,'Kandy desktop portrait not behind point rail '+JSON.stringify(r));}
+   else {assert.ok(!r.desktopQuery&&r.rowStart==='1'&&r.rowEnd==='3','Kandy mobile wallpaper retains overlay '+JSON.stringify(r));}
+   console.log(JSON.stringify({kandyPointRail:true,testWidth,desktop,...r}));
+   await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  }
+
   async function verifyEricaOrbit(testWidth,testHeight,desktop=false){
    await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
@@ -312,6 +331,8 @@ async function browser(mode,width,height,watch=false){
    await verifyEricaOrbit(390,844);
    await verifyLucyBio(390,844);
    await verifyEricaOrbit(1440,900,true);
+   await verifyKandyCraps(390,844);
+   await verifyKandyCraps(1440,900,true);
    await verifyLucyBio(1440,900,true);
   }else if(watch){
    await verifyEricaOrbit(240,320);

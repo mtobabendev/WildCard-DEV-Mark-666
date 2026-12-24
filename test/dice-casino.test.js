@@ -68,3 +68,11 @@ test('Kandy action skins preserve native action handlers and use local silent vi
 });
 
 test('Tarot is the fourth selection using the shared chamber and no wallet',()=>{const hub=read('DiceCasino.jsx'),chamber=read('TarotChamber.jsx');assert.ok(hub.includes("mode==='tarot'?<Suspense"));assert.ok(hub.includes('<TarotChamber host="penny" casino budgetedBacks />'));assert.ok(hub.includes("(mode==='slots'||mode==='craps')&&!compact"));assert.ok(chamber.includes('[open,setOpen]=useState(casino)'));for(const kind of ['idle','active'])for(const ext of ['mp4','webm','webp'])assert.ok(existsSync(new URL('../public/static/dice/casino-icons/penny-tarot-'+kind+'.'+ext,import.meta.url)));});
+
+test('desktop point rail is outside the wallpaper; phone retains the overlay',()=>{
+ const jsx=read('PennyCraps.jsx'),css=read('PennyCraps.css');
+ assert.equal((jsx.match(/className="pcr__points"/g)||[]).length,1);
+ assert.ok(jsx.indexOf('className="pcr__points"')<jsx.indexOf('className="pcr__table-content"'));
+ assert.ok(css.includes('.pcr__wallpaper{grid-area:1/1/3/2'));
+ assert.match(css,/@media \(min-width:601px\) and \(pointer:fine\)\{[\s\S]*?\.pcr__wallpaper\{grid-area:2\/1;background-position:center top\}/);
+});

@@ -8,6 +8,8 @@ on:
       - 'src/AfterHoursPrivateArea.jsx'
       - 'src/components/AfterHoursPublicProfile.jsx'
       - 'src/components/OctoberMagazine.jsx'
+      - 'src/components/PennyCraps.jsx'
+      - 'src/components/PennyCraps.css'
       - 'public/static/Erica-After-Hours-Cover.webp'
       - 'src/components/CreatorSocialPill.jsx'
       - 'src/components/CreatorSocialPill.css'
