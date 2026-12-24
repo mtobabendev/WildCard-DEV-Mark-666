@@ -161,6 +161,64 @@ async function browser(mode,width,height,watch=false){
    await evaluate("document.querySelector('#grimoire-work-trigger-0').click()");
    await until(()=>evaluate("document.querySelector('#grimoire-work-trigger-0').getAttribute('aria-expanded')==='false' && !document.querySelector('#grimoire-work-panel-0 .wildcard-panel-caption--typing')"),mode+' closed caption stops');
   }
+
+  async function verifyEricaOrbit(testWidth,testHeight,desktop=false){
+   await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
+   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+   await call('Page.navigate',{url:origin+'/erica/after-hours?performance='+mode});
+   // Local fixture only: simulate the verified member bridge response. The live gate and credentials remain untouched.
+   await until(()=>evaluate(`(()=>{
+     const frame=document.querySelector('iframe[title="Secure WildCard membership verification"]');
+     if(!frame?.contentWindow)return false;
+     const root=document.querySelector('#penny-after-gallery > .creator-display--video-cards');
+     if(root?.querySelectorAll('.penny-after-orbit__panel').length===8)return true;
+     window.dispatchEvent(new MessageEvent('message',{origin:'https://party.wildcarddev.com',source:frame.contentWindow,data:{type:'wildcard:afterhours:access:v1',area:'erica',allowed:true,status:200}}));
+     return false;
+   })()`),'Erica fixture member orbit '+testWidth);
+   const result=await evaluate(`(()=>{
+     const root=document.querySelector('#penny-after-gallery > .creator-display--video-cards');
+     const stage=root.querySelector('.penny-after-orbit__viewport');
+     const ring=root.querySelector('.penny-after-orbit__ring');
+     const panels=[...root.querySelectorAll('.penny-after-orbit__panel')];
+     const tiles=[...root.querySelectorAll('.penny-after-orbit__tile')];
+     stage.scrollIntoView({block:'center',behavior:'instant'});
+     const box=stage.getBoundingClientRect();
+     const dims=panels.map(panel=>{
+       const style=getComputedStyle(panel), matrix=new DOMMatrixReadOnly(style.transform);
+       const width=parseFloat(style.width),radius=Math.hypot(matrix.m41,matrix.m43);
+       return {width,radius,gap:2*radius*Math.tan(Math.PI/8)-width};
+     });
+     const oldAnimation=ring.style.animation,oldTransform=ring.style.transform;
+     let horizontalClearance=Infinity,verticalClearance=Infinity;
+     ring.style.animation='none';
+     for(let angle=0;angle<360;angle+=5){
+       ring.style.transform='rotateY('+angle+'deg)';
+       for(const panel of panels){
+         const rect=panel.getBoundingClientRect();
+         horizontalClearance=Math.min(horizontalClearance,rect.left-box.left,box.right-rect.right);
+         verticalClearance=Math.min(verticalClearance,rect.top-box.top,box.bottom-rect.bottom);
+       }
+     }
+     ring.style.animation=oldAnimation;ring.style.transform=oldTransform;
+     return {dims,horizontalClearance,verticalClearance,stageWidth:box.width,
+       posters:panels.map(panel=>panel.querySelector('.penny-after-orbit__face--front img')?.getAttribute('src')),
+       tilePosters:tiles.map(tile=>tile.querySelector('img')?.getAttribute('src'))};
+   })()`);
+   const expected=Array.from({length:8},(_,i)=>'/static/erica-orbit/Erica'+(i+1)+'.webp');
+   assert.deepEqual(result.posters,expected,'Erica all eight orbit poster assignments');
+   assert.deepEqual(result.tilePosters,expected,'Erica matching eight tile assignments');
+   assert.equal(result.dims.length,8);
+   for(const panel of result.dims)assert.ok(panel.width>0 && panel.gap>=panel.width*.04,'Erica nonintersecting adjacent planes '+JSON.stringify(panel));
+   assert.ok(result.horizontalClearance>=-1,'Erica horizontal clipping '+JSON.stringify(result));
+   assert.ok(result.verticalClearance>=-1,'Erica vertical clipping '+JSON.stringify(result));
+   console.log(JSON.stringify({ericaGeometry:true,testWidth,testHeight,desktop,...result}));
+  }
+  if(mode==='cinematic'){
+   await verifyEricaOrbit(390,844);
+   await verifyEricaOrbit(1440,900,true);
+  }else if(watch){
+   await verifyEricaOrbit(240,320);
+  }
   return images;
  }finally{
   socket?.close();child.kill('SIGTERM');

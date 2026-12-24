@@ -9,6 +9,7 @@ on:
       - 'src/components/ViewportVideo.jsx'
       - 'src/components/PerformanceStillSource.jsx'
       - 'src/components/CreatorDisplayOrbit.jsx'
+      - 'src/components/CreatorDisplayOrbit.css'
       - 'src/components/MarkThreeCarousel.jsx'
       - 'src/performance.css'
       - 'src/components/performance-profile.js'

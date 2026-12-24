@@ -17,3 +17,26 @@
 .creator-display--video-cards .penny-after-orbit__tile { aspect-ratio: 9 / 16; }
 .creator-display--video-cards .penny-after-orbit__viewport { height: clamp(350px, 48vw, 520px); }
 @media (max-width: 520px) { .creator-display--video-cards { --penny-after-radius: 115px; --penny-after-card-width: 118px; --penny-after-card-height: 205px; } .creator-display--video-cards .penny-after-orbit__viewport { height: 340px; } }
+
+/* Only the Erica member orbit has eight video cards in this wrapper.
+   Adjacent planes touch at radius = width / (2 * tan(PI / 8)). Allow clearance,
+   size against the actual column, and keep the entire card face in view. */
+#penny-after-gallery > .creator-display--video-cards { container-type: inline-size; }
+#penny-after-gallery > .creator-display--video-cards .penny-after-orbit__viewport {
+  --erica-max-card-width: clamp(132px, 18vw, 220px);
+  --erica-fit-width: 31vw;
+  --penny-after-card-width: min(var(--erica-max-card-width), var(--erica-fit-width));
+  --penny-after-radius: calc(var(--penny-after-card-width) * 1.28);
+  --penny-after-card-height: min(clamp(220px, 32vw, 350px), calc(var(--penny-after-card-width) * 1.74));
+  height: max(clamp(350px, 48vw, 520px), calc(var(--penny-after-card-height) * 1.65));
+}
+@supports (width: 1cqw) {
+  #penny-after-gallery > .creator-display--video-cards .penny-after-orbit__viewport { --erica-fit-width: 33cqw; }
+}
+@media (max-width: 520px) {
+  #penny-after-gallery > .creator-display--video-cards .penny-after-orbit__viewport {
+    --erica-max-card-width: 118px;
+    --penny-after-card-height: min(205px, calc(var(--penny-after-card-width) * 1.74));
+    height: 340px;
+  }
+}
