@@ -224,11 +224,38 @@ async function browser(mode,width,height,watch=false){
    assert.ok(result.verticalClearance>=-1,'Erica vertical clipping '+JSON.stringify(result));
    console.log(JSON.stringify({ericaGeometry:true,testWidth,testHeight,desktop,...result}));
   }
+  async function verifyLucyBio(testWidth,testHeight,desktop=false){
+   await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
+   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+   await call('Page.navigate',{url:origin+'/lucy/after-hours?performance='+mode});
+   // Local test fixture only: production membership and credentials are unchanged.
+   await until(()=>evaluate(`(()=>{
+     const frame=document.querySelector('iframe[title="Secure WildCard membership verification"]');
+     if(!frame?.contentWindow)return false;
+     if(document.querySelector('#lucy-member-bio-more'))return true;
+     window.dispatchEvent(new MessageEvent('message',{origin:'https://party.wildcarddev.com',source:frame.contentWindow,data:{type:'wildcard:afterhours:access:v1',area:'lucy',allowed:true,status:200}}));
+     return false;
+   })()`),'Lucy fixture member bio '+testWidth);
+   const intro=["Hey, trouble! I'm Lucy, WildCard DEV's resident redhead and Athletic Director. ❤️‍🔥","I'm a little competitive, a lot flirtatious, and notoriously bad at behaving myself. I love a good workout, a wicked sense of humor, and anyone who can keep up with me."];
+   const expanded=["When I'm not running things at the gym, you'll usually find me lounging poolside, causing trouble around the WildCard DEV offices, or finding another excuse to show off my favorite outfits.","I'm a firm believer in working hard, playing harder, and looking damn good doing both.","This is my little corner of WildCard DEV where the professional dress code becomes considerably more negotiable. Expect playful photoshoots, workout adventures, behind-the-scenes moments, and plenty of my signature redheaded mischief.","Don't be shy about dropping me a message. I like confidence, clever conversation, and a little friendly competition.","Think you have what it takes to keep up with me?","Let's find out. 💋","— Lucy ♠"];
+   assert.equal(await evaluate("document.querySelector('.penny-fans__bio').innerText"),intro.join('\n\n'),'Lucy exact approved intro');
+   assert.equal(await evaluate("document.querySelector('#lucy-member-bio-more').hidden"),true,'Lucy expanded bio initially hidden');
+   await evaluate("document.querySelector('[aria-controls=lucy-member-bio-more]').click()");
+   await until(()=>evaluate("!document.querySelector('#lucy-member-bio-more').hidden && document.querySelector('[aria-controls=lucy-member-bio-more]').getAttribute('aria-expanded')==='true'"),'Lucy bio expands');
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('#lucy-member-bio-more p')].map(p=>p.textContent)"),expanded,'Lucy exact approved expanded bio');
+   assert.ok(await evaluate("document.querySelector('#lucy-member-bio-more').getBoundingClientRect().height>0"),'Lucy expanded bio is rendered');
+   await evaluate("document.querySelector('[aria-controls=lucy-member-bio-more]').click()");
+   await until(()=>evaluate("document.querySelector('#lucy-member-bio-more').hidden && document.querySelector('[aria-controls=lucy-member-bio-more]').getAttribute('aria-expanded')==='false'"),'Lucy bio collapses');
+   console.log(JSON.stringify({lucyBio:true,testWidth,testHeight,desktop}));
+  }
   if(mode==='cinematic'){
    await verifyEricaOrbit(390,844);
+   await verifyLucyBio(390,844);
    await verifyEricaOrbit(1440,900,true);
+   await verifyLucyBio(1440,900,true);
   }else if(watch){
    await verifyEricaOrbit(240,320);
+   await verifyLucyBio(240,320);
   }
   return images;
  }finally{

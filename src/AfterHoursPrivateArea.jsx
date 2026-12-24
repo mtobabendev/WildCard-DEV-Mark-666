@@ -30,6 +30,19 @@ const ERICA_MEMBER_BIO = [
   "Come explore my world. 🖤",
 ]
 
+const LUCY_MEMBER_INTRO = [
+  "Hey, trouble! I'm Lucy, WildCard DEV's resident redhead and Athletic Director. ❤️‍🔥",
+  "I'm a little competitive, a lot flirtatious, and notoriously bad at behaving myself. I love a good workout, a wicked sense of humor, and anyone who can keep up with me."
+]
+const LUCY_MEMBER_BIO = [
+  "When I'm not running things at the gym, you'll usually find me lounging poolside, causing trouble around the WildCard DEV offices, or finding another excuse to show off my favorite outfits.",
+  "I'm a firm believer in working hard, playing harder, and looking damn good doing both.",
+  "This is my little corner of WildCard DEV where the professional dress code becomes considerably more negotiable. Expect playful photoshoots, workout adventures, behind-the-scenes moments, and plenty of my signature redheaded mischief.",
+  "Don't be shy about dropping me a message. I like confidence, clever conversation, and a little friendly competition.",
+  "Think you have what it takes to keep up with me?",
+  "Let's find out. 💋"
+]
+
 const ERICA_GALLERY = Array.from({ length: 8 }, (_, index) => ({
   title: 'Erica ' + String(index + 1).padStart(2, '0'),
   video: '/static/erica-orbit/Erica' + (index + 1) + '.mp4',
@@ -150,15 +163,16 @@ export default function AfterHoursPrivateArea({ area }) {
     onClick={() => setExpanded(value => !value)} aria-pressed={expanded} aria-label={expanded ? 'Reduce profile portrait' : 'Enlarge profile portrait'}>
     {avatarAnimated ? <ViewportVideo className="penny-fans__avatar" style={area === 'ashley' ? {objectPosition: 'center 65%'} : undefined} src={avatarVideo} poster={profile.image} active={!avatarPaused} respectReducedMotion loop aria-hidden="true" /> : <img className="penny-fans__avatar" src={avatarAsset?.src||profile.image} alt={name + ' profile artwork'} onError={e=>{if(e.currentTarget.getAttribute('src')!==profile.image)e.currentTarget.src=profile.image}} />}
   </button>
+  const personalizedBio = area === 'erica' || area === 'lucy'
   const intro = <>
     <h1>{profile.name} <span>♠</span></h1>
     <p className={desktop ? 'ah-desktop__handle' : 'penny-fans__handle'}>WildCard DEV · {profile.headline}</p>
-    <p className="penny-fans__bio">{area === 'erica' ? ERICA_MEMBER_INTRO : profile.description}</p>
+    <p className="penny-fans__bio">{area === 'erica' ? ERICA_MEMBER_INTRO : area === 'lucy' ? <>{LUCY_MEMBER_INTRO[0]}<br /><br />{LUCY_MEMBER_INTRO[1]}</> : profile.description}</p>
     <button type="button" className={desktop ? 'ah-desktop__text-button' : 'penny-fans__bio-toggle'}
-      aria-expanded={more} aria-controls={area === 'erica' ? 'erica-member-bio-more' : undefined} onClick={() => setMore(v => !v)}>{more ? 'Less info ↑' : 'More info ↓'}</button>
-    {area === 'erica' ? <div id="erica-member-bio-more" className="penny-fans__bio-more" hidden={!more}>
-      {ERICA_MEMBER_BIO.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      <p><strong>XOXO, Erica ♠</strong></p>
+      aria-expanded={more} aria-controls={personalizedBio ? area + '-member-bio-more' : undefined} onClick={() => setMore(v => !v)}>{more ? 'Less info ↑' : 'More info ↓'}</button>
+    {personalizedBio ? <div id={area + '-member-bio-more'} className="penny-fans__bio-more" hidden={!more}>
+      {(area === 'lucy' ? LUCY_MEMBER_BIO : ERICA_MEMBER_BIO).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      <p><strong>{area === 'lucy' ? '— Lucy ♠' : 'XOXO, Erica ♠'}</strong></p>
     </div> : more && <p className="creator-member__description">Explore {name}’s original WildCard DEV creator pages and approved member collections.</p>}
     <nav className="creator-member__links" aria-label={name + ' links'}>
       {area==='kandy'&&<button type="button" onClick={()=>openFeature('tarot')}>Art & Tarot</button>}
