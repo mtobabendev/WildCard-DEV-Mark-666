@@ -74,7 +74,7 @@ test('centerfold guests get a separate blurred preview and the shared reverse wi
  assert.match(source,/function OctoberMagazine\(\{data,member=false\}\)/);
  assert.match(source,/setFoldout\(!member\)/);
  assert.match(source,/if\(!member\)\{close\(\);return;\}/);
- assert.match(source,/dataSide\?<img[^>]*PennyCenterfoldDataSheet\.webp/);
+ assert.match(source,/dataSide\?\(isErica\?<EricaDataSheet\/>:<img[^>]*PennyCenterfoldDataSheet\.webp/);
  assert.match(source,/member\?\(pageData\(data,8\)\.image/);
  assert.match(source,/PennyCenterfoldGuestPreview\.webp/);
  const guest=readFileSync(new URL('../src/components/AfterHoursPublicProfile.jsx',import.meta.url),'utf8');
@@ -82,4 +82,19 @@ test('centerfold guests get a separate blurred preview and the shared reverse wi
  for(const path of ['../src/PennyAfterHours.jsx','../src/components/AfterHoursDesktop.jsx']){
   assert.match(readFileSync(new URL(path,import.meta.url),'utf8'),/<OctoberMagazine data=\{managed\} member \/>/);
  }
+});
+test('Erica issue uses its own cover, page order and data sheet while sharing the reader and gate',()=>{
+ const source=readFileSync(new URL('../src/components/OctoberMagazine.jsx',import.meta.url),'utf8');
+ assert.match(source,/const ericaOrder=\[0,1,6,7,9,8,22,11\]/);
+ assert.match(source,/Erica-After-Hours-Cover\.webp/);
+ assert.match(source,/function EricaMagazine\([\s\S]*?<MagazineReader data=\{data\} member=\{member\} isErica\/>/);
+ assert.match(source,/const magazineOrder=isErica\?ericaOrder:pennyOrder/);
+ assert.match(source,/!isErica&&<img[^>]*PennyCenterfoldGuestPreview\.webp/);
+ const guest=readFileSync(new URL('../src/components/AfterHoursPublicProfile.jsx',import.meta.url),'utf8');
+ assert.match(guest,/area === 'erica' && <EricaMagazine \/>/);
+ const member=readFileSync(new URL('../src/AfterHoursPrivateArea.jsx',import.meta.url),'utf8');
+ assert.match(member,/area === 'erica' && <EricaMagazine data=\{managed\} member \/>/);
+ const cover=readFileSync(new URL('../public/static/Erica-After-Hours-Cover.webp',import.meta.url));
+ assert.equal(cover.subarray(0,4).toString(),'RIFF');
+ assert.equal(cover.subarray(8,12).toString(),'WEBP');
 });

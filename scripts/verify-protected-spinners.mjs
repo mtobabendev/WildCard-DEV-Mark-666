@@ -185,11 +185,45 @@ async function browser(mode,width,height,watch=false){
    console.log(JSON.stringify({ericaSocialLinks:true,label,testWidth,actual}));
   }
 
+  async function verifyEricaMagazine(testWidth,member=false){
+   const section='section[aria-label="Erica After Hours magazine"]';
+   const sel=JSON.stringify(section);
+   if(member){
+    await evaluate("Array.from(document.querySelectorAll('#creator-member-tabs button')).find(b=>b.textContent.trim()==='Profile').click()");
+   }
+   await until(()=>evaluate("!!document.querySelector("+sel+"+' .oct-mag__cover')"),'Erica magazine cover '+testWidth);
+   await evaluate("document.querySelector("+sel+"+' .oct-mag__cover').scrollIntoView({block:'center',behavior:'instant'})");
+   await until(()=>evaluate("(()=>{const i=document.querySelector("+sel+"+' .oct-mag__cover-art');return i?.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width>0})()"),'Erica magazine actual cover image');
+   assert.equal(await evaluate("document.querySelector("+sel+"+' .oct-mag__cover-art').getAttribute('src')"),'/static/Erica-After-Hours-Cover.webp');
+   await evaluate("document.querySelector("+sel+"+' .oct-mag__cover').click()");
+   await until(()=>evaluate("!!document.querySelector("+sel+"+' dialog[open]')"),'Erica magazine reader opens');
+   if(member){
+    await until(()=>evaluate("!!document.querySelector("+sel+"+' .oct-mag__reader')"),'Erica member magazine reader');
+    if(!await evaluate("!!document.querySelector("+sel+"+' .oct-mag__spread nav')")){
+     await evaluate("Array.from(document.querySelectorAll("+sel+"+' .oct-mag__navigation button')).at(-1).click()");
+    }
+    await until(()=>evaluate("!!document.querySelector("+sel+"+' .oct-mag__spread nav')"),'Erica issue contents');
+    await evaluate("Array.from(document.querySelectorAll("+sel+"+' .oct-mag__spread nav button')).find(b=>b.textContent.startsWith('Centerfold')).click()");
+    await until(()=>evaluate("!!document.querySelector("+sel+"+' .oct-mag__foldout')"),'Erica centerfold page');
+    await evaluate("document.querySelector("+sel+"+' .oct-mag__foldout').click()");
+    await until(()=>evaluate("!!document.querySelector("+sel+"+' .oct-mag__full-feature')"),'Erica member foldout');
+   }else{
+    await until(()=>evaluate("!!document.querySelector("+sel+"+' .oct-mag__guest-access')"),'Erica guest gate');
+    assert.equal(await evaluate("!!document.querySelector("+sel+"+' .oct-mag__full-image')"),false,'guest never renders member-only foldout');
+   }
+   await evaluate("Array.from(document.querySelectorAll("+sel+"+' .oct-mag__fold-toolbar button')).find(b=>b.textContent==='Data sheet').click()");
+   await until(()=>evaluate("!!document.querySelector("+sel+"+' .oct-mag__full-feature .oct-mag__sheet')"),'Erica data sheet reverse');
+   await evaluate("document.querySelector("+sel+"+' dialog [aria-label^=Close]').click()");
+   await until(()=>evaluate("!document.querySelector("+sel+"+' dialog[open]')"),'Erica magazine closes');
+   console.log(JSON.stringify({ericaMagazine:true,testWidth,member,cover:true,reader:true,dataSheet:true}));
+  }
+
   async function verifyEricaOrbit(testWidth,testHeight,desktop=false){
    await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
    await call('Page.navigate',{url:origin+'/erica/after-hours?performance='+mode});
    await verifyEricaSocialLinks('Erica public links',testWidth);
+   await verifyEricaMagazine(testWidth);
    // Local fixture only: simulate the verified member bridge response. The live gate and credentials remain untouched.
    await until(()=>evaluate(`(()=>{
      const frame=document.querySelector('iframe[title="Secure WildCard membership verification"]');
@@ -248,6 +282,7 @@ async function browser(mode,width,height,watch=false){
    assert.ok(result.horizontalClearance>=-1,'Erica horizontal clipping '+JSON.stringify(result));
    assert.ok(result.verticalClearance>=-1,'Erica vertical clipping '+JSON.stringify(result));
    console.log(JSON.stringify({ericaGeometry:true,testWidth,testHeight,desktop,...result}));
+   await verifyEricaMagazine(testWidth,true);
   }
   async function verifyLucyBio(testWidth,testHeight,desktop=false){
    await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
