@@ -4,6 +4,7 @@ import {creatorTabs,creatorTabLabel} from './creator-profile-routes.js'
 import {CreatorFeature} from './components/CreatorPublicFeatures.jsx'
 import { LABEL } from './components/AfterHoursPublicProfile.jsx'
 import PennyProfileActions from './components/PennyProfileActions.jsx'
+import CreatorSocialPill from './components/CreatorSocialPill.jsx'
 import PennyPrivateCollections from './components/PennyPrivateCollections.jsx'
 import './PennyAfterHours.css'
 import './components/AfterHoursDesktop.css'
@@ -177,7 +178,7 @@ export default function AfterHoursPrivateArea({ area }) {
     <nav className="creator-member__links" aria-label={name + ' links'}>
       {area==='kandy'&&<button type="button" onClick={()=>openFeature('tarot')}>Art & Tarot</button>}
       {area==='ashley'&&<><button type="button" onClick={()=>openFeature('memorial')}>Memorial</button><button type="button" onClick={()=>openFeature('time-capsule')}>Time Capsule</button></>}
-      {profile.links.map(link => <a key={link.href} href={link.href}>{link.name} ↗</a>)}
+      {profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}>{link.name} ↗</a>)}
     </nav>
     {area === 'kandy' && !desktop && <button type="button" className="creator-member__music-shortcut" onClick={()=>openFeature('music')}>
       ♫ Listen to Kandy's Music <span aria-hidden="true">→</span>
@@ -225,7 +226,7 @@ export default function AfterHoursPrivateArea({ area }) {
       <p>{profile.description}</p>
       <CreatorFeature area={area} tab="profile" member />
       {area === 'erica' && <AnnieVideoSwitcher />}
-      <nav className="creator-member__links">{profile.links.map(link=><a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
+      <nav className="creator-member__links">{profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
     </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member tarotOpenRequest={tarotOpenRequest} /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
   </>
 

@@ -6,6 +6,9 @@ on:
     paths:
       - 'src/App.jsx'
       - 'src/AfterHoursPrivateArea.jsx'
+      - 'src/components/AfterHoursPublicProfile.jsx'
+      - 'src/components/CreatorSocialPill.jsx'
+      - 'src/components/CreatorSocialPill.css'
       - 'src/components/Spinner.jsx'
       - 'src/components/ViewportVideo.jsx'
       - 'src/components/PerformanceStillSource.jsx'

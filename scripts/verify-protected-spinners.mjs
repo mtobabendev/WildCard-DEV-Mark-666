@@ -162,10 +162,31 @@ async function browser(mode,width,height,watch=false){
    await until(()=>evaluate("document.querySelector('#grimoire-work-trigger-0').getAttribute('aria-expanded')==='false' && !document.querySelector('#grimoire-work-panel-0 .wildcard-panel-caption--typing')"),mode+' closed caption stops');
   }
 
+  async function verifyEricaSocialLinks(label,testWidth) {
+   const selector=JSON.stringify('nav[aria-label="'+label+'"]');
+   await until(()=>evaluate("document.querySelector("+selector+")?.querySelectorAll('.creator-social-pill').length===2"),label+' social pills');
+   const actual=await evaluate(`(()=>{
+     const nav=document.querySelector(${selector}),box=nav.getBoundingClientRect();
+     return [...nav.querySelectorAll('.creator-social-pill')].map(a=>{
+       const r=a.getBoundingClientRect(),svg=a.querySelector('svg'),icon=svg?.getBoundingClientRect();
+       return {name:a.textContent.trim(),href:a.getAttribute('href'),target:a.target,rel:a.rel,
+         icon:!!svg&&icon.width>=20&&icon.height>=20&&svg.getAttribute('aria-hidden')==='true',
+         height:r.height,inside:r.left>=box.left-1&&r.right<=box.right+1&&a.scrollWidth<=a.clientWidth+1};
+     });
+   })()`);
+   assert.deepEqual(actual.map(a=>[a.name,a.href]),[
+     ['Strip-A-Gram','https://party.wildcarddev.com/stripagram/?profile=erica'],
+     ['PennyVideos','https://pennytv.wildcarddev.com/?channel=erica']
+   ],label+' exact Erica destinations');
+   for(const a of actual)assert.ok(a.icon&&a.height>=44&&a.inside&&a.target==='_blank'&&a.rel.includes('noopener'),label+' visible icon and usable link '+JSON.stringify(a));
+   console.log(JSON.stringify({ericaSocialLinks:true,label,testWidth,actual}));
+  }
+
   async function verifyEricaOrbit(testWidth,testHeight,desktop=false){
    await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
    await call('Page.navigate',{url:origin+'/erica/after-hours?performance='+mode});
+   await verifyEricaSocialLinks('Erica public links',testWidth);
    // Local fixture only: simulate the verified member bridge response. The live gate and credentials remain untouched.
    await until(()=>evaluate(`(()=>{
      const frame=document.querySelector('iframe[title="Secure WildCard membership verification"]');
@@ -186,6 +207,7 @@ async function browser(mode,width,height,watch=false){
    await evaluate("document.querySelector('[aria-controls=erica-member-bio-more]').click()");
    await until(()=>evaluate("document.querySelector('#erica-member-bio-more').hidden && document.querySelector('[aria-controls=erica-member-bio-more]').getAttribute('aria-expanded')==='false'"),'Erica bio collapses');
    console.log(JSON.stringify({ericaBio:true,testWidth,testHeight,desktop}));
+   await verifyEricaSocialLinks('Erica links',testWidth);
    const result=await evaluate(`(()=>{
      const root=document.querySelector('#penny-after-gallery > .creator-display--video-cards');
      const stage=root.querySelector('.penny-after-orbit__viewport');

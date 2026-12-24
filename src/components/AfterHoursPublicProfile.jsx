@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import PennyProfileActions from './PennyProfileActions.jsx'
+import CreatorSocialPill from './CreatorSocialPill.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
 import CreatorPublicFeatures from './CreatorPublicFeatures.jsx'
 import AskPenny from './AskPenny.jsx';
@@ -50,7 +51,10 @@ export const LABEL = {
     name: 'Erica', short: 'Erica', headline: 'Director of IT',
     description: 'Meet Erica, WildCard DEV’s Director of IT. Explore her creative projects and member collections.',
     image: '/static/EricaDirectorIT.webp', video: '/static/EricaDirectorIT.webm',
-    links: [{ name: 'Stripagram', href: PARTY + '/stripagram/?profile=erica' }],
+    links: [
+      { name: 'Strip-A-Gram', href: PARTY + '/stripagram/?profile=erica', icon: 'stripagram' },
+      { name: 'PennyVideos', href: 'https://pennytv.wildcarddev.com/?channel=erica', icon: 'pennyvideos' },
+    ],
   },
 
   jenn: {
@@ -143,8 +147,8 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
         <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
       </section>}
 
-      <nav className="afterhours-public__links" aria-label={profile.short + ' public links'}>
-        {profile.links.map(link => <a key={link.href} href={link.href}
+      <nav className={'afterhours-public__links' + (area === 'erica' ? ' creator-social-pills' : '')} aria-label={profile.short + ' public links'}>
+        {profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}
           target={link.href.startsWith('/') ? undefined : '_blank'}
           rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}>{link.name} ↗</a>)}
       </nav>

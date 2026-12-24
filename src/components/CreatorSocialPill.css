@@ -1,0 +1,22 @@
+/* Branded creator social destinations; match the profile's dark violet palette. */
+.afterhours-public__links.creator-social-pills { flex-wrap: wrap; overflow-x: visible; }
+.creator-member__links .creator-social-pill,
+.afterhours-public__links .creator-social-pill {
+  display: inline-flex; align-items: center; justify-content: flex-start;
+  flex: 0 0 auto; gap: .45rem; box-sizing: border-box; min-height: 44px;
+  max-width: 100%; padding: 6px 12px 6px 6px; border: 1px solid #a867aa;
+  border-radius: 999px; background: #351b47; color: #fff0ff;
+  font-weight: 700; line-height: 1.25; text-decoration: none; white-space: nowrap;
+}
+.creator-member__links .creator-social-pill:is(:hover,:focus-visible),
+.afterhours-public__links .creator-social-pill:is(:hover,:focus-visible) {
+  border-color: #f7b4e5; background: #542765;
+}
+.creator-social-pill:focus-visible { outline: 2px solid #ffd5f5; outline-offset: 2px; }
+.creator-social-pill__icon {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px;
+  border-radius: 50%; color: #fff; background: #a32489;
+}
+.creator-social-pill--stripagram .creator-social-pill__icon { background: linear-gradient(135deg,#b5269a,#64258e); }
+.creator-social-pill--pennyvideos .creator-social-pill__icon { background: linear-gradient(135deg,#7646b8,#3c266b); }
+.creator-social-pill__icon svg { display: block; width: 21px; height: 21px; }
