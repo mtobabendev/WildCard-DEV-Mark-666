@@ -5,6 +5,7 @@ import {CreatorFeature} from './components/CreatorPublicFeatures.jsx'
 import { LABEL } from './components/AfterHoursPublicProfile.jsx'
 import {EricaMagazine} from './components/OctoberMagazine.jsx'
 import PennyProfileActions from './components/PennyProfileActions.jsx'
+import EricaCoverStats from './components/EricaCoverStats.jsx'
 import CreatorSocialPill from './components/CreatorSocialPill.jsx'
 import PennyPrivateCollections from './components/PennyPrivateCollections.jsx'
 import './PennyAfterHours.css'
@@ -111,7 +112,7 @@ function AnnieVideoSwitcher() {
 export default function AfterHoursPrivateArea({ area }) {
   const profile = LABEL[area]
   const TABS = creatorTabs(area)
-  const managed = useManagedContent(area)
+  const managed = useManagedContent(area, area === 'erica' ? 60_000 : 0)
   const archive = area === 'ashley' ? {...managed, content: {...managed.content, posts: ashleyTimeCapsulePosts(managed)}} : null
   const feed = archive ? {...managed,content:{...managed.content,posts:managed.content.posts.filter(post=>!archive.content.posts.some(item=>item.mediaId===post.mediaId))}} : managed
   const [tab, setTab] = useState(() => {
@@ -242,7 +243,7 @@ export default function AfterHoursPrivateArea({ area }) {
     </aside>
     <main className="ah-desktop__center">
       <div className="ah-desktop__sticky"><a href="/creators" aria-label="Back to creators">←</a><div><strong>{name} ♠</strong><small>WildCard DEV · After Hours</small></div></div>
-      <section className="ah-desktop__cover"><ManagedCover data={managed} className="ah-desktop__cover-video">{profile.video ? <ViewportVideo className="ah-desktop__cover-video" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="ah-desktop__cover-video" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover></section>
+      <section className="ah-desktop__cover"><ManagedCover data={managed} className="ah-desktop__cover-video">{profile.video ? <ViewportVideo className="ah-desktop__cover-video" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="ah-desktop__cover-video" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{area === 'erica' && <EricaCoverStats data={managed} />}</section>
       {identity}{content}
       <footer className="ah-desktop__footer">♠ WildCard DEV · Member collections remain protected</footer>
     </main>
@@ -253,7 +254,7 @@ export default function AfterHoursPrivateArea({ area }) {
     <div className="penny-fans__wash" aria-hidden="true" />
     <header className="penny-fans__topbar"><a className="penny-fans__brand" href="/">♠ WildCard DEV</a><span className="penny-fans__edition">{name.toUpperCase()} / AFTER HOURS</span><a href="/creators">← Creators</a></header>
     <div className="penny-fans__shell">
-      <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image">{profile.video ? <ViewportVideo className="penny-fans__cover-image" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover><span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
+      <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image">{profile.video ? <ViewportVideo className="penny-fans__cover-image" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{area === 'erica' && <EricaCoverStats data={managed} />}<span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
       {identity}{content}
       <nav className="penny-fans__bottom-nav" aria-label="After Hours main navigation">
         <button type="button" aria-current={tab==='posts'?'page':undefined} onClick={()=>{choose('posts');window.scrollTo({top:0})}}><span aria-hidden="true">⌂</span><span>Home</span></button>

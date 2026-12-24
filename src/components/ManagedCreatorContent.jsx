@@ -3,17 +3,52 @@ import ViewportVideo from './ViewportVideo.jsx'
 const PARTY='https://party.wildcarddev.com'
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const empty={content:{bannerId:null,coverVideoId:null,avatarId:null,profileVideoId:null,posts:[]},media:[]}
-export function useManagedContent(area) {
+export function useManagedContent(area, refreshMs = 0) {
   const [record,setRecord]=useState(null)
   useEffect(()=>{
     let active=true
+    let timer,request
     setRecord(null)
-    fetch(PARTY+'/api/afterhours/creator-content?area='+encodeURIComponent(area),{credentials:'include',cache:'no-store'})
-      .then(async r=>{if(!r.ok)throw Error('Content unavailable');return r.json()})
-      .then(d=>{if(active&&d?.content&&Array.isArray(d.content.posts)&&Array.isArray(d.media))setRecord({area,data:d})})
-      .catch(()=>{})
-    return ()=>{active=false}
-  },[area])
+    const stop=()=>{
+      window.clearTimeout(timer)
+      request?.abort()
+      request=undefined
+    }
+    const refresh=async()=>{
+      if(!active || request || (refreshMs && document.hidden))return
+      const controller=new AbortController()
+      request=controller
+      try {
+        const r=await fetch(PARTY+'/api/afterhours/creator-content?area='+encodeURIComponent(area),{credentials:'include',cache:'no-store',signal:controller.signal})
+        if(!active || controller.signal.aborted)return
+        if(r.status===401 || r.status===403){setRecord(null);return}
+        if(!r.ok)throw Error('Content unavailable')
+        const d=await r.json()
+        if(!d?.content || !Array.isArray(d.content.posts) || !Array.isArray(d.media))throw Error('Invalid content')
+        if(active && !controller.signal.aborted)setRecord({area,data:d})
+      }catch{
+        // Keep the existing cover/feed on temporary failures, but don't pass old totals off as live.
+        if(refreshMs && active && !controller.signal.aborted)setRecord(old=>
+          old?.area===area?{area,data:{...old.data,inventoryUnavailable:true}}:old)
+      }finally{
+        if(request===controller){
+          request=undefined
+          if(active && refreshMs && !document.hidden)timer=window.setTimeout(refresh,refreshMs)
+        }
+      }
+    }
+    const onVisibility=()=>{
+      stop()
+      if(!document.hidden)refresh()
+    }
+    if(refreshMs)document.addEventListener('visibilitychange',onVisibility)
+    refresh()
+    return ()=>{
+      active=false
+      stop()
+      if(refreshMs)document.removeEventListener('visibilitychange',onVisibility)
+    }
+  },[area,refreshMs])
   return record?.area===area?record.data:empty
 }
 const src=id=>PARTY+'/api/afterhours/media?id='+encodeURIComponent(id)

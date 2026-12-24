@@ -1,0 +1,12 @@
+/* Erica only: the inventory and decorative popularity fit without clipping on narrow displays. */
+.penny-cover-count.erica-cover-stats {
+  right: .65rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .7rem;
+  white-space: normal;
+  font-size: clamp(.83rem, 2.4vw, 1.15rem);
+}
+.erica-cover-stats__stat { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
+.erica-cover-stats__stat svg { width: 1em; height: 1em; flex-shrink: 0; }
+.erica-cover-stats__simulated { font-size: .68em; color: #ffe1f6; font-weight: 750; }
