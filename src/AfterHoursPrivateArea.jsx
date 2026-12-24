@@ -19,6 +19,17 @@ import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedA
 const PARTY = 'https://party.wildcarddev.com'
 const CREATORS = ['penny', 'kandy', 'ashley', 'erica', 'lucy']
 
+const ERICA_MEMBER_INTRO = "Hey, gorgeous! I'm Erica, WildCard DEV's Director of IT, resident brunette troublemaker, and living proof that intelligence and sex appeal make a dangerously good combination. 💋"
+const ERICA_MEMBER_BIO = [
+  "By day, I'm building technology, experimenting in my lab, and keeping the WildCard DEV girls connected. After hours? Well, let's just say my wardrobe becomes considerably less professional. 😈",
+  "I love photography, cosplay, lingerie, experimenting with new ideas, and teasing the imagination. I'm confident, adventurous, naturally curious, and not particularly good at behaving myself.",
+  "This is where you get to discover a more personal side of me, with exclusive photoshoots, videos, behind-the-scenes moments, and a few surprises.",
+  "Have an idea for my next photoshoot? Don't be shy about sliding into my messages. I love hearing what sparks your imagination.",
+  "Now, an important question before we get better acquainted…",
+  "Do you prefer me in my lab coat, my lingerie, or something that leaves a little more to the imagination?",
+  "Come explore my world. 🖤",
+]
+
 const ERICA_GALLERY = Array.from({ length: 8 }, (_, index) => ({
   title: 'Erica ' + String(index + 1).padStart(2, '0'),
   video: '/static/erica-orbit/Erica' + (index + 1) + '.mp4',
@@ -142,10 +153,13 @@ export default function AfterHoursPrivateArea({ area }) {
   const intro = <>
     <h1>{profile.name} <span>♠</span></h1>
     <p className={desktop ? 'ah-desktop__handle' : 'penny-fans__handle'}>WildCard DEV · {profile.headline}</p>
-    <p className="penny-fans__bio">{profile.description}</p>
+    <p className="penny-fans__bio">{area === 'erica' ? ERICA_MEMBER_INTRO : profile.description}</p>
     <button type="button" className={desktop ? 'ah-desktop__text-button' : 'penny-fans__bio-toggle'}
-      aria-expanded={more} onClick={() => setMore(v => !v)}>{more ? 'Less info ↑' : 'More info ↓'}</button>
-    {more && <p className="creator-member__description">Explore {name}’s original WildCard DEV creator pages and approved member collections.</p>}
+      aria-expanded={more} aria-controls={area === 'erica' ? 'erica-member-bio-more' : undefined} onClick={() => setMore(v => !v)}>{more ? 'Less info ↑' : 'More info ↓'}</button>
+    {area === 'erica' ? <div id="erica-member-bio-more" className="penny-fans__bio-more" hidden={!more}>
+      {ERICA_MEMBER_BIO.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      <p><strong>XOXO, Erica ♠</strong></p>
+    </div> : more && <p className="creator-member__description">Explore {name}’s original WildCard DEV creator pages and approved member collections.</p>}
     <nav className="creator-member__links" aria-label={name + ' links'}>
       {area==='kandy'&&<button type="button" onClick={()=>openFeature('tarot')}>Art & Tarot</button>}
       {area==='ashley'&&<><button type="button" onClick={()=>openFeature('memorial')}>Memorial</button><button type="button" onClick={()=>openFeature('time-capsule')}>Time Capsule</button></>}

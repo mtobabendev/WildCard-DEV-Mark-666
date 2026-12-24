@@ -175,6 +175,17 @@ async function browser(mode,width,height,watch=false){
      window.dispatchEvent(new MessageEvent('message',{origin:'https://party.wildcarddev.com',source:frame.contentWindow,data:{type:'wildcard:afterhours:access:v1',area:'erica',allowed:true,status:200}}));
      return false;
    })()`),'Erica fixture member orbit '+testWidth);
+   const bioPreview="Hey, gorgeous! I'm Erica, WildCard DEV's Director of IT, resident brunette troublemaker, and living proof that intelligence and sex appeal make a dangerously good combination. 💋";
+   const bioParagraphs=["By day, I'm building technology, experimenting in my lab, and keeping the WildCard DEV girls connected. After hours? Well, let's just say my wardrobe becomes considerably less professional. 😈","I love photography, cosplay, lingerie, experimenting with new ideas, and teasing the imagination. I'm confident, adventurous, naturally curious, and not particularly good at behaving myself.","This is where you get to discover a more personal side of me, with exclusive photoshoots, videos, behind-the-scenes moments, and a few surprises.","Have an idea for my next photoshoot? Don't be shy about sliding into my messages. I love hearing what sparks your imagination.","Now, an important question before we get better acquainted…","Do you prefer me in my lab coat, my lingerie, or something that leaves a little more to the imagination?","Come explore my world. 🖤","XOXO, Erica ♠"];
+   assert.equal(await evaluate("document.querySelector('.penny-fans__bio').textContent"),bioPreview,'Erica exact approved intro');
+   assert.equal(await evaluate("document.querySelector('#erica-member-bio-more').hidden"),true,'Erica expanded bio initially hidden');
+   await evaluate("document.querySelector('[aria-controls=erica-member-bio-more]').click()");
+   await until(()=>evaluate("!document.querySelector('#erica-member-bio-more').hidden && document.querySelector('[aria-controls=erica-member-bio-more]').getAttribute('aria-expanded')==='true'"),'Erica bio expands');
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('#erica-member-bio-more p')].map(p=>p.textContent)"),bioParagraphs,'Erica exact approved expanded bio');
+   assert.ok(await evaluate("document.querySelector('#erica-member-bio-more').getBoundingClientRect().height>0"),'Erica expanded bio is rendered');
+   await evaluate("document.querySelector('[aria-controls=erica-member-bio-more]').click()");
+   await until(()=>evaluate("document.querySelector('#erica-member-bio-more').hidden && document.querySelector('[aria-controls=erica-member-bio-more]').getAttribute('aria-expanded')==='false'"),'Erica bio collapses');
+   console.log(JSON.stringify({ericaBio:true,testWidth,testHeight,desktop}));
    const result=await evaluate(`(()=>{
      const root=document.querySelector('#penny-after-gallery > .creator-display--video-cards');
      const stage=root.querySelector('.penny-after-orbit__viewport');

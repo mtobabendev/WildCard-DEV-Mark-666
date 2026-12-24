@@ -5,6 +5,7 @@ on:
       - main
     paths:
       - 'src/App.jsx'
+      - 'src/AfterHoursPrivateArea.jsx'
       - 'src/components/Spinner.jsx'
       - 'src/components/ViewportVideo.jsx'
       - 'src/components/PerformanceStillSource.jsx'
