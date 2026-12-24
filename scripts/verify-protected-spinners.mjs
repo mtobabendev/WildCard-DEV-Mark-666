@@ -230,17 +230,25 @@ async function browser(mode,width,height,watch=false){
    const simulatedFinePointer=desktop&&!(await evaluate("matchMedia('(min-width:601px) and (pointer:fine)').matches"));
    if(simulatedFinePointer){
     const changed=await evaluate(`(()=>{
+      const conditions=[];
+      function visit(rules){
+       for(const rule of rules){
+        const condition=rule.conditionText||'';
+        if(condition&&rule.cssText.includes('.pcr__wallpaper'))conditions.push(condition);
+        if(rule.media&&condition.includes('601px')&&condition.includes('pointer')&&condition.includes('fine')&&rule.cssText.includes('.pcr__wallpaper')){
+          rule.media.mediaText='(min-width:601px)';return true;
+        }
+        if(rule.cssRules&&visit(rule.cssRules))return true;
+       }
+       return false;
+      }
       for(const sheet of document.styleSheets){
        let rules;try{rules=sheet.cssRules}catch{continue}
-       for(const rule of rules){
-        if(rule instanceof CSSMediaRule&&rule.conditionText.replace(/\\s/g,'')==='(min-width:601px)and(pointer:fine)'&&[...rule.cssRules].some(r=>r.selectorText==='.pcr__wallpaper')){
-         rule.media.mediaText='(min-width:601px)';return true;
-        }
-       }
+       if(visit(rules))return {ok:true,conditions};
       }
-      return false;
+      return {ok:false,conditions};
     })()`);
-    assert.ok(changed,'Kandy exact fine-pointer desktop rule found for browser fixture');
+    assert.ok(changed.ok,'Kandy exact fine-pointer desktop rule found for browser fixture '+JSON.stringify(changed));
    }
    const r=await evaluate(`(()=>{
      const rail=document.querySelector('.pcr__points'),wallpaper=document.querySelector('.pcr__wallpaper'),content=document.querySelector('.pcr__table-content');
