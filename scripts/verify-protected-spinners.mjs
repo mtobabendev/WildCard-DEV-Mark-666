@@ -225,15 +225,32 @@ async function browser(mode,width,height,watch=false){
    await until(()=>evaluate("Array.from(document.querySelectorAll('.dice-casino__selector')).some(b=>b.textContent.includes('Craps'))"),'dice chamber');
    await evaluate("Array.from(document.querySelectorAll('.dice-casino__selector')).find(b=>b.textContent.includes('Craps')).click()");
    await until(()=>evaluate("!!document.querySelector('.pcr__points') && !!document.querySelector('.pcr__wallpaper')"),'Kandy craps real table');
+   // Headless Chrome reports no fine pointer even after touch emulation is disabled.
+   // Exercise the exact desktop media rule at its real width in that test-only case.
+   const simulatedFinePointer=desktop&&!(await evaluate("matchMedia('(min-width:601px) and (pointer:fine)').matches"));
+   if(simulatedFinePointer){
+    const changed=await evaluate(`(()=>{
+      for(const sheet of document.styleSheets){
+       let rules;try{rules=sheet.cssRules}catch{continue}
+       for(const rule of rules){
+        if(rule instanceof CSSMediaRule&&rule.conditionText.replace(/\\s/g,'')==='(min-width:601px)and(pointer:fine)'&&[...rule.cssRules].some(r=>r.selectorText==='.pcr__wallpaper')){
+         rule.media.mediaText='(min-width:601px)';return true;
+        }
+       }
+      }
+      return false;
+    })()`);
+    assert.ok(changed,'Kandy exact fine-pointer desktop rule found for browser fixture');
+   }
    const r=await evaluate(`(()=>{
      const rail=document.querySelector('.pcr__points'),wallpaper=document.querySelector('.pcr__wallpaper'),content=document.querySelector('.pcr__table-content');
      const row=getComputedStyle(wallpaper),points=rail.getBoundingClientRect(),art=wallpaper.getBoundingClientRect(),table=content.getBoundingClientRect();
      return {outside:rail.parentElement===content.parentElement,rowStart:row.gridRowStart,rowEnd:row.gridRowEnd,pointsBottom:points.bottom,artTop:art.top,tableTop:table.top,railWidth:points.width,artWidth:art.width,desktopQuery:matchMedia('(min-width:601px) and (pointer:fine)').matches};
    })()`);
    assert.ok(r.outside&&r.railWidth>0&&r.artWidth>0,'Kandy actual rail and wallpaper rendered');
-   if(desktop){assert.ok(r.desktopQuery&&r.rowStart==='2'&&r.artTop>=r.pointsBottom-1,'Kandy desktop portrait not behind point rail '+JSON.stringify(r));}
+   if(desktop){assert.ok((r.desktopQuery||simulatedFinePointer)&&r.rowStart==='2'&&r.artTop>=r.pointsBottom-1,'Kandy desktop portrait not behind point rail '+JSON.stringify(r));}
    else {assert.ok(!r.desktopQuery&&r.rowStart==='1'&&r.rowEnd==='3','Kandy mobile wallpaper retains overlay '+JSON.stringify(r));}
-   console.log(JSON.stringify({kandyPointRail:true,testWidth,desktop,...r}));
+   console.log(JSON.stringify({kandyPointRail:true,testWidth,desktop,simulatedFinePointer,...r}));
    await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   }
 
