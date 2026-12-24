@@ -221,7 +221,7 @@ async function browser(mode,width,height,watch=false){
   async function verifyKandyCraps(testWidth,testHeight,desktop=false){
    await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
    await call('Emulation.setTouchEmulationEnabled',{enabled:!desktop,maxTouchPoints:1});
-   await call('Page.navigate',{url:origin+'/dice?performance='+mode});
+   await call('Page.navigate',{url:origin+'/dice/index.html?performance='+mode});
    await until(()=>evaluate("Array.from(document.querySelectorAll('.dice-casino__selector')).some(b=>b.textContent.includes('Craps'))"),'dice chamber');
    await evaluate("Array.from(document.querySelectorAll('.dice-casino__selector')).find(b=>b.textContent.includes('Craps')).click()");
    await until(()=>evaluate("!!document.querySelector('.pcr__points') && !!document.querySelector('.pcr__wallpaper')"),'Kandy craps real table');
