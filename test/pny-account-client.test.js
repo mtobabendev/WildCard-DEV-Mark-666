@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {fetchAccountWallet,playAccount,exportAccount} from '../src/components/pny-account-client.js';
+import {fetchAccountWallet,playAccount,exportAccount,unlockAccountPost} from '../src/components/pny-account-client.js';
 const snapshot={account:{id:'a',handle:'guest'},version:0,wallet:{balance:6666,history:[]}};
 const response=data=>({ok:true,json:async()=>data});
 test('uses Party credentials, never sends local balances or outcomes',async()=>{
@@ -23,3 +23,15 @@ test('exports complete ordered ledger through selected revision',async()=>{
  assert.equal(data.actions.length,3);assert.equal(data.startingBalance,6666);
  await assert.rejects(exportAccount(selected,async()=>response({rows:[{version:2}]})),/Incomplete/);
 });
+
+test('unlock submits only the quoted price and post identity and requires matching account receipt',async()=>{
+ const post={surface:'afterhours',area:'erica',postId:'test-post',price:250}
+ const unlocked={...snapshot,version:1,wallet:{...snapshot.wallet,balance:6416,unlocks:{'afterhours/erica/test-post':true}}}
+ const result=await unlockAccountPost(snapshot,post,'unlock-request',async(url,opts)=>{
+  assert.equal(opts.credentials,'include');assert.deepEqual(JSON.parse(opts.body),{accountId:'a',version:0,requestId:'unlock-request',action:{game:'unlock-post',...post}})
+  return response(unlocked)
+ })
+ assert.deepEqual(result,unlocked)
+ await assert.rejects(unlockAccountPost(snapshot,post,'x',async()=>response(snapshot)),/could not be verified/)
+ await assert.rejects(unlockAccountPost(snapshot,post,'x',async()=>response({...unlocked,account:{id:'b',handle:'other'}})),/could not be verified/)
+})
