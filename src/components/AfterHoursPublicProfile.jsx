@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import PennyProfileActions from './PennyProfileActions.jsx'
+import CreatorMenu from './CreatorMenu.jsx'
 import CreatorSocialPill from './CreatorSocialPill.jsx'
 import ViewportVideo from './ViewportVideo.jsx'
 import CreatorPublicFeatures from './CreatorPublicFeatures.jsx'
@@ -143,7 +144,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
         <h2>Inside {profile.short}'s private vault 🔐</h2>
         <p role="status">{accessMessage(accessStatus, profile.short)}</p>
         <div className="afterhours-public__buttons">
-          <a href={PARTY + '/?app=messenger'} target="_blank" rel="noopener noreferrer">Sign in to WildCard Messenger</a>
+          <a href={PARTY + '/?app=messenger'}>Sign in to WildCard Messenger</a>
           <button type="button" onClick={onRetry}>Check membership</button>
         </div>
         <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
@@ -155,6 +156,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
           rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}>{link.name} ↗</a>)}
       </nav>
     </div>
+    <CreatorMenu area={area} name={profile.short} tab="posts" onProfile={()=>document.querySelector('.afterhours-public__identity')?.scrollIntoView({block:'start'})}/>
     {area!=='penny'&&<AskPenny />}
     <footer className="afterhours-public__footer">WildCard DEV - {area==='jenn'?'Public art collection':'Public preview - Member collections remain private'}</footer>
   </main>

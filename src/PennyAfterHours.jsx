@@ -22,6 +22,7 @@ import PennyPrivateCollections from './components/PennyPrivateCollections.jsx';
 import PennyCoverCount from './components/PennyCoverCount.jsx';
 import PennySpotlightRow from './components/PennySpotlightRow.jsx';
 import PennyProfileActions from './components/PennyProfileActions.jsx';
+import CreatorMenu from './components/CreatorMenu.jsx';
 import PennySocialPills from './components/PennySocialPills.jsx';
 import NursePennyEasterEgg from './components/NursePennyEasterEgg.jsx';
 import SeatAnimationPair, { SEAT_COMPANION } from './components/SeatAnimationPair.jsx';
@@ -98,14 +99,6 @@ const VIDEOS = [
     src: pennyPrivateMedia('AnimePenny.webm'),
   },
   { id: 'seat-companion', title: 'A seat at the table — companion', src: SEAT_COMPANION },
-];
-
-const BOTTOM_NAV = [
-  { id: 'home', label: 'Home', path: 'M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z' },
-  { id: 'reading', label: 'Reading', path: 'M12 7C9 4 5 4 2 5v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2Zm0 0v14' },
-  { id: 'tarot', label: 'Tarot', path: 'M8 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17V5m10.5 2 1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5Z' },
-  { id: 'messages', label: 'Messages', path: 'M4 3h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6h10m-10 4h7' },
-  { id: 'profile', label: 'Profile', path: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a8 8 0 0 1 16 0v2Z' },
 ];
 
 export default function PennyAfterHours() {
@@ -560,28 +553,11 @@ export default function PennyAfterHours() {
           {showClassicCards && <PennyClassicCards />}
         </details>
 
-        <nav className="penny-fans__bottom-nav" aria-label="After Hours main navigation">
-          {BOTTOM_NAV.map((item) => item.id === 'messages' ? (
-            <a key={item.id} href="https://party.wildcarddev.com/?app=messenger" target="_blank" rel="noopener noreferrer" aria-label="Messages: open WildCard Messenger">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d={item.path} />
-              </svg>
-              <span>{item.label}</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              key={item.id}
-              aria-current={bottomPage === item.id || (!bottomPage && (tab === 'about' ? item.id === 'profile' : item.id === 'home')) ? 'page' : undefined}
-              onClick={() => selectBottomPage(item.id)}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d={item.path} />
-              </svg>
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </nav>
+        <CreatorMenu area="penny" name="Penny" tab={tab}
+          onHome={()=>selectBottomPage('home')} onProfile={()=>selectBottomPage('profile')}
+          onVault={()=>{openTab('photos');document.getElementById('penny-after-sections')?.scrollIntoView({block:'start'})}}
+          onReels={()=>{openTab('videos');document.getElementById('penny-after-sections')?.scrollIntoView({block:'start'})}}
+          extras={[{label:'Suggested reading',action:()=>selectBottomPage('reading')},{label:'Tarot',action:()=>selectBottomPage('tarot')}]}/>
         <dialog ref={bottomDialogRef} className="penny-fans__bottom-dialog" aria-labelledby="penny-bottom-title" onClose={() => setBottomPage(null)} onClick={(event) => { if (event.target === event.currentTarget) setBottomPage(null); }}>
           {bottomPage && (
             <>

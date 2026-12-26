@@ -5,6 +5,7 @@ import {CreatorFeature} from './components/CreatorPublicFeatures.jsx'
 import { LABEL } from './components/AfterHoursPublicProfile.jsx'
 import {EricaMagazine} from './components/OctoberMagazine.jsx'
 import PennyProfileActions from './components/PennyProfileActions.jsx'
+import CreatorMenu from './components/CreatorMenu.jsx'
 import EricaCoverStats from './components/EricaCoverStats.jsx'
 import CreatorSocialPill from './components/CreatorSocialPill.jsx'
 import PennyPrivateCollections from './components/PennyPrivateCollections.jsx'
@@ -233,12 +234,14 @@ export default function AfterHoursPrivateArea({ area }) {
     </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member tarotOpenRequest={tarotOpenRequest} /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
   </>
 
+  const menuExtras=TABS.filter(id=>!['posts','photos','videos','profile'].includes(id)).map(id=>({label:creatorTabLabel(id),action:()=>openFeature(id)}))
+  const menuProps={area,name,tab,onHome:()=>{choose('posts');window.scrollTo({top:0})},onProfile:()=>openFeature('profile'),onVault:()=>openFeature('photos'),onReels:()=>openFeature('videos'),extras:menuExtras}
   if (desktop) return <div className="ah-desktop creator-member">
     <aside className="ah-desktop__left" aria-label="WildCard navigation">
       <a className="ah-desktop__logo" href="/">♠ <span>WILDCARD DEV</span></a>
       <nav className="ah-desktop__main-nav">
         <a href="/">⌂ <span>Home</span></a><a href="/creators">◉ <span>Discover</span></a><a href={PARTY + '/?app=messenger'}>✉ <span>Messages</span></a>
-        {TABS.map(id => <button type="button" key={id} className={tab === id ? 'is-current' : ''} onClick={() => choose(id)}>♧ <span>{creatorTabLabel(id)}</span></button>)}
+        <CreatorMenu {...menuProps} desktop />
       </nav>
     </aside>
     <main className="ah-desktop__center">
@@ -256,18 +259,7 @@ export default function AfterHoursPrivateArea({ area }) {
     <div className="penny-fans__shell">
       <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image">{profile.video ? <ViewportVideo className="penny-fans__cover-image" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{area === 'erica' && <EricaCoverStats data={managed} />}<span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
       {identity}{content}
-      <nav className="penny-fans__bottom-nav" aria-label="After Hours main navigation">
-        <button type="button" aria-current={tab==='posts'?'page':undefined} onClick={()=>{choose('posts');window.scrollTo({top:0})}}><span aria-hidden="true">⌂</span><span>Home</span></button>
-        <a href="/creators"><span aria-hidden="true">◉</span><span>Explore</span></a>
-        <a href={PARTY+'/?app=messenger'}><span aria-hidden="true">✉</span><span>Messages</span></a>
-        {area === 'kandy' && <button type="button" aria-current={tab === 'tarot' ? 'page' : undefined} onClick={()=>openFeature('tarot')}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17V5m10.5 2 1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5Z" /></svg><span>Tarot</span>
-        </button>}
-        {area === 'kandy' && <button type="button" aria-current={tab === 'music' ? 'page' : undefined} onClick={()=>openFeature('music')}>
-          <span aria-hidden="true">♫</span><span>Music</span>
-        </button>}
-        <button type="button" aria-current={tab==='profile'?'page':undefined} onClick={()=>{choose('profile');document.getElementById('creator-member-tabs')?.scrollIntoView({block:'start'})}}><span aria-hidden="true">♙</span><span>Profile</span></button>
-      </nav>
+      <CreatorMenu {...menuProps} />
       <AskPenny />
       <footer className="penny-fans__footer">♠ WildCard DEV · Member collections remain protected</footer>
     </div>

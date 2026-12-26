@@ -18,6 +18,7 @@ import PennyPrivateCollections from './PennyPrivateCollections.jsx'
 import PennyCoverCount from './PennyCoverCount.jsx'
 import PennySpotlightRow from './PennySpotlightRow.jsx'
 import PennyProfileActions from './PennyProfileActions.jsx'
+import CreatorMenu from './CreatorMenu.jsx'
 import PennySocialPills from './PennySocialPills.jsx'
 import NursePennyEasterEgg from './NursePennyEasterEgg.jsx'
 import SeatAnimationPair, { SEAT_COMPANION } from './SeatAnimationPair.jsx'
@@ -188,12 +189,9 @@ export default function AfterHoursDesktop() {
         <a href="/">⌂ <span>Home</span></a>
         <a href="/creators">◉ <span>Discover</span></a>
         <a href={MESSENGER}>✉ <span>Messages & alerts</span></a>
-        <button type="button" className={tab === 'saved' ? 'is-current' : ''}
-          onClick={() => chooseTab('saved')}>☆ <span>Collections <small>{saved.length || ''}</small></span></button>
-        <button type="button" className={tab === 'subscription' ? 'is-current' : ''}
-          onClick={() => chooseTab('subscription')}>♧ <span>Subscriptions</span></button>
-        <button type="button" className={tab === 'about' ? 'is-current' : ''}
-          onClick={() => chooseTab('about')}>ⓘ <span>About this creator</span></button>
+        <CreatorMenu area="penny" name="Penny" desktop tab={tab}
+          onHome={()=>chooseTab('posts')} onProfile={()=>chooseTab('about')} onVault={()=>chooseTab('photos')} onReels={()=>chooseTab('videos')}
+          extras={[{label:'Saved items',action:()=>chooseTab('saved')},{label:'Subscriptions',action:()=>chooseTab('subscription')}]}/>
       </nav>
       <a className="ah-desktop__left-cta" href={MESSENGER}>✚ Open Messenger</a>
       <p className="ah-desktop__smallprint">Original WildCard DEV creator experience.</p>

@@ -82,7 +82,7 @@ export default function PennyProfileActions({ area = 'penny', name = 'Penny' } =
         title="Donate to WildCard DEV" aria-label="Donate to WildCard DEV">
         <span aria-hidden="true">$</span>{!compact && <small>Donate</small>}
       </a>
-      <a href={PENNY_MESSAGE_URL} target="_blank" rel="noopener noreferrer"
+      <a href={PENNY_MESSAGE_URL}
         title={'Message through WildCard Messenger'} aria-label={'Message ' + name}>
         <span aria-hidden="true">✉</span>{!compact && <small>Message</small>}
       </a>
