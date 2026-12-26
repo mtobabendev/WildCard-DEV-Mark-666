@@ -73,7 +73,9 @@ export default function CreatorMenu({area,name,desktop=false,tab,onHome,onProfil
       <nav className="creator-menu__links" aria-label="Creator and account actions">
         <button type="button" onClick={()=>perform(goProfile)}><Icon name="profile"/> Profile</button>
         <button type="button" onClick={()=>perform(openMessenger)}><Icon name="message"/> Messages</button>
+        {onHome&&<button type="button" onClick={()=>perform(goHome)}><Icon name="home"/> Latest posts</button>}
         {hasVault&&<button type="button" onClick={()=>perform(goVault)}><Icon name="lock"/> Private vault</button>}
+        {onReels&&<button type="button" onClick={()=>perform(onReels)}><Icon name="media"/> Video collections</button>}
         <a href={COLLECTION}><Icon name="collection"/> My Collection</a>
         {hasVault&&<a href={reels}><Icon name="media"/> Strip-A-Gram</a>}
         <a href="/creators"><Icon name="discover"/> Discover creators</a>

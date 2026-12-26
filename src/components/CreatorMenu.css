@@ -25,3 +25,8 @@
 .ah-desktop__main-nav .creator-menu__desktop-trigger{display:flex;align-items:center;gap:.7rem}
 .afterhours-public{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 @media(max-width:290px){.creator-menu__nav svg{width:18px;height:18px}.creator-menu__nav>a,.creator-menu__nav>button{font-size:.54rem}.creator-menu__panel{padding:.65rem}}
+
+@media (prefers-reduced-motion:no-preference) {
+  .creator-menu__drawer[open] { animation:wc-menu-enter .19s ease-out both; }
+  @keyframes wc-menu-enter { from { transform:translateX(100%); } to { transform:translateX(0); } }
+}

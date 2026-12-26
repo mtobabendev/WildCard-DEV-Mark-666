@@ -166,9 +166,13 @@ async function browser(mode,width,height,watch=false){
    const selector=JSON.stringify('nav[aria-label="'+label+'"]');
    await until(()=>evaluate("document.querySelector("+selector+")?.querySelectorAll('.creator-social-pill').length===3"),label+' social pills');
    const actual=await evaluate(`(()=>{
-     const nav=document.querySelector(${selector}),box=nav.getBoundingClientRect();
-     return [...nav.querySelectorAll('.creator-social-pill')].map(a=>{
-       const r=a.getBoundingClientRect(),mark=a.querySelector('svg, .creator-social-pill__glyph'),icon=mark?.getBoundingClientRect();
+     const nav=document.querySelector(${selector});
+     const pills=[...nav.querySelectorAll('.creator-social-pill')];
+     const singleRow=getComputedStyle(nav).flexWrap==='nowrap' && Math.max(...pills.map(a=>a.offsetTop))-Math.min(...pills.map(a=>a.offsetTop))<=2;
+     if(!singleRow)throw Error('Social links must stay on a single horizontal row');
+     return pills.map(a=>{
+       nav.scrollLeft+=a.getBoundingClientRect().left-nav.getBoundingClientRect().left;
+       const box=nav.getBoundingClientRect(),r=a.getBoundingClientRect(),mark=a.querySelector('svg, .creator-social-pill__glyph'),icon=mark?.getBoundingClientRect();
        return {name:a.lastElementChild.textContent.trim(),href:a.getAttribute('href'),target:a.target,rel:a.rel,
          icon:!!mark&&icon.width>=20&&icon.height>=20&&mark.getAttribute('aria-hidden')==='true',
          xMark:a.classList.contains('creator-social-pill--x')?{glyph:mark?.textContent,bg:getComputedStyle(a.querySelector('.creator-social-pill__icon')).backgroundColor}:null,
@@ -289,6 +293,12 @@ async function browser(mode,width,height,watch=false){
    await until(()=>evaluate("document.querySelector('#erica-member-bio-more').hidden && document.querySelector('[aria-controls=erica-member-bio-more]').getAttribute('aria-expanded')==='false'"),'Erica bio collapses');
    console.log(JSON.stringify({ericaBio:true,testWidth,testHeight,desktop}));
    await verifyEricaSocialLinks('Erica links',testWidth);
+   await until(()=>evaluate("document.querySelector('.creator-collections__track')?.querySelectorAll('button').length===4"),'Erica featured collections');
+   assert.ok(await evaluate("(()=>{const track=document.querySelector('.creator-collections__track');const friends=document.querySelector('.penny-fans__friends');return getComputedStyle(track).flexWrap==='nowrap'&&track.getBoundingClientRect().width>=Math.min(130, friends.getBoundingClientRect().width-2)&&!!(track.compareDocumentPosition(friends)&Node.DOCUMENT_POSITION_FOLLOWING)})()"),'featured collections precede Friends and do not wrap');
+   await evaluate("document.querySelector('.creator-collection-card--photos').click()");
+   await until(()=>evaluate("new URL(location.href).searchParams.get('tab')==='photos'"),'featured card opens photo collection');
+   await evaluate("document.querySelector('.creator-collection-card--posts').click()");
+   await until(()=>evaluate("!new URL(location.href).searchParams.has('tab')"),'featured card returns to posts');
    const result=await evaluate(`(()=>{
      const root=document.querySelector('#penny-after-gallery > .creator-display--video-cards');
      const stage=root.querySelector('.penny-after-orbit__viewport');

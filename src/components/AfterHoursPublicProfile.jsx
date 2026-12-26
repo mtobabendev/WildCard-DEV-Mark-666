@@ -154,7 +154,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
         <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
       </section>}
 
-      <nav className={'afterhours-public__links' + (area === 'erica' ? ' creator-social-pills' : '')} aria-label={profile.short + ' public links'}>
+      <nav className="afterhours-public__links creator-social-row" aria-label={profile.short + ' public links'} title="Scroll horizontally for more links" tabIndex={0}>
         {profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}
           target={link.href.startsWith('/') ? undefined : '_blank'}
           rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}>{link.name} ↗</a>)}

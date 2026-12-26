@@ -356,7 +356,7 @@ export default function AfterHoursDesktop() {
       <section className="ah-desktop__sidecard ah-desktop__spotlight-panel"><PennySpotlightRow onOpenMagazine={() => {
         chooseTab('about');
         requestAnimationFrame(() => document.querySelector('.oct-mag__cover')?.focus());
-      }} /></section>
+      }} onOpenCollection={next=>{chooseTab(next);document.querySelector('.ah-desktop__tabs')?.scrollIntoView({block:'start'})}} /></section>
       <section id="ah-desktop-friends" className="ah-desktop__sidecard ah-desktop__friend-panel" aria-label="Penny's friends">
         <header className="ah-desktop__friend-panel-head">
           <h2>FRIENDS <span>{FRIENDS.length}</span></h2>
