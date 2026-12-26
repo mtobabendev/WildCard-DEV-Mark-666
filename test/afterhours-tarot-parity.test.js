@@ -13,7 +13,9 @@ test('Penny member layouts opt into the same divination table as the main casino
 test('Kandy mobile Tarot opens the existing creator deck and preserves Music and other links',()=>{
  const member=read('src/AfterHoursPrivateArea.jsx'),features=read('src/components/CreatorPublicFeatures.jsx')
  const menu=read('src/components/CreatorMenu.jsx'),routes=read('src/creator-profile-routes.js')
- for(const label of ['Home','Creators','Messages','Reels','Menu'])assert.ok(menu.includes('<span>'+label+'</span>'))
+ for(const label of ['Home','Messages','Reels','Menu'])assert.ok(menu.includes('<span>'+label+'</span>'))
+ assert.match(menu,/<CreatorDiscover area=\{area\}\/>/)
+ assert.match(read('src/components/CreatorDiscover.jsx'),/<span>Discover<\/span>/)
  assert.ok(menu.includes('extras.map(extra=>'))
  assert.ok(menu.includes('perform(extra.action)'))
  assert.ok(member.includes('action:()=>openFeature(id)'))
