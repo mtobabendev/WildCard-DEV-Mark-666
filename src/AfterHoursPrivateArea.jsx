@@ -1,4 +1,5 @@
-import CreatorSubscriptionControls from './components/CreatorSubscriptionControls.jsx'
+import CreatorDiscover from  './components/CreatorDiscover.jsx'
+import CreatorSubscriptionControls, {CreatorInboxIndicator} from './components/CreatorSubscriptionControls.jsx'
 import { useCallback, useEffect, useState } from 'react'
 import { ashleyTimeCapsulePosts } from './ashleyArchive.js'
 import {creatorTabs,creatorTabLabel} from './creator-profile-routes.js'
@@ -198,6 +199,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const personalizedBio = area === 'erica' || area === 'lucy'
   const intro = <>
     <h1>{profile.name} <span>♠</span></h1>
+             <CreatorInboxIndicator/>
     <p className={desktop ? 'ah-desktop__handle' : 'penny-fans__handle'}>WildCard DEV · {profile.headline}</p>
     <p className="penny-fans__bio">{area === 'erica' ? ERICA_MEMBER_INTRO : area === 'lucy' ? <>{LUCY_MEMBER_INTRO[0]}<br /><br />{LUCY_MEMBER_INTRO[1]}</> : profile.description}</p>
     <button type="button" className={desktop ? 'ah-desktop__text-button' : 'penny-fans__bio-toggle'}
@@ -272,7 +274,7 @@ export default function AfterHoursPrivateArea({ area }) {
     <aside className="ah-desktop__left" aria-label="WildCard navigation">
       <a className="ah-desktop__logo" href="/">♠ <span>WILDCARD DEV</span></a>
       <nav className="ah-desktop__main-nav">
-        <a href="/">⌂ <span>Home</span></a><a href="/creators">◉ <span>Discover</span></a><a href={PARTY + '/?app=messenger'}>✉ <span>Messages</span></a>
+        <a href="/">⌂ <span>Home</span></a><CreatorDiscover area={area} desktop/><a href={PARTY + '/?app=messenger'}>✉ <span>Messages</span></a>
         <CreatorMenu {...menuProps} desktop />
       </nav>
     </aside>

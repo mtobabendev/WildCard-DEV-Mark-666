@@ -10,3 +10,9 @@ export default function CreatorSubscriptionControls(){
    {feedback&&<p role="status">{feedback}</p>}
  </div>
 }
+
+export function CreatorInboxIndicator(){
+ const value=useContext(CreatorSubscriptionContext)
+ if(!value?.subscription?.subscribed)return null
+ return <span className="creator-inbox-indicator" title="Automated creator messaging; not a live person or live video call"><span aria-hidden="true"/>Automated inbox</span>
+}

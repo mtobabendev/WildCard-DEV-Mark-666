@@ -1,0 +1,23 @@
+.creator-discover__trigger svg{width:22px;height:22px;flex:none}
+.ah-desktop__main-nav .creator-discover__trigger--desktop{display:flex;align-items:center;gap:.7rem;font:inherit;color:inherit;text-align:left;background:transparent;border:0;padding:.65rem .5rem;cursor:pointer}
+.creator-discover{width:min(94vw,600px);max-width:94vw;max-height:90dvh;padding:0;border:1px solid #a977bc;border-radius:18px;background:#1b1027;color:#f8eaff;box-shadow:0 12px 44px #08040d99;overflow:auto}
+.creator-discover::backdrop{background:#09050de8}
+.creator-discover__panel{display:grid;gap:.85rem;padding:1rem}
+.creator-discover__panel header{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.creator-discover__panel h2{margin:.2rem 0;font-size:1.35rem;color:#fff}
+.creator-discover__panel header small,.creator-discover__card small{color:#d0b9e1}
+.creator-discover__panel header button{background:#342343;color:#fff;border:1px solid #9161a6;border-radius:50%;width:44px;height:44px;font-size:1.5rem;cursor:pointer}
+.creator-discover__panel label{display:grid;gap:.35rem;font-size:.85rem}
+.creator-discover__panel input{width:100%;box-sizing:border-box;min-height:44px;padding:.6rem .75rem;background:#0f0919;border:1px solid #89669d;border-radius:10px;color:#fff;font:inherit}
+.creator-discover__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.6rem}
+.creator-discover__card{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid #744b8a;border-radius:13px;background:#2b183c;color:#fff;text-decoration:none}
+.creator-discover__card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.creator-discover__card div{padding:.6rem;display:grid;gap:.2rem}
+.creator-discover__card small,.creator-discover__card span{font-size:.72rem;overflow-wrap:anywhere}
+.creator-discover__card span{color:#ffc2ee}
+.creator-discover__directory{color:#f4c7ff;font-size:.9rem}
+.creator-discover button:focus-visible,.creator-discover a:focus-visible,.creator-discover input:focus-visible{outline:2px solid #ffbcec;outline-offset:2px}
+@media(max-width:290px){.creator-discover__trigger svg{width:18px;height:18px}.creator-discover__panel{padding:.6rem}}
+
+.creator-inbox-indicator{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;color:#e7cfff;line-height:1.4}
+.creator-inbox-indicator>span{width:9px;height:9px;border-radius:50%;background:#bb8cfa;box-shadow:0 0 0 2px #2b183c;flex:none}

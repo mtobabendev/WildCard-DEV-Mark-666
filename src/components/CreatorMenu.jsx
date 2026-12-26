@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {fetchAccountWallet} from './pny-account-client.js'
 import './CreatorMenu.css'
+import CreatorDiscover from './CreatorDiscover.jsx'
 
 const PARTY='https://party.wildcarddev.com'
 const MESSENGER=PARTY+'/?app=messenger'
@@ -57,7 +58,7 @@ export default function CreatorMenu({area,name,desktop=false,tab,onHome,onProfil
   {desktop?<button className="creator-menu__desktop-trigger" type="button" ref={trigger} onClick={show} aria-haspopup="dialog" aria-expanded={open}>{triggerContent}</button>:
   <nav className="penny-fans__bottom-nav creator-menu__nav" aria-label={name+' navigation'}>
     <button type="button" aria-current={tab==='posts'?'page':undefined} onClick={goHome}><Icon name="home"/><span>Home</span></button>
-    <a href="/creators"><Icon name="discover"/><span>Creators</span></a>
+    <CreatorDiscover area={area}/>
     {hasVault?(onReels?<button type="button" aria-current={tab==='videos'?'page':undefined} onClick={onReels}><Icon name="media"/><span>Reels</span></button>:<a href={reels}><Icon name="media"/><span>Reels</span></a>):<button type="button" onClick={goProfile}><Icon name="profile"/><span>Profile</span></button>}
     <a href={MESSENGER}><Icon name="message"/><span>Messages</span></a>
     <button type="button" ref={trigger} onClick={show} aria-haspopup="dialog" aria-expanded={open}>{triggerContent}</button>

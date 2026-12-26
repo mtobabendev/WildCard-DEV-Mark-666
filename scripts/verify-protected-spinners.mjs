@@ -271,6 +271,14 @@ async function browser(mode,width,height,watch=false){
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
    await call('Page.navigate',{url:origin+'/erica/after-hours?performance='+mode});
    await verifyEricaSocialLinks('Erica public links',testWidth);
+   await until(()=>evaluate("!!document.querySelector('.creator-discover__trigger')"),'Discover trigger');
+   await evaluate("document.querySelector('.creator-discover__trigger').click()");
+   await until(()=>evaluate("document.querySelector('.creator-discover')?.open===true"),'Discover opens');
+   assert.equal(await evaluate("document.querySelectorAll('.creator-discover__card').length"),6,'All WildCard creators appear in Discover');
+   assert.equal(await evaluate("document.querySelector('.creator-discover__card[aria-current=page]').getAttribute('href')"),'/erica/after-hours','Current creator identified');
+   await evaluate("document.querySelector('.creator-discover button[aria-label=\"Close Discover\"]').click()");
+   await until(()=>evaluate("!document.querySelector('.creator-discover').open"),'Discover closes');
+
    await verifyEricaMagazine(testWidth);
    // Simulate the trusted bridge in the local browser fixture; never subscribe a real account.
    await until(()=>evaluate(`(()=>{

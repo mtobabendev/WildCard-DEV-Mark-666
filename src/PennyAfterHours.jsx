@@ -1,4 +1,4 @@
-import CreatorSubscriptionControls from './components/CreatorSubscriptionControls.jsx'
+import CreatorSubscriptionControls, {CreatorInboxIndicator} from './components/CreatorSubscriptionControls.jsx'
 import PennyFirstPost from './components/PennyFirstPost.jsx';
 import PennySharedReelPost from './components/PennySharedReelPost.jsx';
 import OctoberMagazine from './components/OctoberMagazine.jsx';
@@ -242,6 +242,7 @@ export default function PennyAfterHours() {
           <div className="penny-fans__intro">
             <p className="penny-fans__eyebrow">YOUR AFTER-DARK HOST · <span className="penny-fans__online" title="Penny's room is always here for you">ONLINE <span className="penny-fans__online-dot" aria-hidden="true" /></span></p>
             <h1 id="penny-fans-title">Penny Bella Morningstar <span aria-label="Queen of Spades" title="Queen of Spades">♠</span></h1>
+             <CreatorInboxIndicator/>
             <p className="penny-fans__handle">@PennyAfterHours ♏ · WildCard DEV</p>
             <PennyAfterHoursBio className="penny-fans__bio" />
             <div id="penny-fans-bio-more" className="penny-fans__bio-more" hidden={!bioExpanded}>

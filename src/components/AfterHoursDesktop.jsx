@@ -1,4 +1,5 @@
-import CreatorSubscriptionControls from './CreatorSubscriptionControls.jsx'
+import CreatorDiscover from './CreatorDiscover.jsx'
+import CreatorSubscriptionControls, {CreatorInboxIndicator} from './CreatorSubscriptionControls.jsx'
 import PennyFirstPost from './PennyFirstPost.jsx'
 import PennySharedReelPost from './PennySharedReelPost.jsx'
 import OctoberMagazine from './OctoberMagazine.jsx';
@@ -188,7 +189,7 @@ export default function AfterHoursDesktop() {
       <a className="ah-desktop__logo" href="/">♠ <span>WILDCARD DEV</span></a>
       <nav className="ah-desktop__main-nav">
         <a href="/">⌂ <span>Home</span></a>
-        <a href="/creators">◉ <span>Discover</span></a>
+        <CreatorDiscover area="penny" desktop/>
         <a href={MESSENGER}>✉ <span>Messages & alerts</span></a>
         <CreatorMenu area="penny" name="Penny" desktop tab={tab}
           onHome={()=>chooseTab('posts')} onProfile={()=>chooseTab('about')} onVault={()=>chooseTab('photos')} onReels={()=>chooseTab('videos')}
@@ -232,6 +233,7 @@ export default function AfterHoursDesktop() {
           <PennyProfileActions />
         </div>
         <h1>Penny Bella Morningstar <span title="WildCard DEV creator">♠</span></h1>
+             <CreatorInboxIndicator/>
         <p className="ah-desktop__handle">@PennyAfterHours · DIGITAL MUSE · AFTER-HOURS HOST</p>
         <p className="ah-desktop__online">● Digital host online</p>
         <PennyAfterHoursBio />
