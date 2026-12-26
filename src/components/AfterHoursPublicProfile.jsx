@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import PennyProfileActions from './PennyProfileActions.jsx'
 import CreatorMenu from './CreatorMenu.jsx'
 import CreatorSocialPill from './CreatorSocialPill.jsx'
@@ -76,13 +76,15 @@ const PUBLIC_REEL = '/static/penny-kandy-reel-hero.webp'
 
 function accessMessage(status, name) {
   if (status === 'checking') return 'Checking your WildCard member access… Public previews remain available.'
+  if (status === 'subscribe') return 'Subscribe for free to unlock '+name+'’s private posts, galleries and reels.'
   if (status === 'denied') return name + "'s private collection needs Owner-approved access. The public profile is open."
   if (status === 'unavailable') return 'Member verification is unavailable right now. This public profile is still open.'
   return 'Sign in to WildCard Messenger to request access to the member-only collections.'
 }
 
-export default function AfterHoursPublicProfile({ area, accessStatus, onRetry }) {
+export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, onSubscription, pending=false, feedback='' }) {
   const profile = LABEL[area] || LABEL.penny
+  const [followups,setFollowups]=useState(false)
 
   useEffect(() => {
     document.title = profile.short + ' After Hours · WildCard DEV'
@@ -119,6 +121,23 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
         {area === 'penny' ? <PennyProfileActions /> : <PennyProfileActions area={area} name={profile.short} />}
       </section>
 
+      {area!=='jenn'&&<section className="afterhours-public__access" aria-label={profile.short + ' member-only collections'}>
+        <p className="afterhours-public__eyebrow">PRIVATE COLLECTIONS · OWNER-APPROVED ACCESS</p>
+        <h2>Inside {profile.short}'s private vault 🔐</h2>
+        <p role="status">{accessMessage(accessStatus, profile.short)}</p>
+        {accessStatus==='subscribe' ? <>
+          <div className="afterhours-public__buttons"><button type="button" disabled={pending} onClick={()=>onSubscription?.('subscribe',followups)}>{pending?'Subscribing…':'♠ Subscribe free'}</button></div>
+          <p className="afterhours-public__fine">A clearly labeled automated welcome will appear in Messenger.</p>
+          <label><input type="checkbox" checked={followups} onChange={e=>setFollowups(e.target.checked)} disabled={pending}/> Optional creator updates (STOP anytime)</label>
+        </> : <div className="afterhours-public__buttons">
+          <a href={PARTY + '/?app=messenger'}>Sign in to WildCard Messenger</a>
+          <button type="button" onClick={onRetry}>Check membership</button>
+        </div>}
+        {feedback&&<p role="alert">{feedback}</p>}
+        <p aria-label="Locked posts and media">🔒 Posts · Photos · Videos</p>
+        <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
+      </section>}
+
       {area === 'penny' && <section className="afterhours-public__feature" aria-label="Penny public highlights">
         <div className="afterhours-public__section-heading">
           <p className="afterhours-public__eyebrow">FROM THE PUBLIC FEED</p>
@@ -143,16 +162,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry })
       {area === 'erica' && <EricaMagazine />}
       <CreatorPublicFeatures area={area} />
 
-      {area!=='jenn'&&<section className="afterhours-public__access" aria-label={profile.short + ' member-only collections'}>
-        <p className="afterhours-public__eyebrow">PRIVATE COLLECTIONS · OWNER-APPROVED ACCESS</p>
-        <h2>Inside {profile.short}'s private vault 🔐</h2>
-        <p role="status">{accessMessage(accessStatus, profile.short)}</p>
-        <div className="afterhours-public__buttons">
-          <a href={PARTY + '/?app=messenger'}>Sign in to WildCard Messenger</a>
-          <button type="button" onClick={onRetry}>Check membership</button>
-        </div>
-        <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
-      </section>}
+
 
       <nav className="afterhours-public__links creator-social-row" aria-label={profile.short + ' public links'} title="Scroll horizontally for more links" tabIndex={0}>
         {profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import {CreatorSubscriptionContext} from './CreatorSubscriptionControls.jsx'
 import AfterHoursPublicProfile from './AfterHoursPublicProfile.jsx'
 
 // Account cookies stay on party.wildcarddev.com. The frame asks Party's server;
@@ -10,6 +11,17 @@ export default function AfterHoursGate({ area, children }) {
   const frameRef = useRef(null)
   const [status, setStatus] = useState('checking')
   const [attempt, setAttempt] = useState(0)
+  const [subscription,setSubscription]=useState({subscribed:false,followups:false})
+  const [pending,setPending]=useState(false)
+  const [feedback,setFeedback]=useState('')
+  const actionTimer=useRef(null)
+  const activeAction=useRef(false)
+  const update=(action,followups)=>{
+    if(activeAction.current||!frameRef.current?.contentWindow)return
+    activeAction.current=true;setPending(true);setFeedback('')
+    frameRef.current.contentWindow.postMessage({type:'wildcard:afterhours:subscription:v1',area,action,followups},PARTY)
+    actionTimer.current=window.setTimeout(()=>{activeAction.current=false;setPending(false);setFeedback('Could not confirm the change. Check membership before retrying.')},15000)
+  }
 
   useEffect(() => {
     if (!Object.hasOwn(AREA_LABELS, area)) return undefined
@@ -23,9 +35,15 @@ export default function AfterHoursGate({ area, children }) {
       if (event.origin !== PARTY || event.source !== frameRef.current?.contentWindow) return
       const data = event.data
       if (data?.type !== 'wildcard:afterhours:access:v1' || data.area !== area) return
+      if(data.action){
+        window.clearTimeout(actionTimer.current);activeAction.current=false;setPending(false)
+        if(data.status!==200){setFeedback('Could not change your subscription. Please check membership and try again.');return}
+        setFeedback(data.action==='updates'?'Update preference saved.':'')
+      }
+      setSubscription({subscribed:data.subscribed===true,followups:data.followups===true,creatorAdmin:data.creatorAdmin===true})
       setStatus(data.allowed === true && data.status === 200
         ? 'allowed'
-        : data.status === 401 ? 'login' : data.status === 403 ? 'denied' : 'unavailable')
+        : data.status === 401 ? 'login' : data.reason === 'subscription-required' ? 'subscribe' : data.status === 403 || data.reason === 'not-approved' ? 'denied' : 'unavailable')
     }
     window.addEventListener('message', receive)
     const timer = window.setInterval(() => {
@@ -35,6 +53,7 @@ export default function AfterHoursGate({ area, children }) {
       window.removeEventListener('message', receive)
       window.clearInterval(timer)
       window.clearTimeout(timeout)
+      window.clearTimeout(actionTimer.current);activeAction.current=false;setPending(false)
     }
   }, [area, attempt])
 
@@ -61,8 +80,8 @@ export default function AfterHoursGate({ area, children }) {
       tabIndex={-1}
       referrerPolicy="no-referrer"
     />
-    {status === 'allowed' ? <>{children}</> : (
-      <AfterHoursPublicProfile area={area} accessStatus={status} onRetry={retry} />
+    {status === 'allowed' ? <CreatorSubscriptionContext.Provider value={{subscription,update,pending,feedback}}>{children}</CreatorSubscriptionContext.Provider> : (
+      <AfterHoursPublicProfile area={area} accessStatus={status} onRetry={retry} onSubscription={update} pending={pending} feedback={feedback} />
     )}
   </>
 }

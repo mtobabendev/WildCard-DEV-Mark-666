@@ -1,3 +1,4 @@
+import CreatorSubscriptionControls from './components/CreatorSubscriptionControls.jsx'
 import PennyFirstPost from './components/PennyFirstPost.jsx';
 import PennySharedReelPost from './components/PennySharedReelPost.jsx';
 import OctoberMagazine from './components/OctoberMagazine.jsx';
@@ -274,9 +275,10 @@ export default function PennyAfterHours() {
         <section className="penny-fans__membership" aria-label="Free subscription and tipping">
           <div>
             <p className="penny-fans__eyebrow">SUBSCRIPTION</p>
-            <p className="penny-fans__membership-status" aria-label="Subscribed for free; no account or payment required">
-              <strong><span aria-hidden="true">✓</span> SUBSCRIBED</strong><span>FREE</span>
+            <p className="penny-fans__membership-status" aria-label="Free creator access; no payment required">
+              <strong><span aria-hidden="true">✓</span> FREE ACCESS</strong><span>FREE</span>
             </p>
+            <CreatorSubscriptionControls/>
           </div>
           <a
             className="penny-fans__tip-coin"

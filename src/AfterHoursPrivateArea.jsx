@@ -1,3 +1,4 @@
+import CreatorSubscriptionControls from './components/CreatorSubscriptionControls.jsx'
 import { useCallback, useEffect, useState } from 'react'
 import { ashleyTimeCapsulePosts } from './ashleyArchive.js'
 import {creatorTabs,creatorTabLabel} from './creator-profile-routes.js'
@@ -230,7 +231,7 @@ export default function AfterHoursPrivateArea({ area }) {
 
   const content = <>
     <section className={desktop ? 'ah-desktop__subscription' : 'penny-fans__membership'} aria-label="Membership">
-      <div><small>MEMBERSHIP</small><p>Approved member · Free access</p></div>
+      <div><small>MEMBERSHIP</small><p>Free creator access</p><CreatorSubscriptionControls/></div>
       <a href={PARTY + '/?app=messenger'}>Messenger ↗</a>
     </section>
     {area === 'erica'

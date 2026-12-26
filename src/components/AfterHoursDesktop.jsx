@@ -1,3 +1,4 @@
+import CreatorSubscriptionControls from './CreatorSubscriptionControls.jsx'
 import PennyFirstPost from './PennyFirstPost.jsx'
 import PennySharedReelPost from './PennySharedReelPost.jsx'
 import OctoberMagazine from './OctoberMagazine.jsx';
@@ -245,7 +246,7 @@ export default function AfterHoursDesktop() {
       </section>
 
       <section className="ah-desktop__subscription" aria-label="Subscription details">
-        <div><small>SUBSCRIPTION</small><strong>Free to explore</strong><span>No paid subscription or automatic renewal is enabled.</span></div>
+        <div><small>SUBSCRIPTION</small><strong>Free to explore</strong><span>No paid subscription or automatic renewal is enabled.</span><CreatorSubscriptionControls/></div>
         <button type="button" onClick={() => chooseTab('posts')}>Explore free posts</button>
       </section>
       <PennyAfterHoursSpinner managed={managed} />
@@ -319,8 +320,8 @@ export default function AfterHoursDesktop() {
       {tab === 'videos' && <PennyPrivateCollections view='reels' />}
 
       {tab === 'subscription' && <section className="ah-desktop__info-panel">
-        <h2>Free creator previews</h2>
-        <p>Public posts and media are available to explore. Payment via the WildCard DEV Square link is an optional donation. It does not purchase a membership or unlock private content.</p>
+        <h2>Free creator subscription</h2><CreatorSubscriptionControls/>
+        <p>Subscribed members can explore the private collections. Payment via the WildCard DEV Square link is an optional donation. It does not purchase a membership or unlock private content.</p>
         <a href={SQUARE} target="_blank" rel="noopener noreferrer">Support WildCard DEV ♡</a>
       </section>}
       {tab === 'about' && <section className="ah-desktop__info-panel">
