@@ -210,7 +210,7 @@ export default function AfterHoursPrivateArea({ area }) {
     </nav>
     {tab === 'posts' ? <section className={desktop ? 'ah-desktop__posts' : 'penny-fans__feed'} aria-label={name + ' posts'}>
       <label className="creator-member__search">Search posts <input type="search" value={query} onChange={e=>setQuery(e.target.value)} /></label>
-      <ManagedPosts data={feed} name={name} desktop={desktop} query={query} />
+      <ManagedPosts data={feed} area={area} name={name} desktop={desktop} query={query} />
       {archive&&<button type="button" className="creator-member__music-shortcut" onClick={()=>openFeature('time-capsule')}>Explore Ashley's Time Capsule</button>}
       {builtinVisible(managed,'spotlight')&&(!query.trim()||(spotlight.title+' '+spotlight.copy).toLowerCase().includes(query.trim().toLowerCase()))&&<article className={desktop ? 'ah-desktop__post' : 'penny-fans__featured-post'}>
         <header className="creator-member__post-header"><img src={profile.image} alt="" /><div><strong>{name} ♠</strong><small>Creator spotlight</small></div></header>
@@ -231,7 +231,7 @@ export default function AfterHoursPrivateArea({ area }) {
       <CreatorFeature area={area} tab="profile" member />
       {area === 'erica' && <AnnieVideoSwitcher />}
       <nav className="creator-member__links">{profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
-    </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member tarotOpenRequest={tarotOpenRequest} /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
+    </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} area={area} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member tarotOpenRequest={tarotOpenRequest} /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
   </>
 
   const menuExtras=TABS.filter(id=>!['posts','photos','videos','profile'].includes(id)).map(id=>({label:creatorTabLabel(id),action:()=>openFeature(id)}))

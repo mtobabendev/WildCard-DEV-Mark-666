@@ -268,7 +268,7 @@ export default function AfterHoursDesktop() {
       </div>}
 
       {(tab === 'posts' || tab === 'saved') && <section className="ah-desktop__posts" aria-label="Penny posts">
-        {tab === 'posts' && <><PennyFirstPost desktop query={query} /><PennySharedReelPost desktop query={query} /><ManagedPosts data={managed} name="Penny" desktop query={query} /></>}
+        {tab === 'posts' && <><PennyFirstPost desktop query={query} /><PennySharedReelPost desktop query={query} /><ManagedPosts data={managed} area="penny" name="Penny" desktop query={query} /></>}
         {posts.map(post => <article className="ah-desktop__post" key={post.id}>
           <header><img src="/static/Penny.gif" alt="" loading="lazy" />
             <div><strong>Penny Bella Morningstar ♠</strong><small>{post.date}</small></div>

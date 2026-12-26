@@ -1,0 +1,4 @@
+.pny-post-lock{display:grid;justify-items:center;gap:8px;padding:22px 14px;min-height:145px;text-align:center;background:linear-gradient(135deg,#29172f,#190f25);border:1px solid #9a638f;border-radius:12px;margin:10px 0;color:#ffe3f6}
+.pny-post-lock button{background:#49265c;border:1px solid #d59acb;border-radius:10px;min-height:44px;color:#ffe3f6;padding:9px 16px;font:inherit;font-weight:700;max-width:100%;cursor:pointer}
+.pny-post-lock button:disabled{opacity:.7;cursor:wait}
+.pny-post-lock small{color:#dcc5dc}

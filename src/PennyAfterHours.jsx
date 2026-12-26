@@ -301,7 +301,7 @@ export default function PennyAfterHours() {
           <section className="penny-fans__feed" aria-label="Penny's creator posts">
             <PennyFirstPost />
             <PennySharedReelPost />
-            <ManagedPosts data={managed} name="Penny" />
+            <ManagedPosts data={managed} area="penny" name="Penny" />
             {builtinVisible(managed,'nurse')&&(<article className="penny-fans__featured-post penny-fans__image-post" aria-labelledby="penny-nurse-news">
               <header className="penny-fans__featured-header">
                 <img

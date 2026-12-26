@@ -36,3 +36,11 @@ export async function exportAccount(snapshot,fetcher){
  }
  return {currency:'PNY',startingBalance:6666,account:snapshot.account.handle,version:snapshot.version,wallet:snapshot.wallet,actions:rows};
 }
+
+export async function unlockAccountPost(snapshot,{surface,area,postId,price},requestId=globalThis.crypto.randomUUID(),fetcher){
+ const action={game:'unlock-post',surface,area,postId,price};
+ const data=await accountRequest({method:'POST',body:{accountId:snapshot.account.id,version:snapshot.version,requestId,action},fetcher});
+ const key=surface+'/'+area+'/'+postId;
+ if(!validSnapshot(data)||data.account.id!==snapshot.account.id||data.version<snapshot.version||data.wallet.unlocks?.[key]!==true)throw Error('Unlock could not be verified. Reload the post.');
+ return data;
+}

@@ -1,5 +1,7 @@
 import { useCallback,useEffect,useState } from 'react'
 import ViewportVideo from './ViewportVideo.jsx'
+import {fetchAccountWallet,unlockAccountPost} from './pny-account-client.js'
+import './PnyPostUnlock.css'
 const PARTY='https://party.wildcarddev.com'
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const empty={content:{bannerId:null,coverVideoId:null,avatarId:null,profileVideoId:null,posts:[]},media:[]}
@@ -110,15 +112,44 @@ export function BuiltinLink({data,id}){
   const link=builtinOverride(data,id).link
   return typeof link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(link)?<p><a href={link}>Open page</a></p>:null
 }
-export function ManagedPosts({data,name,desktop=false,query=''}) {
+const postKey=(area,id)=>'afterhours/'+area+'/'+id
+const hasPrice=p=>Number.isSafeInteger(p.pnyPrice)&&p.pnyPrice>0
+export function ManagedPosts({data,name,area,desktop=false,query=''}) {
+  const [snapshot,setSnapshot]=useState(null),[busy,setBusy]=useState(null),[error,setError]=useState('')
+  const paid=data.content.posts.some(hasPrice)
+  useEffect(()=>{
+    let active=true
+    setSnapshot(null);setError('')
+    if(paid)fetchAccountWallet().then(value=>{if(active)setSnapshot(value)}).catch(()=>{})
+    return ()=>{active=false}
+  },[area,paid])
+  async function unlock(p){
+    if(busy)return
+    setBusy(p.id);setError('')
+    try{
+      const current=await fetchAccountWallet()
+      setSnapshot(current)
+      if(current.wallet.unlocks?.[postKey(area,p.id)]===true)return
+      const result=await unlockAccountPost(current,{surface:'afterhours',area,postId:p.id,price:p.pnyPrice})
+      setSnapshot(result)
+    }catch(e){setError(e.message||'PNY wallet unavailable. Retry the unlock.')}
+    finally{setBusy(null)}
+  }
   const search=query.trim().toLowerCase()
   return data.content.posts.filter(p=>!search||[p.title,p.body].some(x=>typeof x==='string'&&x.toLowerCase().includes(search))).map(p=>{
-    const item=lookup(data,p.mediaId)
+    const item=lookup(data,p.mediaId),locked=hasPrice(p)&&snapshot?.wallet?.unlocks?.[postKey(area,p.id)]!==true
     return <article key={p.id} className={desktop?'ah-desktop__post':'penny-fans__featured-post'} aria-label={p.title}>
       <div style={{padding:16}}><small>{name} ♠</small><h2>{p.title}</h2><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{p.body}</p>
+      {locked?<section className="pny-post-lock" aria-label="Locked post">
+        <strong>🔒 Locked post</strong>
+        <button type="button" disabled={Boolean(busy)} onClick={()=>unlock(p)}>{busy===p.id?'Checking wallet…':'Unlock for '+p.pnyPrice.toLocaleString()+' PNY'}</button>
+        <small>{snapshot?'Balance: '+snapshot.wallet.balance.toLocaleString()+' PNY':'Account wallet will be checked.'}</small>
+        <small>Free play coins · No real money</small>
+        {error&&<small role="status">{error}</small>}
+      </section>:<>
       {item?.type?.startsWith('image/')&&<img loading="lazy" src={src(item.id)} alt={p.title} className="wcd-fluid-media"/>}
       {item?.type?.startsWith('video/')&&<ViewportVideo key={item.id} loop budgeted respectReducedMotion src={src(item.id)} aria-label={p.title} className="wcd-fluid-media"/>}
-      {typeof p.link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(p.link)&&<p><a href={p.link}>Open page ↗</a></p>}</div>
+      {typeof p.link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(p.link)&&<p><a href={p.link}>Open page ↗</a></p>}</>}</div>
     </article>
   })
 }
