@@ -272,15 +272,29 @@ async function browser(mode,width,height,watch=false){
    await call('Page.navigate',{url:origin+'/erica/after-hours?performance='+mode});
    await verifyEricaSocialLinks('Erica public links',testWidth);
    await verifyEricaMagazine(testWidth);
+   // Simulate the trusted bridge in the local browser fixture; never subscribe a real account.
+   await until(()=>evaluate(`(()=>{
+     const frame=document.querySelector('iframe[title="Secure WildCard membership verification"]');
+     if(!frame?.contentWindow)return false;
+     const button=[...document.querySelectorAll('.afterhours-public__access button')].find(b=>b.textContent.includes('Subscribe free'));
+     if(button)return true;
+     window.dispatchEvent(new MessageEvent('message',{origin:'https://party.wildcarddev.com',source:frame.contentWindow,data:{type:'wildcard:afterhours:access:v1',area:'erica',allowed:false,status:403,reason:'subscription-required'}}));
+     return false;
+   })()`),'Erica locked free subscription screen '+testWidth);
+   assert.equal(await evaluate("!!document.querySelector('#penny-after-gallery')"),false,'Unsubscribed creator content remains locked');
+   assert.equal(await evaluate("document.querySelector('.afterhours-public__access input[type=checkbox]').checked"),false,'Optional updates off by default');
+   await evaluate("([...document.querySelectorAll('.afterhours-public__access button')].find(b=>b.textContent.includes('Subscribe free'))).click()");
+   await until(()=>evaluate("!![...document.querySelectorAll('.afterhours-public__access button')].find(b=>b.disabled&&b.textContent.includes('Subscribing'))"),'Subscribe request pending');
    // Local fixture only: simulate the verified member bridge response. The live gate and credentials remain untouched.
    await until(()=>evaluate(`(()=>{
      const frame=document.querySelector('iframe[title="Secure WildCard membership verification"]');
      if(!frame?.contentWindow)return false;
      const root=document.querySelector('#penny-after-gallery > .creator-display--video-cards');
      if(root?.querySelectorAll('.penny-after-orbit__panel').length===8)return true;
-     window.dispatchEvent(new MessageEvent('message',{origin:'https://party.wildcarddev.com',source:frame.contentWindow,data:{type:'wildcard:afterhours:access:v1',area:'erica',allowed:true,status:200}}));
+     window.dispatchEvent(new MessageEvent('message',{origin:'https://party.wildcarddev.com',source:frame.contentWindow,data:{type:'wildcard:afterhours:access:v1',area:'erica',allowed:true,status:200,action:'subscribe',subscribed:true,followups:false}}));
      return false;
    })()`),'Erica fixture member orbit '+testWidth);
+   assert.equal(await evaluate("!![...document.querySelectorAll('.creator-subscription-controls button')].find(b=>b.textContent==='Unsubscribe')"),true,'Subscription controls appear after subscribing');
    const bioPreview="Hey, gorgeous! I'm Erica, WildCard DEV's Director of IT, resident brunette troublemaker, and living proof that intelligence and sex appeal make a dangerously good combination. 💋";
    const bioParagraphs=["By day, I'm building technology, experimenting in my lab, and keeping the WildCard DEV girls connected. After hours? Well, let's just say my wardrobe becomes considerably less professional. 😈","I love photography, cosplay, lingerie, experimenting with new ideas, and teasing the imagination. I'm confident, adventurous, naturally curious, and not particularly good at behaving myself.","This is where you get to discover a more personal side of me, with exclusive photoshoots, videos, behind-the-scenes moments, and a few surprises.","Have an idea for my next photoshoot? Don't be shy about sliding into my messages. I love hearing what sparks your imagination.","Now, an important question before we get better acquainted…","Do you prefer me in my lab coat, my lingerie, or something that leaves a little more to the imagination?","Come explore my world. 🖤","XOXO, Erica ♠"];
    assert.equal(await evaluate("document.querySelector('.penny-fans__bio').textContent"),bioPreview,'Erica exact approved intro');
