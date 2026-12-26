@@ -28,6 +28,6 @@ test('private frame reuses Party grant checks and trusts only the exact Party or
   assert.match(component, /event\.source !== frameRef\.current\?\.contentWindow/)
   assert.match(component, /data\.area !== selectedArea/)
   assert.match(component, /referrerPolicy="origin"/)
-  assert.match(gate, /status === 'allowed' \? <>\{children\}<\/>/)
+  assert.match(gate, /status === 'allowed' \? <CreatorSubscriptionContext.Provider[^>]+>\{children\}<\/CreatorSubscriptionContext.Provider>/)
   assert.doesNotMatch(gate, /approved-members media vault/)
 })
