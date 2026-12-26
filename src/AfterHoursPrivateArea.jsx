@@ -62,8 +62,8 @@ const PENNY_CREATOR_FRIEND = {
   videos: { cover: PENNY_FRIEND_VIDEO, avatar: PENNY_FRIEND_VIDEO, avatarOffset: 10 },
 }
 
-function CreatorFriends({ area, desktop = false }) {
-  return <section className={'penny-fans__friends' + (desktop ? ' ah-desktop__friend-panel' : '')} aria-label="WildCard creator profiles">
+function CreatorFriends({ area, desktop = false, horizontal = false }) {
+  return <section className={'penny-fans__friends' + (desktop ? ' ah-desktop__friend-panel' : '') + (horizontal ? ' creator-member__friend-row' : '')} aria-label="WildCard creator profiles">
     <h2>FRIENDS <span>{CREATORS.filter(id => id !== area).length}</span></h2>
     <div className="penny-fans__friend-list">
       {CREATORS.filter(id => id !== area).map(id => {
@@ -78,6 +78,31 @@ function CreatorFriends({ area, desktop = false }) {
           <img src={LABEL[id].image} alt="" loading="lazy" />
           <strong>{LABEL[id].short}</strong><small>WildCard DEV</small>
         </a>
+      })}
+    </div>
+  </section>
+}
+
+const FEATURED = {
+  lucy: [
+    { label: 'Photo collections', tab: 'photos', image: '/static/lucy-orbit/Lucy1.webp' },
+    { label: 'Reels & videos', tab: 'videos', image: '/static/Lucy_OnlyFans_Loop.webp' },
+    { label: 'Meet Lucy', tab: 'profile', image: '/static/LucyAthleticDirector.webp' },
+    { label: 'Strip-A-Gram', href: PARTY + '/stripagram/?profile=lucy', image: '/static/Lucy_Stripagram_Loop.webp' },
+  ],
+}
+
+function CreatorFeaturedRow({ area, name, onSelect }) {
+  const cards = FEATURED[area]
+  if (!cards) return null
+  return <section className="creator-member__featured" aria-label={name + ' featured content'}>
+    <h2>Featured</h2>
+    <div className="creator-member__featured-list">
+      {cards.map(card => {
+        const body = <><img src={card.image} alt="" loading="lazy" decoding="async"/><span>{card.label}</span></>
+        return card.href
+          ? <a key={card.label} className="creator-member__featured-card" href={card.href}>{body}</a>
+          : <button key={card.label} type="button" className="creator-member__featured-card" onClick={() => onSelect(card.tab)}>{body}</button>
       })}
     </div>
   </section>
@@ -113,7 +138,8 @@ function AnnieVideoSwitcher() {
 export default function AfterHoursPrivateArea({ area }) {
   const profile = LABEL[area]
   const TABS = creatorTabs(area)
-  const managed = useManagedContent(area, area === 'erica' ? 60_000 : 0)
+  const creatorStats = area === 'erica' || area === 'lucy'
+  const managed = useManagedContent(area, creatorStats ? 60_000 : 0)
   const archive = area === 'ashley' ? {...managed, content: {...managed.content, posts: ashleyTimeCapsulePosts(managed)}} : null
   const feed = archive ? {...managed,content:{...managed.content,posts:managed.content.posts.filter(post=>!archive.content.posts.some(item=>item.mediaId===post.mediaId))}} : managed
   const [tab, setTab] = useState(() => {
@@ -178,7 +204,7 @@ export default function AfterHoursPrivateArea({ area }) {
       {(area === 'lucy' ? LUCY_MEMBER_BIO : ERICA_MEMBER_BIO).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       <p><strong>{area === 'lucy' ? '— Lucy ♠' : 'XOXO, Erica ♠'}</strong></p>
     </div> : more && <p className="creator-member__description">Explore {name}’s original WildCard DEV creator pages and approved member collections.</p>}
-    <nav className="creator-member__links" aria-label={name + ' links'}>
+    <nav className={'creator-member__links' + (area === 'lucy' ? ' creator-member__social-row' : '')} aria-label={name + ' links'}>
       {area==='kandy'&&<button type="button" onClick={()=>openFeature('tarot')}>Art & Tarot</button>}
       {area==='ashley'&&<><button type="button" onClick={()=>openFeature('memorial')}>Memorial</button><button type="button" onClick={()=>openFeature('time-capsule')}>Time Capsule</button></>}
       {profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}>{link.name} ↗</a>)}
@@ -191,10 +217,12 @@ export default function AfterHoursPrivateArea({ area }) {
     ? <section className="ah-desktop__identity">
         <div className={'ah-desktop__identity-top' + (expanded ? ' is-avatar-expanded' : '')}>{avatar}{avatarAnimated&&pause}<PennyProfileActions area={area} name={name} /></div>
         {intro}
+        <CreatorFeaturedRow area={area} name={name} onSelect={openFeature} />
+        {area === 'lucy' && <CreatorFriends area={area} horizontal />}
       </section>
     : <section className={'penny-fans__profile' + (expanded ? ' penny-fans__profile--avatar-expanded' : '') + (avatarAnimated?'':' creator-member__static-avatar')}>
         {avatar}{avatarAnimated&&pause}<PennyThoughtBubble provider="gemini" placement="after-hours" /><PennyProfileActions area={area} name={name} />
-        <div className="penny-fans__intro">{intro}</div><CreatorFriends area={area} />
+        <div className="penny-fans__intro">{intro}</div><CreatorFeaturedRow area={area} name={name} onSelect={openFeature} /><CreatorFriends area={area} horizontal={area === 'lucy'} />
       </section>
 
   const content = <>
@@ -230,7 +258,7 @@ export default function AfterHoursPrivateArea({ area }) {
       <p>{profile.description}</p>
       <CreatorFeature area={area} tab="profile" member />
       {area === 'erica' && <AnnieVideoSwitcher />}
-      <nav className="creator-member__links">{profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
+      <nav className={'creator-member__links' + (area === 'lucy' ? ' creator-member__social-row' : '')}>{profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}>{link.name} ↗</a>)}</nav>
     </section> : tab==='time-capsule'&&archive ? <section className="penny-fans__about" aria-label="Ashley's Time Capsule"><h2>Ashley's Time Capsule</h2><ManagedPosts data={archive} name={name} desktop={desktop} />{!archive.content.posts.length&&<p>No Time Capsule entries are available in this session.</p>}</section> : ['art','tarot','memorial'].includes(tab) ? <CreatorFeature area={area} tab={tab} member tarotOpenRequest={tarotOpenRequest} /> : <><PennyPrivateCollections key={tab} area={area} view={tab === 'videos' ? 'reels' : tab === 'music' ? 'music' : 'galleries'} />{tab==='music'&&<CreatorFeature area={area} tab="music" member />}</>}
   </>
 
@@ -246,18 +274,18 @@ export default function AfterHoursPrivateArea({ area }) {
     </aside>
     <main className="ah-desktop__center">
       <div className="ah-desktop__sticky"><a href="/creators" aria-label="Back to creators">←</a><div><strong>{name} ♠</strong><small>WildCard DEV · After Hours</small></div></div>
-      <section className="ah-desktop__cover"><ManagedCover data={managed} className="ah-desktop__cover-video">{profile.video ? <ViewportVideo className="ah-desktop__cover-video" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="ah-desktop__cover-video" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{area === 'erica' && <EricaCoverStats data={managed} />}</section>
+      <section className="ah-desktop__cover"><ManagedCover data={managed} className="ah-desktop__cover-video">{profile.video ? <ViewportVideo className="ah-desktop__cover-video" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="ah-desktop__cover-video" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{creatorStats && <EricaCoverStats data={managed} name={name} />}</section>
       {identity}{content}
       <footer className="ah-desktop__footer">♠ WildCard DEV · Member collections remain protected</footer>
     </main>
-    <aside className="ah-desktop__right"><div className="ah-desktop__thought"><PennyThoughtBubble provider="gemini" placement="after-hours" /></div><CreatorFriends area={area} desktop /></aside>
+    <aside className="ah-desktop__right"><div className="ah-desktop__thought"><PennyThoughtBubble provider="gemini" placement="after-hours" /></div>{area !== 'lucy' && <CreatorFriends area={area} desktop />}</aside>
     <AskPenny />
   </div>
   return <main className={'penny-fans creator-member' + (area === 'kandy' ? ' creator-member--kandy' : '')}>
     <div className="penny-fans__wash" aria-hidden="true" />
     <header className="penny-fans__topbar"><a className="penny-fans__brand" href="/">♠ WildCard DEV</a><span className="penny-fans__edition">{name.toUpperCase()} / AFTER HOURS</span><a href="/creators">← Creators</a></header>
     <div className="penny-fans__shell">
-      <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image">{profile.video ? <ViewportVideo className="penny-fans__cover-image" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{area === 'erica' && <EricaCoverStats data={managed} />}<span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
+      <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image">{profile.video ? <ViewportVideo className="penny-fans__cover-image" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{creatorStats && <EricaCoverStats data={managed} name={name} />}<span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
       {identity}{content}
       <CreatorMenu {...menuProps} />
       <AskPenny />

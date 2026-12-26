@@ -17,10 +17,11 @@ test('Erica counts actual ready catalog photos and videos, not posts, audio, dup
   assert.equal(countCreatorMedia({ ...record, inventoryUnavailable: true }), null)
 })
 
-test('both Erica member covers use the real catalog and the isolated refresh; public cover stays private', () => {
+test('both Erica and Lucy member covers use the real catalog and the isolated refresh; public cover stays private', () => {
   const member = read('src/AfterHoursPrivateArea.jsx')
-  assert.equal([...member.matchAll(/area === 'erica' && <EricaCoverStats data=\{managed\} \/>/g)].length, 2)
-  assert.match(member, /useManagedContent\(area, area === 'erica' \? 60_000 : 0\)/)
+  assert.equal([...member.matchAll(/creatorStats && <EricaCoverStats data=\{managed\} name=\{name\} \/>/g)].length, 2)
+  assert.match(member, /const creatorStats = area === 'erica' \|\| area === 'lucy'/)
+  assert.match(member, /useManagedContent\(area, creatorStats \? 60_000 : 0\)/)
   assert.doesNotMatch(read('src/components/AfterHoursPublicProfile.jsx'), /EricaCoverStats/)
   const managed = read('src/components/ManagedCreatorContent.jsx')
   assert.match(managed, /active && refreshMs && !document.hidden/)

@@ -27,3 +27,28 @@
 .creator-member .ah-desktop__tabs { flex-wrap:wrap; }
 .creator-member .ah-desktop__tabs button { min-width:max-content; }
 #creator-member-tabs { scroll-margin-top:70px; }
+
+/* Shared swipe rows, enabled on Lucy's creator profile. */
+.creator-member__links.creator-member__social-row {
+  min-width: 0; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: #cc83bd #281335; padding: 4px 2px 8px;
+}
+.creator-member__social-row > * { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+.creator-member__featured { grid-column: 1/-1; min-width: 0; margin: 0 0 12px; }
+.creator-member__featured h2 { margin: .3rem 0 .7rem; font-size: .83rem; color: #f8c5ec; letter-spacing: .08em; }
+.creator-member__featured-list {
+  display: flex; flex-wrap: nowrap; gap: .75rem; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: #cc83bd #281335; padding: 4px 2px 10px;
+}
+.creator-member__featured-card {
+  flex: 0 0 clamp(116px, 31vw, 160px); min-width: 0; display: grid;
+  padding: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid #965b8a;
+  border-radius: .8rem; background: #25132e; color: #ffe6fa; text-align: left;
+  font: inherit; text-decoration: none; cursor: pointer;
+}
+.creator-member__featured-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 25%; }
+.creator-member__featured-card span { display: block; padding: 8px; font-size: .8rem; font-weight: 700; overflow-wrap: anywhere; }
+.creator-member__featured-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.creator-member.ah-desktop .creator-member__friend-row .penny-fans__friend-list { flex-wrap: nowrap; }

@@ -46,7 +46,11 @@ export const LABEL = {
     name: 'Lucy', short: 'Lucy', headline: 'Athletic Director',
     description: 'Meet Lucy, WildCard DEV’s Athletic Director. Explore her creative projects and member collections.',
     image: '/static/LucyAthleticDirector.webp', video: '/static/LucyAthleticDirector.webm',
-    links: [{ name: 'Stripagram', href: PARTY + '/stripagram/?profile=lucy' }],
+    links: [
+      { name: 'Strip-A-Gram', href: PARTY + '/stripagram/?profile=lucy', icon: 'stripagram' },
+      { name: 'WildCard DEV on X', href: 'https://x.com/Dev_WildCard', icon: 'x' },
+      { name: 'LinkedOut', href: '/lucy/linkedout/' },
+    ],
   },
   erica: {
     name: 'Erica', short: 'Erica', headline: 'Director of IT',

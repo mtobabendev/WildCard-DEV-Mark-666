@@ -4,7 +4,7 @@ import { countCreatorMedia } from './creatorMediaCounts.js'
 import './PennyCoverCount.css'
 import './EricaCoverStats.css'
 
-export default function EricaCoverStats({ data }) {
+export default function EricaCoverStats({ data, name = 'Erica' }) {
   const counts = countCreatorMedia(data)
   const [likes, setLikes] = useState(INITIAL_LIKES_TENTHS)
   const [reduceMotion, setReduceMotion] = useState(() =>
@@ -40,7 +40,7 @@ export default function EricaCoverStats({ data }) {
       document.removeEventListener('visibilitychange', syncVisibility)
     }
   }, [reduceMotion])
-  return <div className="penny-cover-count erica-cover-stats" aria-label="Erica media inventory and simulated popularity" aria-live="off">
+  return <div className="penny-cover-count erica-cover-stats" aria-label={name + ' media inventory and simulated popularity'} aria-live="off">
     <span className="erica-cover-stats__stat">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>
       <span>{counts?.photos ?? '—'}</span><span className="penny-cover-count__unit">Photos</span>
