@@ -5,7 +5,7 @@ import AfterHoursPublicProfile from './AfterHoursPublicProfile.jsx'
 // Account cookies stay on party.wildcarddev.com. The frame asks Party's server;
 // this page never receives a credential, session token, or account ID.
 const PARTY = 'https://party.wildcarddev.com'
-const AREA_LABELS = { penny: 'Penny', kandy: 'Kandy', ashley: 'Ashley', lucy: 'Lucy', erica: 'Erica' }
+const AREA_LABELS = { penny: 'Penny', kandy: 'Kandy', ashley: 'Ashley', lucy: 'Lucy', erica: 'Erica', beth: 'Beth', jenna: 'Jenna', annie: 'Annie', ling: 'Ling' }
 
 export default function AfterHoursGate({ area, children }) {
   const frameRef = useRef(null)

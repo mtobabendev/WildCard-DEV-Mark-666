@@ -164,6 +164,38 @@
     {
       "source": "/jenn/after-hours/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/beth/after-hours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/beth/after-hours/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/jenna/after-hours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/jenna/after-hours/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/annie/after-hours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/annie/after-hours/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ling/after-hours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ling/after-hours/",
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -410,6 +442,78 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/beth/after-hours",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/beth/after-hours/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/jenna/after-hours",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/jenna/after-hours/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/annie/after-hours",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/annie/after-hours/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/ling/after-hours",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/ling/after-hours/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
         }
       ]
     }

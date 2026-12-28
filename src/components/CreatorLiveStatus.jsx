@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import './CreatorLiveStatus.css'
-const AREAS=['penny','kandy','ashley','lucy','erica']
+const AREAS=['penny','kandy','ashley','lucy','erica','beth','jenna','annie','ling']
 const PARTY='https://party.wildcarddev.com'
 export const liveHref=area=>PARTY+'/?app=live&area='+encodeURIComponent(area)
 export function useLiveRooms(enabled=true){

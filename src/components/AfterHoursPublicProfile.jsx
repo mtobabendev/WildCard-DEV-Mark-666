@@ -66,6 +66,27 @@ export const LABEL = {
     ],
   },
 
+  beth: {
+    name: 'Beth', short: 'Beth', headline: "Penny's intern",
+    description: "Beth is Penny’s intern at WildCard DEV. Follow her creative work and behind-the-scenes updates.", image: '/static/wildcard-logo-main.png',
+    links: [{name:'Strip-A-Gram',href:PARTY+'/stripagram/?profile=beth',icon:'stripagram'}],
+  },
+  jenna: {
+    name: 'Jenna', short: 'Jenna', headline: "Penny's administrative assistant",
+    description: "Jenna is Penny’s administrative assistant at WildCard DEV. Follow her office updates and creative projects.", image: '/static/wildcard-logo-main.png',
+    links: [{name:'Strip-A-Gram',href:PARTY+'/stripagram/?profile=jenna',icon:'stripagram'}],
+  },
+  annie: {
+    name: 'Annie', short: 'Annie', headline: "Erica's administrative assistant",
+    description: "Annie is Erica’s administrative assistant at WildCard DEV. Follow her IT team updates and creative projects.", image: '/static/wildcard-logo-main.png',
+    links: [{name:'Strip-A-Gram',href:PARTY+'/stripagram/?profile=annie',icon:'stripagram'}],
+  },
+  ling: {
+    name: 'Ling', short: 'Ling', headline: "Head Server Technician",
+    description: "Ling is Erica’s head server technician at WildCard DEV. Follow her server-room updates and creative projects.", image: '/static/wildcard-logo-main.png',
+    links: [{name:'Strip-A-Gram',href:PARTY+'/stripagram/?profile=ling',icon:'stripagram'}],
+  },
+
   jenn: {
     name: 'Jenn', short: 'Jenn', headline: 'Original art & animation',
     description: 'Explore original AI animations, HeroClix-inspired characters and creative artwork.',

@@ -19,7 +19,7 @@ function storedSaves() {
 export default function PennyProfileActions({ area = 'penny', name = 'Penny' } = {}) {
   const profileId = area === 'penny' ? PROFILE_ID : 'profile:' + area
   const shareUrl = area === 'penny' ? PENNY_SHARE_URL : 'https://www.wildcarddev.com/' + area + '/after-hours'
-  const creatorInbox = ['penny', 'kandy', 'ashley', 'lucy', 'erica'].includes(area)
+  const creatorInbox = ['penny', 'kandy', 'ashley', 'lucy', 'erica', 'beth', 'jenna', 'annie', 'ling'].includes(area)
   const messageUrl = creatorInbox ? PENNY_MESSAGE_URL + '&creator=' + encodeURIComponent(area) : PENNY_MESSAGE_URL
   const [saved, setSaved] = useState(() => storedSaves().includes(profileId))
   const [stuck, setStuck] = useState(false)

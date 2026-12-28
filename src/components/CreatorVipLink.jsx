@@ -1,5 +1,5 @@
 import './CreatorVipLink.css'
-const AREAS=['penny','kandy','ashley','lucy','erica']
+const AREAS=['penny','kandy','ashley','lucy','erica','beth','jenna','annie','ling']
 export const vipHref=area=>'https://party.wildcarddev.com/?app=messenger&view=vip&area='+encodeURIComponent(area)
 export default function CreatorVipLink({area,name}){
  if(!AREAS.includes(area))return null

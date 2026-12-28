@@ -1,5 +1,5 @@
 // One canonical profile URL per creator. Old public URLs keep their query parameters.
-export const CREATOR_IDS = ['penny','kandy','lucy','erica','ashley','jenn']
+export const CREATOR_IDS = ['penny','kandy','lucy','erica','ashley','beth','jenna','annie','ling','jenn']
 const legacy = {
   '/kandy/showcase': ['kandy','music'],
   '/lucy/showcase': ['lucy','profile'],
