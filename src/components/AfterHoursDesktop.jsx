@@ -1,3 +1,4 @@
+import {CreatorLiveLink} from './CreatorLiveStatus.jsx'
 import CreatorDiscover from './CreatorDiscover.jsx'
 import CreatorSubscriptionControls, {CreatorInboxIndicator} from './CreatorSubscriptionControls.jsx'
 import PennyFirstPost from './PennyFirstPost.jsx'
@@ -233,7 +234,7 @@ export default function AfterHoursDesktop() {
           <PennyProfileActions />
         </div>
         <h1>Penny Bella Morningstar <span title="WildCard DEV creator">♠</span></h1>
-             <CreatorInboxIndicator/>
+             <CreatorInboxIndicator/><CreatorLiveLink area="penny"/>
         <p className="ah-desktop__handle">@PennyAfterHours · DIGITAL MUSE · AFTER-HOURS HOST</p>
         <p className="ah-desktop__online">● Digital host online</p>
         <PennyAfterHoursBio />

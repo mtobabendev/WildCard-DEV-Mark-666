@@ -2,12 +2,14 @@ import {useRef,useState} from 'react'
 import {CREATOR_IDS} from '../creator-profile-routes.js'
 import {LABEL} from './AfterHoursPublicProfile.jsx'
 import './CreatorDiscover.css'
+import {useLiveRooms,liveHref} from './CreatorLiveStatus.jsx'
 
 // Existing public creator profiles are the source of truth. Links always enter
 // each creator's own access gate; the discover panel never loads private media.
 export default function CreatorDiscover({area,desktop=false}){
  const dialog=useRef(null),button=useRef(null)
  const [open,setOpen]=useState(false),[query,setQuery]=useState('')
+ const liveRooms=useLiveRooms(open)
  const ordered=[...CREATOR_IDS.filter(id=>id!==area),...CREATOR_IDS.filter(id=>id===area)]
  const needle=query.trim().toLowerCase()
  const results=ordered.filter(id=>[LABEL[id]?.name,LABEL[id]?.headline,id].join(' ').toLowerCase().includes(needle))
@@ -21,6 +23,7 @@ export default function CreatorDiscover({area,desktop=false}){
      <section className="creator-discover__panel">
        <header><div><small>♠ WildCard DEV</small><h2>Discover creators</h2></div><button type="button" onClick={close} aria-label="Close Discover">×</button></header>
        <label>Find a creator<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name or interest"/></label>
+       {liveRooms.some(room=>results.includes(room.area))&&<nav className="creator-live-discover" aria-label="Live broadcasts">{liveRooms.filter(room=>results.includes(room.area)).map(room=><a className="creator-live-link" key={room.area} href={liveHref(room.area)}><span aria-hidden="true"/>Watch {LABEL[room.area].short} live</a>)}</nav>}
        <div className="creator-discover__grid">
          {results.map(id=>{const profile=LABEL[id];return <a key={id} href={'/'+id+'/after-hours'} className="creator-discover__card" aria-current={id===area?'page':undefined}>
            <img src={profile.image} alt="" loading="lazy" decoding="async"/>

@@ -1,3 +1,4 @@
+import {CreatorLiveLink} from './components/CreatorLiveStatus.jsx'
 import CreatorDiscover from  './components/CreatorDiscover.jsx'
 import CreatorActivity, {CreatorMessages} from './components/CreatorActivity.jsx'
 import {CreatorFeedTools,CreatorSaveButton} from './components/CreatorFeedTools.jsx'
@@ -219,7 +220,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const personalizedBio = area === 'erica' || area === 'lucy'
   const intro = <>
     <h1>{profile.name} <span>♠</span></h1>
-             <CreatorInboxIndicator/>
+             <CreatorInboxIndicator/><CreatorLiveLink area={area}/>
     <p className={desktop ? 'ah-desktop__handle' : 'penny-fans__handle'}>WildCard DEV · {profile.headline}</p>
     <p className="penny-fans__bio">{area === 'erica' ? ERICA_MEMBER_INTRO : area === 'lucy' ? <>{LUCY_MEMBER_INTRO[0]}<br /><br />{LUCY_MEMBER_INTRO[1]}</> : profile.description}</p>
     <button type="button" className={desktop ? 'ah-desktop__text-button' : 'penny-fans__bio-toggle'}

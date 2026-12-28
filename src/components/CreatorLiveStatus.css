@@ -1,0 +1,5 @@
+.creator-live-link{display:inline-flex;align-items:center;gap:.5rem;color:#ffe7f4!important;background:#5c2545;border:1px solid #d58abd;border-radius:8px;padding:.42rem .7rem;min-height:44px;box-sizing:border-box;max-width:100%;font-weight:700;text-decoration:none}
+.creator-live-link span[aria-hidden]{width:.65rem;height:.65rem;border-radius:50%;background:#ff8abc;box-shadow:0 0 8px #de73b3;flex:none}
+.creator-live-link:focus-visible{outline:2px solid white;outline-offset:3px}
+.creator-live-discover{display:flex;gap:.5rem;overflow-x:auto;padding:4px 0 8px}
+.creator-live-discover a{flex:0 0 auto}
