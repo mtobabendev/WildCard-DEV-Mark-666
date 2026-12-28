@@ -1,3 +1,4 @@
+import CreatorVipLink from './CreatorVipLink.jsx'
 import {useRef,useState} from 'react'
 import {CREATOR_IDS} from '../creator-profile-routes.js'
 import {LABEL} from './AfterHoursPublicProfile.jsx'
@@ -24,6 +25,7 @@ export default function CreatorDiscover({area,desktop=false}){
        <header><div><small>♠ WildCard DEV</small><h2>Discover creators</h2></div><button type="button" onClick={close} aria-label="Close Discover">×</button></header>
        <label>Find a creator<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name or interest"/></label>
        {liveRooms.some(room=>results.includes(room.area))&&<nav className="creator-live-discover" aria-label="Live broadcasts">{liveRooms.filter(room=>results.includes(room.area)).map(room=><a className="creator-live-link" key={room.area} href={liveHref(room.area)}><span aria-hidden="true"/>Watch {LABEL[room.area].short} live</a>)}</nav>}
+       <nav className="creator-vip-directory" aria-label="VIP channels">{results.map(id=><CreatorVipLink key={id} area={id} name={LABEL[id].short}/>)}</nav>
        <div className="creator-discover__grid">
          {results.map(id=>{const profile=LABEL[id];return <a key={id} href={'/'+id+'/after-hours'} className="creator-discover__card" aria-current={id===area?'page':undefined}>
            <img src={profile.image} alt="" loading="lazy" decoding="async"/>
@@ -36,3 +38,4 @@ export default function CreatorDiscover({area,desktop=false}){
    </dialog>
  </>
 }
+

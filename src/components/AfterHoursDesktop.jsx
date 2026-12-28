@@ -1,3 +1,4 @@
+import CreatorVipLink from './CreatorVipLink.jsx'
 import {CreatorLiveLink} from './CreatorLiveStatus.jsx'
 import CreatorDiscover from './CreatorDiscover.jsx'
 import CreatorActivity,{CreatorMessages} from './CreatorActivity.jsx'
@@ -242,7 +243,7 @@ export default function AfterHoursDesktop({feed}) {
           <PennyProfileActions />
         </div>
         <h1>Penny Bella Morningstar <span title="WildCard DEV creator">♠</span></h1>
-             <CreatorInboxIndicator/><CreatorLiveLink area="penny"/>
+             <CreatorInboxIndicator/><CreatorLiveLink area="penny"/><CreatorVipLink area="penny"/>
         <p className="ah-desktop__handle">@PennyAfterHours · DIGITAL MUSE · AFTER-HOURS HOST</p>
         <p className="ah-desktop__online">● Digital host online</p>
         <PennyAfterHoursBio />

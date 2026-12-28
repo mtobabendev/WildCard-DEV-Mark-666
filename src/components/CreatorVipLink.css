@@ -1,0 +1,4 @@
+.creator-vip-link{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;padding:.38rem .8rem;margin:.3rem .25rem .3rem 0;border:1px solid #b980bf;border-radius:12px;background:linear-gradient(130deg,#402147,#231a36);color:#ffdbf5!important;text-decoration:none!important;font-size:.88rem;font-weight:650;line-height:1.2;white-space:nowrap}
+.creator-vip-link span{font-size:1.1em;color:#efabd9}
+.creator-vip-link:focus-visible{outline:2px solid #ffd0ee;outline-offset:3px}
+.creator-vip-directory{display:flex;gap:6px;overflow-x:auto;scrollbar-color:#b980bf transparent;padding:2px 0 8px}
