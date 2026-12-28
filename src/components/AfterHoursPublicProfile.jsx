@@ -1,3 +1,4 @@
+import CreatorVipLink from './CreatorVipLink.jsx'
 import {CreatorLiveLink} from './CreatorLiveStatus.jsx'
 import { useEffect, useState } from 'react'
 import PennyProfileActions from './PennyProfileActions.jsx'
@@ -116,7 +117,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
         </span>
         <div className="afterhours-public__identity-text">
           <p className="afterhours-public__eyebrow">PUBLIC CREATOR PROFILE</p>
-          <h1>{profile.name}</h1><CreatorLiveLink area={area}/>
+          <h1>{profile.name}</h1><CreatorLiveLink area={area}/><CreatorVipLink area={area}/>
           <h2>{profile.headline}</h2>
           <p>{profile.description}</p>
         </div>
@@ -177,3 +178,4 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
     <footer className="afterhours-public__footer">WildCard DEV - {area==='jenn'?'Public art collection':'Public preview - Member collections remain private'}</footer>
   </main>
 }
+
