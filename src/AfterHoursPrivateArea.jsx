@@ -30,7 +30,7 @@ import { FRIENDS, ERICA_CREATOR_FRIEND, LUCY_CREATOR_FRIEND, PennyFriendCard } f
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './components/ManagedCreatorContent.jsx'
 
 const PARTY = 'https://party.wildcarddev.com'
-const CREATORS = ['penny', 'kandy', 'ashley', 'erica', 'lucy']
+const CREATORS = ['penny', 'kandy', 'ashley', 'erica', 'lucy', 'beth', 'jenna', 'annie', 'ling']
 
 const ERICA_MEMBER_INTRO = "Hey, gorgeous! I'm Erica, WildCard DEV's Director of IT, resident brunette troublemaker, and living proof that intelligence and sex appeal make a dangerously good combination. 💋"
 const ERICA_MEMBER_BIO = [
@@ -128,6 +128,7 @@ function AnnieVideoSwitcher() {
   return <section aria-label="Annie - Administrative Assistant" style={{marginTop:16}}>
     <h3>Annie ♠</h3>
     <p>Administrative Assistant to Erica</p>
+    <p><a href="/annie/after-hours">Annie After Hours</a> · <a href="https://party.wildcarddev.com/stripagram/?profile=annie">Strip-A-Gram</a></p>
     <button type="button" title="Tap to switch videos"
       aria-label={selected === 0 ? 'Switch to Annie After Hours video' : 'Return to Annie introduction'}
       onClick={() => { setFailed(false); setSelected(value => 1 - value) }}
@@ -178,7 +179,7 @@ export default function AfterHoursPrivateArea({ area }) {
     const frame = window.requestAnimationFrame(() => document.getElementById('creator-member-tabs')?.scrollIntoView({ block: 'start' }))
     return () => window.cancelAnimationFrame(frame)
   }, [desktop])
-  if (!profile || !['kandy', 'ashley', 'lucy', 'erica'].includes(area)) return null
+  if (!profile || !['kandy', 'ashley', 'lucy', 'erica', 'beth', 'jenna', 'annie', 'ling'].includes(area)) return null
 
   const name = profile.short
   const spotlight=builtinCopy(managed,'spotlight',{title:'Meet '+name,copy:profile.description})
@@ -249,7 +250,7 @@ export default function AfterHoursPrivateArea({ area }) {
     </section>
     {area === 'erica'
       ? <div id="penny-after-gallery"><CreatorDisplayOrbit name={name} symbol={'\u2660'} items={ERICA_GALLERY} videoCards liveTiles /></div>
-      : <PennyAfterHoursSpinner managed={managed} area={area} name={name} />}
+      : (!['beth','jenna','annie','ling'].includes(area)||managed.content.orbitCards?.some(id=>id&&id!=='blank')) ? <PennyAfterHoursSpinner managed={managed} area={area} name={name} /> : null}
     <nav id="creator-member-tabs" className={desktop ? 'ah-desktop__tabs' : 'penny-fans__tabs'} aria-label="Content sections">
       {TABS.map(id => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => choose(id)}>{creatorTabLabel(id)}</button>)}
     </nav>

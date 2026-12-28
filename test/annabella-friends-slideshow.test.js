@@ -25,9 +25,10 @@ test('sprite is a compact locally hosted WebP containing two separate 9-frame st
   assert.match(friendSource, /index \+ \(avatar && slideshow.avatarFrames \? frames : 0\)/)
 })
 
-test('all fifteen Friends are present and existing Mia / LALA setups are unchanged', () => {
+test('all nineteen Friends are present and existing Mia / LALA setups are unchanged', () => {
   const entries = [...friendSource.matchAll(/name: '[^']+', initial:/g)]
-  assert.equal(entries.length, 15)
+  assert.equal(entries.length, 19)
+  for (const name of ['Beth','Jenna','Annie','Ling']) assert.ok(friendSource.includes("name: '"+name+"', initial: '"+name[0]+"', url: '/"+name.toLowerCase()+"/after-hours'"),name)
   assert.match(friendSource, /name: 'Mia Brookes'[\s\S]*?frames: 6/)
   assert.match(friendSource, /name: 'LALA'[\s\S]*?frames: 8, avatarFrames: true/)
 })

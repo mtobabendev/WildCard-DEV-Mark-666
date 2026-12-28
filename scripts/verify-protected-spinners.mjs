@@ -307,7 +307,8 @@ async function browser(mode,width,height,watch=false){
    await until(()=>evaluate("!!document.querySelector('.creator-discover__trigger')"),'Discover trigger');
    await evaluate("document.querySelector('.creator-discover__trigger').click()");
    await until(()=>evaluate("document.querySelector('.creator-discover')?.open===true"),'Discover opens');
-   assert.equal(await evaluate("document.querySelectorAll('.creator-discover__card').length"),6,'All WildCard creators appear in Discover');
+   assert.equal(await evaluate("document.querySelectorAll('.creator-discover__card').length"),10,'All WildCard creators appear in Discover');
+   for (const id of ['beth','jenna','annie','ling']) assert.ok(await evaluate(`!!document.querySelector('.creator-discover__card[href="/${id}/after-hours"]')`),id+' discover route');
    assert.equal(await evaluate("document.querySelector('.creator-discover__card[aria-current=page]').getAttribute('href')"),'/erica/after-hours','Current creator identified');
    await evaluate("document.querySelector('.creator-discover button[aria-label=\"Close Discover\"]').click()");
    await until(()=>evaluate("!document.querySelector('.creator-discover').open"),'Discover closes');

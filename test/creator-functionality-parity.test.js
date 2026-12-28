@@ -14,7 +14,7 @@ test('other creators reuse the managed controls without inheriting Penny media',
  const model=spinner.slice(spinner.indexOf('export const PANEL_IMAGES'),spinner.indexOf('export default function')).replaceAll('export ','')
  const resolve=runInNewContext(model+';resolveOrbitCards')
  const penny=resolve(null,'penny')
- for(const area of ['kandy','ashley','lucy','erica']){
+ for(const area of ['kandy','ashley','lucy','erica','beth','jenna','annie','ling']){
   const cards=resolve(null,area)
   assert.equal(cards.length,8)
   assert.ok(cards.every(card=>!penny.some(original=>original.src===card.src)),area)

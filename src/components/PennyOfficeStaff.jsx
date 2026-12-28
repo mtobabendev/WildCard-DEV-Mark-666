@@ -21,6 +21,7 @@ export default function PennyOfficeStaff({ data }) {
       {staff.map(member => <article key={member.name} aria-label={member.name + ' - ' + member.role} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
           <h3>{member.name} ♠</h3>
           <p>{member.description}</p>
+          <p><a href={'/'+member.name.toLowerCase()+'/after-hours'}>{member.name} After Hours</a> · <a href={'https://party.wildcarddev.com/stripagram/?profile='+member.name.toLowerCase()}>Strip-A-Gram</a></p>
           <StaffVideoSwitcher data={data} member={member} />
           <p><a href={'mailto:' + member.email}>{member.email}</a></p>
           <p><a href={PHONE} aria-label={'Call ' + member.name + ' at the WildCard DEV company number'}>Call {member.name} · (402) 915-0789</a></p>
