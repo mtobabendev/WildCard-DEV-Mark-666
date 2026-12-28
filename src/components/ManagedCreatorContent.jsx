@@ -1,6 +1,8 @@
 import { useCallback,useEffect,useState } from 'react'
 import ViewportVideo from './ViewportVideo.jsx'
 import {CreatorSaveButton} from './CreatorFeedTools.jsx'
+import {isLockedMedia,paidMediaLink} from '../creator-paid-media.js'
+import './ManagedCreatorContent.css'
 const PARTY='https://party.wildcarddev.com'
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const empty={content:{bannerId:null,coverVideoId:null,avatarId:null,profileVideoId:null,posts:[]},media:[]}
@@ -26,7 +28,7 @@ export function useManagedContent(area, refreshMs = 0) {
         if(!r.ok)throw Error('Content unavailable')
         const d=await r.json()
         if(!d?.content || !Array.isArray(d.content.posts) || !Array.isArray(d.media))throw Error('Invalid content')
-        if(active && !controller.signal.aborted)setRecord({area,data:d})
+        if(active && !controller.signal.aborted)setRecord({area,data:{...d,area}})
       }catch{
         // Keep the existing cover/feed on temporary failures, but don't pass old totals off as live.
         if(refreshMs && active && !controller.signal.aborted)setRecord(old=>
@@ -56,7 +58,7 @@ const src=id=>PARTY+'/api/afterhours/media?id='+encodeURIComponent(id)
 function lookup(data,id){return typeof id==='string'&&UUID.test(id)?data.media.find(x=>x.id===id):null}
 export function managedAsset(data,field) {
   const item=lookup(data,data.content[field])
-  return item ? {...item,src:src(item.id)} : null
+  return item && !isLockedMedia(item) ? {...item,src:src(item.id)} : null
 }
 // A new asset gets a fresh element and playback state.
 function ManagedCoverVideo({video,className,poster,onFailure}) {
@@ -87,7 +89,7 @@ export function ManagedCover({data,className,children,fallbackPoster,ignoredVide
     return <ManagedCoverVideo key={video.id} video={video} className={className} poster={fallbackPoster}
       onFailure={fallbackPoster ? markVideoFailed : undefined}/>
   }
-  if(!item?.type?.startsWith('image/')||failed===item.id)return children
+  if(!item?.type?.startsWith('image/')||isLockedMedia(item)||failed===item.id)return children
   return <img className={className} src={src(item.id)} alt="Creator cover" onError={()=>setFailed(item.id)}/>
 }
 // Built-in posts remain in their original layout unless the Owner explicitly replaces their media.
@@ -98,12 +100,23 @@ export function BuiltinBody({data,id,children}){
   const body=builtinOverride(data,id).body
   return typeof body==='string'?<p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{body}</p>:children
 }
+function PaidAttachment({area,item}) {
+  const link=paidMediaLink(area,item)
+  if(!link)return <p role="status">Locked attachment unavailable.</p>
+  return <section className="creator-paid-attachment" aria-label="PennyCoin locked attachment">
+    <span aria-hidden="true" className="creator-paid-attachment__symbol">♠</span>
+    <strong>Locked {item.type?.startsWith('video/')?'video':'photo'}</strong>
+    <a href={link}>Unlock · {Number(item.pnyPrice).toLocaleString()} PNY</a>
+    <small>Use free PennyCoin. No real-money payment.</small>
+  </section>
+}
 export function BuiltinMedia({data,id,title,children}){
   const p=builtinOverride(data,id)
   if(p.mediaMode==='none')return null
   if(p.mediaMode!=='replace')return children
   const item=lookup(data,p.mediaId)
   if(!item)return <p role="status">Assigned media unavailable.</p>
+  if(isLockedMedia(item))return <PaidAttachment area={data.area} item={item}/>
   return item.type.startsWith('image/')?<img src={src(item.id)} alt={title} loading="lazy" className="wcd-fluid-media"/>:
     <ViewportVideo key={item.id} src={src(item.id)} loop budgeted respectReducedMotion aria-label={title} className="wcd-fluid-media"/>
 }
@@ -115,7 +128,7 @@ export function ManagedPosts({data,name,desktop=false,query='',compact=false,ava
   const search=query.trim().toLowerCase()
   return data.content.posts.filter(p=>!search||[p.title,p.body].some(x=>typeof x==='string'&&x.toLowerCase().includes(search))).map(p=>{
     const item=lookup(data,p.mediaId)
-    const media=<>
+    const media=isLockedMedia(item)?<PaidAttachment area={data.area} item={item}/>:<>
       {item?.type?.startsWith('image/')&&<img loading="lazy" src={src(item.id)} alt={p.title} className="wcd-fluid-media"/>}
       {item?.type?.startsWith('video/')&&<ViewportVideo key={item.id} loop budgeted respectReducedMotion src={src(item.id)} aria-label={p.title} className="wcd-fluid-media"/>}
     </>
@@ -138,6 +151,7 @@ export function ManagedProfileVideo({data}) {
   const [failed,setFailed]=useState(null)
   const markFailed=useCallback(()=>setFailed(item?.id),[item?.id])
   if (!item || !['video/mp4','video/webm'].includes(item.type)) return null
+  if(isLockedMedia(item))return null
   return <section aria-label="Profile video" style={{margin:'1rem 0'}}>
     {failed===item.id ? <p role="status">Profile video unavailable.</p> :
       <ViewportVideo key={item.id} loop budgeted respectReducedMotion src={src(item.id)}

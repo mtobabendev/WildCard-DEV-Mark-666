@@ -1,0 +1,20 @@
+.creator-paid-attachment {
+  display:grid;
+  justify-items:center;
+  gap:.65rem;
+  padding:1.25rem .75rem;
+  margin:.5rem 0;
+  border:1px solid #a3639b;
+  background:linear-gradient(155deg,#26152f,#181021);
+  color:#f9e6fa;
+  border-radius:12px;
+  text-align:center;
+}
+.creator-paid-attachment__symbol {font-size:1.8rem;color:#ef98d3;}
+.creator-paid-attachment a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.35rem 1rem;border:1px solid #e9a3d8;border-radius:12px;
+  color:#fff1fc;background:#64345f;font-weight:700;text-decoration:none;
+}
+.creator-paid-attachment a:focus-visible {outline:2px solid white;outline-offset:3px;}
+.creator-paid-attachment small {color:#d9bfdc;}

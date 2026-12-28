@@ -28,7 +28,7 @@ export function resolveOrbitCards(data, area='penny') {
     const fallback=area==='penny'?original:{...original,src:area==='kandy'?KANDY_PANEL_IMAGES[index]:'/static/orbit-card-placeholder.svg'}
     if(id==null)return fallback
     if(id==='blank')return {...original,src:'/static/orbit-card-placeholder.svg'}
-    const item=media.find(m=>m.id===id&&m.type?.startsWith('image/'))
+    const item=media.find(m=>m.id===id&&m.type?.startsWith('image/')&&(!(m.pnyPrice>0)||m.unlocked===true))
     if(!item&&area==='kandy')return fallback
     return {...original,src:item?'https://party.wildcarddev.com/api/afterhours/media?id='+encodeURIComponent(item.id):'/static/orbit-card-placeholder.svg'}
   })
