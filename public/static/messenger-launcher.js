@@ -33,6 +33,8 @@
   if (!inline && !aliases.has(location.origin)) return
   if (location.origin === PARTY || location.origin === 'https://wildcard-party.vercel.app') return
   const host = document.createElement('wildcard-messenger')
+  host.dataset.inboxState = inline ? 'deferred' : 'unavailable'
+  host.dataset.unreadCount = '0'
   const shadow = host.attachShadow({ mode: 'open' })
   const style = document.createElement('style')
   style.textContent = `
@@ -97,7 +99,7 @@
   frame.setAttribute('allow', 'camera https://party.wildcarddev.com; microphone https://party.wildcarddev.com')
   const bridgeUrl = PARTY + '/messenger-embed.html?parent=' + encodeURIComponent(location.origin)
   let started = false
-  function startBridge() { if (!started) { started = true; frame.src = bridgeUrl } }
+  function startBridge() { if (!started) { started = true; host.dataset.inboxState = 'connecting'; frame.src = bridgeUrl } }
   if (!constrainedMedia()) startBridge()
   dialog.append(bar, status, frame); shadow.append(dialog)
 
@@ -130,6 +132,8 @@
     const previous = count
     const wasSignedIn = signedIn
     count = authenticated ? next : 0; signedIn = authenticated
+    host.dataset.inboxState = authenticated ? 'signed-in' : 'signed-out'
+    host.dataset.unreadCount = String(count)
     badge.hidden = count === 0; badge.textContent = count > 99 ? '99+' : String(count)
     launcher.classList.toggle('unread', count > 0)
     launcher.setAttribute('aria-label', count > 0 ? 'Open WildCard Messenger, ' + count + ' unread messages' : 'Open WildCard Messenger')

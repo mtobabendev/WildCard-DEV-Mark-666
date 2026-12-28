@@ -1,5 +1,6 @@
 import { useCallback,useEffect,useState } from 'react'
 import ViewportVideo from './ViewportVideo.jsx'
+import {CreatorSaveButton} from './CreatorFeedTools.jsx'
 const PARTY='https://party.wildcarddev.com'
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const empty={content:{bannerId:null,coverVideoId:null,avatarId:null,profileVideoId:null,posts:[]},media:[]}
@@ -110,14 +111,23 @@ export function BuiltinLink({data,id}){
   const link=builtinOverride(data,id).link
   return typeof link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(link)?<p><a href={link}>Open page</a></p>:null
 }
-export function ManagedPosts({data,name,desktop=false,query=''}) {
+export function ManagedPosts({data,name,desktop=false,query='',compact=false,avatar,saved=[],onToggleSaved}) {
   const search=query.trim().toLowerCase()
   return data.content.posts.filter(p=>!search||[p.title,p.body].some(x=>typeof x==='string'&&x.toLowerCase().includes(search))).map(p=>{
     const item=lookup(data,p.mediaId)
-    return <article key={p.id} className={desktop?'ah-desktop__post':'penny-fans__featured-post'} aria-label={p.title}>
-      <div style={{padding:16}}><small>{name} ♠</small><h2>{p.title}</h2><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{p.body}</p>
+    const media=<>
       {item?.type?.startsWith('image/')&&<img loading="lazy" src={src(item.id)} alt={p.title} className="wcd-fluid-media"/>}
       {item?.type?.startsWith('video/')&&<ViewportVideo key={item.id} loop budgeted respectReducedMotion src={src(item.id)} aria-label={p.title} className="wcd-fluid-media"/>}
+    </>
+    if(compact)return <article key={p.id} className="creator-feed__post" aria-label={p.title}>
+      <header className="creator-member__post-header"><img src={avatar} alt="" loading="lazy"/><div><strong>{name} ♠</strong></div></header>
+      <div className="creator-feed__copy"><h3>{p.title}</h3><p>{p.body}</p></div>
+      {media}
+      <footer className="creator-feed__actions">{typeof p.link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(p.link)&&<a href={p.link}>Open page ↗</a>}<CreatorSaveButton title={p.title} saved={saved.includes(p.id)} onToggle={()=>onToggleSaved(p.id)}/></footer>
+    </article>
+    return <article key={p.id} className={desktop?'ah-desktop__post':'penny-fans__featured-post'} aria-label={p.title}>
+      <div style={{padding:16}}><small>{name} ♠</small><h2>{p.title}</h2><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{p.body}</p>
+      {media}
       {typeof p.link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(p.link)&&<p><a href={p.link}>Open page ↗</a></p>}</div>
     </article>
   })

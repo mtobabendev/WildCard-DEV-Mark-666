@@ -51,11 +51,15 @@ test('Messenger opens and closes in place, validates sender and restores focus',
   assert.equal(h.sent.at(-1).target, PARTY);
   h.receive('unread',{count:3,signedIn:true},'https://evil.test');
   assert.equal(h.launcher.children[0].hidden,true);
+  assert.notEqual(h.host.dataset.inboxState,'signed-in');
+  assert.equal(h.host.dataset.unreadCount,'0');
   h.receive('unread',{count:3,signedIn:true},PARTY,{});
   assert.equal(h.launcher.children[0].hidden,true);
   h.receive('unread',{count:3,signedIn:true});
   assert.equal(h.launcher.unread,true);
   assert.equal(h.launcher.children[0].textContent,'3');
+  assert.equal(h.host.dataset.inboxState,'signed-in');
+  assert.equal(h.host.dataset.unreadCount,'3');
   assert.equal(h.toast.hidden,false);
   h.launcher.dispatchEvent({type:'click'});
   assert.equal(h.dialog.open,true);
@@ -79,6 +83,8 @@ test('unread toast does not repeat for unchanged counts and resets on logout', (
   h.receive('unread',{count:3,signedIn:true});
   assert.equal(h.toast.hidden,false);
   h.receive('unread',{count:99,signedIn:false});
+  assert.equal(h.host.dataset.inboxState,'signed-out');
+  assert.equal(h.host.dataset.unreadCount,'0');
   assert.equal(h.launcher.children[0].hidden,true);
   assert.equal(h.toast.hidden,true);
 });
