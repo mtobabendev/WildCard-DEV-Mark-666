@@ -755,12 +755,7 @@ body { margin: 0; background: #0a0614; }
 .penny-fans__bottom-dialog h2 { margin: 0; font-size: 1.2rem; }
 .penny-fans__bottom-dialog p { color: var(--pf-muted); line-height: 1.6; }
 .penny-fans__bottom-dialog button { min-height: 44px; padding: .5rem .8rem; color: var(--pf-text); background: #472051; border: 1px solid #ad73aa; border-radius: .6rem; }
-/* More specificity than the original dock rules, including phone overrides. */
-.penny-fans .after-ask__dock { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-.penny-fans .after-ask__panel { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); max-height: min(630px, calc(100dvh - 174px - env(safe-area-inset-bottom, 0px))); }
-@media (max-height: 480px) {
-  .penny-fans .after-ask__panel { top: 6px; bottom: calc(154px + env(safe-area-inset-bottom, 0px)); height: auto; max-height: none; }
-}
+/* Shared concierge clearance for this navigation is defined in AskPenny.css. */
 
 
 /* The portrait clip and its creator note share a single, full-width card. */

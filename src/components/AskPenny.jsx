@@ -55,20 +55,27 @@ export default function AskPenny({ embedded = false, onClose } = {}) {
   const transcriptRef = useRef(null);
   const triggerRef = useRef(null);
 
-  // Publish only the actual launcher height; placement remains in the existing CSS.
+  // Measure the real fixed navigation and launcher, including safe-area padding.
+  // The same measurements keep both launchers clear of the public and member nav.
   useEffect(() => {
     const dock = triggerRef.current;
     if (embedded || !dock) return;
     const root = document.documentElement;
-    const measure = () => root.style.setProperty('--wcd-ask-dock-height', dock.offsetHeight + 'px');
+    const nav = document.querySelector('.penny-fans__bottom-nav');
+    const measure = () => {
+      root.style.setProperty('--wcd-ask-dock-height', dock.offsetHeight + 'px');
+      if (nav) root.style.setProperty('--wcd-creator-nav-height', Math.ceil(nav.getBoundingClientRect().height) + 'px');
+    };
     measure();
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
     observer?.observe(dock);
+    if (nav) observer?.observe(nav);
     if (!observer) window.addEventListener('resize', measure);
     return () => {
       observer?.disconnect();
       if (!observer) window.removeEventListener('resize', measure);
       root.style.removeProperty('--wcd-ask-dock-height');
+      root.style.removeProperty('--wcd-creator-nav-height');
     };
   }, [embedded]);
 

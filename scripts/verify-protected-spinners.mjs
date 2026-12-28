@@ -266,11 +266,39 @@ async function browser(mode,width,height,watch=false){
    await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   }
 
+  async function verifyConciergeClearance(label,testWidth,testHeight){
+   await until(()=>evaluate(`(()=>{
+     const nav=document.querySelector('.penny-fans__bottom-nav'),dock=document.querySelector('.after-ask__dock');
+     return !!(nav&&dock&&document.documentElement.style.getPropertyValue('--wcd-creator-nav-height'));
+   })()`),label+' measured navigation clearance');
+   const geometry=await evaluate(`(()=>{
+     const nav=document.querySelector('.penny-fans__bottom-nav'),dock=document.querySelector('.after-ask__dock');
+     const n=nav.getBoundingClientRect(),d=dock.getBoundingClientRect();
+     const buttons=[...nav.querySelectorAll(':scope > button, :scope > a')];
+     return { gap:n.top-d.bottom,navHeight:n.height,dockBottom:d.bottom,
+       hitTargets:buttons.map(button=>{const r=button.getBoundingClientRect();return button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),
+       messengerBottom:getComputedStyle(document.body).getPropertyValue('--wcd-messenger-bottom').trim() };
+   })()`);
+   assert.ok(geometry.gap>=8,label+' launcher clears fixed navigation '+JSON.stringify(geometry));
+   assert.equal(geometry.hitTargets.length,5,label+' five navigation targets');
+   assert.ok(geometry.hitTargets.every(Boolean),label+' all navigation targets remain tappable');
+   if(testHeight>480){
+    await evaluate("document.querySelector('.after-ask__dock').click()");
+    await until(()=>evaluate("!!document.querySelector('.after-ask__panel')"),label+' Ask Penny opens');
+    const panel=await evaluate(`(()=>{const p=document.querySelector('.after-ask__panel').getBoundingClientRect(),d=document.querySelector('.after-ask__dock').getBoundingClientRect();return {top:p.top,gap:d.top-p.bottom}})()`);
+    assert.ok(panel.top>=0&&panel.gap>=6,label+' open panel fits above launcher '+JSON.stringify(panel));
+    await evaluate("document.querySelector('.after-ask__dock').click()");
+    await until(()=>evaluate("!document.querySelector('.after-ask__panel')"),label+' Ask Penny closes');
+   }
+   console.log(JSON.stringify({conciergeClearance:true,label,testWidth,testHeight,...geometry}));
+  }
+
   async function verifyEricaOrbit(testWidth,testHeight,desktop=false){
    await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
    await call('Page.navigate',{url:origin+'/erica/after-hours?performance='+mode});
    await verifyEricaSocialLinks('Erica public links',testWidth);
+   await verifyConciergeClearance('Erica public',testWidth,testHeight);
    await until(()=>evaluate("!!document.querySelector('.creator-discover__trigger')"),'Discover trigger');
    await evaluate("document.querySelector('.creator-discover__trigger').click()");
    await until(()=>evaluate("document.querySelector('.creator-discover')?.open===true"),'Discover opens');
@@ -315,6 +343,7 @@ async function browser(mode,width,height,watch=false){
    await until(()=>evaluate("document.querySelector('#erica-member-bio-more').hidden && document.querySelector('[aria-controls=erica-member-bio-more]').getAttribute('aria-expanded')==='false'"),'Erica bio collapses');
    console.log(JSON.stringify({ericaBio:true,testWidth,testHeight,desktop}));
    await verifyEricaSocialLinks('Erica links',testWidth);
+   if(!desktop) await verifyConciergeClearance('Erica member',testWidth,testHeight);
    await until(()=>evaluate("document.querySelector('.creator-collections__track')?.querySelectorAll('button').length===4"),'Erica featured collections');
    assert.ok(await evaluate("(()=>{const track=document.querySelector('.creator-collections__track');const friends=document.querySelector('.penny-fans__friends');return getComputedStyle(track).flexWrap==='nowrap'&&track.getBoundingClientRect().width>=Math.min(130, friends.getBoundingClientRect().width-2)&&!!(track.compareDocumentPosition(friends)&Node.DOCUMENT_POSITION_FOLLOWING)})()"),'featured collections precede Friends and do not wrap');
    await evaluate("document.querySelector('.creator-collection-card--photos').click()");
@@ -382,6 +411,7 @@ async function browser(mode,width,height,watch=false){
    assert.ok(await evaluate("document.querySelector('#lucy-member-bio-more').getBoundingClientRect().height>0"),'Lucy expanded bio is rendered');
    await evaluate("document.querySelector('[aria-controls=lucy-member-bio-more]').click()");
    await until(()=>evaluate("document.querySelector('#lucy-member-bio-more').hidden && document.querySelector('[aria-controls=lucy-member-bio-more]').getAttribute('aria-expanded')==='false'"),'Lucy bio collapses');
+   if(!desktop) await verifyConciergeClearance('Lucy member',testWidth,testHeight);
    console.log(JSON.stringify({lucyBio:true,testWidth,testHeight,desktop}));
   }
   if(mode==='cinematic'){

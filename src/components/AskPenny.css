@@ -279,9 +279,24 @@ body:has(.after-ask__dock) {
     --wcd-messenger-toast-right: auto;
   }
 }
-/* Penny After Hours already reserves space for its bottom navigation. */
-body:has(.penny-fans .after-ask__dock) {
-  --wcd-messenger-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + var(--wcd-ask-dock-height, 80px) + 10px);
+/* Both public and member After Hours use this fixed bottom navigation.
+   Its measured height already includes the device safe area. */
+body:has(.penny-fans__bottom-nav):has(.after-ask__dock) {
+  --wcd-ask-nav-clearance: calc(var(--wcd-creator-nav-height, calc(68px + env(safe-area-inset-bottom, 0px))) + 10px);
+  --wcd-ask-panel-bottom: calc(var(--wcd-ask-nav-clearance) + var(--wcd-ask-dock-height, 80px) + 8px);
+  --wcd-messenger-bottom: calc(var(--wcd-ask-nav-clearance) + var(--wcd-ask-dock-height, 80px) + 10px);
+}
+body:has(.penny-fans__bottom-nav) .after-ask:not([data-embedded="true"]) .after-ask__dock {
+  bottom: var(--wcd-ask-nav-clearance);
+}
+body:has(.penny-fans__bottom-nav) .after-ask:not([data-embedded="true"]) .after-ask__panel {
+  bottom: var(--wcd-ask-panel-bottom);
+  max-height: min(630px, calc(100dvh - var(--wcd-ask-panel-bottom) - 12px));
+}
+@media (max-height: 480px) {
+  body:has(.penny-fans__bottom-nav) .after-ask:not([data-embedded="true"]) .after-ask__panel {
+    top: 6px; height: auto; max-height: none; overflow: auto;
+  }
 }
 /* Never overlay Ask Penny's open conversation with the second launcher or toast. */
 body:has(.after-ask__dock[aria-expanded="true"]) {

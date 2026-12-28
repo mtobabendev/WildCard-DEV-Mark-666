@@ -109,7 +109,9 @@ test('both messenger launchers use the shared concierge position without changin
   assert.ok(fallback.includes('--wcd-messenger-'+name));
  }
  assert.match(css,/body:has\(#root \.landing:not\(\.is-section\)\):has\(\.after-ask__dock\)/);
- assert.match(css,/body:has\(\.penny-fans \.after-ask__dock\)/);
+ assert.match(css,/body:has\(\.penny-fans__bottom-nav\):has\(\.after-ask__dock\)/);
+ assert.ok(css.includes('var(--wcd-creator-nav-height,'));
+ assert.ok(css.includes('bottom: var(--wcd-ask-nav-clearance)'));
  assert.ok(css.includes('var(--wcd-ask-dock-height, 80px) + 10px'));
  assert.ok(css.includes('--wcd-messenger-visibility: hidden'));
 });
