@@ -1,7 +1,7 @@
 import {CreatorLiveLink} from './components/CreatorLiveStatus.jsx'
 import CreatorSubscriptionControls, {CreatorInboxIndicator} from './components/CreatorSubscriptionControls.jsx'
-import PennyFirstPost from './components/PennyFirstPost.jsx';
-import PennySharedReelPost from './components/PennySharedReelPost.jsx';
+import PennyFirstPost, {PENNY_FIRST_POST} from './components/PennyFirstPost.jsx';
+import PennySharedReelPost, {PENNY_SHARED_REEL} from './components/PennySharedReelPost.jsx';
 import OctoberMagazine from './components/OctoberMagazine.jsx';
 import TarotChamber from './components/TarotChamber.jsx';
 import { pennyWebsiteMailto } from './components/penny-contact-email.js';
@@ -9,6 +9,9 @@ import { pennyPrivateMedia } from './components/privateMediaUrl.js';
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './PennyAfterHours.css';
+import './components/CreatorAfterHoursFeed.css';
+import {CreatorFeedTools,CreatorSaveButton,useCreatorFeed} from './components/CreatorFeedTools.jsx';
+import {filterCreatorPosts,matchesCreatorPost,matchesBuiltinCreatorPost} from './creator-feed-state.js';
 import PennyOfficeStaff from './components/PennyOfficeStaff.jsx';
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './components/ManagedCreatorContent.jsx';
 import PennyAfterHoursSpinner, { PANEL_IMAGES } from './components/PennyAfterHoursSpinner.jsx';
@@ -105,6 +108,7 @@ const VIDEOS = [
 
 export default function PennyAfterHours() {
   const managed = useManagedContent('penny');
+  const feed = useCreatorFeed('penny');
   const avatarAsset=managedAsset(managed,'avatarId');
   const [tab, setTab] = useState('posts');
   const [isDesktop, setIsDesktop] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1100px)').matches);
@@ -143,6 +147,7 @@ export default function PennyAfterHours() {
 
   const openTab = (nextTab) => {
     setActiveMedia(null);
+    feed.reset();
     setTab(nextTab);
   };
 
@@ -163,8 +168,7 @@ export default function PennyAfterHours() {
     if (id === 'home' || id === 'profile') {
       setBottomPage(null);
       openTab(id === 'home' ? 'posts' : 'about');
-      if (id === 'home') window.scrollTo({ top: 0, behavior: 'auto' });
-      else document.getElementById('penny-after-sections')?.scrollIntoView({ block: 'start' });
+      requestAnimationFrame(()=>document.getElementById('penny-after-sections')?.scrollIntoView({ block: 'start' }));
       return;
     }
     setBottomPage(id);
@@ -175,10 +179,19 @@ export default function PennyAfterHours() {
   }, [avatarAsset?.id]);
 
 
-  if (isDesktop) return <AfterHoursDesktop />;
+  const showBuiltin=(id,defaults,kind)=>matchesBuiltinCreatorPost(managed,id,defaults,kind,feed.filter,feed.saved,feed.query);
+  const nurseVisible=showBuiltin('nurse',{title:'Paging Nurse Morningstar ♏',copy:"Tonight's look? Nurse Morningstar. The heels are polished, the clipboard is ready, and my bedside manner comes with a wicked smile. A little white coat, a little purple ink, and a look that says I already know what you're thinking. All dress-up, darling."},'videos');
+  const velvetVisible=showBuiltin('velvet',{title:'Velvet After Dark ♠',copy:'Close the door, turn the lights down, and tell me you can handle a little temptation. Pink satin, wicked company, and just enough mystery to keep you coming back. Enjoy the show, darling. I make no promises about your concentration.'},'videos');
+  const coverVisible=showBuiltin('cover',{title:'A little more Penny after dark ♏',copy:'The velvet curtain is open, the lights are pink, and the Queen of Spades is waiting. Come on in, beautiful.'},'photos');
+  const firstVisible=matchesCreatorPost(PENNY_FIRST_POST,'videos',feed.filter,feed.saved,feed.query);
+  const sharedVisible=matchesCreatorPost(PENNY_SHARED_REEL,'videos',feed.filter,feed.saved,feed.query);
+  const visibleManaged=filterCreatorPosts(managed,feed.filter,feed.saved,feed.query);
+  const visibleBuiltins=POSTS.filter(post=>showBuiltin(post.id,post,post.video?'videos':'photos')).map(post=>builtinCopy(managed,post.id,post));
+  const savePost=(id,title)=><footer className="creator-feed__actions"><CreatorSaveButton title={title} saved={feed.saved.includes(id)} onToggle={()=>feed.toggle(id)}/></footer>;
+  if (isDesktop) return <AfterHoursDesktop feed={feed} />;
 
   return (
-    <main className="penny-fans">
+    <main className="penny-fans" data-creator-afterhours="true">
       <div className="penny-fans__wash" aria-hidden="true" />
       <header className="penny-fans__topbar">
         <a className="penny-fans__brand" href="/" aria-label="Return to WildCard DEV">
@@ -302,11 +315,12 @@ export default function PennyAfterHours() {
         </nav>
 
         {tab === 'posts' ? (
-          <section className="penny-fans__feed" aria-label="Penny's creator posts">
-            <PennyFirstPost />
-            <PennySharedReelPost />
-            <ManagedPosts data={managed} name="Penny" />
-            {builtinVisible(managed,'nurse')&&(<article className="penny-fans__featured-post penny-fans__image-post" aria-labelledby="penny-nurse-news">
+          <section className="penny-fans__feed creator-feed" aria-label="Penny's creator posts">
+            <CreatorFeedTools name="Penny" filter={feed.filter} onFilter={feed.setFilter} query={feed.query} onQuery={feed.setQuery}/>
+            {firstVisible&&<PennyFirstPost actions={savePost(PENNY_FIRST_POST.id,PENNY_FIRST_POST.title)}/>}
+            {sharedVisible&&<PennySharedReelPost actions={savePost(PENNY_SHARED_REEL.id,PENNY_SHARED_REEL.title)}/>}
+            <ManagedPosts data={managed} posts={visibleManaged} name="Penny" compact avatar="/static/Penny.gif" saved={feed.saved} onToggleSaved={feed.toggle}/>
+            {nurseVisible&&(<article className="penny-fans__featured-post penny-fans__image-post" aria-labelledby="penny-nurse-news">
               <header className="penny-fans__featured-header">
                 <img
                   className="penny-fans__featured-avatar"
@@ -336,8 +350,9 @@ export default function PennyAfterHours() {
                 <span>♠ WILDCARD DEV ORIGINAL</span>
                 <span>PHOTO · NURSE MORNINGSTAR</span>
               </footer>
+               {savePost('builtin:nurse',builtinOverride(managed,'nurse').title??"Paging Nurse Morningstar ♏")}
             </article>)}
-            {builtinVisible(managed,'velvet')&&(<article className="penny-fans__featured-post" aria-labelledby="penny-velvet-post-title">
+            {velvetVisible&&(<article className="penny-fans__featured-post" aria-labelledby="penny-velvet-post-title">
               <header className="penny-fans__featured-header">
                 <img
                   className="penny-fans__featured-avatar"
@@ -375,8 +390,9 @@ export default function PennyAfterHours() {
                 <span>♠ WILDCARD DEV ORIGINAL</span>
                 <span>VIDEO · 00:24</span>
               </footer>
+               {savePost('builtin:velvet',builtinOverride(managed,'velvet').title??"Velvet After Dark ♠")}
             </article>)}
-            {tab === 'posts' && builtinVisible(managed,'cover') && (
+            {coverVisible && (
               <article className="penny-fans__featured-post penny-fans__image-post" aria-labelledby="penny-banner-post-title">
                 <header className="penny-fans__featured-header">
                   <img
@@ -415,13 +431,15 @@ export default function PennyAfterHours() {
                   <span>♠ WILDCARD DEV ORIGINAL</span>
                   <span>PHOTO · AFTER DARK</span>
                 </footer>
+               {savePost('builtin:cover',builtinOverride(managed,'cover').title??"A little more Penny after dark ♏")}
               </article>
             )}
-            {tab === 'posts' && POSTS.filter(post=>builtinVisible(managed,post.id)).map(post=>builtinCopy(managed,post.id,post)).map((post) => post.id === 'throne' ? (
+            {visibleBuiltins.map((post) => post.id === 'throne' ? (
               <article key={post.id} className="penny-fans__post" style={{ gridColumn: '1 / -1' }}>
                 {['replace','none'].includes(builtinOverride(managed,post.id).mediaMode)?<><div className="penny-fans__post-copy"><h2>{post.title}</h2><p style={{whiteSpace:'pre-wrap'}}>{post.copy}</p></div><BuiltinMedia data={managed} id={post.id} title={post.title}/></>:<SeatAnimationPair title={post.title} copy={post.copy} label={post.label} original={post.video}
                   onOpen={src => openPostVideo(post, src)} />}
                 <BuiltinLink data={managed} id={post.id}/>
+                {savePost('builtin:'+post.id,post.title)}
               </article>
             ) : (
               <article key={post.id} className={'penny-fans__post penny-fans__post--' + post.theme}>
@@ -465,8 +483,11 @@ export default function PennyAfterHours() {
                   <p style={{whiteSpace:'pre-wrap'}}>{post.copy}</p>
                   <BuiltinLink data={managed} id={post.id}/>
                 </div>
+                {savePost('builtin:'+post.id,post.title)}
               </article>
             ))}
+            {!firstVisible&&!sharedVisible&&!visibleManaged.length&&!nurseVisible&&!velvetVisible&&!coverVisible&&!visibleBuiltins.length&&<p className="creator-feed__empty">No posts match your filters.</p>}
+            {feed.notice&&<p className="creator-feed__empty" role="status">{feed.notice}</p>}
           </section>
         ) : tab === 'photos' ? (
           <>

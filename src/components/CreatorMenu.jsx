@@ -60,8 +60,8 @@ export default function CreatorMenu({area,name,desktop=false,tab,onHome,onProfil
   <nav className="penny-fans__bottom-nav creator-menu__nav" aria-label={name+' navigation'}>
     <button type="button" aria-current={tab==='posts'?'page':undefined} onClick={goHome}><Icon name="home"/><span>Home</span></button>
     <CreatorDiscover area={area}/>
-    {area==='erica'?<CreatorActivity/>:hasVault?(onReels?<button type="button" aria-current={tab==='videos'?'page':undefined} onClick={onReels}><Icon name="media"/><span>Reels</span></button>:<a href={reels}><Icon name="media"/><span>Reels</span></a>):<button type="button" onClick={goProfile}><Icon name="profile"/><span>Profile</span></button>}
-    {area==='erica'?<CreatorMessages/>:<a href={MESSENGER}><Icon name="message"/><span>Messages</span></a>}
+    <CreatorActivity/>
+    <CreatorMessages/>
     <button type="button" ref={trigger} onClick={show} aria-haspopup="dialog" aria-expanded={open}>{triggerContent}</button>
   </nav>}
   <dialog ref={dialog} className="creator-menu__drawer" aria-labelledby={'creator-menu-title-'+area} onClose={()=>{setOpen(false);trigger.current?.focus()}} onClick={e=>{if(e.target===dialog.current)close()}}>
@@ -77,7 +77,7 @@ export default function CreatorMenu({area,name,desktop=false,tab,onHome,onProfil
         <button type="button" onClick={()=>perform(openMessenger)}><Icon name="message"/> Messages</button>
         {onHome&&<button type="button" onClick={()=>perform(goHome)}><Icon name="home"/> Latest posts</button>}
         {hasVault&&<button type="button" onClick={()=>perform(goVault)}><Icon name="lock"/> Private vault</button>}
-        {onReels&&<button type="button" onClick={()=>perform(onReels)}><Icon name="media"/> {area==='erica'?'Reels & videos':'Video collections'}</button>}
+        {onReels&&<button type="button" onClick={()=>perform(onReels)}><Icon name="media"/> Reels &amp; videos</button>}
         <a href={COLLECTION}><Icon name="collection"/> My Collection</a>
         {hasVault&&<a href={reels}><Icon name="media"/> Strip-A-Gram</a>}
         <a href="/creators"><Icon name="discover"/> Discover creators</a>

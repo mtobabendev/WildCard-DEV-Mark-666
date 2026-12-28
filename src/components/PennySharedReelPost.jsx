@@ -1,7 +1,9 @@
 const CAPTION = 'THIS girl has the WildCard DEV attitude! 💋😈'
 const ORIGINAL = 'https://www.instagram.com/reel/DfstZOICYMz/'
 
-export default function PennySharedReelPost({desktop = false, query = ''}) {
+export const PENNY_SHARED_REEL={id:'builtin:shared-reel',title:CAPTION,body:CAPTION}
+
+export default function PennySharedReelPost({desktop = false, query = '', actions}) {
   const search = query.trim().toLowerCase()
   if (search && !CAPTION.toLowerCase().includes(search)) return null
   return <article className={desktop ? 'ah-desktop__post' : 'penny-fans__featured-post'} aria-label={CAPTION}>
@@ -13,5 +15,6 @@ export default function PennySharedReelPost({desktop = false, query = ''}) {
         allowFullScreen style={{display:'block',width:'100%',maxWidth:360,height:'min(145vw,560px)',minHeight:290,margin:'12px auto',border:0,borderRadius:8}} />
       <a href={ORIGINAL} target="_blank" rel="noopener noreferrer">Watch original on Instagram ↗</a>
     </div>
+    {actions}
   </article>
 }

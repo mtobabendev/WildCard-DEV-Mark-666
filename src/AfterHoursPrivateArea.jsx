@@ -1,9 +1,9 @@
 import {CreatorLiveLink} from './components/CreatorLiveStatus.jsx'
 import CreatorDiscover from  './components/CreatorDiscover.jsx'
 import CreatorActivity, {CreatorMessages} from './components/CreatorActivity.jsx'
-import {CreatorFeedTools,CreatorSaveButton} from './components/CreatorFeedTools.jsx'
-import {filterCreatorPosts,matchesCreatorPost,postMediaKind,readSavedCreatorPosts,writeSavedCreatorPosts} from './creator-feed-state.js'
-import './components/EricaAfterHoursFeed.css'
+import {CreatorFeedTools,CreatorSaveButton,useCreatorFeed} from './components/CreatorFeedTools.jsx'
+import {filterCreatorPosts,matchesCreatorPost,postMediaKind} from './creator-feed-state.js'
+import './components/CreatorAfterHoursFeed.css'
 import CreatorSubscriptionControls, {CreatorInboxIndicator} from './components/CreatorSubscriptionControls.jsx'
 import { useCallback, useEffect, useState } from 'react'
 import { ashleyTimeCapsulePosts } from './ashleyArchive.js'
@@ -158,18 +158,7 @@ export default function AfterHoursPrivateArea({ area }) {
   const [expanded, setExpanded] = useState(false)
   const [more, setMore] = useState(false)
   const [avatarPaused,setAvatarPaused]=useState(false)
-  const [query,setQuery]=useState('')
-  const [feedFilter,setFeedFilter]=useState('all')
-  const [savedPosts,setSavedPosts]=useState(()=>{try{return readSavedCreatorPosts(window.localStorage,area)}catch{return []}})
-  const [saveNotice,setSaveNotice]=useState('')
-  const streamlined=area==='erica'
-  function toggleSaved(id){
-    const next=savedPosts.includes(id)?savedPosts.filter(item=>item!==id):[id,...savedPosts].slice(0,500)
-    setSavedPosts(next)
-    let stored=false
-    try{stored=writeSavedCreatorPosts(window.localStorage,area,next)}catch{}
-    setSaveNotice(stored?'':'Saved for this visit only; browser storage is unavailable.')
-  }
+  const {query,setQuery,filter:feedFilter,setFilter:setFeedFilter,saved:savedPosts,toggle:toggleSaved,notice:saveNotice}=useCreatorFeed(area)
   const avatarAsset=managedAsset(managed,'avatarId')
   const avatarVideo=avatarAsset?.type?.startsWith('video/') ? avatarAsset.src : !avatarAsset ? profile?.video : null
   const avatarAnimated=Boolean(avatarVideo)
@@ -194,8 +183,8 @@ export default function AfterHoursPrivateArea({ area }) {
   const spotlight=builtinCopy(managed,'spotlight',{title:'Meet '+name,copy:profile.description})
   const spotlightOverride=builtinOverride(managed,'spotlight')
   const spotlightKind=spotlightOverride.mediaMode==='none'?null:spotlightOverride.mediaMode==='replace'?postMediaKind(managed,spotlightOverride.mediaId):'photos'
-  const visibleSpotlight=builtinVisible(managed,'spotlight')&&(streamlined?matchesCreatorPost({id:'builtin:spotlight',title:spotlight.title,body:spotlight.copy},spotlightKind,feedFilter,savedPosts,query):(!query.trim()||(spotlight.title+' '+spotlight.copy).toLowerCase().includes(query.trim().toLowerCase())))
-  const visibleFeed=streamlined?{...feed,content:{...feed.content,posts:filterCreatorPosts(feed,feedFilter,savedPosts,query)}}:feed
+  const visibleSpotlight=builtinVisible(managed,'spotlight')&&matchesCreatorPost({id:'builtin:spotlight',title:spotlight.title,body:spotlight.copy},spotlightKind,feedFilter,savedPosts,query)
+  const visiblePosts=filterCreatorPosts(feed,feedFilter,savedPosts,query)
   const choose = next => {
     if (!TABS.includes(next)) return
     setTab(next)
@@ -263,20 +252,20 @@ export default function AfterHoursPrivateArea({ area }) {
     <nav id="creator-member-tabs" className={desktop ? 'ah-desktop__tabs' : 'penny-fans__tabs'} aria-label="Content sections">
       {TABS.map(id => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => choose(id)}>{creatorTabLabel(id)}</button>)}
     </nav>
-    {tab === 'posts' ? <section className={streamlined?'creator-feed':desktop ? 'ah-desktop__posts' : 'penny-fans__feed'} aria-label={name + ' posts'}>
-      {streamlined?<CreatorFeedTools filter={feedFilter} onFilter={setFeedFilter} query={query} onQuery={setQuery}/>:<label className="creator-member__search">Search posts <input type="search" value={query} onChange={e=>setQuery(e.target.value)} /></label>}
-      {streamlined?<ManagedPosts data={visibleFeed} name={name} desktop={desktop} compact avatar={profile.image} saved={savedPosts} onToggleSaved={toggleSaved} />:<ManagedPosts data={feed} name={name} desktop={desktop} query={query} />}
+    {tab === 'posts' ? <section className="creator-feed" aria-label={name + ' posts'}>
+      <CreatorFeedTools name={name} filter={feedFilter} onFilter={setFeedFilter} query={query} onQuery={setQuery}/>
+      <ManagedPosts data={feed} posts={visiblePosts} name={name} desktop={desktop} compact avatar={profile.image} saved={savedPosts} onToggleSaved={toggleSaved} />
       {archive&&<button type="button" className="creator-member__music-shortcut" onClick={()=>openFeature('time-capsule')}>Explore Ashley's Time Capsule</button>}
-      {visibleSpotlight&&<article className={streamlined?'creator-feed__post':desktop ? 'ah-desktop__post' : 'penny-fans__featured-post'} aria-label={spotlight.title}>
+      {visibleSpotlight&&<article className="creator-feed__post" aria-label={spotlight.title}>
         <header className="creator-member__post-header"><img src={profile.image} alt="" /><div><strong>{name} ♠</strong><small>Creator spotlight</small></div></header>
-        <div className={streamlined?'creator-feed__copy':'penny-fans__featured-copy'}><h2>{spotlight.title}</h2><p style={{whiteSpace:'pre-wrap'}}>{spotlight.copy}</p></div>
+        <div className="creator-feed__copy"><h2>{spotlight.title}</h2><p style={{whiteSpace:'pre-wrap'}}>{spotlight.copy}</p></div>
         <BuiltinMedia data={managed} id="spotlight" title={spotlight.title}>
         <a className="creator-member__post-art" href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':'profile')}><img src={profile.image} alt={'Visit ' + name + '’s WildCard creator page'} /></a>
         </BuiltinMedia><BuiltinLink data={managed} id="spotlight"/>
-        <footer className={streamlined?'creator-feed__actions':'creator-member__post-footer'}>{!streamlined&&'♠ WILDCARD DEV ORIGINAL '}<a href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':'profile')}>Explore ↗</a>{streamlined&&<CreatorSaveButton title={spotlight.title} saved={savedPosts.includes('builtin:spotlight')} onToggle={()=>toggleSaved('builtin:spotlight')}/>}</footer>
+        <footer className="creator-feed__actions"><a href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':'profile')}>Explore ↗</a><CreatorSaveButton title={spotlight.title} saved={savedPosts.includes('builtin:spotlight')} onToggle={()=>toggleSaved('builtin:spotlight')}/></footer>
       </article>}
-      {streamlined&&!visibleFeed.content.posts.length&&!visibleSpotlight&&<p className="creator-feed__empty" role="status">{feedFilter==='saved'?'No saved posts match this view.':'No posts match this view.'}</p>}
-      {streamlined&&saveNotice&&<p role="status" className="creator-feed__empty">{saveNotice}</p>}
+      {!visiblePosts.length&&!visibleSpotlight&&<p className="creator-feed__empty" role="status">{feedFilter==='saved'?'No saved posts match this view.':'No posts match this view.'}</p>}
+      {saveNotice&&<p role="status" className="creator-feed__empty">{saveNotice}</p>}
       <div className="creator-member__links"><button onClick={() => choose('photos')}>Explore photo collections</button><button onClick={() => choose('videos')}>Explore video collections</button></div>
     </section> : tab==='profile' ? <section className="penny-fans__about" aria-label={'About '+name}>
       {area === 'erica' && <EricaMagazine data={managed} member />}
@@ -292,12 +281,12 @@ export default function AfterHoursPrivateArea({ area }) {
   </>
 
   const menuExtras=TABS.filter(id=>!['posts','photos','videos','profile'].includes(id)).map(id=>({label:creatorTabLabel(id),action:()=>openFeature(id)}))
-  const menuProps={area,name,tab,onHome:()=>{if(streamlined)openFeature('posts');else{choose('posts');window.scrollTo({top:0})}},onProfile:()=>openFeature('profile'),onVault:()=>openFeature('photos'),onReels:()=>openFeature('videos'),extras:menuExtras}
-  if (desktop) return <div className="ah-desktop creator-member" data-erica-afterhours={streamlined?'true':undefined}>
+  const menuProps={area,name,tab,onHome:()=>openFeature('posts'),onProfile:()=>openFeature('profile'),onVault:()=>openFeature('photos'),onReels:()=>openFeature('videos'),extras:menuExtras}
+  if (desktop) return <div className="ah-desktop creator-member" data-creator-afterhours="true">
     <aside className="ah-desktop__left" aria-label="WildCard navigation">
       <a className="ah-desktop__logo" href="/">♠ <span>WILDCARD DEV</span></a>
       <nav className="ah-desktop__main-nav">
-        {streamlined?<button type="button" onClick={()=>openFeature('posts')}>⌂ <span>Home</span></button>:<a href="/">⌂ <span>Home</span></a>}<CreatorDiscover area={area} desktop/>{streamlined?<><CreatorActivity/><CreatorMessages/></>:<a href={PARTY + '/?app=messenger'}>✉ <span>Messages</span></a>}
+        <button type="button" onClick={()=>openFeature('posts')}>⌂ <span>Home</span></button><CreatorDiscover area={area} desktop/><CreatorActivity/><CreatorMessages/>
         <CreatorMenu {...menuProps} desktop />
       </nav>
     </aside>
@@ -310,9 +299,9 @@ export default function AfterHoursPrivateArea({ area }) {
     <aside className="ah-desktop__right"><div className="ah-desktop__thought"><PennyThoughtBubble provider="gemini" placement="after-hours" /></div>{area !== 'lucy' && <><CreatorCollectionRow tabs={TABS} name={name} image={profile.image} onOpen={openFeature} /><CreatorFriends area={area} desktop /></>}</aside>
     <AskPenny />
   </div>
-  return <main className={'penny-fans creator-member' + (area === 'kandy' ? ' creator-member--kandy' : '')+(streamlined?' erica-afterhours':'')}>
+  return <main className={'penny-fans creator-member' + (area === 'kandy' ? ' creator-member--kandy' : '')+' creator-afterhours'}>
     <div className="penny-fans__wash" aria-hidden="true" />
-    <header className="penny-fans__topbar"><a className="penny-fans__brand" href="/">♠ WildCard DEV</a><span className="penny-fans__edition">{name.toUpperCase()} / AFTER HOURS</span>{streamlined?<button type="button" className="creator-feed__jump" onClick={()=>openFeature('posts')}>Feed ↓</button>:<a href="/creators">← Creators</a>}</header>
+    <header className="penny-fans__topbar"><a className="penny-fans__brand" href="/">♠ WildCard DEV</a><span className="penny-fans__edition">{name.toUpperCase()} / AFTER HOURS</span><button type="button" className="creator-feed__jump" onClick={()=>openFeature('posts')}>Feed ↓</button></header>
     <div className="penny-fans__shell">
       <section className="penny-fans__cover"><ManagedCover data={managed} className="penny-fans__cover-image">{profile.video ? <ViewportVideo className="penny-fans__cover-image" src={profile.video} poster={profile.image} loop respectReducedMotion aria-label={name + ' introduction'} /> : <img className="penny-fans__cover-image" src={profile.image} alt={name + ' cover artwork'} />}</ManagedCover>{creatorStats && <EricaCoverStats data={managed} name={name} />}<span className="penny-fans__cover-label">{name.toUpperCase()} AFTER HOURS</span></section>
       {identity}{content}

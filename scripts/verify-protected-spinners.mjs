@@ -432,6 +432,50 @@ async function browser(mode,width,height,watch=false){
    if(!desktop) await verifyConciergeClearance('Lucy member',testWidth,testHeight);
    console.log(JSON.stringify({lucyBio:true,testWidth,testHeight,desktop}));
   }
+  async function verifyCreatorFeed(area,testWidth,testHeight,desktop=false){
+   await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
+   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+   await call('Page.navigate',{url:origin+'/'+area+'/after-hours?performance='+mode});
+   await until(()=>evaluate("!!document.querySelector('.afterhours-public')&&!!document.querySelector('.creator-activity__nav[aria-label=Activity]')"),area+' public navigation');
+   if(!desktop){
+    const labels=await evaluate("[...document.querySelectorAll('.creator-menu__nav > button,.creator-menu__nav > a')].map(b=>b.textContent.trim())");
+    assert.deepEqual(labels,['Home','Discover','Activity','Messages','Menu'],area+' mobile navigation labels');
+    if(area!=='penny')await verifyConciergeClearance(area+' public',testWidth,testHeight);
+   }
+   await evaluate("document.querySelector('.creator-activity__nav[aria-label=Activity]').click()");
+   await until(()=>evaluate("document.querySelector('.creator-activity')?.open"),area+' Activity opens');
+   await evaluate("document.querySelector('.creator-activity [aria-label=\"Close Activity\"]').click()");
+   await until(()=>evaluate("!document.querySelector('.creator-activity').open"),area+' Activity closes');
+   assert.equal(await evaluate("!!document.querySelector('.creator-feed__tools')"),false,area+' guests cannot access private feed');
+   if(area==='jenn'){
+    assert.equal(await evaluate("!!document.querySelector('.afterhours-public__access')"),false,'Jenn retains public art access');
+    console.log(JSON.stringify({creatorFeedRollout:true,area,testWidth,testHeight,desktop,publicOnly:true}));
+    return;
+   }
+   // Trusted membership bridge simulation is restricted to this local test fixture.
+   await until(()=>evaluate(`(()=>{
+     const frame=document.querySelector('iframe[title="Secure WildCard membership verification"]');
+     if(document.querySelector('.creator-feed__tools'))return true;
+     if(!frame?.contentWindow)return false;
+     window.dispatchEvent(new MessageEvent('message',{origin:'https://party.wildcarddev.com',source:frame.contentWindow,data:{type:'wildcard:afterhours:access:v1',area:${JSON.stringify(area)},allowed:true,status:200}}));
+     return false;
+   })()`),area+' member feed');
+   if(!desktop)await verifyConciergeClearance(area+' member',testWidth,testHeight);
+   await until(()=>evaluate("!!document.querySelector('.creator-feed .creator-feed__save')"),area+' save control');
+   const title=await evaluate("document.querySelector('.creator-feed .creator-feed__save').getAttribute('aria-label')");
+   const prior=await evaluate("document.querySelector('.creator-feed .creator-feed__save').getAttribute('aria-pressed')==='true'");
+   if(!prior)await evaluate("document.querySelector('.creator-feed .creator-feed__save').click()");
+   await until(()=>evaluate("document.querySelector('.creator-feed .creator-feed__save').getAttribute('aria-pressed')==='true'"),area+' post saved');
+   await evaluate("Array.from(document.querySelectorAll('.creator-feed__filters button')).find(b=>b.textContent==='Saved').click()");
+   await until(()=>evaluate("!!document.querySelector('.creator-feed .creator-feed__save[aria-pressed=true]')"),area+' saved post rendered');
+   if(!prior)await evaluate(`Array.from(document.querySelectorAll('.creator-feed .creator-feed__save')).find(b=>b.getAttribute('aria-label')===${JSON.stringify('Remove saved '+(title||'').replace(/^Save /,''))})?.click()`);
+   await evaluate("Array.from(document.querySelectorAll('.creator-feed__filters button')).find(b=>b.textContent==='All').click()");
+   await evaluate(`(()=>{const input=document.querySelector('.creator-feed__search input');const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(input,'__no_results_abcdef__');input.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+   await until(()=>evaluate("!!document.querySelector('.creator-feed__empty')"),area+' search empty state');
+   await evaluate(`(()=>{const input=document.querySelector('.creator-feed__search input');const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(input,'');input.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+   await until(()=>evaluate("!!document.querySelector('.creator-feed .creator-feed__save')"),area+' search reset');
+   console.log(JSON.stringify({creatorFeedRollout:true,area,testWidth,testHeight,desktop}));
+  }
   if(mode==='cinematic'){
    await verifyEricaOrbit(390,844);
    await verifyLucyBio(390,844);
@@ -439,9 +483,12 @@ async function browser(mode,width,height,watch=false){
    await verifyKandyCraps(390,844);
    await verifyKandyCraps(1440,900,true);
    await verifyLucyBio(1440,900,true);
+   for(const area of ['penny','kandy','ashley','jenn','lucy'])await verifyCreatorFeed(area,390,844);
+   for(const area of ['penny','kandy','ashley'])await verifyCreatorFeed(area,1440,900,true);
   }else if(watch){
    await verifyEricaOrbit(240,320);
    await verifyLucyBio(240,320);
+   await verifyCreatorFeed('kandy',240,320);
   }
   return images;
  }finally{

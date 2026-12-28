@@ -124,9 +124,9 @@ export function BuiltinLink({data,id}){
   const link=builtinOverride(data,id).link
   return typeof link==='string'&&/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(link)?<p><a href={link}>Open page</a></p>:null
 }
-export function ManagedPosts({data,name,desktop=false,query='',compact=false,avatar,saved=[],onToggleSaved}) {
+export function ManagedPosts({data,name,desktop=false,query='',compact=false,avatar,saved=[],onToggleSaved,posts=data.content.posts}) {
   const search=query.trim().toLowerCase()
-  return data.content.posts.filter(p=>!search||[p.title,p.body].some(x=>typeof x==='string'&&x.toLowerCase().includes(search))).map(p=>{
+  return posts.filter(p=>!search||[p.title,p.body].some(x=>typeof x==='string'&&x.toLowerCase().includes(search))).map(p=>{
     const item=lookup(data,p.mediaId)
     const media=isLockedMedia(item)?<PaidAttachment area={data.area} item={item}/>:<>
       {item?.type?.startsWith('image/')&&<img loading="lazy" src={src(item.id)} alt={p.title} className="wcd-fluid-media"/>}

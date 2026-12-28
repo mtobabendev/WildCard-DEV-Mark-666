@@ -4,8 +4,10 @@ import {readFileSync} from 'node:fs'
 const read=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8')
 test('all original mobile posts are editable and retain specialized original rendering',()=>{
  const s=read('PennyAfterHours.jsx')
- for(const id of ['nurse','velvet','cover']){assert.ok(s.includes("builtinVisible(managed,'"+id+"')"));assert.ok(s.includes('id="'+id+'"'))}
- assert.match(s,/POSTS.filter\(post=>builtinVisible/)
+ for(const id of ['nurse','velvet','cover']){assert.ok(s.includes("showBuiltin('"+id+"'"));assert.ok(s.includes('id="'+id+'"'))}
+ assert.match(s,/POSTS.filter\(post=>showBuiltin/)
+ assert.match(s,/matchesBuiltinCreatorPost\(managed/)
+ assert.match(read('creator-feed-state.js'),/override.hidden===true\)return false/)
  assert.match(s,/<SeatAnimationPair/)
  assert.match(s,/<NursePennyEasterEgg/)
  assert.match(s,/<ViewportVideo[^>]*PennyAfterHoursPatchNotes/)

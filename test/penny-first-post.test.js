@@ -28,6 +28,6 @@ test('Penny shares the requested Instagram reel as its own post on both layouts'
   assert.match(component, /https:\/\/www\.instagram\.com\/reel\/DfstZOICYMz\//)
   assert.match(component, /loading="lazy"/)
   assert.match(component, /href=\{ORIGINAL\} target="_blank" rel="noopener noreferrer"/)
-  assert.match(read('../src/PennyAfterHours.jsx'), /<PennySharedReelPost \/>/)
-  assert.match(read('../src/components/AfterHoursDesktop.jsx'), /<PennySharedReelPost desktop query=\{query\} \/>/)
+  assert.match(read('../src/PennyAfterHours.jsx'), /sharedVisible&&<PennySharedReelPost actions=\{savePost/)
+  assert.match(read('../src/components/AfterHoursDesktop.jsx'), /sharedVisible&&<PennySharedReelPost desktop actions=\{savePost/)
 })

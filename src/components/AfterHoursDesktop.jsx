@@ -1,8 +1,12 @@
 import {CreatorLiveLink} from './CreatorLiveStatus.jsx'
 import CreatorDiscover from './CreatorDiscover.jsx'
+import CreatorActivity,{CreatorMessages} from './CreatorActivity.jsx'
+import {CreatorFeedTools,CreatorSaveButton} from './CreatorFeedTools.jsx'
+import {filterCreatorPosts,matchesCreatorPost,matchesBuiltinCreatorPost} from '../creator-feed-state.js'
+import './CreatorAfterHoursFeed.css'
 import CreatorSubscriptionControls, {CreatorInboxIndicator} from './CreatorSubscriptionControls.jsx'
-import PennyFirstPost from './PennyFirstPost.jsx'
-import PennySharedReelPost from './PennySharedReelPost.jsx'
+import PennyFirstPost,{PENNY_FIRST_POST} from './PennyFirstPost.jsx'
+import PennySharedReelPost,{PENNY_SHARED_REEL} from './PennySharedReelPost.jsx'
 import OctoberMagazine from './OctoberMagazine.jsx';
 import TarotChamber from './TarotChamber.jsx';
 import { PENNY_CONTACT_HREF } from './penny-contact-email.js';
@@ -116,12 +120,12 @@ function MediaPreview({ item, onOpen }) {
   </button>
 }
 
-export default function AfterHoursDesktop() {
+export default function AfterHoursDesktop({feed}) {
   const managed = useManagedContent('penny')
   const avatarAsset=managedAsset(managed,'avatarId')
   const [tab, setTab] = useState('posts')
   const [mediaType, setMediaType] = useState('all')
-  const [query, setQuery] = useState('')
+  const {query,setQuery}=feed
   const [layout, setLayout] = useState('grid')
   const [showInfo, setShowInfo] = useState(false)
   const [coverPaused, setCoverPaused] = useState(false)
@@ -172,8 +176,12 @@ export default function AfterHoursDesktop() {
 
   const term = query.trim().toLowerCase()
   const matches = (value) => !term || value.toLowerCase().includes(term)
-  const posts = POSTS.filter(post=>builtinVisible(managed,BUILTIN_KEYS[post.id])).map(post=>builtinCopy(managed,BUILTIN_KEYS[post.id],post)).filter(post => matches(post.title + ' ' + post.copy + ' ' + post.date))
-    .filter(post => tab !== 'saved' || saved.includes('post:' + post.id))
+  const selectedFilter=tab==='saved'?'saved':feed.filter
+  const posts=POSTS.filter(post=>matchesBuiltinCreatorPost(managed,BUILTIN_KEYS[post.id],{...post,copy:post.copy+' '+post.date},post.id==='nurse-post'||post.media.type==='video'?'videos':'photos',selectedFilter,feed.saved,query)).map(post=>builtinCopy(managed,BUILTIN_KEYS[post.id],post))
+  const visibleManaged=filterCreatorPosts(managed,selectedFilter,feed.saved,query)
+  const firstVisible=matchesCreatorPost(PENNY_FIRST_POST,'videos',selectedFilter,feed.saved,query)
+  const sharedVisible=matchesCreatorPost(PENNY_SHARED_REEL,'videos',selectedFilter,feed.saved,query)
+  const savePost=(id,title)=><footer className="creator-feed__actions"><CreatorSaveButton title={title} saved={feed.saved.includes(id)} onToggle={()=>feed.toggle(id)}/></footer>
   const media = MEDIA.filter(item => (tab === 'photos' ? item.type === 'photo' : tab === 'videos' ? item.type === 'video' : (mediaType === 'all' || item.type === mediaType)))
     .filter(item => matches(item.title))
     .filter(item => tab !== 'saved' || saved.includes('media:' + item.id))
@@ -183,20 +191,20 @@ export default function AfterHoursDesktop() {
     setSelected(MEDIA[(selectedIndex + direction + MEDIA.length) % MEDIA.length])
   }
 
-  const chooseTab = (next) => { setTab(next); setQuery(''); setStatus('') }
+  const chooseTab = (next) => { setTab(next); feed.reset(); setStatus('') }
+  const goHome=()=>{chooseTab('posts');requestAnimationFrame(()=>document.getElementById('penny-after-sections')?.scrollIntoView({block:'start'}))}
 
-  return <div className="ah-desktop">
+  return <div className="ah-desktop" data-creator-afterhours="true">
     <aside className="ah-desktop__left" aria-label="WildCard navigation">
       <a className="ah-desktop__logo" href="/">♠ <span>WILDCARD DEV</span></a>
       <nav className="ah-desktop__main-nav">
-        <a href="/">⌂ <span>Home</span></a>
+        <button type="button" onClick={goHome}>⌂ <span>Home</span></button>
         <CreatorDiscover area="penny" desktop/>
-        <a href={MESSENGER}>✉ <span>Messages & alerts</span></a>
+        <CreatorActivity desktop/><CreatorMessages desktop/>
         <CreatorMenu area="penny" name="Penny" desktop tab={tab}
-          onHome={()=>chooseTab('posts')} onProfile={()=>chooseTab('about')} onVault={()=>chooseTab('photos')} onReels={()=>chooseTab('videos')}
+          onHome={goHome} onProfile={()=>chooseTab('about')} onVault={()=>chooseTab('photos')} onReels={()=>chooseTab('videos')}
           extras={[{label:'Saved items',action:()=>chooseTab('saved')},{label:'Subscriptions',action:()=>chooseTab('subscription')}]}/>
       </nav>
-      <a className="ah-desktop__left-cta" href={MESSENGER}>✚ Open Messenger</a>
       <p className="ah-desktop__smallprint">Original WildCard DEV creator experience.</p>
     </aside>
 
@@ -255,13 +263,13 @@ export default function AfterHoursDesktop() {
       <PennyAfterHoursSpinner managed={managed} />
          <TarotChamber host="penny" divinationTable budgetedBacks />
 
-      <nav className="ah-desktop__tabs" aria-label="Content sections">
+      <nav id="penny-after-sections" className="ah-desktop__tabs" aria-label="Content sections">
         <button type="button" aria-current={tab === 'posts' ? 'page' : undefined}
           onClick={() => chooseTab('posts')}>{POSTS.length} POSTS</button>
         <button type="button" aria-current={tab === 'photos' ? 'page' : undefined} onClick={() => chooseTab('photos')}>PHOTOS</button>
         <button type="button" aria-current={tab === 'videos' ? 'page' : undefined} onClick={() => chooseTab('videos')}>VIDEOS</button>
       </nav>
-      {(tab === 'posts' || tab === 'photos' || tab === 'videos' || tab === 'saved') && <div className="ah-desktop__content-tools">
+      {(tab === 'photos' || tab === 'videos' || tab === 'saved') && <div className="ah-desktop__content-tools">
         <label><span className="sr-only">Search creator content</span>
           <input value={query} onChange={event => setQuery(event.target.value)}
             type="search" placeholder="Search Penny's posts and media" /></label>
@@ -271,15 +279,15 @@ export default function AfterHoursDesktop() {
         </select>}
       </div>}
 
-      {(tab === 'posts' || tab === 'saved') && <section className="ah-desktop__posts" aria-label="Penny posts">
-        {tab === 'posts' && <><PennyFirstPost desktop query={query} /><PennySharedReelPost desktop query={query} /><ManagedPosts data={managed} name="Penny" desktop query={query} /></>}
+      {(tab === 'posts' || tab === 'saved') && <section className="ah-desktop__posts creator-feed" aria-label="Penny posts">
+        {tab==='posts'?<CreatorFeedTools name="Penny" filter={feed.filter} onFilter={feed.setFilter} query={query} onQuery={setQuery}/>:<h2 className="creator-feed__empty">Saved posts</h2>}
+        {firstVisible&&<PennyFirstPost desktop actions={savePost(PENNY_FIRST_POST.id,PENNY_FIRST_POST.title)}/>}
+        {sharedVisible&&<PennySharedReelPost desktop actions={savePost(PENNY_SHARED_REEL.id,PENNY_SHARED_REEL.title)}/>}
+        <ManagedPosts data={managed} posts={visibleManaged} name="Penny" compact avatar="/static/Penny.gif" saved={feed.saved} onToggleSaved={feed.toggle}/>
         {posts.map(post => <article className="ah-desktop__post" key={post.id}>
           <header><img src="/static/Penny.gif" alt="" loading="lazy" />
             <div><strong>Penny Bella Morningstar ♠</strong><small>{post.date}</small></div>
-            <button type="button" title="Save this post in this browser"
-              aria-pressed={saved.includes('post:' + post.id)}
-              onClick={() => toggleSaved('post:' + post.id)}>
-              {saved.includes('post:' + post.id) ? '★ Saved' : '☆ Save'}</button>
+            <CreatorSaveButton title={post.title} saved={feed.saved.includes("builtin:"+BUILTIN_KEYS[post.id])} onToggle={()=>feed.toggle("builtin:"+BUILTIN_KEYS[post.id])}/>
           </header>
           {post.id === 'seat-post' && !['replace','none'].includes(builtinOverride(managed,BUILTIN_KEYS[post.id]).mediaMode) ? <SeatAnimationPair title={post.title} copy={post.copy} label="AFTER HOURS" original={post.media.src}
             onOpen={src => setSelected(VIDEOS.find(item => item.src === src))} /> : <>
@@ -294,7 +302,8 @@ export default function AfterHoursDesktop() {
           <BuiltinLink data={managed} id={BUILTIN_KEYS[post.id]}/>
           <footer><span>♠ WILDCARD DEV ORIGINAL</span><a href={MESSENGER}>Message Penny ✉</a></footer>
         </article>)}
-        {!posts.length && tab === 'posts' && <p className="ah-desktop__empty">No posts match that search.</p>}
+        {!posts.length&&!visibleManaged.length&&!firstVisible&&!sharedVisible&&<p className="creator-feed__empty">No posts match your filters.</p>}
+        {feed.notice&&<p className="creator-feed__empty" role="status">{feed.notice}</p>}
       </section>}
 
       {(tab === 'photos' || tab === 'videos' || tab === 'saved') && <section className="ah-desktop__gallery" aria-label="Photo and video gallery">

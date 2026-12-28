@@ -9,7 +9,7 @@ import AskPenny from './AskPenny.jsx';
 import OctoberMagazine, {EricaMagazine} from './OctoberMagazine.jsx'
 import kandyCover from '../../assets/KandyKandle-balanced.webp'
 import './AfterHoursPublicProfile.css'
-import './EricaAfterHoursFeed.css'
+import './CreatorAfterHoursFeed.css'
 
 const PARTY = 'https://party.wildcarddev.com'
 export const LABEL = {
@@ -92,7 +92,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
     document.title = profile.short + ' After Hours · WildCard DEV'
   }, [profile.short])
 
-  return <main className={'afterhours-public afterhours-public--' + area+(area==='erica'?' erica-afterhours':'')}>
+  return <main className={'afterhours-public afterhours-public--' + area+' creator-afterhours'}>
     <header className="afterhours-public__top">
       <a href="/">♠ WildCard DEV</a>
       <span>{profile.short.toUpperCase()} / AFTER HOURS{area==='jenn'?'':' \u00b7 18+'}</span>
