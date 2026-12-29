@@ -27,6 +27,7 @@ export const FRIENDS = [
   { name: 'Jenna', initial: 'J', url: '/jenna/after-hours', platform: 'WildCard DEV' },
   { name: 'Annie', initial: 'A', url: '/annie/after-hours', platform: 'WildCard DEV' },
   { name: 'Ling', initial: 'L', url: '/ling/after-hours', platform: 'WildCard DEV' },
+  { name: 'Jenn', initial: 'J', url: '/jenn/after-hours', platform: 'WildCard DEV', image: '/static/JennArtGalleryIntroPoster.webp' },
   { name: 'Mia Brookes', initial: 'M', handle: '@miabrookestv', videos: { cover: '/static/friends/mia-cover.mp4', avatar: '/static/friends/mia-avatar.mp4' }, slideshow: { src: '/static/friends/mia-slides.webp', frames: 6 }, url: 'https://onlyfans.com/itsmiabrookes?rec=603551670' },
   { name: 'Brooke', initial: 'B', handle: '@brookeshowsxx', slideshow: { src: '/static/friends/brooke-slides.webp', frames: 5 }, url: 'https://onlyfans.com/brookeshowsxx?rec=603551670' },
   { name: 'Aisha Moon', initial: 'A', handle: '@aaaisha_moon', slideshow: { src: '/static/friends/aisha-moon-slides.webp', frames: 8 }, url: 'https://onlyfans.com/aaaisha_moon?rec=603551670' },

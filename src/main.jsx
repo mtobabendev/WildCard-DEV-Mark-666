@@ -225,12 +225,6 @@ if (legacyCreatorRoute) {
   import('./CreatorDirectory.jsx')
     .then(({default: CreatorDirectory})=>root.render(<StrictMode><CreatorDirectory/><MessengerLauncher/><AskPenny/><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm"/></StrictMode>))
     .catch(()=>window.location.replace('/'));
-} else if (normalizedPath === '/jenn/after-hours') {
-  import('./components/AfterHoursPublicProfile.jsx')
-    .then(({ default: AfterHoursPublicProfile }) => {
-      root.render(<StrictMode><AfterHoursPublicProfile area="jenn"/><MessengerLauncher/><PennyContactRouter videoSource="/static/PennyContactAssistVideo.webm"/></StrictMode>);
-    })
-    .catch(() => window.location.replace('/'));
 } else if (normalizedPath === '/penny/after-hours') {
   Promise.all([import('./PennyAfterHours.jsx'), import('./components/AfterHoursGate.jsx')])
     .then(([{ default: PennyAfterHours }, { default: AfterHoursGate }]) => {
@@ -244,7 +238,7 @@ if (legacyCreatorRoute) {
     .catch(() => {
       window.location.replace('/');
     });
-} else if (['/kandy/after-hours', '/ashley/after-hours', '/lucy/after-hours', '/erica/after-hours', '/beth/after-hours', '/jenna/after-hours', '/annie/after-hours', '/ling/after-hours'].includes(normalizedPath)) {
+} else if (['/kandy/after-hours', '/ashley/after-hours', '/lucy/after-hours', '/erica/after-hours', '/beth/after-hours', '/jenna/after-hours', '/annie/after-hours', '/ling/after-hours', '/jenn/after-hours'].includes(normalizedPath)) {
   const area = normalizedPath.split('/')[1];
   Promise.all([import('./AfterHoursPrivateArea.jsx'), import('./components/AfterHoursGate.jsx')])
     .then(async ([{ default: AfterHoursPrivateArea }, { default: AfterHoursGate }]) => {

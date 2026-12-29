@@ -91,7 +91,7 @@ export const LABEL = {
     name: 'Jenn', short: 'Jenn', headline: 'Original art & animation',
     description: 'Explore original AI animations, HeroClix-inspired characters and creative artwork.',
     image: '/static/JennArtGalleryIntroPoster.webp',
-    links: [{ name: 'Facebook', href: 'https://www.facebook.com/jennifer.mcbride.946517' },{name:'Email',href:'mailto:Jenn@WildCardDEV.com'}],
+    links: [{ name: 'Facebook', href: 'https://www.facebook.com/jennifer.mcbride.946517' },{name:'Email',href:'mailto:Jenn@WildCardDEV.com'},{name:'Strip-A-Gram',href:PARTY+'/stripagram/?profile=jenn',icon:'stripagram'}],
   },
 }
 
@@ -145,7 +145,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
         {area === 'penny' ? <PennyProfileActions /> : <PennyProfileActions area={area} name={profile.short} />}
       </section>
 
-      {area!=='jenn'&&<section className="afterhours-public__access" aria-label={profile.short + ' member-only collections'}>
+      <section className="afterhours-public__access" aria-label={profile.short + ' member-only collections'}>
         <p className="afterhours-public__eyebrow">PRIVATE COLLECTIONS · OWNER-APPROVED ACCESS</p>
         <h2>Inside {profile.short}'s private vault 🔐</h2>
         <p role="status">{accessMessage(accessStatus, profile.short)}</p>
@@ -160,7 +160,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
         {feedback&&<p role="alert">{feedback}</p>}
         <p aria-label="Locked posts and media">🔒 Posts · Photos · Videos</p>
         <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
-      </section>}
+      </section>
 
       {area === 'penny' && <section className="afterhours-public__feature" aria-label="Penny public highlights">
         <div className="afterhours-public__section-heading">
@@ -180,7 +180,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
             <p>A short public preview from Penny’s creative collection.</p>
           </article>
         </div>
-      </section>}
+      </section>
 
       {area === 'penny' && <OctoberMagazine />}
       {area === 'erica' && <EricaMagazine />}
@@ -196,6 +196,6 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
     </div>
     <CreatorMenu area={area} name={profile.short} tab="posts" onProfile={()=>document.querySelector('.afterhours-public__identity')?.scrollIntoView({block:'start'})}/>
     {area!=='penny'&&<AskPenny />}
-    <footer className="afterhours-public__footer">WildCard DEV - {area==='jenn'?'Public art collection':'Public preview - Member collections remain private'}</footer>
+    <footer className="afterhours-public__footer">WildCard DEV - {area==='jenn'?'Public art collection - Member collections remain private':'Public preview - Member collections remain private'}</footer>
   </main>
 }

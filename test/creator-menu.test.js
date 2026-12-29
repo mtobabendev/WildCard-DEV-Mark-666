@@ -14,5 +14,7 @@ test('shared account menu covers public and member creators, mobile and desktop'
  assert.match(menu,/perform\(openMessenger\)/)
  assert.match(menu,/wildcard:contact-route/)
  assert.match(menu,/dialog\.current\?\.close\(\)/)
- assert.match(menu,/hasVault=area!=='jenn'/)
+ assert.doesNotMatch(menu,/hasVault=area!=='jenn'/)
+ assert.match(menu,/perform\(goVault\)/)
+ assert.match(menu,/href=\{reels\}/)
 })

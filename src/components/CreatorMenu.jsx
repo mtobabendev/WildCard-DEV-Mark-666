@@ -33,7 +33,6 @@ export default function CreatorMenu({area,name,desktop=false,tab,onHome,onProfil
  const publicUrl='https://www.wildcarddev.com/'+area+'/after-hours'
  const reels=PARTY+'/stripagram/?profile='+encodeURIComponent(area)
  const vault=PARTY+'/afterhours-members.html?area='+encodeURIComponent(area)
- const hasVault=area!=='jenn'
  useEffect(()=>{
   if(!open)return
   let active=true
@@ -76,10 +75,10 @@ export default function CreatorMenu({area,name,desktop=false,tab,onHome,onProfil
         <button type="button" onClick={()=>perform(goProfile)}><Icon name="profile"/> Profile</button>
         <button type="button" onClick={()=>perform(openMessenger)}><Icon name="message"/> Messages</button>
         {onHome&&<button type="button" onClick={()=>perform(goHome)}><Icon name="home"/> Latest posts</button>}
-        {hasVault&&<button type="button" onClick={()=>perform(goVault)}><Icon name="lock"/> Private vault</button>}
+        <button type="button" onClick={()=>perform(goVault)}><Icon name="lock"/> Private vault</button>
         {onReels&&<button type="button" onClick={()=>perform(onReels)}><Icon name="media"/> Reels &amp; videos</button>}
         <a href={COLLECTION}><Icon name="collection"/> My Collection</a>
-        {hasVault&&<a href={reels}><Icon name="media"/> Strip-A-Gram</a>}
+        <a href={reels}><Icon name="media"/> Strip-A-Gram</a>
         <a href="/creators"><Icon name="discover"/> Discover creators</a>
         {extras.map(extra=><button key={extra.label} type="button" onClick={()=>perform(extra.action)}><Icon name="star"/> {extra.label}</button>)}
         <button type="button" onClick={copy}><Icon name="link"/> Copy profile link</button>

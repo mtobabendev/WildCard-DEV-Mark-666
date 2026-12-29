@@ -12,7 +12,7 @@ test('free, paid, and purchased media are treated differently',()=>{
  assert.equal(isLockedMedia({id,pnyPrice:216,unlocked:true}),false)
 })
 test('unlock links target exact private catalog ID and a known creator',()=>{
- for(const area of ['penny','kandy','ashley','lucy','erica','beth','jenna','annie','ling']){
+ for(const area of ['penny','kandy','ashley','lucy','erica','beth','jenna','annie','ling','jenn']){
   const link=new URL(paidMediaLink(area,{id,pnyPrice:216,unlocked:false}))
   assert.equal(link.origin,'https://party.wildcarddev.com')
   assert.equal(link.pathname,'/afterhours-members.html')

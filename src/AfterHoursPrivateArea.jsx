@@ -30,7 +30,7 @@ import { FRIENDS, ERICA_CREATOR_FRIEND, LUCY_CREATOR_FRIEND, PennyFriendCard } f
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './components/ManagedCreatorContent.jsx'
 
 const PARTY = 'https://party.wildcarddev.com'
-const CREATORS = ['penny', 'kandy', 'ashley', 'erica', 'lucy', 'beth', 'jenna', 'annie', 'ling']
+const CREATORS = ['penny', 'kandy', 'ashley', 'erica', 'lucy', 'beth', 'jenna', 'annie', 'ling', 'jenn']
 
 const ERICA_MEMBER_INTRO = "Hey, gorgeous! I'm Erica, WildCard DEV's Director of IT, resident brunette troublemaker, and living proof that intelligence and sex appeal make a dangerously good combination. 💋"
 const ERICA_MEMBER_BIO = [
@@ -179,7 +179,7 @@ export default function AfterHoursPrivateArea({ area }) {
     const frame = window.requestAnimationFrame(() => document.getElementById('creator-member-tabs')?.scrollIntoView({ block: 'start' }))
     return () => window.cancelAnimationFrame(frame)
   }, [desktop])
-  if (!profile || !['kandy', 'ashley', 'lucy', 'erica', 'beth', 'jenna', 'annie', 'ling'].includes(area)) return null
+  if (!profile || !['kandy', 'ashley', 'lucy', 'erica', 'beth', 'jenna', 'annie', 'ling', 'jenn'].includes(area)) return null
 
   const name = profile.short
   const spotlight=builtinCopy(managed,'spotlight',{title:'Meet '+name,copy:profile.description})
@@ -221,6 +221,7 @@ export default function AfterHoursPrivateArea({ area }) {
       <p><strong>{area === 'lucy' ? '— Lucy ♠' : 'XOXO, Erica ♠'}</strong></p>
     </div> : more && <p className="creator-member__description">Explore {name}’s original WildCard DEV creator pages and approved member collections.</p>}
     <nav className={'creator-member__links creator-social-row' + (area === 'lucy' ? ' creator-member__social-row' : '')} aria-label={name + ' links'} title="Scroll horizontally for more links" tabIndex={0}>
+      {area==='jenn'&&<button type="button" onClick={()=>openFeature('art')}>Art &amp; animation</button>}
       {area==='kandy'&&<button type="button" onClick={()=>openFeature('tarot')}>Art & Tarot</button>}
       {area==='ashley'&&<><button type="button" onClick={()=>openFeature('memorial')}>Memorial</button><button type="button" onClick={()=>openFeature('time-capsule')}>Time Capsule</button></>}
       {profile.links.map(link => link.icon ? <CreatorSocialPill key={link.href} link={link} /> : <a key={link.href} href={link.href}>{link.name} ↗</a>)}
@@ -250,7 +251,7 @@ export default function AfterHoursPrivateArea({ area }) {
     </section>
     {area === 'erica'
       ? <div id="penny-after-gallery"><CreatorDisplayOrbit name={name} symbol={'\u2660'} items={ERICA_GALLERY} videoCards liveTiles /></div>
-      : (!['beth','jenna','annie','ling'].includes(area)||managed.content.orbitCards?.some(id=>id&&id!=='blank')) ? <PennyAfterHoursSpinner managed={managed} area={area} name={name} /> : null}
+      : (!['beth','jenna','annie','ling','jenn'].includes(area)||managed.content.orbitCards?.some(id=>id&&id!=='blank')) ? <PennyAfterHoursSpinner managed={managed} area={area} name={name} /> : null}
     <nav id="creator-member-tabs" className={desktop ? 'ah-desktop__tabs' : 'penny-fans__tabs'} aria-label="Content sections">
       {TABS.map(id => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => choose(id)}>{creatorTabLabel(id)}</button>)}
     </nav>
@@ -262,9 +263,9 @@ export default function AfterHoursPrivateArea({ area }) {
         <header className="creator-member__post-header"><img src={profile.image} alt="" /><div><strong>{name} ♠</strong><small>Creator spotlight</small></div></header>
         <div className="creator-feed__copy"><h2>{spotlight.title}</h2><p style={{whiteSpace:'pre-wrap'}}>{spotlight.copy}</p></div>
         <BuiltinMedia data={managed} id="spotlight" title={spotlight.title}>
-        <a className="creator-member__post-art" href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':'profile')}><img src={profile.image} alt={'Visit ' + name + '’s WildCard creator page'} /></a>
+        <a className="creator-member__post-art" href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':area==='jenn'?'art':'profile')}><img src={profile.image} alt={'Visit ' + name + '’s WildCard creator page'} /></a>
         </BuiltinMedia><BuiltinLink data={managed} id="spotlight"/>
-        <footer className="creator-feed__actions"><a href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':'profile')}>Explore ↗</a><CreatorSaveButton title={spotlight.title} saved={savedPosts.includes('builtin:spotlight')} onToggle={()=>toggleSaved('builtin:spotlight')}/></footer>
+        <footer className="creator-feed__actions"><a href={'/'+area+'/after-hours?tab='+ (area==='ashley'?'memorial':area==='jenn'?'art':'profile')}>Explore ↗</a><CreatorSaveButton title={spotlight.title} saved={savedPosts.includes('builtin:spotlight')} onToggle={()=>toggleSaved('builtin:spotlight')}/></footer>
       </article>}
       {!visiblePosts.length&&!visibleSpotlight&&<p className="creator-feed__empty" role="status">{feedFilter==='saved'?'No saved posts match this view.':'No posts match this view.'}</p>}
       {saveNotice&&<p role="status" className="creator-feed__empty">{saveNotice}</p>}

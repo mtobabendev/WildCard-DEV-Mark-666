@@ -21,6 +21,7 @@ export function creatorRedirect(path,search='',hash=''){
 export function creatorTabs(area){
   const tabs=['posts','photos','videos']
   if(area==='kandy')tabs.push('music','art','tarot')
+  if(area==='jenn')tabs.push('art')
   if(area==='ashley')tabs.push('memorial','time-capsule')
   return [...tabs,'profile']
 }

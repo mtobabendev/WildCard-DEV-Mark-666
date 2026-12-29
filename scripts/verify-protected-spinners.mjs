@@ -449,9 +449,8 @@ async function browser(mode,width,height,watch=false){
    await until(()=>evaluate("!document.querySelector('.creator-activity').open"),area+' Activity closes');
    assert.equal(await evaluate("!!document.querySelector('.creator-feed__tools')"),false,area+' guests cannot access private feed');
    if(area==='jenn'){
-    assert.equal(await evaluate("!!document.querySelector('.afterhours-public__access')"),false,'Jenn retains public art access');
-    console.log(JSON.stringify({creatorFeedRollout:true,area,testWidth,testHeight,desktop,publicOnly:true}));
-    return;
+    assert.equal(await evaluate("!!document.querySelector('.afterhours-public__access')"),true,'Jenn has the shared membership gate');
+    await until(()=>evaluate("!!document.querySelector('.jenn-art')"),'Jenn public art remains visible');
    }
    // Trusted membership bridge simulation is restricted to this local test fixture.
    await until(()=>evaluate(`(()=>{
@@ -462,6 +461,11 @@ async function browser(mode,width,height,watch=false){
      return false;
    })()`),area+' member feed');
    if(!desktop)await verifyConciergeClearance(area+' member',testWidth,testHeight);
+   if(area==='jenn'){
+    await evaluate("Array.from(document.querySelectorAll('#creator-member-tabs button')).find(b=>b.textContent==='Art').click()");
+    await until(()=>evaluate("!!document.querySelector('.jenn-art')"),'Jenn member art is preserved');
+    await evaluate("Array.from(document.querySelectorAll('#creator-member-tabs button')).find(b=>b.textContent==='Posts').click()");
+   }
    await until(()=>evaluate("!!document.querySelector('.creator-feed .creator-feed__save')"),area+' save control');
    const title=await evaluate("document.querySelector('.creator-feed .creator-feed__save').getAttribute('aria-label')");
    const prior=await evaluate("document.querySelector('.creator-feed .creator-feed__save').getAttribute('aria-pressed')==='true'");
@@ -485,7 +489,7 @@ async function browser(mode,width,height,watch=false){
    await verifyKandyCraps(1440,900,true);
    await verifyLucyBio(1440,900,true);
    for(const area of ['penny','kandy','ashley','jenn','lucy'])await verifyCreatorFeed(area,390,844);
-   for(const area of ['penny','kandy','ashley'])await verifyCreatorFeed(area,1440,900,true);
+   for(const area of ['penny','kandy','ashley','jenn'])await verifyCreatorFeed(area,1440,900,true);
   }else if(watch){
    await verifyEricaOrbit(240,320);
    await verifyLucyBio(240,320);

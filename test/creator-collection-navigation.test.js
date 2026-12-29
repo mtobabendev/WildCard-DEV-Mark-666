@@ -14,7 +14,7 @@ test('every member creator has accessible horizontal collection and social navig
  assert.match(read('src/components/CreatorCollectionRow.css'),/overflow-x:auto/)
  const row=read('src/components/CreatorCollectionRow.jsx')
  assert.match(row,/onClick={\(\)=>onOpen\(id\)}/)
- for (const area of ['erica','lucy','ashley','kandy','beth','jenna','annie','ling']) for (const id of creatorTabs(area)) assert.ok(row.includes(id),area+' '+id)
+ for (const area of ['erica','lucy','ashley','kandy','beth','jenna','annie','ling','jenn']) for (const id of creatorTabs(area)) assert.ok(row.includes(id),area+' '+id)
 })
 test('Penny preserves featured media and adds links to real content tabs on mobile and desktop',()=>{
  const row=read('src/components/PennySpotlightRow.jsx')
