@@ -1,4 +1,5 @@
 import CreatorVipLink from './CreatorVipLink.jsx'
+import CreatorCarousel from './CreatorCarousel.jsx'
 import {CreatorLiveLink} from './CreatorLiveStatus.jsx'
 import { useEffect, useState } from 'react'
 import PennyProfileActions from './PennyProfileActions.jsx'
@@ -161,6 +162,8 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
         <p aria-label="Locked posts and media">🔒 Posts · Photos · Videos</p>
         <p className="afterhours-public__fine">Private galleries and reels are not part of this shareable preview. Access remains protected by Party.</p>
       </section>
+
+      <CreatorCarousel area={area} />
 
       {area === 'penny' && <section className="afterhours-public__feature" aria-label="Penny public highlights">
         <div className="afterhours-public__section-heading">

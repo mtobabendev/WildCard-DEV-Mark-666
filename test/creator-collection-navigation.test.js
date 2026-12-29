@@ -5,8 +5,8 @@ import {creatorTabs} from '../src/creator-profile-routes.js'
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8')
 test('every member creator has accessible horizontal collection and social navigation',()=>{
  const member=read('src/AfterHoursPrivateArea.jsx')
- assert.match(member,/<CreatorCollectionRow tabs={TABS} name={name} image={profile.image} onOpen={openFeature} \/>[\s\S]*?<CreatorFriends/)
- assert.match(member,/<CreatorFeaturedRow area={area} name={name} onSelect={openFeature} \/><CreatorFriends/)
+ assert.match(member,/<CreatorCollectionRow tabs={TABS} name={name} image={profile.image} onOpen={openFeature} \/>[\s\S]*?<CreatorCarousel/)
+ assert.match(member,/<CreatorFeaturedRow area={area} name={name} onSelect={openFeature} \/><CreatorCarousel/)
  assert.match(member,/area !== 'lucy' && <CreatorCollectionRow/)
  assert.match(member,/creator-member__links creator-social-row/)
  assert.match(read('src/components/AfterHoursPublicProfile.jsx'),/afterhours-public__links creator-social-row/)

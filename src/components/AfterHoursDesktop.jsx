@@ -20,7 +20,8 @@ import GalleryLoopVideo from './GalleryLoopVideo.jsx'
 import PennyAfterHoursSpinner from './PennyAfterHoursSpinner.jsx'
 import PennyThoughtBubble from './PennyThoughtBubble.jsx'
 import AskPenny from './AskPenny.jsx'
-import { FRIENDS, PennyFriendCard } from './PennyFriends.jsx'
+import { EXTERNAL_FRIENDS, PennyFriendCard } from './PennyFriends.jsx'
+import CreatorCarousel from './CreatorCarousel.jsx'
 import { PennyAfterHoursBio, PennyAfterHoursMoreInfo } from './PennyAfterHoursIntro.jsx'
 import PennyPrivateCollections from './PennyPrivateCollections.jsx'
 import PennyCoverCount from './PennyCoverCount.jsx'
@@ -371,9 +372,10 @@ export default function AfterHoursDesktop({feed}) {
         chooseTab('about');
         requestAnimationFrame(() => document.querySelector('.oct-mag__cover')?.focus());
       }} onOpenCollection={next=>{chooseTab(next);document.querySelector('.ah-desktop__tabs')?.scrollIntoView({block:'start'})}} /></section>
+      <CreatorCarousel area="penny" member />
       <section id="ah-desktop-friends" className="ah-desktop__sidecard ah-desktop__friend-panel" aria-label="Penny's friends">
         <header className="ah-desktop__friend-panel-head">
-          <h2>FRIENDS <span>{FRIENDS.length}</span></h2>
+          <h2>EXTERNAL FRIENDS <span>{EXTERNAL_FRIENDS.length}</span></h2>
           <small>SCROLL ↔</small>
         </header>
         <div ref={friendsRef} className="penny-fans__friend-list ah-desktop__friend-list"
@@ -385,7 +387,7 @@ export default function AfterHoursDesktop({feed}) {
               friendsRef.current?.scrollBy({ left: event.key === 'ArrowRight' ? 120 : -120, behavior: 'smooth' });
             }
           }}>
-          {FRIENDS.map(friend => <PennyFriendCard key={friend.url} friend={friend} />)}
+          {EXTERNAL_FRIENDS.map(friend => <PennyFriendCard key={friend.url} friend={friend} />)}
         </div>
       </section>
       <section className="ah-desktop__sidecard ah-desktop__sidecard--sub">

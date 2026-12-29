@@ -10,8 +10,8 @@ test('Lucy keeps her existing profile, gallery and area-specific vault; featured
  assert.match(member,/LUCY_MEMBER_INTRO/)
  assert.match(member,/<PennyAfterHoursSpinner managed=\{managed\} area=\{area\} name=\{name\}/)
  assert.match(member,/<PennyPrivateCollections key=\{tab\} area=\{area\}/)
- assert.match(member,/<CreatorFeaturedRow area=\{area\} name=\{name\} onSelect=\{openFeature\} \/>\s*\{area === 'lucy' && <CreatorFriends area=\{area\} horizontal/)
- assert.match(member,/<CreatorFeaturedRow area=\{area\} name=\{name\} onSelect=\{openFeature\} \/><CreatorFriends area=\{area\} horizontal=\{area === 'lucy'\}/)
+ assert.match(member,/<CreatorFeaturedRow area=\{area\} name=\{name\} onSelect=\{openFeature\} \/>\s*\{area === 'lucy' && <CreatorCarousel area=\{area\} member/)
+ assert.match(member,/<CreatorFeaturedRow area=\{area\} name=\{name\} onSelect=\{openFeature\} \/><CreatorCarousel area=\{area\} member \/>/)
 })
 test('Lucy social strip and featured cards scroll horizontally and use existing routes',()=>{
  const css=read('src/CreatorMemberProfile.css')

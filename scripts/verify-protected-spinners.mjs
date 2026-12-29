@@ -281,7 +281,7 @@ async function browser(mode,width,height,watch=false){
    })()`);
    assert.ok(geometry.gap>=8,label+' launcher clears fixed navigation '+JSON.stringify(geometry));
    assert.equal(geometry.hitTargets.length,5,label+' five navigation targets');
-   assert.ok(geometry.hitTargets.every(Boolean),label+' all navigation targets remain tappable');
+   assert.ok(geometry.hitTargets.every(Boolean),label+' all navigation targets remain tappable '+JSON.stringify(geometry));
    if(testHeight>480){
     await evaluate("document.querySelector('.after-ask__dock').click()");
     await until(()=>evaluate("!!document.querySelector('.after-ask__panel')"),label+' Ask Penny opens');
@@ -293,12 +293,59 @@ async function browser(mode,width,height,watch=false){
    console.log(JSON.stringify({conciergeClearance:true,label,testWidth,testHeight,...geometry}));
   }
 
+  async function verifyCreatorCarousel(testWidth, member){
+   const label='Erica '+(member?'member':'guest')+' creator carousel '+testWidth;
+   await until(()=>evaluate("document.querySelector('.creator-carousel__track')?.children.length===10"),label);
+   const geometry=await evaluate(`(()=>{
+     const row=document.querySelector('.creator-carousel'), track=row.querySelector('.creator-carousel__track');
+     return {
+       links:[...track.querySelectorAll('a')].map(a=>a.getAttribute('href')),
+       current:track.querySelector('[aria-current=page]')?.getAttribute('aria-label'),
+       currentTag:track.querySelector('[aria-current=page]')?.tagName,
+       dots:row.querySelectorAll('.creator-carousel__positions button').length,
+       width:track.clientWidth,scrollWidth:track.scrollWidth,
+       cardWidth:track.children[0].getBoundingClientRect().width,
+       videos:track.querySelectorAll('video').length
+     };
+   })()`);
+   assert.deepEqual(geometry.links,['penny','kandy','lucy','ashley','beth','jenna','annie','ling','jenn'].map(id=>'/'+id+'/after-hours'),label+' canonical routes');
+   assert.equal(geometry.current,'Erica — current profile',label+' current profile');
+   assert.equal(geometry.currentTag,'DIV',label+' no self-navigation');
+   assert.equal(geometry.dots,10,label+' position controls');
+   assert.ok(geometry.width>0&&geometry.cardWidth<=geometry.width+2&&geometry.scrollWidth>geometry.width*9,label+' horizontal layout '+JSON.stringify(geometry));
+   if(!member) assert.equal(geometry.videos,0,label+' no member video');
+   const choose=async(name,action)=>{
+     await evaluate(action);
+     await until(()=>evaluate(`document.querySelector('.creator-carousel__positions button[aria-label="${name}"]')?.getAttribute('aria-pressed')==='true'`),label+' '+name);
+   };
+   const next="document.querySelector('.creator-carousel__controls button[aria-label=\"Next creator\"]')";
+   const prev="document.querySelector('.creator-carousel__controls button[aria-label=\"Previous creator\"]')";
+   // Native scrolling drives the active snap position as well as explicit buttons.
+   await choose('Show Kandy',next+'.click()');
+   assert.ok(await evaluate("document.querySelector('.creator-carousel__track').scrollLeft>0"),label+' moved horizontally');
+   await choose('Show Penny',prev+'.click()');
+   await choose('Show Jenn',"document.querySelector('.creator-carousel__positions button[aria-label=\"Show Jenn\"]').click()");
+   assert.ok(await evaluate(next+'.disabled'),label+' last arrow disabled');
+   await choose('Show Penny',"document.querySelector('.creator-carousel__track').dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}))");
+   assert.ok(await evaluate(prev+'.disabled'),label+' first arrow disabled');
+   await choose('Show Lucy',"(()=>{const t=document.querySelector('.creator-carousel__track');t.scrollLeft=t.children[2].offsetLeft-t.children[0].offsetLeft})()");
+   await choose('Show Penny',"document.querySelector('.creator-carousel__track').dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}))");
+   // A compositor update can lag a native scroll event. Require all fixed nav
+   // hit targets to work again after the last snap, without moving the page.
+   const targets=await evaluate(`(()=>{const nav=document.querySelector('.penny-fans__bottom-nav');return nav&&getComputedStyle(nav).display!=='none'&&nav.getBoundingClientRect().width>0})()`);
+   if(targets){
+    await until(()=>evaluate(`(()=>{const nav=document.querySelector('.penny-fans__bottom-nav');return [...nav.querySelectorAll(':scope > button, :scope > a')].every(button=>{const r=button.getBoundingClientRect();return button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))})})()`),label+' fixed nav remains tappable after snapping');
+   }
+   console.log(JSON.stringify({creatorCarousel:true,member,testWidth,...geometry}));
+  }
+
   async function verifyEricaOrbit(testWidth,testHeight,desktop=false){
    await call('Emulation.setDeviceMetricsOverride',{width:testWidth,height:testHeight,deviceScaleFactor:1,mobile:!desktop,screenWidth:testWidth,screenHeight:testHeight});
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
    await call('Page.navigate',{url:origin+'/erica/after-hours?performance='+mode});
    await verifyEricaSocialLinks('Erica public links',testWidth);
    await verifyConciergeClearance('Erica public',testWidth,testHeight);
+   await verifyCreatorCarousel(testWidth,false);
    await evaluate("document.querySelector('.creator-activity__nav[aria-label=Activity]').click()");
    await until(()=>evaluate("document.querySelector('.creator-activity')?.open"),'Erica Activity opens');
    assert.ok(await evaluate("!!document.querySelector('.creator-activity__inbox')"),'Activity provides real inbox access');
@@ -364,7 +411,8 @@ async function browser(mode,width,height,watch=false){
    await evaluate("Array.from(document.querySelectorAll('.creator-feed__filters button')).find(b=>b.textContent==='All').click()");
    console.log(JSON.stringify({ericaStreamlinedFeed:true,testWidth,testHeight,desktop}));
    await until(()=>evaluate("document.querySelector('.creator-collections__track')?.querySelectorAll('button').length===4"),'Erica featured collections');
-   assert.ok(await evaluate("(()=>{const track=document.querySelector('.creator-collections__track');const friends=document.querySelector('.penny-fans__friends');return getComputedStyle(track).flexWrap==='nowrap'&&track.getBoundingClientRect().width>=Math.min(130, friends.getBoundingClientRect().width-2)&&!!(track.compareDocumentPosition(friends)&Node.DOCUMENT_POSITION_FOLLOWING)})()"),'featured collections precede Friends and do not wrap');
+   assert.ok(await evaluate("(()=>{const track=document.querySelector('.creator-collections__track');const friends=document.querySelector('.creator-carousel');return !!(track&&friends)&&getComputedStyle(track).flexWrap==='nowrap'&&track.getBoundingClientRect().width>=Math.min(130, friends.getBoundingClientRect().width-2)&&!!(track.compareDocumentPosition(friends)&Node.DOCUMENT_POSITION_FOLLOWING)})()"),'featured collections precede creator carousel and do not wrap');
+   await verifyCreatorCarousel(testWidth,true);
    await evaluate("document.querySelector('.creator-collection-card--photos').click()");
    await until(()=>evaluate("new URL(location.href).searchParams.get('tab')==='photos'"),'featured card opens photo collection');
    await evaluate("document.querySelector('.creator-collection-card--posts').click()");
