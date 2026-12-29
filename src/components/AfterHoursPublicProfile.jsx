@@ -180,7 +180,7 @@ export default function AfterHoursPublicProfile({ area, accessStatus, onRetry, o
             <p>A short public preview from Penny’s creative collection.</p>
           </article>
         </div>
-      </section>
+      </section>}
 
       {area === 'penny' && <OctoberMagazine />}
       {area === 'erica' && <EricaMagazine />}
