@@ -22,7 +22,8 @@ import AskPenny from './components/AskPenny.jsx';
 import ViewportVideo from './components/ViewportVideo.jsx';
 import PennyContactCard from './components/PennyContactCard.jsx';
 import AfterHoursDesktop from './components/AfterHoursDesktop.jsx';
-import { FRIENDS, PennyFriendCard } from './components/PennyFriends.jsx';
+import { EXTERNAL_FRIENDS, PennyFriendCard } from './components/PennyFriends.jsx';
+import CreatorCarousel from './components/CreatorCarousel.jsx';
 import { PennyAfterHoursBio, PennyAfterHoursMoreInfo } from './components/PennyAfterHoursIntro.jsx';
 import PennyPrivateCollections from './components/PennyPrivateCollections.jsx';
 import PennyCoverCount from './components/PennyCoverCount.jsx';
@@ -278,10 +279,11 @@ export default function PennyAfterHours() {
             selectBottomPage('profile');
             requestAnimationFrame(() => document.querySelector('.oct-mag__cover')?.focus());
           }} onOpenCollection={next=>{openTab(next);document.getElementById('penny-after-sections')?.scrollIntoView({block:'start'})}} />
+          <CreatorCarousel area="penny" member />
           <section className="penny-fans__friends" aria-labelledby="penny-friends-title">
-            <h2 id="penny-friends-title">FRIENDS <span>{FRIENDS.length}</span><small>SWIPE ↔</small></h2>
+            <h2 id="penny-friends-title">EXTERNAL FRIENDS <span>{EXTERNAL_FRIENDS.length}</span><small>SWIPE ↔</small></h2>
             <div className="penny-fans__friend-list" role="region" aria-label="Penny friends, scroll left or right" tabIndex={0}>
-              {FRIENDS.map((friend) => (
+              {EXTERNAL_FRIENDS.map((friend) => (
                 <PennyFriendCard key={friend.url} friend={friend} />
               ))}
             </div>

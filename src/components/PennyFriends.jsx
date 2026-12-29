@@ -41,6 +41,8 @@ export const FRIENDS = [
   { name: 'LALA', initial: 'L', handle: '@laurencorazza', url: 'https://onlyfans.com/laurencorazza?rec=603551670', slideshow: { src: '/static/lala-slides.webp', frames: 8, avatarFrames: true } },
 ];
 
+export const EXTERNAL_FRIENDS = FRIENDS.filter(friend => !friend.platform);
+
 const FRIEND_SLIDESHOW_INTERVAL_MS = 6000;
 
 // Load and play only on screen; leave the existing slideshow underneath as fallback.
@@ -129,30 +131,55 @@ function FriendLoop({ src, cardRef, ready, setReady, avatar = false, offset = 0 
 
 // A featured friend's cover advances in order and the avatar shuffles independently.
 export function PennyFriendCard({ friend }) {
-  return friend.managedArea === 'erica'
-    ? <EricaFriendCard friend={friend} />
+  return friend.managedArea
+    ? <ManagedFriendCard friend={friend} />
     : <FriendCard friend={friend} />;
 }
 
-function EricaFriendCard({ friend }) {
-  const data = useManagedContent('erica');
+// Only member cards request managed artwork, and only after entering the viewport.
+// The existing area-scoped endpoint and managedAsset lock checks remain authoritative.
+function ManagedFriendCard({ friend }) {
+  const cardRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!cardRef.current) return;
+    if (!('IntersectionObserver' in window)) { setVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
+    }, { threshold: 0.05 });
+    observer.observe(cardRef.current);
+    return () => observer.disconnect();
+  }, []);
+  const data = useManagedContent(friend.managedArea, 0, visible);
   const cover = managedAsset(data, 'coverVideoId');
+  const banner = managedAsset(data, 'bannerId');
   const avatar = managedAsset(data, 'avatarId');
   const videoSrc = item => ['video/mp4', 'video/webm'].includes(item?.type) ? item.src : null;
-  const videos = { cover: videoSrc(cover), avatar: videoSrc(avatar) };
-  return <FriendCard friend={{ ...friend, videos }} />;
+  const imageSrc = item => item?.type?.startsWith('image/') ? item.src : null;
+  const videos = {
+    cover: videoSrc(cover) || friend.videos?.cover,
+    avatar: videoSrc(avatar) || (imageSrc(avatar) ? null : friend.videos?.avatar),
+  };
+  return <FriendCard cardRef={cardRef} friend={{ ...friend, videos,
+    image: imageSrc(banner) || friend.image,
+    avatarImage: imageSrc(avatar) || friend.avatarImage }} />;
 }
 
-function FriendCard({ friend }) {
+function FriendCard({ friend, cardRef: suppliedRef }) {
   const slideshow = friend.slideshow || null;
   const frames = slideshow?.frames ?? 0;
   const sheetFrames = slideshow?.avatarFrames ? frames * 2 : frames;
   const isFeatured = frames > 1;
   const hasVideo = Boolean(friend.managedArea || friend.videos?.cover || friend.videos?.avatar);
-  const cardRef = useRef(null);
+  const localRef = useRef(null);
+  const cardRef = suppliedRef || localRef;
+  const avatarImage = friend.avatarImage === undefined ? friend.image : friend.avatarImage;
+  const Card = friend.current ? 'div' : 'a';
   const visibleRef = useRef(true);
   const [coverReady, setCoverReady] = useState(false);
   const [avatarReady, setAvatarReady] = useState(false);
+  useEffect(() => { setCoverReady(false); }, [friend.videos?.cover]);
+  useEffect(() => { setAvatarReady(false); }, [friend.videos?.avatar]);
   const [coverIndex, setCoverIndex] = useState(0);
   const [avatarIndex, setAvatarIndex] = useState(() =>
     isFeatured ? 1 + Math.floor(Math.random() * (frames - 1)) : 0
@@ -191,31 +218,33 @@ function FriendCard({ friend }) {
   });
 
   return (
-    <a
+    <Card
       ref={cardRef}
       className={'penny-fans__friend-card' + (isFeatured || hasVideo ? ' penny-fans__friend-card--featured' : '') + (friend.accent === 'snow-bird' ? ' penny-fans__friend-card--snow-bird' : '')}
-      href={friend.url}
+      href={friend.current ? undefined : friend.url}
       target={friend.platform ? undefined : '_blank'}
       rel={friend.platform ? undefined : 'noopener noreferrer'}
-      aria-label={'Visit ' + friend.name + ' on ' + (friend.platform || 'OnlyFans') + (friend.platform ? '' : ', opens in a new tab')}
+      aria-current={friend.current ? 'page' : undefined}
+      role={friend.current ? 'group' : undefined}
+      aria-label={friend.current ? friend.name + ' — current profile' : 'Visit ' + friend.name + ' on ' + (friend.platform || 'OnlyFans') + (friend.platform ? '' : ', opens in a new tab')}
     >
       {friend.videos?.cover && <FriendLoop src={friend.videos.cover} cardRef={cardRef} ready={coverReady} setReady={setCoverReady} />}
       <span className="penny-fans__friend-cover" aria-hidden="true" style={coverReady ? { background: 'transparent' } : undefined}>
         {coverReady ? null : isFeatured ? (
           <span className="penny-fans__featured-cover-slide" style={sheetPosition(coverIndex)} />
-        ) : friend.image && <img src={friend.image} alt="" loading="lazy" decoding="async" onError={event => { event.currentTarget.style.display = "none" }} />}
-        <span className="penny-fans__friend-platform">{friend.platform || 'OnlyFans'}</span>
+        ) : friend.image && <img key={friend.image} src={friend.image} alt="" loading="lazy" decoding="async" onError={event => { event.currentTarget.style.display = "none" }} />}
+        {(!friend.panel || friend.current) && <span className="penny-fans__friend-platform">{friend.current ? 'Current profile' : friend.platform || 'OnlyFans'}</span>}
       </span>
       <span className="penny-fans__friend-avatar" aria-hidden="true">
         {isFeatured ? (
           <><span className="penny-fans__friend-initial-fallback">{friend.initial}</span><span className="penny-fans__featured-avatar-slide" style={sheetPosition(avatarIndex, true)} /></>
-        ) : friend.image ? <><span className="penny-fans__friend-initial-fallback">{friend.initial}</span><img src={friend.image} alt="" loading="lazy" decoding="async" onError={event => { event.currentTarget.style.display = "none" }} /></> : friend.initial}
+        ) : avatarImage ? <><span className="penny-fans__friend-initial-fallback">{friend.initial}</span><img key={avatarImage} src={avatarImage} alt="" loading="lazy" decoding="async" onError={event => { event.currentTarget.style.display = "none" }} /></> : friend.initial}
         {friend.videos?.avatar && <FriendLoop src={friend.videos.avatar} cardRef={cardRef} ready={avatarReady} setReady={setAvatarReady} offset={friend.videos.avatarOffset || 0} avatar />}
       </span>
-      <span className="penny-fans__friend-name" style={coverReady ? { position: 'relative', zIndex: 1, background: 'linear-gradient(transparent, rgba(19,8,29,.9))', marginTop: 'auto' } : undefined}>
+      <span className="penny-fans__friend-name" style={coverReady && !friend.panel ? { position: 'relative', zIndex: 1, background: 'linear-gradient(transparent, rgba(19,8,29,.9))', marginTop: 'auto' } : undefined}>
         <strong>{friend.name}</strong>
-        <small>{friend.handle || (friend.platform || 'OnlyFans')}</small>
+        <small>{friend.headline || friend.handle || (friend.platform || 'OnlyFans')}</small>
       </span>
-    </a>
+    </Card>
   );
 }

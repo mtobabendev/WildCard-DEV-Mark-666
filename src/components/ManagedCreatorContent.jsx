@@ -6,12 +6,13 @@ import './ManagedCreatorContent.css'
 const PARTY='https://party.wildcarddev.com'
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const empty={content:{bannerId:null,coverVideoId:null,avatarId:null,profileVideoId:null,posts:[]},media:[]}
-export function useManagedContent(area, refreshMs = 0) {
+export function useManagedContent(area, refreshMs = 0, enabled = true) {
   const [record,setRecord]=useState(null)
   useEffect(()=>{
     let active=true
     let timer,request
     setRecord(null)
+    if (!enabled) return
     const stop=()=>{
       window.clearTimeout(timer)
       request?.abort()
@@ -51,8 +52,8 @@ export function useManagedContent(area, refreshMs = 0) {
       stop()
       if(refreshMs)document.removeEventListener('visibilitychange',onVisibility)
     }
-  },[area,refreshMs])
-  return record?.area===area?record.data:empty
+  },[area,refreshMs,enabled])
+  return enabled&&record?.area===area?record.data:empty
 }
 const src=id=>PARTY+'/api/afterhours/media?id='+encodeURIComponent(id)
 function lookup(data,id){return typeof id==='string'&&UUID.test(id)?data.media.find(x=>x.id===id):null}

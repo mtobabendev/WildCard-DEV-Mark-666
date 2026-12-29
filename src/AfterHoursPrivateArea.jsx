@@ -26,11 +26,10 @@ import PennyAfterHoursSpinner from './components/PennyAfterHoursSpinner.jsx'
 import PennyThoughtBubble from './components/PennyThoughtBubble.jsx'
 import AskPenny from './components/AskPenny.jsx'
 import ViewportVideo from './components/ViewportVideo.jsx'
-import { FRIENDS, ERICA_CREATOR_FRIEND, LUCY_CREATOR_FRIEND, PennyFriendCard } from './components/PennyFriends.jsx'
+import CreatorCarousel from './components/CreatorCarousel.jsx'
 import {useManagedContent,ManagedCover,ManagedPosts,ManagedProfileVideo,managedAsset,builtinOverride,builtinVisible,builtinCopy,BuiltinBody,BuiltinMedia,BuiltinLink} from './components/ManagedCreatorContent.jsx'
 
 const PARTY = 'https://party.wildcarddev.com'
-const CREATORS = ['penny', 'kandy', 'ashley', 'erica', 'lucy', 'beth', 'jenna', 'annie', 'ling', 'jenn']
 
 const ERICA_MEMBER_INTRO = "Hey, gorgeous! I'm Erica, WildCard DEV's Director of IT, resident brunette troublemaker, and living proof that intelligence and sex appeal make a dangerously good combination. 💋"
 const ERICA_MEMBER_BIO = [
@@ -61,36 +60,6 @@ const ERICA_GALLERY = Array.from({ length: 8 }, (_, index) => ({
   video: '/static/erica-orbit/Erica' + (index + 1) + '.mp4',
   poster: '/static/erica-orbit/Erica' + (index + 1) + '.webp',
 }))
-
-const ASHLEY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Ashley')
-const KANDY_CREATOR_FRIEND = FRIENDS.find(friend => friend.name === 'Kandy')
-const PENNY_FRIEND_VIDEO = '/static/penny-wallpaper-teaser.mp4'
-const PENNY_CREATOR_FRIEND = {
-  name: 'Penny', initial: 'P', url: '/penny/after-hours', platform: 'WildCard DEV',
-  image: LABEL.penny.image,
-  videos: { cover: PENNY_FRIEND_VIDEO, avatar: PENNY_FRIEND_VIDEO, avatarOffset: 10 },
-}
-
-function CreatorFriends({ area, desktop = false, horizontal = false }) {
-  return <section className={'penny-fans__friends' + (desktop ? ' ah-desktop__friend-panel' : '') + (horizontal ? ' creator-member__friend-row' : '')} aria-label="WildCard creator profiles">
-    <h2>FRIENDS <span>{CREATORS.filter(id => id !== area).length}</span></h2>
-    <div className="penny-fans__friend-list" role="region" aria-label={area + " friends, scroll horizontally"} tabIndex={0}>
-      {CREATORS.filter(id => id !== area).map(id => {
-        if (id === 'penny') return <PennyFriendCard key={id} friend={PENNY_CREATOR_FRIEND} />
-        if (id === 'erica') return <PennyFriendCard key={id} friend={ERICA_CREATOR_FRIEND} />
-        if (id === 'kandy' && KANDY_CREATOR_FRIEND) return <PennyFriendCard key={id} friend={KANDY_CREATOR_FRIEND} />
-        if (id === 'lucy') return <PennyFriendCard key={id} friend={LUCY_CREATOR_FRIEND} />
-        if (id === 'ashley' && ASHLEY_CREATOR_FRIEND) {
-          return <PennyFriendCard key={id} friend={{ ...ASHLEY_CREATOR_FRIEND, url: '/ashley/after-hours' }} />
-        }
-        return <a key={id} className="creator-member__friend" href={'/' + id + '/after-hours'}>
-          <img src={LABEL[id].image} alt="" loading="lazy" />
-          <strong>{LABEL[id].short}</strong><small>WildCard DEV</small>
-        </a>
-      })}
-    </div>
-  </section>
-}
 
 const FEATURED = {
   lucy: [
@@ -235,13 +204,13 @@ export default function AfterHoursPrivateArea({ area }) {
         <div className={'ah-desktop__identity-top' + (expanded ? ' is-avatar-expanded' : '')}>{avatar}{avatarAnimated&&pause}<PennyProfileActions area={area} name={name} /></div>
         {intro}
         <CreatorFeaturedRow area={area} name={name} onSelect={openFeature} />
-        {area === 'lucy' && <CreatorFriends area={area} horizontal />}
+        {area === 'lucy' && <CreatorCarousel area={area} member />}
       </section>
     : <section className={'penny-fans__profile' + (expanded ? ' penny-fans__profile--avatar-expanded' : '') + (avatarAnimated?'':' creator-member__static-avatar')}>
         {avatar}{avatarAnimated&&pause}<PennyThoughtBubble provider="gemini" placement="after-hours" /><PennyProfileActions area={area} name={name} />
         <div className="penny-fans__intro">{intro}</div>
         {area !== 'lucy' && <CreatorCollectionRow tabs={TABS} name={name} image={profile.image} onOpen={openFeature} />}
-        <CreatorFeaturedRow area={area} name={name} onSelect={openFeature} /><CreatorFriends area={area} horizontal={area === 'lucy'} />
+        <CreatorFeaturedRow area={area} name={name} onSelect={openFeature} /><CreatorCarousel area={area} member />
       </section>
 
   const content = <>
@@ -299,7 +268,7 @@ export default function AfterHoursPrivateArea({ area }) {
       {identity}{content}
       <footer className="ah-desktop__footer">♠ WildCard DEV · Member collections remain protected</footer>
     </main>
-    <aside className="ah-desktop__right"><div className="ah-desktop__thought"><PennyThoughtBubble provider="gemini" placement="after-hours" /></div>{area !== 'lucy' && <><CreatorCollectionRow tabs={TABS} name={name} image={profile.image} onOpen={openFeature} /><CreatorFriends area={area} desktop /></>}</aside>
+    <aside className="ah-desktop__right"><div className="ah-desktop__thought"><PennyThoughtBubble provider="gemini" placement="after-hours" /></div>{area !== 'lucy' && <><CreatorCollectionRow tabs={TABS} name={name} image={profile.image} onOpen={openFeature} /><CreatorCarousel area={area} member /></>}</aside>
     <AskPenny />
   </div>
   return <main className={'penny-fans creator-member' + (area === 'kandy' ? ' creator-member--kandy' : '')+' creator-afterhours'}>
