@@ -12,12 +12,19 @@ const LABELS = {
   memorial: ['Memorial', 'Remembering', 'M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z'],
   'time-capsule': ['Time Capsule', 'Archive', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l4 2'],
 }
+const ERICA_COLLECTION_COVERS = {
+  posts: '/static/erica-collections/erica-latest-posts.webp',
+  photos: '/static/erica-collections/erica-photo-vault.webp',
+  videos: '/static/erica-collections/erica-videos.webp',
+}
+
 export function CreatorCollectionCards({tabs,name,image,onOpen}) {
   return tabs.map(id => {
     const [label,caption,path] = LABELS[id] || [creatorTabLabel(id),'Collection',LABELS.posts[2]]
-    return <button key={id} type="button" className={'creator-collection-card creator-collection-card--'+id}
+    const cover = id==='profile' ? image : name==='Erica' ? ERICA_COLLECTION_COVERS[id] : undefined
+    return <button key={id} type="button" className={'creator-collection-card creator-collection-card--'+id+(cover?' creator-collection-card--artwork':'')}
       onClick={()=>onOpen(id)} aria-label={name+' — '+label}>
-      {id==='profile'&&image?<img src={image} alt="" loading="lazy"/>:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path}/></svg>}
+      {cover?<img src={cover} alt="" loading="lazy"/>:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path}/></svg>}
       <span><small>{caption}</small><strong>{label}</strong></span>
     </button>
   })
